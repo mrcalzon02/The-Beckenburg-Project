@@ -185,6 +185,10 @@ mkdir -p "$parish_resource/service-furnishings"
 for member in parish-service-furnishings.glb parish-service-furnishings.hcs2 runtime-input.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/parish-service-furnishing-pass/$member" "$parish_resource/service-furnishings/"
 done
+mkdir -p "$parish_resource/site-finishes"
+for member in parish-site-finishes.glb parish-site-finishes.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-site-finish-pass/$member" "$parish_resource/site-finishes/"
+done
 academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
 academy_runtime=development/levels/rebuild/academy-runtime-review
 academy_resource=build/classes/org/beckenburg/sites/academy
@@ -329,6 +333,10 @@ mkdir -p "$greywater_resource/processing"
 for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "development/levels/rebuild/greywater-processing-furnishing-pass/$payload" "$greywater_resource/processing/$payload"
 done
+mkdir -p "$greywater_resource/site-finishes"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/greywater-site-finish-pass/$payload" "$greywater_resource/site-finishes/$payload"
+done
 
 northwatch_packet=development/levels/rebuild/northwatch-furnishing-pass/wld-08
 northwatch_resource=build/classes/org/beckenburg/sites/wld-08
@@ -347,6 +355,10 @@ cp development/levels/rebuild/dam-named-pass/source-hashes.tsv "$blackwater_reso
 mkdir -p "$blackwater_resource/functional-furnishings"
 for payload in blackwater-functional-furnishings.glb blackwater-functional-furnishings.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/blackwater-functional-furnishing-pass/$payload" "$blackwater_resource/functional-furnishings/"
+done
+mkdir -p "$blackwater_resource/site-finishes"
+for payload in blackwater-site-finishes.glb blackwater-site-finishes.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackwater-site-finish-pass/$payload" "$blackwater_resource/site-finishes/"
 done
 monastery_packet=development/levels/rebuild/monastery-perimeter-pass/wld-10
 monastery_resource=build/classes/org/beckenburg/sites/wld-10

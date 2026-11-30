@@ -7,6 +7,7 @@ final class BlackwaterNativeLevel {
     static final String TITLE = "Blackwater Hydroelectric Dam";
     static final String REVIEW_PROPERTY = "beckenburg.review.blackwaterNative";
     static final String FURNISHINGS_PROPERTY = "beckenburg.review.blackwaterFurnishings";
+    static final String FINISH_PROPERTY = "beckenburg.review.blackwaterSiteFinishes";
 
     private BlackwaterNativeLevel() {}
 
@@ -19,7 +20,13 @@ final class BlackwaterNativeLevel {
             load("blackwater-functional-furnishings", "functional-furnishings/");
     }
 
+    private static final class SiteFinishes {
+        private static final PackagedInvestigationLevel.Source SOURCE =
+            load("blackwater-site-finishes", "site-finishes/");
+    }
+
     static PackagedInvestigationLevel.Source packaged() {
+        if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
         return Boolean.getBoolean(FURNISHINGS_PROPERTY) ? Furnishings.SOURCE : Loaded.SOURCE;
     }
 

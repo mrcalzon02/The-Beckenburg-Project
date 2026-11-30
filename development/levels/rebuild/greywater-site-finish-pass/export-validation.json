@@ -1,0 +1,20 @@
+{
+  "retained_scene_triangles": 40738,
+  "retained_draw_nodes": 526,
+  "retained_authored_texture_primitives": 208,
+  "retained_exact_source_binary_bytes": 6874000,
+  "retained_world_positions_topology_normals": true,
+  "new_normals_tangents_unit_and_signed": true,
+  "albedo_and_normal_images": 18,
+  "rebound_count_by_material": {
+    "Beckenburg site finish / Greywater / cold and wash enamel brick": 64,
+    "Beckenburg site finish / Greywater / cold receiving blue tile": 2,
+    "Beckenburg site finish / Greywater / damp processing quarry tile": 2,
+    "Beckenburg site finish / Greywater / ivory salt-marked ceiling": 18,
+    "Beckenburg site finish / Greywater / salt-dried crew and gallery pine": 33,
+    "Beckenburg site finish / Greywater / salt-green painted factory block": 734,
+    "Beckenburg site finish / Greywater / staggered graphite slate": 20,
+    "Beckenburg site finish / Greywater / wash and steam red quarry tile": 4,
+    "Beckenburg site finish / Greywater / weathered loading concrete": 6
+  }
+}

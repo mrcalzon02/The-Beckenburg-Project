@@ -20,6 +20,7 @@ import org.beckenburg.LevelMaterials;
 import org.beckenburg.RuntimeTextureMipPolicy;
 import org.beckenburg.MaterialAtlas;
 import org.beckenburg.MorrowFloorNormal;
+import org.beckenburg.SiteNormalMap;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
@@ -95,6 +96,11 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
  uniform int u_fogEnabled;
  uniform vec3 u_fogColour;
  uniform vec2 u_fogRangeSquared;
+ #ifdef SITE_FINISH_NORMAL
+ uniform sampler2D u_siteNormal;
+ uniform int u_siteNormalOn;
+ uniform vec2 u_siteNormalWeights;
+ #endif
  #ifdef MORROW_ENTRANCE_NORMAL
  uniform sampler2D u_floorNormal;
  uniform int u_floorNormalOn;
@@ -115,6 +121,31 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
    float cone=u_flameLamp!=0?1.0:max(0.0,1.0-aim/u_lampWidth);
    beam=u_lampIntensity*depthFalloff*cone;
   }
+  #ifdef SITE_FINISH_NORMAL
+  if(u_siteNormalOn!=0){
+   // Evaluate derivatives for the whole primitive, including the unlit edge of the beam.
+   vec3 dx=dFdx(v_cameraPoint),dy=dFdy(v_cameraPoint);
+   vec2 uvdx=dFdx(v_uv),uvdy=dFdy(v_uv);
+   float determinant=uvdx.x*uvdy.y-uvdx.y*uvdy.x;
+   vec3 winding=cross(dx,dy);
+   if(beam>0.0&&abs(determinant)>1e-12&&dot(winding,winding)>1e-16){
+    vec3 light=normalize(-v_cameraPoint);
+    vec3 geometric=normalize(winding);
+    if(dot(light,geometric)<0.0)geometric=-geometric;
+    vec3 tangent=normalize((dx*uvdy.y-dy*uvdx.y)*sign(determinant));
+    vec3 bitangent=(dy*uvdx.x-dx*uvdy.x)*sign(determinant);
+    bitangent-=tangent*dot(tangent,bitangent);
+    vec3 local=(textureGrad(u_siteNormal,v_uv,uvdx,uvdy).rgb*255.0-128.0)
+        *vec3(u_siteNormalWeights.x,u_siteNormalWeights.x,u_siteNormalWeights.y);
+    float localLength=dot(local,local);
+    if(localLength>0.0&&dot(bitangent,bitangent)>1e-20){
+     vec3 mapped=mat3(tangent,normalize(bitangent),geometric)*normalize(local);
+     // Preserve the established flat-surface light level while adding directional relief.
+     beam*=1.0+max(0.0,dot(mapped,light))-max(0.0,dot(geometric,light));
+    }
+   }
+  }
+  #endif
   #ifdef MORROW_ENTRANCE_NORMAL
   if(u_floorNormalOn!=0){
    // Derivatives stay in uniform control flow across the edge of the flashlight cone.
@@ -153,7 +184,9 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
  private final Map<Integer,Texture> textures=new HashMap<>();
  private final Map<Integer,Long> textureRevisions=new HashMap<>();
  private final boolean morrowFloorNormal=MorrowFloorNormal.enabled();
+ private final boolean siteFinishNormals=SiteNormalMap.enabled();
  private Texture floorNormal;
+ private final Map<Integer,Texture> siteNormalTextures=new HashMap<>();
  // Retain driver-side texture-unit 0 state only while consecutive batches
  // use the same immutable non-GLB material. All imported/dynamic displays
  // still take the original bind/update path; an opt-out supports driver A/B.
@@ -214,6 +247,8 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   try{
    String fragment=morrowFloorNormal?FRAGMENT.replace("#version 330 core\n",
        "#version 330 core\n#define MORROW_ENTRANCE_NORMAL\n"):FRAGMENT;
+   if(siteFinishNormals)fragment=fragment.replace("#version 330 core\n",
+       "#version 330 core\n#define SITE_FINISH_NORMAL\n");
    shader=new ShaderProgram(VERTEX,fragment);
    if(!shader.isCompiled())throw new IllegalStateException("OpenGL shader compile: "+shader.getLog());
    description="OpenGL "+Gdx.gl.glGetString(GL20.GL_RENDERER)+" / "+
@@ -339,6 +374,25 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
    return floorNormal;
   }finally{bitmap.dispose();}
  }
+ private Texture siteNormalTexture(int material,SiteNormalMap normal){
+  var present=siteNormalTextures.get(material);
+  if(present!=null)return present;
+  int width=normal.width(),height=normal.height();
+  var bitmap=new Pixmap(width,height,Pixmap.Format.RGBA8888);
+  try{
+   var output=bitmap.getPixels().order(ByteOrder.BIG_ENDIAN).asIntBuffer();
+   var pixels=normal.pixels();
+   for(int y=0;y<height;y++)for(int x=0;x<width;x++)
+    output.put(y*width+x,(pixels.uploadRgb(x,y)<<8)|255);
+   var texture=new Texture(bitmap,true);
+   texture.setFilter(Texture.TextureFilter.MipMapLinearLinear,Texture.TextureFilter.Linear);
+   texture.setWrap(worldTextureWrap(normal.wrapS()),worldTextureWrap(normal.wrapT()));
+   frameTextureUploads++;frameTextureBytes+=4L*width*height;
+   frameMipChains++;frameMipExtraBytesEstimate+=RuntimeTextureMipPolicy.extraRgbaBytes(width,height);
+   siteNormalTextures.put(material,texture);
+   return texture;
+  }finally{bitmap.dispose();}
+ }
  private Mesh mesh(MeshKey key,int vertices){
   Mesh existing=meshes.get(key);
   if(existing!=null&&capacity.get(key)>=vertices)return existing;
@@ -373,6 +427,11 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
      residentTextures.remove();
     }
    }
+   siteNormalTextures.entrySet().removeIf(entry->{
+    if(activeMaterials.contains(entry.getKey()))return false;
+    entry.getValue().dispose();
+    return true;
+   });
   }
   long frameUploadBytes=0,frameReusedBytes=0;
   frameTextureUploads=0;frameTextureBytes=0;
@@ -407,6 +466,7 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
    shader.setUniformf("u_floorRect",MorrowFloorNormal.WEST,MorrowFloorNormal.SOUTH,
        MorrowFloorNormal.SPAN_X,MorrowFloorNormal.SPAN_Z);
   }
+  if(siteFinishNormals)shader.setUniformi("u_siteNormal",2);
   shader.setUniformi("u_lampOn",frame.lampOn()?1:0);
   shader.setUniformi("u_flameLamp",frame.flameLamp()?1:0);
   shader.setUniformf("u_lampIntensity",frame.lampIntensity());
@@ -418,14 +478,16 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   shader.setUniformf("u_fogRangeSquared",fog==null?36:fog.clearMetres()*fog.clearMetres(),fog==null?576:fog.opaqueMetres()*fog.opaqueMetres());
   int lastSurfaceMode=-1,lastBoundMaterial=Integer.MIN_VALUE;
   int lastNormalMode=-1;
+  int lastSiteNormal=-2;
   boolean normalBound=false;
   for(Surface surface:frame.surfaces()){
    int vertexCount=surface.vertexCount();
    if(vertexCount==0)continue;
    // Keep metre-aligned floor marks continuous across the original triangles.
    boolean display=surface.material()>=GlbProps.TEXTURE_BASE&&GlbProps.isVanDisplayMaterial(surface.material());
+   var sampler=GlbProps.staticSampler(surface.material());
    boolean registeredUv=RuntimeTextureMipPolicy.bakedFloor(surface.material())
-       ||RuntimeTextureMipPolicy.authoredSiteFinish(surface.material());
+       ||sampler!=null&&sampler.authoredSiteFinish;
    int surfaceMode=display?2:registeredUv?1:0;
    if(surfaceMode!=lastSurfaceMode){
     shader.setUniformf("u_vertexSnap",surfaceMode==2?0f:frame.vertexSnap());
@@ -442,6 +504,20 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
       Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
       normalBound=true;
      }
+    }
+   }
+   if(siteFinishNormals){
+    var normal=frame.lampOn()&&sampler!=null?sampler.normalMap:null;
+    int siteNormal=normal==null?-1:surface.material();
+    if(siteNormal!=lastSiteNormal){
+     shader.setUniformi("u_siteNormalOn",normal==null?0:1);
+     if(normal!=null){
+      shader.setUniformf("u_siteNormalWeights",(float)normal.xyWeight(),(float)normal.zWeight());
+      siteNormalTexture(siteNormal,normal).bind(2);
+      frameTextureBinds++;
+      Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
+     }
+     lastSiteNormal=siteNormal;
     }
    }
    MeshKey key=new MeshKey(surface.material(),surface.resourceId());
@@ -571,6 +647,8 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   uploadedVertices.clear();uploadedRevisions.clear();uploadedCounts.clear();
   for(Mesh mesh:meshes.values())mesh.dispose();
   for(Texture texture:textures.values())texture.dispose();
+  for(Texture texture:siteNormalTextures.values())texture.dispose();
+  siteNormalTextures.clear();
   if(floorNormal!=null)floorNormal.dispose();
   textureRevisions.clear();
   if(target!=null)target.dispose();

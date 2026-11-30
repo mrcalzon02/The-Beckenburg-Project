@@ -15,6 +15,7 @@ public final class SceneRenderer {
     public static final int W=320,H=200;
     private static final double NEAR=.065;
     private final boolean morrowFloorNormal=MorrowFloorNormal.enabled();
+    private final boolean siteFinishNormals=SiteNormalMap.enabled();
     private final boolean worldResidentEnabled=!Boolean.getBoolean("beckenburg.world.resident.disabled");
     private LightingModule.Settings lightingSettings=LightingModule.current();
     private final LightingFrameProfiler lightingProfiler=new LightingFrameProfiler(120);
@@ -4417,6 +4418,44 @@ public final class SceneRenderer {
     private void triangle(Vertex va,Vertex vb,Vertex vc,int tint,int material,double roomLevel){
         triangle(va,vb,vc,tint,material,roomLevel,0,0);
     }
+    private record SiteNormalBasis(Point tangent,Point bitangent,Point normal) {
+        private static SiteNormalBasis from(Vertex a,Vertex b,Vertex c){
+            double ex=b.p.x-a.p.x,ey=b.p.y-a.p.y,ez=b.p.z-a.p.z;
+            double fx=c.p.x-a.p.x,fy=c.p.y-a.p.y,fz=c.p.z-a.p.z;
+            double du1=b.u-a.u,dv1=b.v-a.v,du2=c.u-a.u,dv2=c.v-a.v;
+            double determinant=du1*dv2-du2*dv1;
+            if(Math.abs(determinant)<1e-12)return null;
+            double sign=Math.copySign(1,determinant);
+            Point tangent=unit((ex*dv2-fx*dv1)*sign,(ey*dv2-fy*dv1)*sign,(ez*dv2-fz*dv1)*sign);
+            if(tangent==null)return null;
+            double bx=(fx*du1-ex*du2)*sign,by=(fy*du1-ey*du2)*sign,bz=(fz*du1-ez*du2)*sign;
+            double parallel=dot(tangent,bx,by,bz);
+            Point bitangent=unit(bx-tangent.x*parallel,by-tangent.y*parallel,bz-tangent.z*parallel);
+            Point normal=unit(ey*fz-ez*fy,ez*fx-ex*fz,ex*fy-ey*fx);
+            return bitangent==null||normal==null?null:new SiteNormalBasis(tangent,bitangent,normal);
+        }
+
+        private static Point unit(double x,double y,double z){
+            double length=Math.sqrt(x*x+y*y+z*z);
+            return length<1e-12?null:new Point(x/length,y/length,z/length);
+        }
+
+        private static double dot(Point point,double x,double y,double z){
+            return point.x*x+point.y*y+point.z*z;
+        }
+
+        private double lampFactor(int rgb,SiteNormalMap map,double lightX,double lightY){
+            double nx=(((rgb>>>16)&255)-128)*map.xyWeight();
+            double ny=(((rgb>>>8)&255)-128)*map.xyWeight();
+            double nz=((rgb&255)-128)*map.zWeight();
+            double localLength=Math.sqrt(nx*nx+ny*ny+nz*nz);
+            if(localLength==0)return 1;
+            double flat=Math.abs(dot(normal,lightX,lightY,-1));
+            double mapped=nx*dot(tangent,lightX,lightY,-1)+ny*dot(bitangent,lightX,lightY,-1)+nz*flat;
+            double lightLength=Math.sqrt(1+lightX*lightX+lightY*lightY);
+            return 1+(Math.max(0,mapped/localLength)-flat)/lightLength;
+        }
+    }
     private void triangle(Vertex va,Vertex vb,Vertex vc,int tint,int material,
             double roomLevel,double wet,double snow){
         Point a=va.p,b=vb.p,c=vc.p;
@@ -4446,6 +4485,10 @@ public final class SceneRenderer {
         int highX=Math.min(renderWidth-1,(int)Math.ceil(Math.max(x0,Math.max(x1,x2))));
         int lowY=Math.max(0,(int)Math.floor(Math.min(y0,Math.min(y1,y2))));
         int highY=Math.min(renderHeight-1,(int)Math.ceil(Math.max(y0,Math.max(y1,y2))));
+        var normalMap=siteFinishNormals&&lamp&&!normalFloor&&sampler!=null&&lowX<=highX&&lowY<=highY
+            ?sampler.normalMap:null;
+        var normalBasis=normalMap==null?null:SiteNormalBasis.from(va,vb,vc);
+        var normalPixels=normalBasis==null?null:normalMap.pixels();
         for(int py=lowY;py<=highY;py++)for(int px=lowX;px<=highX;px++){
             double xx=px+.5,yy=py+.5;
             double u=((y1-y2)*(xx-x2)+(x2-x1)*(yy-y2))/denom;
@@ -4507,6 +4550,8 @@ public final class SceneRenderer {
                     (py+.5-renderHeight*.5)/focal);
                 beam=lampBeam(d,aim);
                 if(normalFloor&&beam>0)beam*=MorrowFloorNormal.lampFactor(uu,vv,x,eyeHeight,z);
+                if(normalPixels!=null&&beam>0)beam*=normalBasis.lampFactor(normalPixels.sampleRgb(uu,vv),normalMap,
+                    (renderWidth*.5-xx)/focal,(yy-renderHeight*.5)/focal);
             }
             double light=(.075+.98*roomLevel+beam)*environmentLight*weatherLightScale*Math.max(.22,1-d/26.0);
             double lr=light,lg=light,lb=light;

@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "f2ead544b6e6804e29e6798e216a086aea2574298996e978d24f13ae6b289f50",
+  "level_revision": "8b66f01f8cb477d6f856ec464b9e36d1f9f90e7a195101a9c3290debdca4a113-7181a6037fb6edf6",
+  "source_collision_sha256": "b0422bec8755f2a7fcfbe797ce5e296b764be3735b164ba00153ad4ce0777e4d",
+  "named_and_network_dispatch": "passed, including prior named and default revisions",
+  "rebound_triangles": 6215,
+  "material_families": 10,
+  "estimated_extra_mip_bytes": 5811804,
+  "prior_software_baseline_identical": 7,
+  "capture_sha256": {
+    "control-fitted.png": "7e55c04d1169a66cd41e44f83ce8c53a9f3dd40987c37f3eee5c6845e547fb1d",
+    "control-original.png": "39f040cee2d6a7a9ac3307e8970c4201d191f97474b9ba4043ecb87ba740bcff",
+    "crest-and-roof-elevated-fitted.png": "6fb2a2cd49555f0ca99f90066def23b085ba498d2bbe74cc08ab0a2a46cee526",
+    "crest-and-roof-elevated-original.png": "dba64aadbf2ad0b853344d69f2b41dba5960f25898e73744e73708cac265176d",
+    "lower-valves-fitted.png": "c594f37f496e9e3fdeadd2e208628b0bb377675a6b4658facc2700e2adb756c4",
+    "lower-valves-original.png": "8e2ac0c7d0e0aec7e353561e8606af4bfc2e6c9333d4dc0353cc6dcbecf0926d",
+    "office-fitted.png": "1a6c1881991389a23fafae33f4f544ce04ab1e756306a3a9edbeb14978392290",
+    "office-original.png": "a1ba8068c624b439cbd74d928b6a3cead8ab9dc4159d334d2d34fc303519eb08",
+    "switchgear-fitted.png": "ce16e6a22daf5c832da25268ab92d2b56368f6cc1b949dffbbe03a7551d0244c",
+    "switchgear-original.png": "a2234e88dffb0e63c6473ea479edbcfc3c355c2856c2ce8ee4e6976b39217254",
+    "turbine-fitted.png": "30c317ada065e4059cdc3708156d7c859c79263d72f3d385239dc54036a039e4",
+    "turbine-original.png": "5b58bf3021a634dd3dd4d3a22292e1f9f98486dfcd50933d2161ff1da51991c2",
+    "workshop-fitted.png": "d99cd0524abadf7acde047085fbe8c27b752c54edadd5fa69894e69dcfe49900",
+    "workshop-original.png": "4d86b5ef734b557e2d05c362622a396a2a5e8d4b2b2b0a7848dfde760b64ce86"
+  }
+}

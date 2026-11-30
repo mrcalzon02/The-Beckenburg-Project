@@ -12,10 +12,34 @@ import org.beckenburg.editor.EditorMeshPipeline.*;
 /** The shared bounded runtime GLB decoder. Source provenance is immutable, never editable scene authority. */
 public final class EditorGlbReader {
     private EditorGlbReader(){}
+    private static final String SITE_FINISH_PREFIX="Beckenburg site finish / ";
+    private record EmbeddedImage(byte[] png,int width,int height){}
+    public static final class NormalTexture {
+        private final EmbeddedImage image;
+        private final int wrapS,wrapT;
+        private final double scale;
+
+        private NormalTexture(EmbeddedImage image,int wrapS,int wrapT,double scale){
+            this.image=image;
+            this.wrapS=wrapS;
+            this.wrapT=wrapT;
+            this.scale=scale;
+        }
+        public byte[] png(){return image.png().clone();}
+        public int width(){return image.width();}
+        public int height(){return image.height();}
+        public int wrapS(){return wrapS;}
+        public int wrapT(){return wrapT;}
+        public double scale(){return scale;}
+    }
     public static final class Material {
         private final int index;private final String name,alpha,origin,defaultOrigin;private final byte[] png;private final double[] color;private final int wrapS,wrapT;private final double cutoff;private final boolean textured;
-        private Material(int index,String name,byte[] png,double[] color,int wrapS,int wrapT,String alpha,double cutoff,String origin,String defaultOrigin,boolean textured){this.textured=textured;this.index=index;this.name=name;this.png=png.clone();this.color=color.clone();this.wrapS=wrapS;this.wrapT=wrapT;this.alpha=alpha;this.cutoff=cutoff;this.origin=origin;this.defaultOrigin=defaultOrigin;}
+        private final boolean siteFinish;
+        private final NormalTexture normal;
+        private Material(int index,String name,byte[] png,double[] color,int wrapS,int wrapT,String alpha,double cutoff,String origin,String defaultOrigin,boolean textured,boolean siteFinish,NormalTexture normal){this.textured=textured;this.index=index;this.name=name;this.png=png.clone();this.color=color.clone();this.wrapS=wrapS;this.wrapT=wrapT;this.alpha=alpha;this.cutoff=cutoff;this.origin=origin;this.defaultOrigin=defaultOrigin;this.siteFinish=siteFinish;this.normal=normal;}
         public boolean hasTexture(){return textured;}public int index(){return index;}public String name(){return name;}public byte[] png(){return png.clone();}public double[] color(){return color.clone();}public int wrapS(){return wrapS;}public int wrapT(){return wrapT;}public String alpha(){return alpha;}public double cutoff(){return cutoff;}public String explicitOrigin(){return origin;}public String defaultOrigin(){return defaultOrigin;}
+        public boolean siteFinish(){return siteFinish;}
+        public NormalTexture normal(){return normal;}
         public EditorMeshMaterial nativeMaterial()throws IOException{try{return new EditorMeshMaterial(key(index),name.isBlank()?"Material "+index:name,png,new EditorMeshMaterial.Color(color[0],color[1],color[2],color[3]),wrapS,wrapT,EditorMeshMaterial.Alpha.valueOf(alpha),cutoff,EditorMeshMaterial.Origin.valueOf(origin==null?defaultOrigin:origin),Map.of("sourceMaterialIndex",Integer.toString(index)));}catch(IllegalArgumentException invalid){throw new IOException("Source material exceeds native authoring capabilities",invalid);}}
     }
     public record Primitive(int node,int primitive,int positionAccessor,List<Vertex> local,List<Vertex> world,List<Integer> indices,int material,List<Long> positionIds,List<Long> faceIds){
@@ -66,6 +90,60 @@ public final class EditorGlbReader {
         if(source==null||source.length>(level?16_000_000:4_000_000))throw new IOException("GLB size");
         try{return decode(source.clone(),level);}catch(ClassCastException|IndexOutOfBoundsException|IllegalArgumentException|NullPointerException|ArithmeticException bad){throw new IOException("Invalid GLB structure",bad);}
     }
+    private record Sampling(int wrapS,int wrapT){}
+    private static Sampling sampling(Map<String,Object> texture,List<Object> samplers)throws IOException{
+        int index=get(texture,"sampler",-1);
+        if(index< -1||index>=samplers.size())throw new IOException("Invalid glTF sampler");
+        var sampler=index<0?Map.<String,Object>of():obj(samplers.get(index));
+        int wrapS=get(sampler,"wrapS",10497),wrapT=get(sampler,"wrapT",10497);
+        if(!wrap(wrapS)||!wrap(wrapT))throw new IOException("Invalid glTF wrap");
+        return new Sampling(wrapS,wrapT);
+    }
+    private static final class EmbeddedImages {
+        private final byte[] bytes;
+        private final int start,length;
+        private final List<Object> images,views;
+        private final EmbeddedImage[] validated;
+        private long decodedPixels;
+
+        private EmbeddedImages(byte[] bytes,int start,int length,List<Object> images,List<Object> views){
+            this.bytes=bytes;
+            this.start=start;
+            this.length=length;
+            this.images=images;
+            this.views=views;
+            this.validated=new EmbeddedImage[images.size()];
+        }
+
+        private EmbeddedImage read(int index,boolean normal)throws IOException{
+            var cached=validated[index];
+            byte[] png;
+            if(cached==null){
+                var image=obj(images.get(index));
+                if(!"image/png".equals(image.get("mimeType"))||!image.containsKey("bufferView"))
+                    throw new IOException("Unsupported embedded image");
+                var view=obj(views.get(integer(image.get("bufferView"))));
+                int offset=get(view,"byteOffset",0), size=get(view,"byteLength",-1);
+                if(get(view,"buffer",0)!=0||size<33||offset<0||(long)offset+size>length)
+                    throw new IOException("Image buffer bounds");
+                png=Arrays.copyOfRange(bytes,start+offset,start+offset+size);
+            }else png=cached.png();
+            int width=ByteBuffer.wrap(png).getInt(16),height=ByteBuffer.wrap(png).getInt(20);
+            if(width<2||height<2||width>2048||height>2048
+                    ||(decodedPixels+=(long)width*height)>67_108_864)
+                throw new IOException("Invalid/oversized embedded PNG");
+            if(normal&&(png[24]!=8||(png[25]!=2&&png[25]!=6)))
+                throw new IOException("Site finish normal map must use 8-bit RGB or RGBA PNG");
+            if(cached==null){
+                var picture=ImageIO.read(new ByteArrayInputStream(png));
+                if(picture==null||picture.getWidth()!=width||picture.getHeight()!=height)
+                    throw new IOException("Invalid PNG");
+                cached=new EmbeddedImage(png,width,height);
+                validated[index]=cached;
+            }
+            return cached;
+        }
+    }
     private static Document decode(byte[] bytes,boolean level)throws IOException{
         if(bytes.length<28)throw new IOException("GLB size");var b=ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
         if(b.getInt(0)!=0x46546c67||b.getInt(4)!=2||b.getInt(8)!=bytes.length)throw new IOException("Not glTF2 binary");int jsonLength=b.getInt(12);
@@ -78,46 +156,36 @@ public final class EditorGlbReader {
         int resourceLimit=level?16384:4096,nodeLimit=level?4096:128,faceLimit=level?200000:50000;
         if(views.size()>resourceLimit||accessors.size()>resourceLimit||nodes.size()>nodeLimit||meshes.size()>nodeLimit
             ||images.size()>64||sourceMaterials.size()>256)throw new IOException("GLB budget exceeded");
-        var materials=new ArrayList<Material>();var textured=new boolean[sourceMaterials.size()];long decodedPixels=0;
-        var validatedImages = new byte[images.size()][];
+        var materials=new ArrayList<Material>();var textured=new boolean[sourceMaterials.size()];
+        var embedded=new EmbeddedImages(bytes,binaryStart,binaryLength,images,views);
         for(int i=0;i<sourceMaterials.size();i++){
             var material=obj(sourceMaterials.get(i));var pbr=obj(material.get("pbrMetallicRoughness"));var base=pbr.get("baseColorTexture");
-            int wrapS=10497,wrapT=10497;
+            var sampling=new Sampling(10497,10497);
             byte[] png;
             if(base==null){
                 if(!level)throw new IOException("Material has no original texture");
                 png=WHITE_TEXTURE;
             }else{
                 textured[i]=true;
-                var texture=obj(textures.get(integer(obj(base).get("index"))));int sampler=get(texture,"sampler",-1);
-                if(sampler< -1||sampler>=samplers.size())throw new IOException("Invalid glTF sampler");
-                var sampling=sampler<0?Map.<String,Object>of():obj(samplers.get(sampler));
-                wrapS=get(sampling,"wrapS",10497);wrapT=get(sampling,"wrapT",10497);
-                if(!wrap(wrapS)||!wrap(wrapT))throw new IOException("Invalid glTF wrap");
-                int imageIndex = integer(texture.get("source"));
-                png = validatedImages[imageIndex];
-                boolean firstUse = png == null;
-                if (firstUse) {
-                    var image = obj(images.get(imageIndex));
-                    if (!"image/png".equals(image.get("mimeType")) || !image.containsKey("bufferView"))
-                        throw new IOException("Unsupported embedded image");
-                    var view = obj(views.get(integer(image.get("bufferView"))));
-                    int offset = get(view, "byteOffset", 0), length = get(view, "byteLength", -1);
-                    if (get(view, "buffer", 0) != 0 || length < 33 || offset < 0 || (long)offset + length > binaryLength)
-                        throw new IOException("Image buffer bounds");
-                    png = Arrays.copyOfRange(bytes, binaryStart + offset, binaryStart + offset + length);
-                }
-                int w=ByteBuffer.wrap(png).getInt(16),h=ByteBuffer.wrap(png).getInt(20);
-                // Each material still counts against the existing decoded-pixel budget.
-                if(w<2||h<2||w>2048||h>2048||(decodedPixels+=(long)w*h)>67_108_864)throw new IOException("Invalid/oversized embedded PNG");
-                if (firstUse) {
-                    var picture = ImageIO.read(new ByteArrayInputStream(png));
-                    if (picture == null || picture.getWidth() != w || picture.getHeight() != h)
-                        throw new IOException("Invalid PNG");
-                    validatedImages[imageIndex] = png;
-                }
+                var texture=obj(textures.get(integer(obj(base).get("index"))));
+                sampling=sampling(texture,samplers);
+                png=embedded.read(integer(texture.get("source")),false).png();
             }
             String alpha=String.valueOf(material.getOrDefault("alphaMode","OPAQUE"));if(!Set.of("OPAQUE","MASK","BLEND").contains(alpha))throw new IOException("Unsupported glTF alpha mode");
+            String name=String.valueOf(material.getOrDefault("name",""));
+            boolean siteFinish=level&&textured[i]&&alpha.equals("OPAQUE")&&name.startsWith(SITE_FINISH_PREFIX);
+            NormalTexture normal=null;
+            if(siteFinish&&material.containsKey("normalTexture")){
+                var info=obj(material.get("normalTexture"));
+                if(get(info,"texCoord",0)!=0||info.get("extensions") instanceof Map<?,?> extras&&!extras.isEmpty())
+                    throw new IOException("Unsupported site finish normal UV mapping");
+                var texture=obj(textures.get(integer(info.get("index"))));
+                var normalSampling=sampling(texture,samplers);
+                double scale=info.containsKey("scale")?num(info.get("scale")):1;
+                if(!Double.isFinite(scale))throw new IOException("Invalid site finish normal scale");
+                normal=new NormalTexture(embedded.read(integer(texture.get("source")),true),
+                    normalSampling.wrapS(),normalSampling.wrapT(),scale);
+            }
             double cutoff=.5;
             if (material.containsKey("alphaCutoff")) cutoff=num(material.get("alphaCutoff"));
             else if (!alpha.equals("MASK") && material.get("extras") instanceof Map<?,?> extras
@@ -127,7 +195,10 @@ public final class EditorGlbReader {
             if (!Double.isFinite(cutoff) || cutoff<0 || cutoff>1) throw new IOException("Invalid alpha cutoff");
             String origin=null;
             if(material.get("extras") instanceof Map<?,?> extra&&extra.get("beckenburgUvOrigin")!=null){origin=String.valueOf(extra.get("beckenburgUvOrigin"));if(!Set.of("TOP_LEFT","BOTTOM_LEFT").contains(origin))throw new IOException("Unknown authored material UV origin");}
-            materials.add(new Material(i,String.valueOf(material.getOrDefault("name","")),png,vec(pbr.get("baseColorFactor"),1,1,1,1),wrapS,wrapT,alpha,cutoff,origin,"Beckenburg EditorAssetPipeline".equals(obj(root.get("asset")).get("generator"))?"BOTTOM_LEFT":"TOP_LEFT",textured[i]));
+            materials.add(new Material(i,name,png,vec(pbr.get("baseColorFactor"),1,1,1,1),
+                sampling.wrapS(),sampling.wrapT(),alpha,cutoff,origin,
+                "Beckenburg EditorAssetPipeline".equals(obj(root.get("asset")).get("generator"))?"BOTTOM_LEFT":"TOP_LEFT",
+                textured[i],siteFinish,normal));
         }
         double[][] world=sceneTransforms(root,nodes);var primitives=new ArrayList<Primitive>();int faces=0,declaredVertices=0;
         for(int ni=0;ni<nodes.size();ni++){

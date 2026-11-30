@@ -16,6 +16,48 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-857 — Parish processional aisle exposed a coplanar vault wall cap
+
+**Status:** AISLE_COATING_MATCH_VERIFIED_IN_ISOLATED_SOFTWARE_GEOMETRY_AUDIT_OPEN · **Affected:** St. Brigid Parish nave center aisle over the east cap of the west burial vault
+
+A narrow cold stripe was visible on the inherited processional floor. The initial palette put contrasting stone on the same strip and made it more conspicuous.
+
+Cause / uncertainty: Floor nave and the upward cap of Wall vault-west-b E lie on the same Y 0 m plane. The overlap was reproduced at X 21.985, 22.000 and 22.035 m and Z 17.2, 22 and 23.2 m.
+
+Fix / next action: Apply the same metre-projected processional paving to the coincident upward vault cap. The stripe is absent in the fitted software replay and all twelve paired depth hashes match. Export checks matched the indexed geometry and HCS2. Review the duplicate plane separately before structural cleanup.
+
+Evidence and verification: [Signed Parish palette](../levels/rebuild/parish-site-finish-pass/README.md) · [Preview receipts](../levels/rebuild/parish-site-finish-pass/material-preview-review.json) · [Nave before](../levels/rebuild/captures/parish-site-finish-pass/parish-nave-before.png) · [Nave fitted](../levels/rebuild/captures/parish-site-finish-pass/parish-nave-fitted.png)
+
+Older-map obligation: Look for flush cellar, vault and basement wall caps inside upper walking surfaces. Compare the actual floor and cap from a player view and verify body and optical authority before changing their geometry.
+
+### DEV-856 — Blackwater lower valve wall finish split exposed overlapping concrete faces
+
+**Status:** LOWER_COATING_MATCH_VERIFIED_IN_ISOLATED_SOFTWARE_GEOMETRY_AUDIT_OPEN · **Affected:** Blackwater Dam lower valve door head and gallery return above the valve installation
+
+The trial finish produced sharp triangular speckling in the actual lower valve software view.
+
+Cause / uncertainty: Flat route shell Wall gallery S and Flat route shell Wall valve N overlap on the south-facing Z 32.08 m plane at X 36.00–42.25 m and Y −7.8 to −7.0 m, with coincident back planes at Z 31.92 m. The trial centroid cutoff at Y −7.8 m assigned dry and wet concrete to faces on the same plane.
+
+Fix / next action: Apply the same wicking lower concrete and world UV phase to the low civil faces below the turbine slab at Y −6.025 m. The signed candidate removes the visible speckle in the isolated software replay. Geometry, winding, vertex normals, collision, water and doors match the furnished source. Survey the coincident wall assembly separately before structural work.
+
+Evidence and verification: [Blackwater overlap reproduction](../levels/rebuild/blackwater-site-finish-pass/README.md) · [Surface receipt](../levels/rebuild/blackwater-site-finish-pass/surface-receipt.json) · [Lower valve before](../levels/rebuild/captures/blackwater-site-finish-pass/lower-valves-original.png) · [Lower valve fitted](../levels/rebuild/captures/blackwater-site-finish-pass/lower-valves-fitted.png)
+
+Older-map obligation: Inspect shared wall heads where a finish boundary meets a stair, basement or service gallery. Use matched grazing views and optical and collision probes before removing coincident structure.
+
+### DEV-855 — Different Greywater finish coatings exposed coincident gallery ceiling faces
+
+**Status:** VISUAL_MITIGATION_VERIFIED_IN_ISOLATED_SOFTWARE_GEOMETRY_AUDIT_OPEN · **Affected:** Greywater Cannery gallery and processing hall ceiling overlap at X 24–30 m, Z 26–56 m and underside Y 5.84 m
+
+The first site-finish replay showed dark stippling above the gallery when viewed from the supported gallery floor at X 27 m and Z 41 m.
+
+Cause / uncertainty: The inherited Ceiling cap processing and Ceiling cap gallery occupy the same visible plane. The first pass assigned ivory to the processing cap and retained the stock finish on the gallery cap, exposing the competing coplanar faces.
+
+Fix / next action: Bind both downward faces to the same ivory coating and the same world X/3 and Z/3 UV projection. The gallery replay shows the continuous coating, all ten paired raw depth hashes match, and the signed collision and room checks passed in the isolated software review. The underlying coincident faces still require a separate architecture audit.
+
+Evidence and verification: [Signed Greywater finish packet](../levels/rebuild/greywater-site-finish-pass/README.md) · [Matched software readbacks](../levels/rebuild/greywater-site-finish-pass/paired-readbacks.tsv) · [Gallery replay](../levels/rebuild/captures/greywater-site-finish-pass/gallery-fitted.png)
+
+Older-map obligation: Check ceiling, floor and roof caps on each older source at matched player and grazing camera angles. Preserve supported movement and optical boundaries when evaluating any overlapping geometry repair.
+
 ### DEV-854 — Different finishes exposed an inherited coincident ballroom wall face
 
 **Status:** CONSISTENT_ROOM_SIDE_UVS_AND_MATERIAL_VERIFIED · **Affected:** Blackthorn ballroom north and west faces along the adjacent service partitions

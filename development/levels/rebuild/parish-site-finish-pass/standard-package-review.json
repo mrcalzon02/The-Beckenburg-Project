@@ -1,0 +1,131 @@
+{
+  "standard_archive_sha256": "f2ead544b6e6804e29e6798e216a086aea2574298996e978d24f13ae6b289f50",
+  "selected_revision": "cc1905b0a98aed1be76d5d589391f3542e58623fbdfde0e53808cb7e8a5b58fa-f541cc59f4ed95bc",
+  "packaged_resource_hashes": {
+    "service-furnishings": {
+      "parish-service-furnishings.glb": "ea7f3a4e916b2826284171f8be0d6c3c5cb3dd6eafa3e7fa6896083643d129e1",
+      "parish-service-furnishings.hcs2": "a46897c7e71dda5331e8878d80a33e3cbd6fe166ca866ea085bfb81e09c98e44",
+      "runtime-input.tsv": "8f89087d51b001748ccf93b2845a132688b807bf56a8f67a700ad229ede85880",
+      "source-hashes.tsv": "c3a6ea6f716b36f185212014cabf50c2b32102aa6dc87533f7cf55ed2e6cf8a1"
+    },
+    "site-finishes": {
+      "parish-site-finishes.glb": "9fc4e3ac82e9bf832ac19989a38a0938694d63dfbeab9b30e5d7b7259fee4d1a",
+      "parish-site-finishes.hcs2": "a46897c7e71dda5331e8878d80a33e3cbd6fe166ca866ea085bfb81e09c98e44",
+      "runtime-input.tsv": "8f89087d51b001748ccf93b2845a132688b807bf56a8f67a700ad229ede85880",
+      "source-hashes.tsv": "0b30367fc68e94d14c63d85145ad507a3c7347e8f2320de627bef7c6b6abf981"
+    }
+  },
+  "retained_collision_sha256": "a46897c7e71dda5331e8878d80a33e3cbd6fe166ca866ea085bfb81e09c98e44",
+  "verified_shared_schedule_hashes": {
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "matched_visual_frames": {
+    "nave": {
+      "shared_raw_depth_sha256": "d877fc36215aa300d560ada98ea8a3ab09dc53458a2657625437cb919cffaa7e",
+      "before_rgb_sha256": "df52b2fc0bf74c3cdbab32c3d2d45c7df0d56d561331c92f9827bdd2d0e547dc",
+      "fitted_rgb_sha256": "42c1fcf84057a17cbcc87d198968aa605afdad983c6299229db4f2b885fad60c",
+      "before_png_sha256": "4330f17dbaf214fa21ce02593fa57cac79398b2b77f967dbbd689a59f0c3f19e",
+      "fitted_png_sha256": "779df5e5882b9e15f983f49ae90aca0bfc0996bd61433f34ac659c197f4a4669",
+      "preview_pair_matches": false
+    },
+    "nave-vault": {
+      "shared_raw_depth_sha256": "914a72d0942a94ab85edcc3cdeb378e3c8de5cd8a8eb84530502306da7072608",
+      "before_rgb_sha256": "6114391160bd47ca3d695636558c8ca71a2484549858db5de257f51f8c231d15",
+      "fitted_rgb_sha256": "acebcda25a391f44f8446968222ce4b1c06384af8ce0a2f3b50d5bcfc77ac3e0",
+      "before_png_sha256": "cb83eca0c6a44fdf2328a79f18b83a6fb54851d2442b454a74b993c8fdf6e123",
+      "fitted_png_sha256": "7c5f49a63565602e3551b873eea24c773a2a5f2781f0076b4ad2b59004f9865c",
+      "preview_pair_matches": false
+    },
+    "chancel-candles": {
+      "shared_raw_depth_sha256": "4b6902a895a69c22ecc0efb3cf08855c0c69907d574ef1567f38358b544745b5",
+      "before_rgb_sha256": "db8e43a25d37883bd5c0860ab02cdf307ae5aad323011937a3bbeeceb95f8824",
+      "fitted_rgb_sha256": "243e05ade09b7fdf6b4d974dfe096723b770292ca437ccb0a99c040f1977c5d8",
+      "before_png_sha256": "8e2707141b709ba349e8dc89229135a0389a86bfffeef8369ab0db0e4008bcdc",
+      "fitted_png_sha256": "8779fcf6b3dd99f9f126fa7d97addba4068656288a184187654ba877cfff2b41",
+      "preview_pair_matches": true
+    },
+    "chancel-blackout": {
+      "shared_raw_depth_sha256": "4b6902a895a69c22ecc0efb3cf08855c0c69907d574ef1567f38358b544745b5",
+      "before_rgb_sha256": "dda1f78a4403b58603b6f97834b0162e26207111e952906c823adbe0d85a9e22",
+      "fitted_rgb_sha256": "c8b2574d529368841be0513e4becb50f8534816b69565e1ae1db0f6f72100da8",
+      "before_png_sha256": "6de99aabbe97f71d2e88311ed528a8fba74bd41250fc6039ce2758d9682f2b34",
+      "fitted_png_sha256": "60e141d7246444e68a0f4820134a718e5003e95edc8c27f6ad85f177a3f0b2a0",
+      "preview_pair_matches": true
+    },
+    "chapel": {
+      "shared_raw_depth_sha256": "5ce6661e8eeeb700108cf03c28d15f5b247f666ca886c4344dc840be0f0525e0",
+      "before_rgb_sha256": "80f6649d0adab0b5b754f15d415bd8f80a4760c16f50c95110f18e3452785a31",
+      "fitted_rgb_sha256": "aaf3890af54059150cc219037695fa9d685e9d0a73d5a62d66c64f963ab621fe",
+      "before_png_sha256": "d69566a13bdac02ea39af5821ce69c35f7d33ac4c026a2e67cbdc21f7c4ef232",
+      "fitted_png_sha256": "38e2fa6e938088df19c154a1cd2e9ad24c78ea37d9d0545eef7f163e5a4cea07",
+      "preview_pair_matches": false
+    },
+    "chapel-glass": {
+      "shared_raw_depth_sha256": "49717d9edc43b58024b8a6d5a450e959639d4aa9a7ca97d7dc0d3816ae0b3cdb",
+      "before_rgb_sha256": "2ed8e5e8835ce1bb33072a2dcaf42ad26fa51f04701a691e9f2cf6ffbdebb6cf",
+      "fitted_rgb_sha256": "9a01a54b2b14af07a9cf1d29bbc64c43d6f570350b99b0686aa0cdfd285ad25a",
+      "before_png_sha256": "bae3de3e61dbe93dcddcb821b98801b6807fae23c4c032425cf51f430df59fbb",
+      "fitted_png_sha256": "1281fc3bf064f9261426d16a6a65df26139f9c23796c3d2b06fd3b5aa8c6f06d",
+      "preview_pair_matches": false
+    },
+    "garden-facade": {
+      "shared_raw_depth_sha256": "bf24f13a50f6a1da3b33c216c46d8978d4a55086ef4fd161d996d5ae9c591734",
+      "before_rgb_sha256": "2d576e603841d71ad6619fd6ad76b6df9311398768914f35445aa45735cb86ce",
+      "fitted_rgb_sha256": "d2cfeecfaa8702553120a2e2865c141ef8b4ac22b41a583f0991b5388d53fde6",
+      "before_png_sha256": "a7630b0b4af6f0684389d4563a0a2fe2158e65d6c586f88f371bc6bcffcd71d6",
+      "fitted_png_sha256": "6d957e4225db43ddeacc68f5a3c03129d9dd523cc33255524d1c607f9769a40f",
+      "preview_pair_matches": false
+    },
+    "office": {
+      "shared_raw_depth_sha256": "f67df7cc35ea24836f1f11f90935e4a7fea9d170f90fc45b92d4f05836f7eb92",
+      "before_rgb_sha256": "1428382b4710020747a5a6024ad2fbd06755be78b0f61fe43d96d3e821dab93c",
+      "fitted_rgb_sha256": "52ef24208c1ba1f0397598df9ba069e5091299c24cfa7f6199aa607989a40251",
+      "before_png_sha256": "d506c9c634dca2267f15bbfb66e34db5d9e841bec952c4a72b8119ce61e062ea",
+      "fitted_png_sha256": "55904ad8be4caf2bc5baf36ac68342e30bdd1dd8b240fd5df0586f58cc0897a8",
+      "preview_pair_matches": false
+    },
+    "consultation": {
+      "shared_raw_depth_sha256": "6f4cc0eef86c9d5780b69731b7f8e331b19c14bbfb78d0103e38d42c15532d91",
+      "before_rgb_sha256": "3bc38bb3fa36d10debabe09384352ddc3b66239025055f1161001ec89a422d9c",
+      "fitted_rgb_sha256": "4883f6f5f98b30e5251669e58b24c2752d191b592f5fbedfb7e716eef2c85dff",
+      "before_png_sha256": "f13b490fabbc497d1f98698394143bf71287066c9973b4b8a9ec4c065461c4ea",
+      "fitted_png_sha256": "f9b4fab6dd23684ed46775843885492e958f933c74915a5397867132d3367887",
+      "preview_pair_matches": false
+    },
+    "vestry-wash": {
+      "shared_raw_depth_sha256": "9ae5d27e849c4a2c2f47ba4428c7c0b13ffe8593bcf43a50d2d7523c900432ee",
+      "before_rgb_sha256": "bdaa05cca5e6fb11d8912dac06d3554214ba5f84da8e027578d3861032733bea",
+      "fitted_rgb_sha256": "f86232837685c5a073adb7cccda1868a9a904d425593f1ae51028b60240893e5",
+      "before_png_sha256": "ad199c8f1800496e18f432c81cbccd45721b151b70e5fcb76280fd3e4cb09bf0",
+      "fitted_png_sha256": "7cb546113b601294b9f71b06abeeeba9f50d337d3804180094d551ada0741fcf",
+      "preview_pair_matches": false
+    },
+    "crypt": {
+      "shared_raw_depth_sha256": "0b88d242ac7c8829bc8fff2900f7682e9397004325e7c8d0547c353516039b0d",
+      "before_rgb_sha256": "e12cc5a09a97752b74aa8f573a4582406e21c48b718582d717c582281fed3322",
+      "fitted_rgb_sha256": "eee0f3f3f54f74d48a7285bd9bb0862ad6ae8bcc31b877f32102c80b47d1bfa8",
+      "before_png_sha256": "71e8981a8bc120acee2124e2ef68ad83153bd3186c3a64d384f42155e324c674",
+      "fitted_png_sha256": "f9eaab6dcead7547021c348c3588091c3948881b4f4c4bdf1e761d4690ee11cc",
+      "preview_pair_matches": false
+    },
+    "roof-survey": {
+      "shared_raw_depth_sha256": "3ec03dc71e903c826821588ec19985830d1072951a9a3fbbab00d18f987525a3",
+      "before_rgb_sha256": "8de575e6a85353a2307283aad17d3834ced62ddeb5073c4ec4b8d5c27e8ed9ac",
+      "fitted_rgb_sha256": "fa3b013b8eb3d0a68967cd4dcd2fa94637ecf469e145a02c4644bd17fa5e22cd",
+      "before_png_sha256": "b95a341982ceab1865d3c022123623537438f5e08220c08b6919ac3c17ee8870",
+      "fitted_png_sha256": "553a619d910e4256adc8af4a15b17e5e2ce96de0d37f59d6c83f2ec7f7d2a78f",
+      "preview_pair_matches": false
+    }
+  },
+  "chapel_exact_checks": [
+    "PASS 117 overhead optical/equipment blocks, 35 expected ridge-volume rays, 150 wall/eave/gable rays",
+    "PASS 116 clear panes still block equipment and bodies, 12 altar sightlines, four buttresses and 100 bearings",
+    "PASS 12 bidirectional standing/crouched routes, 3 closed/open leaf sweeps",
+    "PASS four supported matched player camera positions"
+  ],
+  "candle_exact_checks": [
+    "PASS cc1905b0a98aed1be76d5d589391f3542e58623fbdfde0e53808cb7e8a5b58fa-f541cc59f4ed95bc, two warm lights, fourteen emissive wicks, adjacent shadow, breaker independence, same depth, 232,948 changed pixels with flame sockets omitted"
+  ],
+  "service_exact_checks": "exact-service-checks.tsv"
+}
