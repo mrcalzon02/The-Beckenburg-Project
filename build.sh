@@ -119,6 +119,10 @@ cp development/levels/rebuild/blackthorn-fitted-door-pass/door-schedule.tsv "$ma
 for table in runtime-input electrical-schedule source-hashes; do
     cp "$mansion_runtime/$table.tsv" "$mansion_resource/"
 done
+mkdir -p "$mansion_resource/servants"
+for member in blackthorn-servants-furnishings.glb blackthorn-servants-furnishings.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-servants-furnishing-pass/$member" "$mansion_resource/servants/"
+done
 parish_source=development/levels/rebuild/native-foyer-door-pass/church
 parish_runtime=development/levels/rebuild/parish-runtime-review
 parish_resource=build/classes/org/beckenburg/sites/church
@@ -129,6 +133,10 @@ done
 for table in runtime-input door-schedule electrical-schedule source-hashes; do
     cp "$parish_runtime/$table.tsv" "$parish_resource/"
 done
+mkdir -p "$parish_resource/vestry"
+for member in parish-vestry-fit.glb parish-vestry-fit.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-vestry-fit-pass/$member" "$parish_resource/vestry/"
+done
 academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
 academy_runtime=development/levels/rebuild/academy-runtime-review
 academy_resource=build/classes/org/beckenburg/sites/academy
@@ -138,6 +146,10 @@ for extension in glb hcs2; do
 done
 for table in runtime-input door-schedule electrical-schedule source-hashes; do
     cp "$academy_runtime/$table.tsv" "$academy_resource/"
+done
+mkdir -p "$academy_resource/lecture"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-lecture-furnishing-pass/$member" "$academy_resource/lecture/"
 done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do
@@ -233,6 +245,10 @@ morrow_resource=build/classes/org/beckenburg/sites/wld-14
 mkdir -p "$morrow_resource"
 for member in lightstation.glb lightstation.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$morrow_packet/$member" "$morrow_resource/$member"
+done
+mkdir -p "$morrow_resource/furnished"
+for member in lightstation-furnished-entry.glb lightstation-furnished-entry.hcs2 runtime-input.tsv door-schedule.tsv; do
+  cp "development/levels/rebuild/morrow-entry-furnishing-pass/$member" "$morrow_resource/furnished/$member"
 done
 
 greywater_packet=development/levels/rebuild/greywater-native-pass

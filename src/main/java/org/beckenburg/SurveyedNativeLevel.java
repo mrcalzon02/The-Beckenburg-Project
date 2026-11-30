@@ -23,7 +23,10 @@ final class SurveyedNativeLevel {
     private SurveyedNativeLevel() {}
 
     static Source load(String id, String stem, String prefix, String ambience) {
-        String directory = "/org/beckenburg/sites/" + id + "/";
+        return load(id, stem, prefix, ambience, "/org/beckenburg/sites/" + id + "/");
+    }
+
+    static Source load(String id, String stem, String prefix, String ambience, String directory) {
         String name = MissionSites.byId(id.toUpperCase(java.util.Locale.ROOT)).title();
         try (var layout = resource(directory, "runtime-input.tsv"); var schedule = resource(directory, "door-schedule.tsv");
              var model = resource(directory, stem + ".glb"); var physics = resource(directory, stem + ".hcs2")) {

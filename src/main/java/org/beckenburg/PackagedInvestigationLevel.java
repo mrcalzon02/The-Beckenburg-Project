@@ -28,10 +28,15 @@ final class PackagedInvestigationLevel {
     private PackagedInvestigationLevel() {}
 
     static Source load(Profile profile) {
+        return load(profile, "");
+    }
+
+    /** A fitted derivative ships geometry and its manifest alongside the same room schedules. */
+    static Source load(Profile profile, String geometryDirectory) {
         String stem = profile.stem();
-        try (var manifest = resource(profile, "source-hashes.tsv");
-             var model = resource(profile, stem + ".glb");
-             var physics = resource(profile, stem + ".hcs2")) {
+        try (var manifest = resource(profile, geometryDirectory + "source-hashes.tsv");
+             var model = resource(profile, geometryDirectory + stem + ".glb");
+             var physics = resource(profile, geometryDirectory + stem + ".hcs2")) {
             Map<String, String> hashes = new LinkedHashMap<>();
             for (var row : WharfNativeLevel.rows(manifest)) {
                 check(row.length == 2 && row[1].matches("[0-9a-f]{64}"), "Invalid native resource identity");

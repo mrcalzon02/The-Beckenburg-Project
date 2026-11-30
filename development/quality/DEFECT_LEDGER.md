@@ -16,6 +16,62 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-835 — Several packaged rooms lacked the furnishings required for their activities
+
+**Status:** ROSTER_GAPS_MEASURED_AND_FOUR_TARGETED_FITOUTS_PACKAGED · **Affected:** Morrow Point, Blackthorn Manor, St. Brigid Parish and St. Alban Academy furnishing review
+
+Large working and social rooms rendered as shells with little or no usable furniture.
+
+Cause / uncertainty: Existing allocation counts tracked rough source meshes without validating the required contents and practical working positions in each packaged room.
+
+Fix / next action: Count actual mounted room meshes, fit the required objects from approved sources, and verify the physical working fronts and circulation. Hold surface work until the furnishing pass establishes the room contents.
+
+Evidence and verification: development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md
+
+Older-map obligation: Inspect rooms in the actual archive and distinguish installed fixtures, staged candidates and missing functional capacity.
+
+### DEV-834 — The Blackthorn scullery drain table obstructed the right wash tap
+
+**Status:** BOTH_PACKAGED_TAP_APPROACHES_AND_WORK_FACES_VERIFIED · **Affected:** Blackthorn Manor scullery trough, draining table and supported dishes
+
+The initial furnishing pass gave the trough an aisle but the table blocked the right-hand tap's standing and crouched approach.
+
+Cause / uncertainty: The table edge was checked against room traffic without independently checking both actual tap positions.
+
+Fix / next action: Move the draining table and its supported dishes 0.55 m along the aisle. Verify the actual mesh fronts and physical approach at both taps.
+
+Evidence and verification: development/levels/rebuild/blackthorn-servants-furnishing-pass/receipt.json
+
+Older-map obligation: Test individual work positions for paired wash stations, adjoining cupboards and counter corners.
+
+### DEV-833 — Stock armchairs in three media rooms faced the wall away from the screen
+
+**Status:** SUPPORTED_SCREEN_FACING_LAYOUT_VERIFIED · **Affected:** Farm parlour, Asylum day room and Blackthorn Manor drawing room
+
+The imported chair fronts projected away from their televisions. Two aimed into a wall within 0.2 m of the rendered seat footprint.
+
+Cause / uncertainty: The shared stock pose used a quarter-turn without checking the model's local front or the assembled furniture group.
+
+Fix / next action: Place each armchair at a measured working centre and aim its actual front toward the screen. Verify standing access, clear sight and collision through the packaged rooms.
+
+Evidence and verification: development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md
+
+Older-map obligation: Trace actual high backrest geometry and inspect the receiving task surface from the supported seat approach.
+
+### DEV-832 — The initial Morrow sitting-room armchairs faced away from their table
+
+**Status:** BOTH_PACKAGED_ARMCHAIR_FRONTS_AND_ENTRY_APPROACHES_VERIFIED · **Affected:** Morrow Point Keeper entrance, sitting room and four adjacent crossings
+
+The first seating preview showed chair backs facing toward the table and the boot rack access was squeezed by the trunk.
+
+Cause / uncertainty: The furnishing fit initially validated bounding geometry without checking each imported model's orientation and final working edge.
+
+Fix / next action: Aim both chairs toward the shared table based on their high backrests. Move the trunk to leave a usable boot-rack stance and recheck the native route and object footprints.
+
+Evidence and verification: development/levels/rebuild/morrow-entry-furnishing-pass/placements.json
+
+Older-map obligation: Verify each fitted activity group from a supported player-height camera and an actual reachable working position.
+
 ### DEV-831 — Blackthorn kitchen checker floor lacked a measured runtime atlas binding
 
 **Status:** PACKAGED_KITCHEN_MATERIAL_AND_OPENGL_MIPS_VERIFIED · **Affected:** Blackthorn Manor kitchen top face, wear and grime presentation

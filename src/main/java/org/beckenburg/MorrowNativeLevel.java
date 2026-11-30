@@ -15,6 +15,19 @@ final class MorrowNativeLevel {
         private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-14", "lightstation", "morrow", "coast");
     }
 
+    private static final class Furnished {
+        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load(
+            "wld-14", "lightstation-furnished-entry", "morrow", "coast", "/org/beckenburg/sites/wld-14/furnished/");
+    }
+
+    static boolean reviewFurnishings() {
+        return Boolean.getBoolean("beckenburg.review.morrowEntryFurnishings");
+    }
+
+    static LevelDefinition furnishedDefinition() {
+        return Furnished.SOURCE.level();
+    }
+
     static LevelDefinition definition() {
         return Packaged.SOURCE.level();
     }
@@ -42,7 +55,9 @@ final class MorrowNativeLevel {
     }
 
     static NativeInvestigationScene sceneFor(LevelDefinition level) {
-        if (!definition().equals(level) && !withProps(level.props()).equals(level))
+        if (definition().equals(level)) return Packaged.SOURCE.scene();
+        if (level.props().isEmpty() && reviewFurnishings()) return Furnished.SOURCE.sceneFor(level);
+        if (!withProps(level.props()).equals(level))
             throw new IllegalArgumentException("Morrow Point requires its packaged scene and valid floor props");
         return Packaged.SOURCE.scene();
     }

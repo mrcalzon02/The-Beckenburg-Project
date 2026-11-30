@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15823,
+  "count": 15846,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -123880,6 +123880,39 @@
       "git_blob_sha": "79dca37c5cb0b00c0a41511342e7e8b842b9a768"
     },
     {
+      "path": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-rear-fitted.png",
+      "url": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-rear-fitted.png",
+      "title": "Academy lecture rear fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 475728,
+      "sha256": "ffc5902008837a986eaa497d4c6e5391fa9e7dda403b66e3d424c208b90787da",
+      "git_blob_sha": "32d4b33d7ac48349899440934432c2f0883a834d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-rear-stock.png",
+      "url": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-rear-stock.png",
+      "title": "Academy lecture rear stock",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 465196,
+      "sha256": "a1744981a08db69edc5ae68a5f8286b6019cbb2375776a0137b7cda1757fa9c8",
+      "git_blob_sha": "dfbb8b831b1718da46bb85206c2e6e85e66fc7ad"
+    },
+    {
+      "path": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-threshold-fitted.png",
+      "url": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-threshold-fitted.png",
+      "title": "Academy lecture threshold fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 476611,
+      "sha256": "8a8f92526971d6b125e7f03d54cafb9b8137930adf851f24485fde436c07fec2",
+      "git_blob_sha": "0331e35d31b181c46d067f31bcc74557f68b3f8b"
+    },
+    {
       "path": "development/levels/rebuild/captures/academy-runtime-review/academy-lower-archive.png",
       "url": "development/levels/rebuild/captures/academy-runtime-review/academy-lower-archive.png",
       "title": "Academy lower archive",
@@ -138279,6 +138312,72 @@
       "git_blob_sha": "96de125a71c11d92298689fc3fde1f728168d683"
     },
     {
+      "path": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-kitchen-furnished.png",
+      "url": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-kitchen-furnished.png",
+      "title": "Blackthorn kitchen furnished",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 188679,
+      "sha256": "c9b9851e43d7c09ad56bf73f97fe338c59633e53cdd1aabc06a299e954fd6840",
+      "git_blob_sha": "bc9dcb6508cf6f6e3fc59ef0e708ef418bb0d16a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-kitchen-original.png",
+      "url": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-kitchen-original.png",
+      "title": "Blackthorn kitchen original",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 191346,
+      "sha256": "f40dab5202a21a46165dc670f0590e01c56c5959077a431bd4f49ebff7cc31ce",
+      "git_blob_sha": "7d8f1cd47285c8192377de8cc60030bd6963a9cc"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-pantry-furnished.png",
+      "url": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-pantry-furnished.png",
+      "title": "Blackthorn pantry furnished",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 201874,
+      "sha256": "5131a9616454554e276df8617150c292e41a4336c650d01f62ed52924a00d162",
+      "git_blob_sha": "bf5d45b21a1129a1d6bad01d0761c67c0b5ff250"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-pantry-original.png",
+      "url": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-pantry-original.png",
+      "title": "Blackthorn pantry original",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 214039,
+      "sha256": "847cca40214a6b6355e0b913bf1a70a1a1fe99e33b7e78d4a26d7ecdcf0b7255",
+      "git_blob_sha": "eb8eeab490f04af31f3fdd5be721f28672f38711"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-scullery-furnished.png",
+      "url": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-scullery-furnished.png",
+      "title": "Blackthorn scullery furnished",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 216327,
+      "sha256": "81357caec84e41af342f94c78656e14742da079f774f3229535e691147f4a2fa",
+      "git_blob_sha": "9e0e8968fc5631fec9eebe7d36bd3bb3a90c4927"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-scullery-original.png",
+      "url": "development/levels/rebuild/captures/blackthorn-servants-furnishing-pass/blackthorn-scullery-original.png",
+      "title": "Blackthorn scullery original",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 217454,
+      "sha256": "22d497ff4de0f20264a7016d65a0e0d96b2906b6030d17e85decda6ad93f16c3",
+      "git_blob_sha": "da7ced2f6e6bf8a0c976a616c56807a02a197a4b"
+    },
+    {
       "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "url": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "title": "Kitchen switch after",
@@ -149576,6 +149675,50 @@
       "git_blob_sha": "f724ff3a918693ef45c8ebc803d82fb2c6e9e47a"
     },
     {
+      "path": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-entry-fitted.png",
+      "url": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-entry-fitted.png",
+      "title": "Keeper entry fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 177429,
+      "sha256": "4a4daa071c576b0e6dd5ecbc98edf884c808e0cd9450d9aaeadc1c1692633b91",
+      "git_blob_sha": "4457c31b4c8ffba6bdec5534a18c1d2da0a948e7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-entry-stock.png",
+      "url": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-entry-stock.png",
+      "title": "Keeper entry stock",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 182049,
+      "sha256": "da24ec025e6069e4fb933f3b86fb73b1b179823e925a80fa3aa1492ec2d34743",
+      "git_blob_sha": "7745f2c239a8ece1c42f7dae9920ff75f54a79e2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-sitting-fitted.png",
+      "url": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-sitting-fitted.png",
+      "title": "Keeper sitting fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 189132,
+      "sha256": "ba11add427dc2ad11d3d80e164fe8be1d8cc069c99fa8df9e2d1517cb6ee0492",
+      "git_blob_sha": "7a7095a8a945ac22b8f92bc7c7a11904de5af3e7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-sitting-stock.png",
+      "url": "development/levels/rebuild/captures/morrow-entry-furnishing-pass/keeper-sitting-stock.png",
+      "title": "Keeper sitting stock",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 191950,
+      "sha256": "d03328d920bf837a312ace23d636ac0205a1c3c866e806842d7aa3d93518fd01",
+      "git_blob_sha": "08e36202a79a055b4c368339fbafcfe64c0afdf6"
+    },
+    {
       "path": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-east-diffuse.png",
       "url": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-east-diffuse.png",
       "title": "Morrow entrance east diffuse",
@@ -149772,6 +149915,50 @@
       "bytes": 19810,
       "sha256": "31ddd89cc8afe3275a6f53ee330842281f24818d3630a038fc9963e24e0cb6bb",
       "git_blob_sha": "b701a03c189c594b60ec8c3afa096e005e0532ed"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/linen-press-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-vestry-fit-pass/linen-press-fitted.png",
+      "title": "Linen press fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 517792,
+      "sha256": "f5cbf9921828cf2be2af87167280c0cd229d88c8ec547c8b02687adb57067bc6",
+      "git_blob_sha": "fec000bacca156e767b904d392b2c6ae178ab48e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/linen-press-original.png",
+      "url": "development/levels/rebuild/captures/parish-vestry-fit-pass/linen-press-original.png",
+      "title": "Linen press original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 555378,
+      "sha256": "5fc771c1f8d842f1f7dd3448a6eedc7af91ff0f6abd970ac27f1164bca37cd75",
+      "git_blob_sha": "754d5d18c70bce38457a287585b3ebb9d1080dd1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/worktop-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-vestry-fit-pass/worktop-fitted.png",
+      "title": "Worktop fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 630736,
+      "sha256": "11720834a635719f0e5f832414fcfe99d15109a8c5ec761381ae59c8ebf98332",
+      "git_blob_sha": "cfed46261f9d0156ac82e88109796150574e8f8d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/worktop-original.png",
+      "url": "development/levels/rebuild/captures/parish-vestry-fit-pass/worktop-original.png",
+      "title": "Worktop original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 624820,
+      "sha256": "f98a4c0606e17930f3ab668be18d5974739d38cb0b39a7fea64d81f7e5cdb9b5",
+      "git_blob_sha": "58132e26ede2773086ecc82d0f8a8bf2cc6f12e5"
     },
     {
       "path": "development/levels/rebuild/captures/retaining-shoulder-batch/rejected-cinder-6-stubs/wld-18-isolated-construction.png",
@@ -154172,6 +154359,72 @@
       "bytes": 472841,
       "sha256": "9123e932843332970270f6dba301f7c9d461c2ba1e4eb3dfb1fd60da33fba574",
       "git_blob_sha": "b905fb2ded8c529410bc45805327a442223fb540"
+    },
+    {
+      "path": "development/levels/rebuild/captures/stock-media-seating-facing/asylum-before.png",
+      "url": "development/levels/rebuild/captures/stock-media-seating-facing/asylum-before.png",
+      "title": "Asylum before",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 177633,
+      "sha256": "d34d43c3c6aed483a43b8bc0e059ed0af0db62482e071abc5a95039c5dfe002c",
+      "git_blob_sha": "1c3f00f97db0e1686569b48ad7f04a9653fa813e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/stock-media-seating-facing/asylum-fitted.png",
+      "url": "development/levels/rebuild/captures/stock-media-seating-facing/asylum-fitted.png",
+      "title": "Asylum fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 177290,
+      "sha256": "abb8caac7779916f456e7640311824688a8250dc694faad4429e98dd79041dc7",
+      "git_blob_sha": "6914c1e64495466e9d6af57f2e9deaa1c96c15ac"
+    },
+    {
+      "path": "development/levels/rebuild/captures/stock-media-seating-facing/farmhouse-before.png",
+      "url": "development/levels/rebuild/captures/stock-media-seating-facing/farmhouse-before.png",
+      "title": "Farmhouse before",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 126292,
+      "sha256": "dfa5fd3761f83a22ac4d904c7012ec683383205aec97e8dd5ba5bbeea9d816bf",
+      "git_blob_sha": "9ef86d32c577088ef208577dfa690e0267f744d6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/stock-media-seating-facing/farmhouse-fitted.png",
+      "url": "development/levels/rebuild/captures/stock-media-seating-facing/farmhouse-fitted.png",
+      "title": "Farmhouse fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 129557,
+      "sha256": "60998e3dd571e8a2c412d6051f1eb0dda2c728375e14d2c79996aa8436710914",
+      "git_blob_sha": "7a135db66a05fe9e0985f3f2b77fff0738a34215"
+    },
+    {
+      "path": "development/levels/rebuild/captures/stock-media-seating-facing/mansion-before.png",
+      "url": "development/levels/rebuild/captures/stock-media-seating-facing/mansion-before.png",
+      "title": "Mansion before",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 169106,
+      "sha256": "e940dc470802c00e657afbdb3508f0407cb0c1505fbabed2052e19ddf95ebfce",
+      "git_blob_sha": "7c544f5d7c832c2f6e0885797a0dd8c28b2b73fe"
+    },
+    {
+      "path": "development/levels/rebuild/captures/stock-media-seating-facing/mansion-fitted.png",
+      "url": "development/levels/rebuild/captures/stock-media-seating-facing/mansion-fitted.png",
+      "title": "Mansion fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 171117,
+      "sha256": "47d31719b1e2d669fbff219c860447b81e195d4807a9d69d0bf2c8100bcdde34",
+      "git_blob_sha": "4b89ea54bdf4601070bbcf96e29f26134bb9dbd2"
     },
     {
       "path": "development/levels/rebuild/captures/structure-batch/academy/structure-export-closed.png",

@@ -60,6 +60,8 @@ public final class LevelPlans {
             return LevelAuthoringSession.apply(site,source,ParishNativeLevel::definition);
         if(site==HouseMap.Site.ACADEMY&&AcademyNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,AcademyNativeLevel::definition);
+        if(site==HouseMap.Site.MORROW&&MorrowNativeLevel.reviewFurnishings())
+            return LevelAuthoringSession.apply(site,source,MorrowNativeLevel::furnishedDefinition);
         return LevelAuthoringSession.apply(site,source);
     }
     static boolean editableTemplate(HouseMap.Site site) {
@@ -453,6 +455,7 @@ public final class LevelPlans {
             }
             props.removeIf(p->p.mesh().equals("book_mp_2")&&p.support().equals("tv_table_1_4"));
             for(var p:List.copyOf(props))if(p.mesh().equals("tv_table_1_4"))props.add(new Prop("tv_mp_1",p.room(),p.x(),p.y()+.592,p.z()-.08,.8,p.yaw(),0,0,.64,p.mesh()));
+            fitMediaChair();
             LevelEnclosure.populate(this);
             SiteStories.populate(this);
             LegacySiteStories.populate(this);
@@ -468,6 +471,33 @@ public final class LevelPlans {
             // Clean library assets remain available without changing any geometry.
             props.replaceAll(p->new Prop(LivedAssets.worn(p.mesh()),p.room(),p.x(),p.y(),p.z(),p.scale(),p.yaw(),p.halfX(),p.halfZ(),p.height(),LivedAssets.worn(p.support())));
             Room van=rooms.get(14);return new LevelDefinition(id,"production-2026-10-20-lived-location-v1",title,rooms,portals,stairs,voids,props,sockets,colliders,new Dock(van.cx(),0,van.cz(),-Math.PI/2),ambience);
+        }
+        private void fitMediaChair(){
+            // Centres measured in the three stock rooms with wall-facing media seating.
+            var centre=switch(id){
+                case "farmhouse" -> new Vec(16.90,0,21.60);
+                case "asylum" -> new Vec(13.70,0,20.70);
+                case "mansion" -> new Vec(30.80,0,20.40);
+                default -> null;
+            };
+            if(centre==null)return;
+            for(int i=0;i<props.size();i++){
+                var old=props.get(i);
+                if(!old.mesh().equals("armchair_1"))continue;
+                var screen=props.stream().filter(p->p.room()==old.room()&&p.mesh().equals("tv_mp_1"))
+                    .findFirst().orElse(null);
+                if(screen==null)continue;
+                // This GLB's actual front is local +Z. Leave its source pivot behind the measured centre.
+                double yaw=Math.atan2(centre.x()-screen.x(),screen.z()-centre.z());
+                double offset=originOffsetZ(old);
+                var chair=new Prop(old.mesh(),old.room(),centre.x()+Math.sin(yaw)*offset,old.y(),
+                    centre.z()-Math.cos(yaw)*offset,old.scale(),yaw,old.halfX(),old.halfZ(),old.height(),old.support());
+                var surrounding=new ArrayList<>(props);
+                surrounding.remove(i);
+                if(!circulation(chair,chair.x(),chair.z())||overlap(chair,surrounding))
+                    throw new IllegalStateException("Media chair loses working clearance in "+rooms.get(chair.room()).name());
+                props.set(i,chair);
+            }
         }
         boolean circulation(Prop p,double x,double z){
             Room r=rooms.get(p.room());double hx=Math.abs(Math.cos(p.yaw()))*p.halfX()+Math.abs(Math.sin(p.yaw()))*p.halfZ();

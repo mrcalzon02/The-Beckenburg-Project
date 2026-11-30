@@ -7538,7 +7538,7 @@
       "morrow_keeper_entrance": "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md",
       "blackthorn_kitchen": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
     },
-    "next_action": "Extend measured baked floor work to adjacent rooms, wall and object surfaces. Verify moving mip behavior. Complete the remaining services, editor and acceptance work across the native roster."
+    "next_action": "Hold further floor, wall and object surfacing until the relevant room's functional furnishing placement and routes are verified. Complete the remaining services, editor and acceptance work across the native roster."
   },
   "four_native_review_adapters_checkpoint": {
     "status": "NAMED_REVIEW_ROUTES_AND_FIRST_MATERIALS_PACKAGED",
@@ -7549,6 +7549,20 @@
     "academy": "development/levels/rebuild/academy-runtime-review/verification.json",
     "blackthorn_floor": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md",
     "morrow_normals": "development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md",
-    "next_action": "Verify existing map saves and named services, complete broader material and encounter passes, and evaluate installed hardware and hosted publication before default promotion."
+    "next_action": "Verify existing map saves and named services. Settle each room's furnishing and circulation before its broader material and encounter passes. Evaluate installed hardware and hosted publication before default promotion."
+  },
+  "furnishing_before_surface_checkpoint": {
+    "status": "SCOPED_FURNISHING_REPAIRS_VERIFIED_ROSTER_FILL_IN_PROGRESS",
+    "baseline": "8c8ef3dc791c462b9ab5b4b9343000a2d3f8b65c",
+    "evidence": "development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md",
+    "audit": "development/levels/rebuild/verification/packaged-furnishing-audit-2026-11-30/README.md",
+    "repairs": [
+      "Morrow Point keeper entry and sitting room",
+      "Blackthorn Manor kitchen, scullery and sealed pantry",
+      "St. Brigid Parish vestry",
+      "St. Alban Academy lecture room",
+      "Stock Farm parlour, Asylum day room and Manor drawing room armchairs"
+    ],
+    "next_action": "Continue S07 in the retained installed rooms. Verify the real model front, room function, standing and crouched access, approach clearance and door travel before beginning S08 or S09 for the affected rooms."
   }
 }

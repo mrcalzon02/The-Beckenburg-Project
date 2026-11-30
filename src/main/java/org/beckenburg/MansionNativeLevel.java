@@ -13,6 +13,7 @@ import org.beckenburg.LevelDefinition.Socket;
 /** Review-gated Blackthorn Manor measured scene and its stable gameplay owners. */
 final class MansionNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.mansionNative";
+    private static final String SERVANTS_PROPERTY = "beckenburg.review.mansionServantsFurnishings";
     private static final String BINDING = "blackthorn-measured-scene";
     private static final Dock DOCK = new Dock(28, 0, 71, -Math.PI / 2);
     private static final Set<String> CONTEXT = Set.of("visitor-wc", "coats", "pantry", "cold-store", "refuse",
@@ -20,27 +21,36 @@ final class MansionNativeLevel {
 
     private MansionNativeLevel() {}
 
-    static boolean reviewEnabled() { return Boolean.getBoolean(REVIEW_PROPERTY); }
+    static boolean reviewEnabled() {
+        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(SERVANTS_PROPERTY);
+    }
 
-    static LevelDefinition definition() { return Packaged.SOURCE.level(); }
+    static LevelDefinition definition() { return selected().level(); }
 
     static NativeInvestigationScene sceneFor(LevelDefinition definition) {
         var binding = definition.socket("native_scene", 13);
         if (binding == null || !binding.id().equals(BINDING)) return null;
-        var packaged = Packaged.SOURCE;
+        var packaged = selected();
         if (!packaged.level().equals(definition))
             throw new IllegalArgumentException("Blackthorn geometry requires its measured scene definition");
         return packaged.scene();
     }
 
     private static final class Packaged {
-        static final PackagedInvestigationLevel.Source SOURCE = load();
+        static final PackagedInvestigationLevel.Source SOURCE = load("interior-stair-landings", "");
     }
 
-    private static PackagedInvestigationLevel.Source load() {
+    private static final class Furnished {
+        static final PackagedInvestigationLevel.Source SOURCE = load("blackthorn-servants-furnishings", "servants/");
+    }
+
+    private static PackagedInvestigationLevel.Source selected() {
+        return Boolean.getBoolean(SERVANTS_PROPERTY) ? Furnished.SOURCE : Packaged.SOURCE;
+    }
+
+    private static PackagedInvestigationLevel.Source load(String stem, String directory) {
         var source = PackagedInvestigationLevel.load(new PackagedInvestigationLevel.Profile(
-            "mansion", "Blackthorn Manor", "interior-stair-landings", DOCK,
-            "blackthorn-", "stone", "masonry", null, null));
+            "mansion", "Blackthorn Manor", stem, DOCK, "blackthorn-", "stone", "masonry", null, null), directory);
         var raw = source.scene();
         // The measured context program reserves these spaces from mission objectives.
         // Physical seals still need their own render and collision checkpoint.

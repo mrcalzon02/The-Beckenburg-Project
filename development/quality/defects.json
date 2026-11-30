@@ -707,6 +707,50 @@
   },
   "issues": [
     {
+      "id": "DEV-835",
+      "title": "Several packaged rooms lacked the furnishings required for their activities",
+      "status": "ROSTER_GAPS_MEASURED_AND_FOUR_TARGETED_FITOUTS_PACKAGED",
+      "affected": "Morrow Point, Blackthorn Manor, St. Brigid Parish and St. Alban Academy furnishing review",
+      "symptom": "Large working and social rooms rendered as shells with little or no usable furniture.",
+      "cause": "Existing allocation counts tracked rough source meshes without validating the required contents and practical working positions in each packaged room.",
+      "action": "Count actual mounted room meshes, fit the required objects from approved sources, and verify the physical working fronts and circulation. Hold surface work until the furnishing pass establishes the room contents.",
+      "older_maps": "Inspect rooms in the actual archive and distinguish installed fixtures, staged candidates and missing functional capacity.",
+      "evidence": "development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md"
+    },
+    {
+      "id": "DEV-834",
+      "title": "The Blackthorn scullery drain table obstructed the right wash tap",
+      "status": "BOTH_PACKAGED_TAP_APPROACHES_AND_WORK_FACES_VERIFIED",
+      "affected": "Blackthorn Manor scullery trough, draining table and supported dishes",
+      "symptom": "The initial furnishing pass gave the trough an aisle but the table blocked the right-hand tap's standing and crouched approach.",
+      "cause": "The table edge was checked against room traffic without independently checking both actual tap positions.",
+      "action": "Move the draining table and its supported dishes 0.55 m along the aisle. Verify the actual mesh fronts and physical approach at both taps.",
+      "older_maps": "Test individual work positions for paired wash stations, adjoining cupboards and counter corners.",
+      "evidence": "development/levels/rebuild/blackthorn-servants-furnishing-pass/receipt.json"
+    },
+    {
+      "id": "DEV-833",
+      "title": "Stock armchairs in three media rooms faced the wall away from the screen",
+      "status": "SUPPORTED_SCREEN_FACING_LAYOUT_VERIFIED",
+      "affected": "Farm parlour, Asylum day room and Blackthorn Manor drawing room",
+      "symptom": "The imported chair fronts projected away from their televisions. Two aimed into a wall within 0.2 m of the rendered seat footprint.",
+      "cause": "The shared stock pose used a quarter-turn without checking the model's local front or the assembled furniture group.",
+      "action": "Place each armchair at a measured working centre and aim its actual front toward the screen. Verify standing access, clear sight and collision through the packaged rooms.",
+      "older_maps": "Trace actual high backrest geometry and inspect the receiving task surface from the supported seat approach.",
+      "evidence": "development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md"
+    },
+    {
+      "id": "DEV-832",
+      "title": "The initial Morrow sitting-room armchairs faced away from their table",
+      "status": "BOTH_PACKAGED_ARMCHAIR_FRONTS_AND_ENTRY_APPROACHES_VERIFIED",
+      "affected": "Morrow Point Keeper entrance, sitting room and four adjacent crossings",
+      "symptom": "The first seating preview showed chair backs facing toward the table and the boot rack access was squeezed by the trunk.",
+      "cause": "The furnishing fit initially validated bounding geometry without checking each imported model's orientation and final working edge.",
+      "action": "Aim both chairs toward the shared table based on their high backrests. Move the trunk to leave a usable boot-rack stance and recheck the native route and object footprints.",
+      "older_maps": "Verify each fitted activity group from a supported player-height camera and an actual reachable working position.",
+      "evidence": "development/levels/rebuild/morrow-entry-furnishing-pass/placements.json"
+    },
+    {
       "id": "DEV-831",
       "title": "Blackthorn kitchen checker floor lacked a measured runtime atlas binding",
       "status": "PACKAGED_KITCHEN_MATERIAL_AND_OPENGL_MIPS_VERIFIED",
