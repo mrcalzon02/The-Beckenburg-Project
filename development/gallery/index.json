@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16152,
+  "count": 16160,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -139619,6 +139619,94 @@
       "bytes": 379182,
       "sha256": "d99cd0524abadf7acde047085fbe8c27b752c54edadd5fa69894e69dcfe49900",
       "git_blob_sha": "4fdc3130786ff41d3b98fc65854b653bfa82a8ea"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-aisle-rtx-before.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-aisle-rtx-before.png",
+      "title": "Records aisle rtx before",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 448324,
+      "sha256": "8d865f26422abf042d5d23a489ca9aba36a544531adaa00576115534c2f6f018",
+      "git_blob_sha": "67f5f639b09d6aee161f6f70d36797aa4ea24672"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-aisle-rtx-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-aisle-rtx-fitted.png",
+      "title": "Records aisle rtx fitted",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 452218,
+      "sha256": "2dda711ff22991b4a4c2f7a6080725f03b363299183cdf1d0863292bbcdf53c3",
+      "git_blob_sha": "dd1f2bda36906a31e90f7a337bd0aa858e527b1f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-approach-before.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-approach-before.png",
+      "title": "Records approach before",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 389728,
+      "sha256": "664db076f548db2ec907e7f594397ef55aed4ca94fea19c96e37ac4cb25ca3b3",
+      "git_blob_sha": "d15ca288683bf9a00cc4343b6bdd60a9d269c168"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-approach-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-approach-fitted.png",
+      "title": "Records approach fitted",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 389909,
+      "sha256": "8c17a3e3c66c8da03a90bea7f0dea1536e3078d7f8be8dbb5880ab3029a0d9b8",
+      "git_blob_sha": "366b9a14bfe443f2e8c5fc04610bb22d3ab00692"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-oblique-before.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-oblique-before.png",
+      "title": "Records oblique before",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 458284,
+      "sha256": "d0afe2b47b1080506e3514ffacc5be9e1933be480a182b5cf183b965c1c312a6",
+      "git_blob_sha": "173e27f9d3ed251fa280abec03613810fdb05405"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-oblique-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/records-oblique-fitted.png",
+      "title": "Records oblique fitted",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 458752,
+      "sha256": "88b742978e7f76bf2c869c532df9dba71f81f5fdf3787f73a1d738dc49ae3c80",
+      "git_blob_sha": "fb4ca898dbc12ad0beaf802b784d4832afb11610"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/register-close-before.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/register-close-before.png",
+      "title": "Register close before",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 397927,
+      "sha256": "f0da1bd797fdb383d4bdc6635508c61cfa018f8d0d66b11ca605c71d5e79a57f",
+      "git_blob_sha": "3b63cd91e8c58a095839aea1009c2f4bd60c87ab"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-shift-register-pass/register-close-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-shift-register-pass/register-close-fitted.png",
+      "title": "Register close fitted",
+      "kind": "Runtime Blackwater shift records table and south work aisle",
+      "width": 880,
+      "height": 552,
+      "bytes": 405652,
+      "sha256": "d36bc6e7fa1351adf68d2d5071caa11d80d40821c99a4e1d6ede7659016d63c5",
+      "git_blob_sha": "884d742d77dc7315118ea136a97069487dc18971"
     },
     {
       "path": "development/levels/rebuild/captures/blackwater-site-finish-pass/control-fitted.png",

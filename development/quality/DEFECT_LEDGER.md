@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-867 — Blackwater shift records room has no records at its working surface
+
+**Status:** NAMED_WORKTABLE_FURNISHING_VERIFIED · **Affected:** Blackwater Hydroelectric Dam shift records office
+
+The worktable has gauges and parts but no shift records. The nearby cabinet has solid drawer fronts and no open shelf bearing for accessible stock.
+
+Cause / uncertainty: The functional furnishing pass placed the major furniture before dressing the desk for the operator's actual work.
+
+Fix / next action: Use the clear 0.945 m working deck for the station's load register and past-watch ledger, with measured contact and two south-side reaches. Retain the original gauges, cabinet and standing or crouched approach.
+
+Evidence and verification: [Blackwater source, physical support and captures](../levels/rebuild/blackwater-shift-register-pass/README.md)
+
+Older-map obligation: Identify a real usable bearing and the working side before dressing apparent shelves and desks. Fit contents to the location's room function.
+
 ### DEV-866 — Blackpine material-only revisions duplicate the exterior terrain texture
 
 **Status:** NAMED_TERRAIN_IDENTITY_VERIFIED · **Affected:** Blackpine Camp occupied-room finish review

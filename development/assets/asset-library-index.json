@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2188,
-  "unique_local_file_hashes": 2007,
+  "local_files": 2189,
+  "unique_local_file_hashes": 2008,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 225,
+    "additional_custom_model_sources": 226,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -26772,6 +26772,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "030d749dff61cbb0ee993e8bbf4b9624317f1093192ea0c0bdd7a7c6c9ea1368",
       "bytes": 13286388
+    },
+    {
+      "id": "blackwater-shift-register",
+      "label": "blackwater-shift-register",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-shift-register-pass/blackwater-shift-register.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "3a59cc5b9239378d703d08b1e04a019e48260b24eb7c89b31f97ad814a1aa538",
+      "bytes": 13528492
     },
     {
       "id": "blackwater-site-finishes",

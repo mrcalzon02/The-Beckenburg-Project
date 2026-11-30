@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-867",
+      "title": "Blackwater shift records room has no records at its working surface",
+      "status": "NAMED_WORKTABLE_FURNISHING_VERIFIED",
+      "affected": "Blackwater Hydroelectric Dam shift records office",
+      "symptom": "The worktable has gauges and parts but no shift records. The nearby cabinet has solid drawer fronts and no open shelf bearing for accessible stock.",
+      "cause": "The functional furnishing pass placed the major furniture before dressing the desk for the operator's actual work.",
+      "action": "Use the clear 0.945 m working deck for the station's load register and past-watch ledger, with measured contact and two south-side reaches. Retain the original gauges, cabinet and standing or crouched approach.",
+      "older_maps": "Identify a real usable bearing and the working side before dressing apparent shelves and desks. Fit contents to the location's room function.",
+      "evidence": "[Blackwater source, physical support and captures](../levels/rebuild/blackwater-shift-register-pass/README.md)"
+    },
+    {
       "id": "DEV-866",
       "title": "Blackpine material-only revisions duplicate the exterior terrain texture",
       "status": "NAMED_TERRAIN_IDENTITY_VERIFIED",

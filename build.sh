@@ -386,6 +386,10 @@ mkdir -p "$blackwater_resource/prop-polish"
 for payload in blackwater-prop-polish.glb blackwater-prop-polish.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/blackwater-prop-polish-pass/$payload" "$blackwater_resource/prop-polish/"
 done
+mkdir -p "$blackwater_resource/shift-register"
+for payload in blackwater-shift-register.glb blackwater-shift-register.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackwater-shift-register-pass/$payload" "$blackwater_resource/shift-register/"
+done
 monastery_packet=development/levels/rebuild/monastery-perimeter-pass/wld-10
 monastery_resource=build/classes/org/beckenburg/sites/wld-10
 mkdir -p "$monastery_resource"

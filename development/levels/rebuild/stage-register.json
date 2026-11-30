@@ -4648,6 +4648,7 @@
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-09/placements.json",
+            "development/levels/rebuild/blackwater-shift-register-pass/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -4657,23 +4658,24 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-867"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Retain the measured records table, workshop and valve fittings. Audit the remaining work faces and prop orientation against the actual stair, terrain, services and van authority."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "2b5fae697ace7bfa8766658604849af03fd2ca26",
+          "evidence": ["development/levels/rebuild/blackwater-site-finish-pass/README.md", "development/levels/rebuild/blackwater-prop-polish-pass/README.md"],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Extend the reviewed material and model refinements after the remaining per-room prop fit checks."
         },
         "S09": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "0b5e5ef2e71511b8c14109f05051770875a71b46",
+          "evidence": ["development/levels/rebuild/blackwater-shift-register-pass/README.md"],
+          "defects": ["DEV-867"],
+          "next_action": "Continue work-specific belongings and wear in the less finished spaces, then audit the remaining loose and story interactions."
         },
         "S10": {
           "status": "NOT_AUDITED",
@@ -4683,11 +4685,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "0b5e5ef2e71511b8c14109f05051770875a71b46",
+          "evidence": [
+            "development/levels/rebuild/blackwater-shift-register-pass/case.tsv",
+            "development/levels/rebuild/blackwater-shift-register-pass/native-launcher.tsv",
+            "development/performance/hardware/2026-11-30-blackwater-records/README.md"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Finish the remaining named case gates, qualify the production default and repeat installed gameplay on that exact build."
         }
       },
       "arrival_bearing_pass": {
@@ -7696,6 +7702,13 @@
     "hollow_creek": "development/levels/rebuild/hollow-creek-picnic-seating-pass/README.md",
     "greywater_hardware": "development/performance/hardware/2026-11-30-greywater-refuse/README.md",
     "defects": ["DEV-864", "DEV-865", "DEV-866"],
-    "next_action": "Continue work-specific storage and refuse at the next occupied locations. Verify Blackpine's new texture roles on hardware and continue the production promotion and installation gates."
+    "next_action": "Continue work-specific storage and refuse at the next occupied locations. Check Blackpine's remaining rooms and continue the production promotion and installation gates."
+  },
+  "blackwater_shift_register_checkpoint": {
+    "status": "MEASURED_RECORDS_TABLE_IN_NAMED_ARCHIVE",
+    "baseline": "0b5e5ef2e71511b8c14109f05051770875a71b46",
+    "blackwater": "development/levels/rebuild/blackwater-shift-register-pass/README.md",
+    "defects": ["DEV-867"],
+    "next_action": "Continue fitted railway and camp work furniture, examine the dam's remaining occupied rooms, and qualify the eventual production map and installed play."
   }
 }

@@ -9,6 +9,7 @@ final class BlackwaterNativeLevel {
     static final String FURNISHINGS_PROPERTY = "beckenburg.review.blackwaterFurnishings";
     static final String FINISH_PROPERTY = "beckenburg.review.blackwaterSiteFinishes";
     static final String PROP_POLISH_PROPERTY = "beckenburg.review.blackwaterPropPolish";
+    static final String SHIFT_REGISTER_PROPERTY = "beckenburg.review.blackwaterShiftRegister";
 
     private BlackwaterNativeLevel() {}
 
@@ -31,7 +32,13 @@ final class BlackwaterNativeLevel {
             load("blackwater-prop-polish", "prop-polish/");
     }
 
+    private static final class ShiftRegister {
+        private static final PackagedInvestigationLevel.Source SOURCE =
+            load("blackwater-shift-register", "shift-register/");
+    }
+
     static PackagedInvestigationLevel.Source packaged() {
+        if (Boolean.getBoolean(SHIFT_REGISTER_PROPERTY)) return ShiftRegister.SOURCE;
         if (Boolean.getBoolean(PROP_POLISH_PROPERTY)) return PropPolish.SOURCE;
         if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
         return Boolean.getBoolean(FURNISHINGS_PROPERTY) ? Furnishings.SOURCE : Loaded.SOURCE;

@@ -14,6 +14,8 @@ import org.beckenburg.gpu.OpenGlWorldRenderer;
 
 /** Measures completed physical GPU frames from host-acknowledged cannery positions. */
 final class GreywaterGpuTraversalReview {
+    static final String FRAME_HEADER="sample\tx\ty\tz\tclient_submit_ns\tscene_build_ns\tgeometry_ns\tgl_worker_ns\treadback_copy_ns"
+        +"\ttriangles\tvbo_uploaded_bytes\tvbo_reused_bytes\ttexture_uploaded_bytes\tmips";
     private record Leg(int count,int dx,int dz){}
     private static final List<Leg> LOOP=List.of(new Leg(11,100,0),new Leg(5,0,100),
         new Leg(5,0,-100),new Leg(11,-100,0));
@@ -62,30 +64,30 @@ final class GreywaterGpuTraversalReview {
         renderer.environmentPowerOn=lighting.supplied();
         Files.writeString(output.resolve("lights.txt"),lighting.snapshot()+" "+lighting.breaker()+" "+lighting.sourceRunning()+"\n");
         var rows=new ArrayList<String>();
-        rows.add("sample\tx\ty\tz\tclient_submit_ns\tscene_build_ns\tgeometry_ns\tgl_worker_ns\treadback_copy_ns"
-            +"\ttriangles\tvbo_uploaded_bytes\tvbo_reused_bytes\ttexture_uploaded_bytes\tmips");
+        rows.add(FRAME_HEADER);
         Vec feet=start;
-        rows.add(capture(output,gpu,map,renderer,feet,0));
+        rows.add(capture(gpu,map,renderer,feet,WORKSTATION,0,null));
         for(int loop=0,sample=1;loop<2;loop++)for(var leg:LOOP)for(int step=0;step<leg.count();step++){
             Vec next=NativeSchoolInteriorReview.step(scout,0,leg.dx(),leg.dz());
             require(Math.hypot(next.x()-feet.x(),next.z()-feet.z())>.20
                 &&map.roomAt(next.x(),next.y(),next.z())==4&&HunterPosture.fits(map,next,false),
                 "Host-accepted work aisle step did not advance "+feet+" to "+next);
-            rows.add(capture(output,gpu,map,renderer,next,sample++));
+            Path png=sample==16||sample==48?output.resolve("work-aisle-"+sample+".png"):null;
+            rows.add(capture(gpu,map,renderer,next,WORKSTATION,sample++,png));
             feet=next;
         }
         require(Math.hypot(start.x()-feet.x(),start.z()-feet.z())<.01,"Work aisle loop did not return to the initial stance");
         Files.write(output.resolve("frames.tsv"),rows);
     }
 
-    private static String capture(Path output,OpenGlWorldRenderer gpu,HouseMap map,SceneRenderer renderer,Vec feet,
-                                  int sample)throws Exception{
+    static String capture(OpenGlWorldRenderer gpu,HouseMap map,SceneRenderer renderer,Vec feet,Vec target,
+                          int sample,Path png)throws Exception{
         renderer.x=feet.x();
         renderer.z=feet.z();
         renderer.eyeHeight=feet.y()+HunterPosture.STANDING_EYE;
-        renderer.yaw=Math.atan2(WORKSTATION.x()-feet.x(),WORKSTATION.z()-feet.z());
-        renderer.pitch=Math.atan2(WORKSTATION.y()-renderer.eyeHeight,
-            Math.hypot(WORKSTATION.x()-feet.x(),WORKSTATION.z()-feet.z()));
+        renderer.yaw=Math.atan2(target.x()-feet.x(),target.z()-feet.z());
+        renderer.pitch=Math.atan2(target.y()-renderer.eyeHeight,
+            Math.hypot(target.x()-feet.x(),target.z()-feet.z()));
         renderer.drawNetwork(map,List.of(),-1,2.5);
         var cpu=renderer.frameDiagnostics();
         long id=renderer.submittedGpuFrameId(),deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(12);
@@ -97,10 +99,10 @@ final class GreywaterGpuTraversalReview {
             var mips=gpu.mipStats();
             if(frame!=null&&timing!=null&&upload!=null&&textures!=null&&mips!=null&&frame.frameId()==id
                     &&timing.frameId()==id&&upload.frameId()==id&&textures.frameId()==id&&mips.frameId()==id){
-                if(sample==16||sample==48){
+                if(png!=null){
                     var image=new BufferedImage(frame.width(),frame.height(),BufferedImage.TYPE_INT_ARGB);
                     image.setRGB(0,0,frame.width(),frame.height(),frame.argb(),0,frame.width());
-                    require(ImageIO.write(image,"png",output.resolve("work-aisle-"+sample+".png").toFile()),"Missing PNG encoder");
+                    require(ImageIO.write(image,"png",png.toFile()),"Missing PNG encoder");
                 }
                 return String.join("\t",Integer.toString(sample),Double.toString(feet.x()),Double.toString(feet.y()),
                     Double.toString(feet.z()),Long.toString(cpu.totalNs()),Long.toString(cpu.sceneBuildNs()),

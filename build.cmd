@@ -232,6 +232,8 @@ if not exist build\classes\org\beckenburg\sites\wld-09\site-finishes mkdir build
 for %%S in (blackwater-site-finishes.glb blackwater-site-finishes.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackwater-site-finish-pass\%%S build\classes\org\beckenburg\sites\wld-09\site-finishes\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-09\prop-polish mkdir build\classes\org\beckenburg\sites\wld-09\prop-polish || exit /b 1
 for %%S in (blackwater-prop-polish.glb blackwater-prop-polish.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackwater-prop-polish-pass\%%S build\classes\org\beckenburg\sites\wld-09\prop-polish\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-09\shift-register mkdir build\classes\org\beckenburg\sites\wld-09\shift-register || exit /b 1
+for %%S in (blackwater-shift-register.glb blackwater-shift-register.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackwater-shift-register-pass\%%S build\classes\org\beckenburg\sites\wld-09\shift-register\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-10 mkdir build\classes\org\beckenburg\sites\wld-10 || exit /b 1
 for %%S in (monastery-with-perimeter.glb monastery-with-perimeter.hcs2 runtime-input.tsv door-schedule.tsv electrical-schedule.tsv) do copy /Y development\levels\rebuild\monastery-perimeter-pass\wld-10\%%S build\classes\org\beckenburg\sites\wld-10\%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\monastery-perimeter-pass\source-hashes.tsv build\classes\org\beckenburg\sites\wld-10\source-hashes.tsv >nul || exit /b 1
