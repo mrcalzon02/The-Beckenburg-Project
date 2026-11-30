@@ -2881,7 +2881,7 @@ public final class SceneRenderer {
         }
         nativeWaterBed(out,map);
         generatorControls(out,map);
-        for(var instance:HollowCreekScene.instances()){
+        for(var instance:HollowCreekScene.instances(map.level())){
             if(!objectInView(instance.x(),instance.z(),instance.radius(),100))continue;
             var retained=auxiliaryWorld.get(instance);
             List<Face> faces=instance.billboard()?null:retained!=null?retained.source():nativeCache.get(instance);

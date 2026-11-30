@@ -2818,11 +2818,17 @@
           "next_action": "Complete prerequisite stage"
         },
         "S07": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "c1c0f0b707697100a33d644357c2834d514792fd",
+          "evidence": [
+            "development/levels/rebuild/blackpine-functional-furnishing-pass/standard-receipt.json"
+          ],
+          "defects": [
+            "DEV-860",
+            "DEV-861",
+            "DEV-862"
+          ],
+          "next_action": "Audit the remaining room and outdoor furnishings, then add the Blackpine room palette around the verified fits."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -2947,11 +2953,16 @@
           "next_action": "Complete prerequisite stage"
         },
         "S07": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "c1c0f0b707697100a33d644357c2834d514792fd",
+          "evidence": [
+            "development/levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json"
+          ],
+          "defects": [
+            "DEV-863",
+            "DEV-864"
+          ],
+          "next_action": "Reposition and seat both west picnic chairs and audit the remaining occupied zones."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -7661,5 +7672,20 @@
     "renderer": "development/performance/hardware/2026-11-30-greywater-equipment-traversal/README.md",
     "defects": ["DEV-859"],
     "next_action": "Verify signed reject cans, fish refuse and return tub clusters through gameplay. Complete camp furnishing and access checks and continue site-specific room finish coverage."
+  },
+  "camp_and_refuse_checkpoint": {
+    "status": "SITE_CONTEXT_CLUTTER_AND_CAMP_FURNISHINGS_IN_NAMED_REVIEW",
+    "baseline": "c1c0f0b707697100a33d644357c2834d514792fd",
+    "greywater": "development/levels/rebuild/greywater-refuse-pass/README.md",
+    "blackpine": "development/levels/rebuild/blackpine-functional-furnishing-pass/README.md",
+    "hollow_creek": "development/levels/rebuild/hollow-creek-furnishing-pass/README.md",
+    "defects": [
+      "DEV-860",
+      "DEV-861",
+      "DEV-862",
+      "DEV-863",
+      "DEV-864"
+    ],
+    "next_action": "Continue supported furniture and clutter, west picnic seating, and distinctive palettes. Complete per-site runtime promotion and release gates."
   }
 }

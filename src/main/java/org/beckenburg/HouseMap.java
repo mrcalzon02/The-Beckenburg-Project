@@ -149,7 +149,7 @@ public final class HouseMap {
             if(!level.portals().contains(door.spec().portal()))
                 throw new IllegalArgumentException("Native leaf is missing its shared portal: "+door.spec().frameId());
         this.nativeInvestigation=nativeInvestigation;
-        nativeSite=nativeInvestigation!=null?nativeInvestigation.physics():HollowCreekLevel.is(level)?HollowCreekLevel.physics():null;
+        nativeSite=nativeInvestigation!=null?nativeInvestigation.physics():HollowCreekLevel.is(level)?HollowCreekLevel.physics(level):null;
         // Morrow's checked source binding admits additive props over its fixed native scene.
         nativePropCollision=site==Site.MORROW&&nativeInvestigation!=null&&!level.props().isEmpty()
             ?new NativePropCollision(level.colliders()):null;

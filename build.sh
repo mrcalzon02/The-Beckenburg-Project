@@ -88,6 +88,11 @@ while IFS= read -r site || [ -n "$site" ]; do
     cp "assets/runtime/sites/$site" "build/classes/org/beckenburg/sites/$site"
 done < assets/runtime/site-geometry.txt
 # Package the verified native review sources with the normal game resources.
+hollow_creek_furnishings=development/levels/rebuild/hollow-creek-furnishing-pass
+mkdir -p build/classes/org/beckenburg/sites/hollow-creek/furnishings
+for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
+    cp "$hollow_creek_furnishings/$payload" "build/classes/org/beckenburg/sites/hollow-creek/furnishings/$payload"
+done
 seacliff_packet=development/levels/rebuild/seacliff-room-services
 for extension in glb hcs2; do
     cp "$seacliff_packet/battery.$extension" "build/classes/org/beckenburg/sites/seacliff-native.$extension"
@@ -345,6 +350,10 @@ mkdir -p "$greywater_resource/production-equipment"
 for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/greywater-production-equipment-pass/$payload" "$greywater_resource/production-equipment/$payload"
 done
+mkdir -p "$greywater_resource/refuse"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/greywater-refuse-pass/$payload" "$greywater_resource/refuse/$payload"
+done
 
 northwatch_packet=development/levels/rebuild/northwatch-furnishing-pass/wld-08
 northwatch_resource=build/classes/org/beckenburg/sites/wld-08
@@ -407,6 +416,10 @@ for model in assets/runtime/models/level_*.glb; do
     test -s "$model"
     cp "$model" "build/classes/org/beckenburg/models/$(basename "$model")"
 done
+for model in level_hc_native_384_0 level_hc_native_385_0 level_hc_native_386_0; do
+    cp "$hollow_creek_furnishings/models/$model.glb" "build/classes/org/beckenburg/models/$model.glb"
+done
+cp development/levels/rebuild/blackpine-functional-furnishing-pass/level_work_timber_offcuts.glb build/classes/org/beckenburg/models/
 mkdir -p build/classes/org/beckenburg/level-textures
 while IFS= read -r name || [ -n "$name" ]; do
     name="${name%$'\r'}"

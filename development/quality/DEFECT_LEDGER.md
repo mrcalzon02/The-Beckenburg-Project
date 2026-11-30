@@ -16,6 +16,76 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-864 — Hollow Creek west picnic seating still needs supported orientation
+
+**Status:** PLACEMENT_AND_TERRAIN_REFIT_OPEN · **Affected:** Two western chairs around the Camp Hollow Creek picnic table
+
+The original forward vectors only partially face the table. Rotating one chair at its existing anchor makes its feet uneven, and the second chair has incomplete walking support under most measured feet.
+
+Cause / uncertainty: The scene uses fixed chair placement across uneven authored terrain. The existing angles and support heights were not fitted to the working table side.
+
+Fix / next action: Reposition and refit both chairs in a separate measured revision, preserving the surrounding approach and physically seating every foot.
+
+Evidence and verification: [Native furnishing and seating review](../levels/rebuild/hollow-creek-furnishing-pass/README.md) · [West seating gameplay](../levels/rebuild/captures/hollow-creek-furnishing-pass/west-table-seating-audit.png)
+
+Older-map obligation: Audit outdoor seating with exact support rays under each leg before changing furniture yaw.
+
+### DEV-863 — Hollow Creek dock-to-generator sill blocks ordinary entry
+
+**Status:** NAMED_THRESHOLD_REPAIR_VERIFIED · **Affected:** Camp Hollow Creek boat-service shed and generator approach
+
+The body stopped at the generator shed threshold in both postures despite visible floor beyond it.
+
+Cause / uncertainty: The shed starts 90 mm above the dock. The horizontal threshold face intersects the capsule crossing at X 26.68 m and Z -6.45 m.
+
+Fix / next action: Fit a short supported timber ramp at the existing doorway. Exact named archive checks clear both travel directions and postures, preserve the original support and route oracle and confirm the generator starter and breaker remain usable.
+
+Evidence and verification: [Hollow Creek exact receipt](../levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json) · [Threshold before](../levels/rebuild/captures/hollow-creek-furnishing-pass/shed-exterior-before.png) · [Fitted threshold](../levels/rebuild/captures/hollow-creek-furnishing-pass/shed-exterior-fitted.png)
+
+Older-map obligation: Walk the actual threshold between dock or graded approaches and interior floors, including corners outside the generalized visit path.
+
+### DEV-862 — Blackpine rain barrels stand inside their buildings
+
+**Status:** EXTERIOR_FOOTING_AND_TAP_ACCESS_VERIFIED_IN_NAMED_MAP · **Affected:** Blackpine mess hall, washhouse and foreman cabin
+
+Three barrel models intended for outdoor rainwater collection fell inside room footprints.
+
+Cause / uncertainty: Their assigned outdoor roles were not checked against the final building faces and graded supports.
+
+Fix / next action: Move the barrels beyond their actual southern walls. Fit their bases to the graded ground and verify the standing and crouched approaches to each tap.
+
+Evidence and verification: [Blackpine placement audit](../levels/rebuild/blackpine-functional-furnishing-pass/placements.tsv) · [Exterior fitted view](../levels/rebuild/captures/blackpine-functional-furnishing-pass/mess-rainwater-exterior-fitted.png)
+
+Older-map obligation: Check that collected rainwater and other exterior service models sit outside the physical envelope and on measured ground.
+
+### DEV-861 — Blackpine small belongings use nominal crate and sink support
+
+**Status:** ACTUAL_BEARING_AND_INTERACTION_VERIFIED_IN_NAMED_MAP · **Affected:** Blackpine repair shed and mess kitchen
+
+The repair note floated 646 mm above the crate rim. A plate hung 65 mm over the sink bowl.
+
+Cause / uncertainty: Room dressing used nominal parent dimensions in place of the signed visible support surfaces and the actual player-facing repair station.
+
+Fix / next action: Move the note to the measured repair bench and the plate to the prep table. Replace the bench’s over-tall box with fitting bounds. The packaged review passed 299 real repair-note focus picks in both postures and verified both tabletop bearings.
+
+Evidence and verification: [Blackpine exact receipt](../levels/rebuild/blackpine-functional-furnishing-pass/standard-receipt.json) · [Repair bench](../levels/rebuild/captures/blackpine-functional-furnishing-pass/repair-service-fitted.png)
+
+Older-map obligation: Check tabletop items and readable props against the actual finished surface and the interaction eye ray at the working side.
+
+### DEV-860 — Blackpine chairs and mess bench point away from their tables
+
+**Status:** MEASURED_WORKING_FACES_VERIFIED_IN_NAMED_MAP · **Affected:** Blackpine mess hall and eight rooms with desk seating
+
+Each reused chair’s seat nose pointed away from its table. The one-sided mess bench also faced away.
+
+Cause / uncertainty: Placements assumed a different source forward direction. The actual chair and bench meshes face local positive Z.
+
+Fix / next action: True the existing chair placements to their desks and fit four inward-facing mess benches. The exact archive passed 1,870 route and rite stance checks and retained the defended and working aisles.
+
+Evidence and verification: [Blackpine site review](../levels/rebuild/blackpine-functional-furnishing-pass/README.md) · [Mess seating](../levels/rebuild/captures/blackpine-functional-furnishing-pass/mess-seating-fitted.png)
+
+Older-map obligation: Determine front and back from visible geometry and verify approach, facing and body clearance around every real work edge.
+
 ### DEV-859 — Greywater equipment pilot raised processing-aisle render cost
 
 **Status:** PILOT_COST_REDUCED_VERIFIED_REMAINING_BASELINE_COST_TRACKED · **Affected:** Greywater Cannery processing conveyor and can seamer

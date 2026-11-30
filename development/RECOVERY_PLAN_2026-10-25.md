@@ -1,5 +1,15 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Cannery refuse, logging camp furnishings and dock access
+
+The exact Windows archive `3da15f36590ae26aba6f2849871e20e5f211d54ab1ff70c8895ed2b2a0551e69` retains the named site packages and passed the independent three-seat TCP round. Both reject tins passed actual focus, pickup, rotation, drop and next-case reset. Greywater’s pail, aged tubs and receiving pans have floor supports and clearances, and all 18 measured routes and 16 doors remain usable. [Greywater artwork and case](levels/rebuild/greywater-refuse-pass/README.md) · [Independent full round](levels/rebuild/greywater-refuse-pass/packaged-full-round.txt)
+
+Blackpine’s named review corrects eight chair fronts, fits two-sided mess seating, uses the visible table and workbench as support, and grounds the exterior rain barrels. All 16 mapped views reproduce from the current archive. Default Blackpine also passed its exact multiplayer electrical/stair/approach witness on the combined build. [Blackpine archive evidence](levels/rebuild/blackpine-functional-furnishing-pass/standard-receipt.json)
+
+Hollow Creek’s named review restores the 90 mm rise into the generator shed with a short timber ramp. It adds a supported spare-parts shelf and a fitted pavilion washstand. The named four-peer case retains van departure and return. Both native variants passed 1,041 support and 346 optical probes and 939 route sweeps, and all ten review images reproduce. Two west picnic seats still need terrain refitting. [Hollow Creek archive evidence](levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json)
+
+Published equipment checkpoint `c1c0f0b707697100a33d644357c2834d514792fd` retains the physical RTX traversal and software measures. Continue the west seating supports, Blackpine’s first room palette, and work-driven surface wear and belongings on the remaining sites. Production default, installed-play and publication gates stay open.
+
 ## 2026-11-30 — Greywater lightweight equipment and live traversal
 
 Main remains `cad0f82176d732062fd0095c98c8c9e0b3eb458d`. The published Parish and Blackwater checkpoint `2b5fae697ace7bfa8766658604849af03fd2ca26` passed hosted gallery and Pages staging. Its Windows and renderer acceptance were running at the check. The last successful installer remains the separate beta 410 build. [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528071990) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528072143) · [Windows](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528071940) · [Renderer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528179943) · [Installer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/45899303884)

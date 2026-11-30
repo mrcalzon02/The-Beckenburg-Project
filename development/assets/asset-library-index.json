@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2178,
-  "unique_local_file_hashes": 1997,
+  "local_files": 2184,
+  "unique_local_file_hashes": 2003,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
-    "existing_runtime_library": 581,
+    "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 216,
+    "additional_custom_model_sources": 221,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -20435,6 +20435,17 @@
       "bytes": 40652
     },
     {
+      "id": "level_loose_fish_tin_worn",
+      "label": "level_loose_fish_tin_worn",
+      "maps": [],
+      "category": "runtime_model",
+      "path": "assets/runtime/models/level_loose_fish_tin_worn.glb",
+      "collection": "existing_runtime_library",
+      "status": "EXISTING_SHIPPED_SOURCE_NOT_NEW_REVIEW_ACCEPTANCE",
+      "sha256": "aecdd35a092b7623754ba0bbf5799e20f651222f957b801e5072cb6b6b7057a8",
+      "bytes": 431544
+    },
+    {
       "id": "level_loose_frame",
       "label": "level_loose_frame",
       "maps": [],
@@ -26655,6 +26666,18 @@
       "bytes": 3760140
     },
     {
+      "id": "level_work_timber_offcuts",
+      "label": "level_work_timber_offcuts",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackpine-functional-furnishing-pass/level_work_timber_offcuts.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "66b172b049673713c9c0e1d8b6cdc4171a4ef7d146ebfc2c2a5d6ae8f262094c",
+      "bytes": 220380
+    },
+    {
       "id": "blackthorn-servants-and-dining",
       "label": "blackthorn-servants-and-dining",
       "maps": [],
@@ -29251,6 +29274,18 @@
       "label": "greywater-review",
       "maps": [],
       "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/greywater-refuse-pass/greywater-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "375bf936ebadc44a3c66631f7d52f2abf45295151f080a5df7638a1195819be8",
+      "bytes": 12761304
+    },
+    {
+      "id": "greywater-review",
+      "label": "greywater-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
       "path": "development/levels/rebuild/greywater-site-finish-pass/greywater-review.glb",
       "collection": "additional_custom_model_sources",
       "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
@@ -29293,6 +29328,42 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "6257ebe910743590fb079a06ebb4eac3d63247e201ad409c9e5b4302a9abdfcd",
       "bytes": 2869792
+    },
+    {
+      "id": "level_hc_native_384_0",
+      "label": "level_hc_native_384_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-furnishing-pass/models/level_hc_native_384_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "d7a6c0230fe01f8e434ba3c12b32da28073f45025bcd7ccde725eb84f13aebde",
+      "bytes": 208264
+    },
+    {
+      "id": "level_hc_native_385_0",
+      "label": "level_hc_native_385_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-furnishing-pass/models/level_hc_native_385_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "be5131b3d63c5e7e5103186898b5c935e7893aa12951fb7836ebb6fe8f64b3f7",
+      "bytes": 127868
+    },
+    {
+      "id": "level_hc_native_386_0",
+      "label": "level_hc_native_386_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-furnishing-pass/models/level_hc_native_386_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "39f47cf1d61c5fc9f077264b5f77f714c04a944b59c13a4ffb1d28e18022ed31",
+      "bytes": 24376
     },
     {
       "id": "authored-bays",

@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "89ae4582c6347e4e4e6bc370067848b6dc16ce03b1af6caa6acfeb12bdda1e6b",
+  "ordinary_source_revision": "blackpine-graded-terrain-v1-525b8d237f87fc0c",
+  "derivative_review_revision": "blackpine-camp-furnishings-v1-721688b5b112e875",
+  "registered_by": "local editor import in an isolated home",
+  "local_render_receipt": "16 matched software captures",
+  "restored_seat_fronts": 8,
+  "working_mess_benches": 4,
+  "rite_and_mess_routes": 1540,
+  "clear_stockroom_routes": 330,
+  "genuine_service_story_pick_samples": 299,
+  "restored_rainwater_mounts": 3,
+  "offcut_triangles": 84,
+  "capture_sha256": {
+    "foreman-cabin-before.png": "4fc0f5e174e98e60e72f79fe66a8e8494c37d2dc24b0accffd15ad7967cbf28f",
+    "foreman-cabin-fitted.png": "b8710bcb2460d2fd0156ed1573a1b765e9f02a5f1c0a9585c5d4c39acb10d7fb",
+    "kitchen-prep-before.png": "637eb7b468f472fac72509e7d2dbeaef368a00ec84674ec3371489a992037d40",
+    "kitchen-prep-fitted.png": "cd99ccf945fd5cb0498f349b80076ed486d57a98f3ebfcee6c7f00492c62a45a",
+    "mess-near-before.png": "1f3545f472a0b1e94e3055fbce8ee244c9f21c6e822bc56ba4332863d47fed90",
+    "mess-near-fitted.png": "c64f876ba20334ec6b86cfd6c5e03990dc9b5231e988c8bbff3a82ad885c16dc",
+    "mess-rainwater-exterior-before.png": "6cdeccf492e95fef5fc4668a786e3e3ba09e89141c8d9242ddec9e7839672d94",
+    "mess-rainwater-exterior-fitted.png": "83892dafef437330f04034b331fecc8376ac597c4dc545e52d45e98e9bdcdb3c",
+    "mess-seating-before.png": "f7d7b0afdeb764952070fc0c86ff1192abb758ba01673fe602601552deada560",
+    "mess-seating-fitted.png": "573713738e4205c44bc3ec7f54d16d079f14b215f72949e8e97637b7e73d155b",
+    "mill-office-before.png": "952d22c9d8759a5ef0311de451d3d92968c6ca66d4f5ee2de546374a07552fd6",
+    "mill-office-fitted.png": "9ff529e991ef2e7f0715a44f67cf2647ab49a82a41aa6b1448082b63a1c184e4",
+    "repair-service-before.png": "cd47e9bca907ce91f76d67c2ccce9da1a5c248a7cbf1e16b418d0ea75d94deb9",
+    "repair-service-fitted.png": "d6752b417303179814fbbc3c1917d34f0403d836733138f35b35f0fb709996db",
+    "timber-offcuts-before.png": "df62ebb7401b4fc99ae464b1b9258cc5fe8ffb486c30ca4901ecd18a275f11c4",
+    "timber-offcuts-fitted.png": "bbc1c2d4820546b5e16475c103da43c6a819fa22e3edc4940d4cce3b219d8f9c"
+  }
+}

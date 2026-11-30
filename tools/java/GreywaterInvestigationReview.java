@@ -20,7 +20,7 @@ final class GreywaterInvestigationReview {
 
     @FunctionalInterface
     interface ProcessingTraversal {
-        void sample(HouseMap replica,Peer scout,RoomLighting lighting,Vec feet)throws Exception;
+        void sample(LanHost host,HouseMap replica,Peer scout,RoomLighting lighting,Vec feet)throws Exception;
     }
 
     static void run(Path output,ProcessingTraversal traversal)throws Exception{
@@ -85,8 +85,8 @@ final class GreywaterInvestigationReview {
             pass(report,"ghost_and_uv","The Spirit spawned on the processing floor and the equipped UV light revealed its live footprint");
             if(traversal!=null){
                 var lighting=(RoomLighting)NativeSchoolInteriorReview.field(host,"lights");
-                traversal.sample(replica,scout,lighting,at);
-                pass(report,"profiled_processing_route","Renderer sampled host-accepted movement around both equipment work faces");
+                traversal.sample(host,replica,scout,lighting,at);
+                pass(report,"processing_route_check","Completed the live check at the signed processing work aisle");
                 return;
             }
             ghost.client.ghost(GhostDomain.Action.WHISPER,4);

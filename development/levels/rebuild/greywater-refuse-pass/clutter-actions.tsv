@@ -1,0 +1,4 @@
+check	result
+GREYWATER_SEAMER_REJECT_TIN_A	PASS Table support, rendered focus and replicated pickup, rotation and drop
+GREYWATER_SEAMER_REJECT_TIN_B	PASS Table support, rendered focus and replicated pickup, rotation and drop
+reset	PASS Both exact authored tins return to the table in the next case

@@ -111,6 +111,8 @@ for /f "usebackq delims=" %%S in ("assets\runtime\site-geometry.txt") do (
   copy /Y "assets\runtime\sites\%%S" "build\classes\org\beckenburg\sites\%%S" >nul || exit /b 1
 )
 rem Package the verified native review sources with the normal game resources.
+if not exist build\classes\org\beckenburg\sites\hollow-creek\furnishings mkdir build\classes\org\beckenburg\sites\hollow-creek\furnishings || exit /b 1
+for %%S in (hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv) do copy /Y development\levels\rebuild\hollow-creek-furnishing-pass\%%S build\classes\org\beckenburg\sites\hollow-creek\furnishings\%%S >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\seacliff-room-services\battery.%%S build\classes\org\beckenburg\sites\seacliff-native.%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\seacliff-room-services\runtime.tsv build\classes\org\beckenburg\sites\seacliff-runtime.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\college-residence-pass\college\college-residence.%%S build\classes\org\beckenburg\sites\college-native.%%S >nul || exit /b 1
@@ -214,6 +216,8 @@ if not exist build\classes\org\beckenburg\sites\wld-13\site-finishes mkdir build
 for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-site-finish-pass\%%S build\classes\org\beckenburg\sites\wld-13\site-finishes\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-13\production-equipment mkdir build\classes\org\beckenburg\sites\wld-13\production-equipment || exit /b 1
 for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-production-equipment-pass\%%S build\classes\org\beckenburg\sites\wld-13\production-equipment\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-13\refuse mkdir build\classes\org\beckenburg\sites\wld-13\refuse || exit /b 1
+for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-refuse-pass\%%S build\classes\org\beckenburg\sites\wld-13\refuse\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-08 mkdir build\classes\org\beckenburg\sites\wld-08 || exit /b 1
 for %%S in (station-with-furnishings.glb station-with-furnishings.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\northwatch-furnishing-pass\wld-08\%%S build\classes\org\beckenburg\sites\wld-08\%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\northwatch-named-pass\source-hashes.tsv build\classes\org\beckenburg\sites\wld-08\source-hashes.tsv >nul || exit /b 1
@@ -248,6 +252,8 @@ for %%M in (bed_4 bed_5 bed_1 bed_2 bedside_table_1 toilet_mp_1 carpet_mp_1 phot
   copy /Y assets\runtime\models\%%M.glb build\classes\org\beckenburg\models\%%M.glb >nul || exit /b 1
 )
 for %%M in (assets\runtime\models\level_*.glb) do copy /Y "%%M" "build\classes\org\beckenburg\models\%%~nxM" >nul || exit /b 1
+for %%M in (level_hc_native_384_0 level_hc_native_385_0 level_hc_native_386_0) do copy /Y development\levels\rebuild\hollow-creek-furnishing-pass\models\%%M.glb build\classes\org\beckenburg\models\%%M.glb >nul || exit /b 1
+copy /Y development\levels\rebuild\blackpine-functional-furnishing-pass\level_work_timber_offcuts.glb build\classes\org\beckenburg\models\level_work_timber_offcuts.glb >nul || exit /b 1
 for /f "usebackq delims=" %%M in ("assets\runtime\level-clutter-models.txt") do copy /Y "assets\runtime\models\%%M.glb" "build\classes\org\beckenburg\models\%%M.glb" >nul || exit /b 1
 if not exist build\classes\org\beckenburg\level-textures mkdir build\classes\org\beckenburg\level-textures
 copy /Y assets\runtime\level-textures\*.png build\classes\org\beckenburg\level-textures\ >nul || exit /b 1

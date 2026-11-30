@@ -758,6 +758,9 @@ def classify_capture(path):
     elif '/rebuild/captures/blackwater-prop-polish-pass/' in path:kind='Runtime Blackwater workshop and valve fixture comparison'
     elif '/rebuild/captures/greywater-production-equipment-pass/' in path:
         kind='Greywater equipment inspection in Blender' if p.stem.endswith('-studio') else 'Runtime Greywater conveyor and seamer review'
+    elif '/rebuild/captures/greywater-refuse-pass/' in path:kind='Runtime Greywater worksite refuse and label review'
+    elif '/rebuild/captures/blackpine-functional-furnishing-pass/' in path:kind='Runtime Blackpine usable furnishings and camp clutter'
+    elif '/rebuild/captures/hollow-creek-furnishing-pass/' in path:kind='Runtime Hollow Creek service access and furnishing review'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'
     elif '/lighting-camera-audit/' in path or '/van-castle-repair/' in path or '/metal-refinement/' in path or '/van-unification/' in path or '/safe-area-barrier/' in path:kind='Runtime capture'

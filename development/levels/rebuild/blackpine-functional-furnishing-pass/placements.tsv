@@ -1,0 +1,26 @@
+placement_id	room_id	runtime_asset	world_x_m	world_z_m	y_anchor	y_offset_m	scale	world_yaw_degrees	orientation_or_support
+mill-office-seating	1	chair_mp_5	41.70	40.90	graded-room-floor	0	1	180	Seat front faces dispatch table
+kitchen-seating	3	chair_mp_5	15.70	32.90	graded-room-floor	0	1	180	Seat front faces prep table
+bunkhouse-seating	4	chair_mp_5	9.70	16.90	graded-room-floor	0	1	180	Seat front faces crew journal table
+foreman-cabin-seating	6	chair_mp_5	26.10	14.70	graded-room-floor	0	1	180	Seat front faces journal and photograph
+logging-cabin-seating	7	chair_mp_5	35.70	6.90	graded-room-floor	0	1	180	Seat front faces shelter journal table
+payroll-office-seating	9	chair_mp_5	19.70	6.90	graded-room-floor	0	1	180	Seat front faces payroll desk
+timber-issue-seating	10	chair_mp_5	57.70	22.90	graded-room-floor	0	1	180	Seat front faces timber issue ledger
+mill-loft-seating	11	chair_mp_5	47.70	32.90	graded-room-floor	0	1	180	Seat front faces tallies away from north stairs
+mess-north-table-north-bench	2	level_camp_bench	19.70	36.74	graded-room-floor	0	1	0	Bench faces the retained north table
+mess-north-table-south-bench	2	level_camp_bench	19.70	38.65	graded-room-floor	0	1	180	Bench faces the retained north table
+mess-south-table	2	dinner_table_1	20.42	44.22	graded-room-floor	0	1	0	East of defended rite approaches
+mess-south-table-north-bench	2	level_camp_bench	20.42	43.06	graded-room-floor	0	1	0	Bench faces the south table
+mess-south-table-south-bench	2	level_camp_bench	20.42	45.38	graded-room-floor	0	1	180	Bench faces the south table
+mess-north-tin-a	2	level_loose_tin_worn	20.08	37.72	graded-room-floor	0.861	1	18.33465	Measured north tabletop
+mess-north-tin-b	2	level_loose_tin_worn	20.36	37.52	graded-room-floor	0.861	1	-16.04282	Measured north tabletop
+mess-south-plate-a	2	plate_mp_1	20.01	44.06	graded-room-floor	0.861	1	0	Measured south tabletop
+mess-south-plate-b	2	plate_mp_1	20.73	44.06	graded-room-floor	0.861	1	0	Measured south tabletop
+mess-south-mug-a	2	level_loose_mug_worn	20.155	44.46	graded-room-floor	0.861	1	0	Measured south tabletop
+mess-south-mug-b	2	level_loose_mug_worn	20.875	44.46	graded-room-floor	0.861	1	0	Measured south tabletop
+kitchen-prep-plate	3	plate_mp_1	16.18	31.77	graded-room-floor	0.861	1	0	Prep-table face beside journal
+repair-service-story	8	level_trace_records	46.64	46.855	graded-room-floor	0.924	1	0	Measured front workbench face
+timber-offcuts	10	level_work_timber_offcuts	60.67	25.13	graded-room-floor	0	0.46	0	Retained source pivot away from through route
+mess-rainwater-barrel	12	level_camp_rainbarrel	21.35	46.46	exterior-terrain	0	1	0	Downpipe toward wall and tap toward yard
+washhouse-rainwater-barrel	12	level_camp_rainbarrel	11.35	42.46	exterior-terrain	0	1	0	Downpipe toward wall and tap toward yard
+foreman-rainwater-barrel	12	level_camp_rainbarrel	29.53	16.46	exterior-terrain	0	1	0	Downpipe toward wall and tap toward yard

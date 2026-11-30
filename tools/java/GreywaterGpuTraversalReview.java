@@ -34,7 +34,7 @@ final class GreywaterGpuTraversalReview {
             var gpu=(OpenGlWorldRenderer)GpuWorldRenderer.active();
             Files.writeString(output.resolve("renderer.txt"),gpu.rendererDescription()+"\n");
             GreywaterInvestigationReview.run(output.resolve("route.tsv"),
-                (map,scout,lighting,feet)->traverse(output,gpu,map,scout,lighting,feet));
+                (host,map,scout,lighting,feet)->traverse(output,gpu,map,scout,lighting,feet));
         }finally{
             stop.invoke(null);
         }
