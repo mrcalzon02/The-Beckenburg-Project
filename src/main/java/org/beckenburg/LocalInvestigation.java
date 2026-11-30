@@ -25,14 +25,14 @@ final class LocalInvestigation implements AutoCloseable {
             MissionWeather.Mode mode,EvidenceSignals.Weather weather,int intensity,
             CampaignStory.Chapter chapter,int hires)throws Exception {
         this.profile=profile;campaign=chapter!=null;
-        SiteCatalog.requirePlayable(location);
+        var site=SiteCatalog.mapFor(location);
         if(chapter!=null&&chapter.map()!=location)throw new IllegalArgumentException("Campaign site mismatch");
         var contract=new CustomContract(1+hires,100,150,100,100,100,100,100,
             CustomContract.Sprint.LIMITED,70,true,true,mode,weather,intensity);
         var type=chapter==null?CampaignStory.rollFreePlay(System.nanoTime()):chapter.ghost();
         long seed=campaign?CampaignStory.missionSeed(profile.storySeed(),chapter.ordinal())
             :java.util.concurrent.ThreadLocalRandom.current().nextLong();
-        host=LanHost.investigation("127.0.0.1",0,type,contract,false,SiteCatalog.mapFor(location),null,seed);
+        host=LanHost.investigation("127.0.0.1",0,type,contract,false,site,null,seed);
         LanClient joining=null;
         try{
             if(campaign)host.configureCampaign(profile,chapter);else host.configureFreePlay(profile);

@@ -23,9 +23,7 @@ public final class LanLobbyPanel extends JPanel implements AutoCloseable {
     private LobbyGhostAvatar.Look remoteLook;
     private boolean ghostJoined;
     private final JSpinner partySize=new JSpinner(new SpinnerNumberModel(1,1,6,1));
-    private final JComboBox<HouseMap.Site> siteChoice=
-        new JComboBox<>(java.util.Arrays.stream(HouseMap.Site.values())
-            .filter(SiteCatalog::playable).toArray(HouseMap.Site[]::new));
+    private final JComboBox<HouseMap.Site> siteChoice=new JComboBox<>(SiteCatalog.lanLocations());
     private HouseMap.Site selectedSite=HouseMap.Site.HOUSE;
     // Only metadata is read from this map; do not rebuild a level per status tick.
     private final LanLobbySiteCache siteMaps=new LanLobbySiteCache();

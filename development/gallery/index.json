@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15736,
+  "count": 15739,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -137529,6 +137529,39 @@
       "bytes": 993983,
       "sha256": "0d25c9103bf0688879c78146074a6c87c39eb356918295933efebf5a1b2964b0",
       "git_blob_sha": "c692cf222c24b22a850f0a9b7a8edf5de4bcb838"
+    },
+    {
+      "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
+      "url": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
+      "title": "Kitchen switch after",
+      "kind": "Runtime capture",
+      "width": 320,
+      "height": 200,
+      "bytes": 102197,
+      "sha256": "bbdd870ca0620e087492350bde7f9449601990de1d29a401c591f8ed0ae59bec",
+      "git_blob_sha": "b0b60e45f4c531a1c0f8732141ba82295f22dc0b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-before.png",
+      "url": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-before.png",
+      "title": "Kitchen switch before",
+      "kind": "Runtime capture",
+      "width": 320,
+      "height": 200,
+      "bytes": 111904,
+      "sha256": "81f3e90ecc12cae06ff7a05eecf197bcb06ced52de61b9f88b0bde2432ddb960",
+      "git_blob_sha": "47444bcb02f73bd6066c3cd957dfe41ecf2f868e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-operating-stance.png",
+      "url": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-operating-stance.png",
+      "title": "Kitchen switch operating stance",
+      "kind": "Runtime capture",
+      "width": 320,
+      "height": 200,
+      "bytes": 102139,
+      "sha256": "dc67737181870d29755dbaec3d0ed90abedd40dbd21c46e5a672acf174050715",
+      "git_blob_sha": "304af64a2ca8bfbb63cd436a2f28a86b0c406837"
     },
     {
       "path": "development/levels/rebuild/captures/canyon-marsh-batch/wld-03-before.png",

@@ -195,7 +195,7 @@ public final class CountyCampaignMapPanel extends JPanel {
         title.setText(site.title());
         String gate;
         if (chapter != null && !unlocked.test(chapter)) gate = "LOCKED — finish earlier chapters";
-        else if (!site.playable()) gate = "IN DEVELOPMENT — cannot deploy";
+        else if (!site.listed()) gate = "IN DEVELOPMENT — cannot deploy";
         else gate = chapter == null ? "SOLO AND LAN" : "CHAPTER AVAILABLE";
         details.setText(site.region() + "  •  " + gate + "\n" + site.description());
         details.setCaretPosition(0);
@@ -359,7 +359,7 @@ public final class CountyCampaignMapPanel extends JPanel {
             MissionSites.Entry site = MissionSites.byId(marker.id);
             Integer chapter = chapterIndex.get(marker.id);
             if (chapter != null && !unlocked.test(chapter)) return site.title() + " (locked)";
-            if (!site.playable()) return site.title() + " (in development)";
+            if (!site.listed()) return site.title() + " (in development)";
             return site.title() + (chapter == null ? " (Solo and LAN)" : " (available)");
         }
         /** Text and overlays are generated at draw time; the JPEG never changes. */
@@ -413,7 +413,7 @@ public final class CountyCampaignMapPanel extends JPanel {
                     Integer chapter = chapterIndex.get(marker.id);
                     boolean active = marker.id.equals(selected.id());
                     boolean accessible = !castle && (chapter == null || unlocked.test(chapter));
-                    boolean playable = accessible && MissionSites.byId(marker.id).playable();
+                    boolean playable = accessible && MissionSites.byId(marker.id).listed();
                     Color fill = castle ? new Color(190, 115, 56) : playable ? new Color(108, 181, 138) :
                         accessible ? new Color(160, 146, 112) : new Color(89, 94, 97);
                     int r = active ? 10 : castle ? 9 : 7;

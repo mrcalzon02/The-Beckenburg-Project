@@ -53,7 +53,7 @@ public final class SiteSelectionTest {
         renderer.pitch=Math.atan2(aimY-renderer.eyeHeight,distance);
         return renderer;
     }
-    private static void checkCatalog(){
+    private static void checkCatalog()throws java.io.IOException{
         Set<SiteCatalog.Location> builtins=EnumSet.of(SiteCatalog.Location.HOUSE,
             SiteCatalog.Location.FARMHOUSE,SiteCatalog.Location.SCHOOL,SiteCatalog.Location.MANSION,
             SiteCatalog.Location.PRISON,SiteCatalog.Location.ASYLUM,SiteCatalog.Location.ACADEMY,
@@ -66,6 +66,10 @@ public final class SiteSelectionTest {
             SiteCatalog.Location.GREYWATER,SiteCatalog.Location.GALLOWS,SiteCatalog.Location.MORROW,SiteCatalog.Location.ELARA,SiteCatalog.Location.PINES,SiteCatalog.Location.CINDER);
         ok(SiteCatalog.soloLocations().length==builtins.size()+1,
             "all playable maps and the separate USER authoring slot remain indexed");
+        ok(Set.of(SiteCatalog.freePlayLocations()).equals(builtins),"Solo lists every shipped map before geometry validation");
+        var lanChoices=Arrays.stream(SiteCatalog.lanLocations()).map(Enum::name).toList();
+        ok(lanChoices.equals(Arrays.stream(HouseMap.Site.values()).map(Enum::name)
+            .filter(name->!name.equals("USER")).toList()),"LAN preserves the shipped site order without an unselected USER");
         int ready=0;
         Set<String> sourceIds=new HashSet<>();
         for(SiteCatalog.Location location:SiteCatalog.Location.values()){
@@ -111,6 +115,11 @@ public final class SiteSelectionTest {
         ok(multiplayerReady==ready,"the Solo and LAN catalogs agree on built-ins");
         ok(!SiteCatalog.playable(HouseMap.Site.USER)&&UserLevelLibrary.activeId()==null,
             "USER is unavailable without an explicitly selected authored project");
+        UserLevelLibrary.create("CatalogFixture",HouseMap.Site.HOUSE);
+        ok(Set.of(SiteCatalog.freePlayLocations()).contains(SiteCatalog.Location.USER)
+            &&Set.of(SiteCatalog.lanLocations()).contains(HouseMap.Site.USER)
+            &&SiteCatalog.Location.USER.toString().contains("CatalogFixture"),
+            "Solo and LAN list the active custom level without restarting the catalog");
         ok(!SiteCatalog.Conditions.BLACKOUT.initiallyPowered(),"blackout starts powerless");
         ok(SiteCatalog.Conditions.FOGBOUND.fogMultiplier()>SiteCatalog.Conditions.STANDARD.fogMultiplier(),
             "weather modifies 3D environment");

@@ -10,6 +10,14 @@ import javax.imageio.ImageIO;
 public final class CastlePerformanceReview {
     private CastlePerformanceReview(){}
     public static void main(String[] args)throws Exception{
+        if(Arrays.asList(args).contains("--list-sites")){
+            System.out.println("PROFILE_SITE CASTLE");
+            for(var site:HouseMap.Site.values()){
+                if(site!=HouseMap.Site.USER&&SiteCatalog.playable(site))
+                    System.out.println("PROFILE_SITE "+site.name());
+            }
+            return;
+        }
         Class<?> desktop=Class.forName("org.beckenburg.gpu.GpuDesktop");
         var start=desktop.getDeclaredMethod("startGpu");start.setAccessible(true);
         var stop=desktop.getDeclaredMethod("stopReviewGpu");stop.setAccessible(true);
@@ -41,8 +49,10 @@ public final class CastlePerformanceReview {
         String site=System.getProperty("beckenburg.profile.site","CASTLE");
         boolean castle=site.equals("CASTLE"),on=Boolean.parseBoolean(System.getProperty("beckenburg.profile.lights","true"));
         boolean freeze=Boolean.getBoolean("beckenburg.profile.freeze");
+        long buildStarted=System.nanoTime();
         CastleHubMap hub=castle?new CastleHubMap():null;
         HouseMap map=castle?null:new HouseMap(HouseMap.Site.valueOf(site));
+        long mapBuild=System.nanoTime()-buildStarted;
         var renderer=new SceneRenderer();renderer.setRenderSize(width,height);
         renderer.roomLights=new RoomLighting();renderer.roomLights.setBreaker(on);renderer.lamp=false;
         double[][] poses=castle?new double[][]{
@@ -55,6 +65,8 @@ public final class CastlePerformanceReview {
             {"interior".hashCode(),map.spawn(0).x(),map.spawn(0).y()+1.62,map.spawn(0).z(),Math.PI/3,-.1}};
         String[] names=castle?new String[]{"courtyard","store","library","exterior"}:new String[]{"van","interior"};
         Files.writeString(output.resolve("environment.txt"),"site="+site+"\nGPU="+backend.rendererDescription()+
+            "\nlevel="+(castle?"castle":map.level().id())+"\nlevel_revision="+(castle?"":map.level().revision())+
+            "\nsource_kind="+(castle?"castle":map.nativeSite()?"native-site":"shared-level")+
             "\njava="+System.getProperty("java.runtime.version")+"\nOS="+System.getProperty("os.name")+
             "\nCPU="+System.getenv("PROCESSOR_IDENTIFIER")+"\nprocessors="+Runtime.getRuntime().availableProcessors()+
             "\nresolution="+width+"x"+height+"\nlights="+on+"\nfreeze="+freeze+
@@ -82,6 +94,12 @@ public final class CastlePerformanceReview {
                     long total=System.nanoTime()-start;
                     Object d=renderer.frameDiagnostics(),l=d==null?null:property(d,"lighting");
                     Object timing=property(backend,"frameTiming"),upload=property(backend,"uploadStats"),readback=property(backend,"readbackDetail");
+                    if(p==0&&i==-warmup){
+                        Files.writeString(output.resolve("startup.csv"),
+                            "site,first_view,frame_id,map_build_ms,first_frame_cpu_ms,first_frame_total_ms,first_frame_uploaded_bytes\n"+
+                            String.format(Locale.ROOT,"%s,%s,%d,%.4f,%.4f,%.4f,%d%n",
+                                site,names[p],expected,mapBuild/1e6,cpu/1e6,total/1e6,number(upload,"uploadedBytes")));
+                    }
                     if(i>=0){
                         times.add(total/1e6);
                         csv.write(String.format(Locale.ROOT,"%s,%s,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.4f,%.4f,%.4f%n",

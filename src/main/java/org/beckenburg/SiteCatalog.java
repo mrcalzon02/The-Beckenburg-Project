@@ -32,6 +32,10 @@ public final class SiteCatalog {
         public final String label;
         private volatile Boolean geometryValidated;
         Location(String label){this.label=label;}
+        /** Catalog entries are shipped choices. Browsing must not load their scene assets. */
+        boolean listed(){
+            return this==USER?UserLevelLibrary.activeId()!=null:!Boolean.FALSE.equals(geometryValidated);
+        }
         /** Authoring availability is static per build. Do not rebuild a complete
          * 15-room level every time Swing paints a combo-box label. */
         public synchronized boolean playable(){
@@ -42,9 +46,9 @@ public final class SiteCatalog {
             return geometryValidated;
         }
         @Override public String toString(){
-            return (this==USER&&UserLevelLibrary.activeId()!=null
-                ?label+" ("+UserLevelLibrary.activeId()+")":label)
-                +(playable()?" / PLAYABLE":" / IN PRODUCTION");
+            String userLevel=this==USER?UserLevelLibrary.activeId():null;
+            return (userLevel==null?label:label+" ("+userLevel+")")
+                +((this==USER?userLevel!=null:listed())?" / PLAYABLE":" / IN PRODUCTION");
         }
     }
     public enum Conditions {
@@ -64,6 +68,14 @@ public final class SiteCatalog {
     }
     static Location[] soloLocations(){
         return Location.values();
+    }
+    static Location[] freePlayLocations(){
+        return java.util.Arrays.stream(soloLocations()).filter(Location::listed).toArray(Location[]::new);
+    }
+    static HouseMap.Site[] lanLocations(){
+        var choices=java.util.EnumSet.noneOf(HouseMap.Site.class);
+        for(Location location:freePlayLocations())choices.add(HouseMap.Site.valueOf(location.name()));
+        return choices.toArray(HouseMap.Site[]::new);
     }
     public static void requirePlayable(Location chosen){
         if(!Objects.requireNonNull(chosen).playable())
