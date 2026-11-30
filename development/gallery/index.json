@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16086,
+  "count": 16098,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148408,6 +148408,138 @@
       "bytes": 247599,
       "sha256": "65b789541668ffa05c3359b910cb222d85f9224c46fa57c706ce33daea384171",
       "git_blob_sha": "c06c30c002a6271631b90c480a0c54899fe9dd02"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/drive-side-studio.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/drive-side-studio.png",
+      "title": "Drive side studio",
+      "kind": "Greywater equipment inspection in Blender",
+      "width": 720,
+      "height": 500,
+      "bytes": 420418,
+      "sha256": "5a1d7805683a610763469c6e15718c6a2667931161d3b48437f7c727d4aee9ef",
+      "git_blob_sha": "a34fb92fcf5a36eb897bbc061715153e5a9133e4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/equipment-a-opengl.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/equipment-a-opengl.png",
+      "title": "Equipment a opengl",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 419093,
+      "sha256": "38dc129c3e56145d237f544701cf2755cdbe0cea0415aabbea1c0faa76501d55",
+      "git_blob_sha": "5001a44072cd7517037642f104d5f4ee2f936c90"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/finishes-a-opengl.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/finishes-a-opengl.png",
+      "title": "Finishes a opengl",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 338909,
+      "sha256": "016813ce2ac06e43902410d1b7270f7dfc4df263710e69c89933fed926105b6e",
+      "git_blob_sha": "bf8a6951bdd2f1af5cd61b4af04ea55fcd51bb25"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/line-west-fitted.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/line-west-fitted.png",
+      "title": "Line west fitted",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 616723,
+      "sha256": "50d1e8c131e74a2be63afcff7428945732a1f9e3aac2488af7afa705f25e2db5",
+      "git_blob_sha": "9763c0759c9f3424065672563c448881776e3d61"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/line-west-locked.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/line-west-locked.png",
+      "title": "Line west locked",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 374641,
+      "sha256": "aff48903ecadb3201c984b929629426c9dc5f4b37f002d08b9412f8f64791cc6",
+      "git_blob_sha": "d97b8cb8fb8a7056f1f0a9a996bc416114eee2c7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/line-west-pilot.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/line-west-pilot.png",
+      "title": "Line west pilot",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 416227,
+      "sha256": "529e5ff1eef4d853692e5d6dd8fe41620f974bb219013aedf4898b98619087af",
+      "git_blob_sha": "dcfe111ed68c247813bfb6351c7d10c85323cab8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/seamer-face-fitted.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/seamer-face-fitted.png",
+      "title": "Seamer face fitted",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 673275,
+      "sha256": "26f94559ccaedfd042a3b3871b8dc975d91e8f086389d7f7a130ea7833db74de",
+      "git_blob_sha": "374d78257340ed1339fc21bfd1c72d5a6eb24c44"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/seamer-face-locked.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/seamer-face-locked.png",
+      "title": "Seamer face locked",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 278147,
+      "sha256": "0803bea8534fe3c64b9d4d3d1203139446e3e0fa8717a6cd0bcd15fc1ee04412",
+      "git_blob_sha": "89610b9d864cc7f25a222fb3d1fba066ac1e1898"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/seamer-face-pilot.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/seamer-face-pilot.png",
+      "title": "Seamer face pilot",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 464940,
+      "sha256": "d3c6659747ed4ddc8fc998574bca7fffd6a08cdab2ca3b89763305ea1fee853d",
+      "git_blob_sha": "960a9ec3895b1b02abb1a8fe130b6acf8b510b94"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/structure-clay-studio.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/structure-clay-studio.png",
+      "title": "Structure clay studio",
+      "kind": "Greywater equipment inspection in Blender",
+      "width": 720,
+      "height": 500,
+      "bytes": 415670,
+      "sha256": "ad137a5a37b4c0f93c41e0ae8b653d17a4a157dba28b2ec261ce9f55aa0d8a08",
+      "git_blob_sha": "4578a23be1a66b2c32c0581234ae6d028146bda2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/transfer-fitted.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/transfer-fitted.png",
+      "title": "Transfer fitted",
+      "kind": "Runtime Greywater conveyor and seamer review",
+      "width": 880,
+      "height": 552,
+      "bytes": 669706,
+      "sha256": "d4b28a2a3e9469fcbb03189d4b4071b96a9ee9de2f770a8f4827ef705a81f842",
+      "git_blob_sha": "9764a7cd4106518c020d94731d653531dfc6e07e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-production-equipment-pass/working-head-studio.png",
+      "url": "development/levels/rebuild/captures/greywater-production-equipment-pass/working-head-studio.png",
+      "title": "Working head studio",
+      "kind": "Greywater equipment inspection in Blender",
+      "width": 720,
+      "height": 500,
+      "bytes": 444631,
+      "sha256": "f1059575417a8660612ee422a5a6a3b2c2de81104f35311f286e1a918690fa8a",
+      "git_blob_sha": "229c363c59a80c38a1adc43abef241c28713f322"
     },
     {
       "path": "development/levels/rebuild/captures/greywater-site-finish-pass/cold-receiving-fitted.png",

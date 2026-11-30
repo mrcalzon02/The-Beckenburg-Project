@@ -1,5 +1,13 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Greywater lightweight equipment and live traversal
+
+Main remains `cad0f82176d732062fd0095c98c8c9e0b3eb458d`. The published Parish and Blackwater checkpoint `2b5fae697ace7bfa8766658604849af03fd2ca26` passed hosted gallery and Pages staging. Its Windows and renderer acceptance were running at the check. The last successful installer remains the separate beta 410 build. [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528071990) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528072143) · [Windows](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528071940) · [Renderer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46528179943) · [Installer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/45899303884)
+
+Greywater’s conveyor and seamer now use 4,320 faces after removing 6,192 faces from the first pilot. The signed equipment packet retained 522 unrelated collision components, all room and door authorities, and the nine finish families. The Windows archive `89ae4582c6347e4e4e6bc370067848b6dc16ce03b1af6caa6acfeb12bdda1e6b` passed five native matched-depth views, the independent full TCP round, and the named cannery case through ABSOLVED. [Equipment and named case](levels/rebuild/greywater-production-equipment-pass/README.md)
+
+The local RTX 5070 archive `c39b60ed838ff25ac1d2fc01c1bcfaa2f8cdb4df7941109dfed885dcdd93a358` sampled identical accepted positions in four three-seat cases. The warm client and GL timing ranges overlap. The equipment adds 4.49 MB of first-view texture upload, and the software median is 4.43 ms over the site finish. Continue the measured refuse, labels and loose belongings and the camp furnishing and access audits. [Hardware route data](performance/hardware/2026-11-30-greywater-equipment-traversal/README.md)
+
 ## 2026-11-30 — Parish devotional fitting and Blackwater prop finish
 
 Published palette checkpoint `d8354a44ccb9591ef495fbaf5f065db05245601d` passed the hosted gallery and Pages staging. Local staging resolved 16,092 immutable gallery links, and GitHub readback matched the exact gallery, manifest, and representative captures. Hosted full Windows and GPU were still running at the check. [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46525344368) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46525344373) · [Windows](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46525344718) · [GPU](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46525927417)

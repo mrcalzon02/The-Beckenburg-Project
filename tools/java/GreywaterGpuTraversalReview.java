@@ -1,0 +1,113 @@
+package org.beckenburg;
+
+import java.awt.image.BufferedImage;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import javax.imageio.ImageIO;
+import org.beckenburg.LevelDefinition.Vec;
+import org.beckenburg.NativeSchoolInteriorReview.Peer;
+import org.beckenburg.gpu.GpuDesktop;
+import org.beckenburg.gpu.OpenGlWorldRenderer;
+
+/** Measures completed physical GPU frames from host-acknowledged cannery positions. */
+final class GreywaterGpuTraversalReview {
+    private record Leg(int count,int dx,int dz){}
+    private static final List<Leg> LOOP=List.of(new Leg(11,100,0),new Leg(5,0,100),
+        new Leg(5,0,-100),new Leg(11,-100,0));
+    private static final Vec WORKSTATION=new Vec(42.2,.99,43.9);
+
+    public static void main(String[] args)throws Exception{
+        if(args.length!=2||!List.of("finishes","equipment").contains(args[1]))
+            throw new IllegalArgumentException("GreywaterGpuTraversalReview <output> finishes|equipment");
+        Path output=Files.createDirectories(Path.of(args[0]));
+        System.setProperty(GreywaterNativeLevel.FINISH_PROPERTY,"true");
+        System.setProperty(GreywaterNativeLevel.EQUIPMENT_PROPERTY,Boolean.toString(args[1].equals("equipment")));
+        var boot=GpuDesktop.class.getDeclaredMethod("startGpu");
+        var stop=GpuDesktop.class.getDeclaredMethod("stopReviewGpu");
+        boot.setAccessible(true);
+        stop.setAccessible(true);
+        try{
+            boot.invoke(null);
+            var gpu=(OpenGlWorldRenderer)GpuWorldRenderer.active();
+            Files.writeString(output.resolve("renderer.txt"),gpu.rendererDescription()+"\n");
+            GreywaterInvestigationReview.run(output.resolve("route.tsv"),
+                (map,scout,lighting,feet)->traverse(output,gpu,map,scout,lighting,feet));
+        }finally{
+            stop.invoke(null);
+        }
+    }
+
+    private static void traverse(Path output,OpenGlWorldRenderer gpu,HouseMap map,Peer scout,
+                                 RoomLighting hostLighting,Vec start)throws Exception{
+        var renderer=new SceneRenderer();
+        renderer.setRenderSize(880,552);
+        renderer.setPsxPreset(PsxPipeline.Preset.OFF);
+        renderer.setLampHardware(EquipmentTiers.Tier.III,false);
+        renderer.lamp=true;
+        renderer.environmentLight=1.12;
+        var lighting=new RoomLighting();
+        lighting.acceptSnapshot(hostLighting.snapshot());
+        lighting.setBreaker(hostLighting.breaker());
+        lighting.setSourceRunning(hostLighting.sourceRunning());
+        renderer.roomLights=lighting;
+        renderer.environmentPowerOn=lighting.supplied();
+        Files.writeString(output.resolve("lights.txt"),lighting.snapshot()+" "+lighting.breaker()+" "+lighting.sourceRunning()+"\n");
+        var rows=new ArrayList<String>();
+        rows.add("sample\tx\ty\tz\tclient_submit_ns\tscene_build_ns\tgeometry_ns\tgl_worker_ns\treadback_copy_ns"
+            +"\ttriangles\tvbo_uploaded_bytes\tvbo_reused_bytes\ttexture_uploaded_bytes\tmips");
+        Vec feet=start;
+        rows.add(capture(output,gpu,map,renderer,feet,0));
+        for(int loop=0,sample=1;loop<2;loop++)for(var leg:LOOP)for(int step=0;step<leg.count();step++){
+            Vec next=NativeSchoolInteriorReview.step(scout,0,leg.dx(),leg.dz());
+            require(Math.hypot(next.x()-feet.x(),next.z()-feet.z())>.20
+                &&map.roomAt(next.x(),next.y(),next.z())==4&&HunterPosture.fits(map,next,false),
+                "Host-accepted work aisle step did not advance "+feet+" to "+next);
+            rows.add(capture(output,gpu,map,renderer,next,sample++));
+            feet=next;
+        }
+        require(Math.hypot(start.x()-feet.x(),start.z()-feet.z())<.01,"Work aisle loop did not return to the initial stance");
+        Files.write(output.resolve("frames.tsv"),rows);
+    }
+
+    private static String capture(Path output,OpenGlWorldRenderer gpu,HouseMap map,SceneRenderer renderer,Vec feet,
+                                  int sample)throws Exception{
+        renderer.x=feet.x();
+        renderer.z=feet.z();
+        renderer.eyeHeight=feet.y()+HunterPosture.STANDING_EYE;
+        renderer.yaw=Math.atan2(WORKSTATION.x()-feet.x(),WORKSTATION.z()-feet.z());
+        renderer.pitch=Math.atan2(WORKSTATION.y()-renderer.eyeHeight,
+            Math.hypot(WORKSTATION.x()-feet.x(),WORKSTATION.z()-feet.z()));
+        renderer.drawNetwork(map,List.of(),-1,2.5);
+        var cpu=renderer.frameDiagnostics();
+        long id=renderer.submittedGpuFrameId(),deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(12);
+        while(System.nanoTime()<deadline){
+            var frame=gpu.latest();
+            var timing=gpu.frameTiming();
+            var upload=gpu.uploadStats();
+            var textures=gpu.textureStats();
+            var mips=gpu.mipStats();
+            if(frame!=null&&timing!=null&&upload!=null&&textures!=null&&mips!=null&&frame.frameId()==id
+                    &&timing.frameId()==id&&upload.frameId()==id&&textures.frameId()==id&&mips.frameId()==id){
+                if(sample==16||sample==48){
+                    var image=new BufferedImage(frame.width(),frame.height(),BufferedImage.TYPE_INT_ARGB);
+                    image.setRGB(0,0,frame.width(),frame.height(),frame.argb(),0,frame.width());
+                    require(ImageIO.write(image,"png",output.resolve("work-aisle-"+sample+".png").toFile()),"Missing PNG encoder");
+                }
+                return String.join("\t",Integer.toString(sample),Double.toString(feet.x()),Double.toString(feet.y()),
+                    Double.toString(feet.z()),Long.toString(cpu.totalNs()),Long.toString(cpu.sceneBuildNs()),
+                    Long.toString(cpu.geometryNs()),Long.toString(timing.totalNs()),Long.toString(timing.readbackAndCopyNs()),
+                    Long.toString(cpu.submittedTriangles()),Long.toString(upload.uploadedBytes()),Long.toString(upload.reusedBytes()),
+                    Long.toString(textures.uploadedBytes()),Integer.toString(mips.builtChains()));
+            }
+            Thread.sleep(1);
+        }
+        throw new AssertionError("No matching OpenGL readback for frame "+id);
+    }
+
+    private static void require(boolean condition,String message){
+        if(!condition)throw new AssertionError(message);
+    }
+}

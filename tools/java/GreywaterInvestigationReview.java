@@ -15,15 +15,24 @@ final class GreywaterInvestigationReview {
     private GreywaterInvestigationReview(){}
 
     public static void main(String[] args)throws Exception{
+        run(Path.of(args[0]),null);
+    }
+
+    @FunctionalInterface
+    interface ProcessingTraversal {
+        void sample(HouseMap replica,Peer scout,RoomLighting lighting,Vec feet)throws Exception;
+    }
+
+    static void run(Path output,ProcessingTraversal traversal)throws Exception{
         require(SiteCatalog.playable(SITE),"Greywater must be available in the ordinary mission picker");
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        review(named,report);
-        Files.write(Path.of(args[0]),report);
+        review(named,report,traversal);
+        Files.write(output,report);
     }
 
-    private static void review(HouseMap named,List<String> report)throws Exception{
+    private static void review(HouseMap named,List<String> report,ProcessingTraversal traversal)throws Exception{
         var replica=HouseMap.forNetworkRevision(SITE,named.level().revision());
         var contract=new CustomContract(2,100,150,100,100,100,100,100,CustomContract.Sprint.LIMITED,100,true,true);
         try(var host=new LanHost("127.0.0.1",0,TYPE,contract,false,false,SITE);
@@ -74,6 +83,12 @@ final class GreywaterInvestigationReview {
             require(mark.room()==4&&Math.abs(mark.y()-map.groundHeight(mark.x(),mark.z(),4))<.03,
                 "UV mark is not on the processing floor "+mark);
             pass(report,"ghost_and_uv","The Spirit spawned on the processing floor and the equipped UV light revealed its live footprint");
+            if(traversal!=null){
+                var lighting=(RoomLighting)NativeSchoolInteriorReview.field(host,"lights");
+                traversal.sample(replica,scout,lighting,at);
+                pass(report,"profiled_processing_route","Renderer sampled host-accepted movement around both equipment work faces");
+                return;
+            }
             ghost.client.ghost(GhostDomain.Action.WHISPER,4);
             ghost.await("ACCEPT|GHOST|WHISPER|");
             scout.client.scan(LanCase.Tool.EMF);

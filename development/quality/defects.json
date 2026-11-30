@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-859",
+      "title": "Greywater equipment pilot raised processing-aisle render cost",
+      "status": "PILOT_COST_REDUCED_VERIFIED_REMAINING_BASELINE_COST_TRACKED",
+      "affected": "Greywater Cannery processing conveyor and can seamer",
+      "symptom": "The first model refinement increased the moving software median by 7.70 ms over the measured site finish.",
+      "cause": "The two models added 10,072 faces over the old blockouts. Bearing caps, pressed louvres, fasteners and small rims used detailed geometry and separate images.",
+      "action": "Move the bearing and louvre relief into the shared padded atlas while retaining working silhouettes. Removed 6,192 of 10,512 pilot faces and one image. The matched software median fell 4.22 ms versus the first pilot and remains 4.43 ms over the site finish. Four physical GPU runs showed overlapping warm timings and 4.49 MB of additional first-view texture upload.",
+      "older_maps": "Audit detailed machinery in real walking views and use surface detail for narrow repetitive parts where the working silhouette and collision allow it.",
+      "evidence": "[Greywater equipment review](../levels/rebuild/greywater-production-equipment-pass/README.md) · [Physical RTX report](../performance/hardware/2026-11-30-greywater-equipment-traversal/README.md)"
+    },
+    {
       "id": "DEV-858",
       "title": "Parish wall-candle pools expose duplicate lit wall faces",
       "status": "DUPLICATE_RENDER_WALL_RECEIVERS_REMOVED_VERIFIED_IN_NAMED_REVIEW",

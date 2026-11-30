@@ -212,6 +212,8 @@ if not exist build\classes\org\beckenburg\sites\wld-13\processing mkdir build\cl
 for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\greywater-processing-furnishing-pass\%%S build\classes\org\beckenburg\sites\wld-13\processing\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-13\site-finishes mkdir build\classes\org\beckenburg\sites\wld-13\site-finishes || exit /b 1
 for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-site-finish-pass\%%S build\classes\org\beckenburg\sites\wld-13\site-finishes\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-13\production-equipment mkdir build\classes\org\beckenburg\sites\wld-13\production-equipment || exit /b 1
+for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-production-equipment-pass\%%S build\classes\org\beckenburg\sites\wld-13\production-equipment\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-08 mkdir build\classes\org\beckenburg\sites\wld-08 || exit /b 1
 for %%S in (station-with-furnishings.glb station-with-furnishings.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\northwatch-furnishing-pass\wld-08\%%S build\classes\org\beckenburg\sites\wld-08\%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\northwatch-named-pass\source-hashes.tsv build\classes\org\beckenburg\sites\wld-08\source-hashes.tsv >nul || exit /b 1

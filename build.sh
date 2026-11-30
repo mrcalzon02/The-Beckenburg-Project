@@ -341,6 +341,10 @@ mkdir -p "$greywater_resource/site-finishes"
 for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/greywater-site-finish-pass/$payload" "$greywater_resource/site-finishes/$payload"
 done
+mkdir -p "$greywater_resource/production-equipment"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/greywater-production-equipment-pass/$payload" "$greywater_resource/production-equipment/$payload"
+done
 
 northwatch_packet=development/levels/rebuild/northwatch-furnishing-pass/wld-08
 northwatch_resource=build/classes/org/beckenburg/sites/wld-08

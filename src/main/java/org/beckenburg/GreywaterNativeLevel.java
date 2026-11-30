@@ -4,6 +4,7 @@ package org.beckenburg;
 final class GreywaterNativeLevel {
     static final String PROCESSING_PROPERTY = "beckenburg.review.greywaterProcessingFurnishings";
     static final String FINISH_PROPERTY = "beckenburg.review.greywaterSiteFinishes";
+    static final String EQUIPMENT_PROPERTY = "beckenburg.review.greywaterProductionEquipment";
     private GreywaterNativeLevel() {}
 
     private static final class Packaged {
@@ -20,7 +21,13 @@ final class GreywaterNativeLevel {
             "wld-13", "greywater-review", "greywater", "industrial", "/org/beckenburg/sites/wld-13/site-finishes/");
     }
 
+    private static final class ProductionEquipment {
+        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load(
+            "wld-13", "greywater-review", "greywater", "industrial", "/org/beckenburg/sites/wld-13/production-equipment/");
+    }
+
     private static SurveyedNativeLevel.Source selected() {
+        if (Boolean.getBoolean(EQUIPMENT_PROPERTY)) return ProductionEquipment.SOURCE;
         if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
         return Boolean.getBoolean(PROCESSING_PROPERTY) ? Processing.SOURCE : Packaged.SOURCE;
     }

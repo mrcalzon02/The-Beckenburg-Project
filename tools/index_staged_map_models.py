@@ -15,6 +15,7 @@ def write_atomic(path,raw):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--query');parser.add_argument('--site')
+    parser.add_argument('--tracked-only',action='store_true',help='Index the staged checkpoint without unrelated untracked models')
     args=parser.parse_args()
     target=DEST/'asset-library-index.json'
     if args.query or args.site:
@@ -28,6 +29,10 @@ def main():
     base=ROOT/'development/levels/primitive-props-v1'
     catalog=json.loads((base/'catalog.json').read_text(encoding='utf-8'))
     refined=json.loads((base/'refinement/index.json').read_text(encoding='utf-8'))
+    model_paths=['git','ls-files','--cached']
+    if not args.tracked_only:
+        model_paths+=['--others','--exclude-standard']
+    paths=set(subprocess.check_output(model_paths+['-z','--','*.glb'],cwd=ROOT).decode('utf-8').split('\0'))
     aliases=[]
     for row in catalog['models']:
         path=base/'models'/(row['id']+'.glb');assert path.exists(),row['id']
@@ -38,12 +43,13 @@ def main():
         aliases.append(dict(id=row['id'],label=row['label'],maps=row['maps'],category='refined_site_prop',path=path.relative_to(ROOT).as_posix(),
             collection='existing_map_specific_refinements',status='SOURCE_REFINEMENT_REVIEW_PENDING',mount=row['mount']))
     for path in sorted((ROOT/'assets/runtime/models').glob('*.glb')):
+        relative=path.relative_to(ROOT).as_posix()
+        if args.tracked_only and relative not in paths:continue
         native=path.stem.startswith('level_hc_native_')
         aliases.append(dict(id=path.stem,label=path.stem,maps=['WLD-02'] if native else [],category='native_map_component' if native else 'runtime_model',
-            path=path.relative_to(ROOT).as_posix(),collection='runtime_native_map_parts' if native else 'existing_runtime_library',status='EXISTING_SHIPPED_SOURCE_NOT_NEW_REVIEW_ACCEPTANCE'))
+            path=relative,collection='runtime_native_map_parts' if native else 'existing_runtime_library',status='EXISTING_SHIPPED_SOURCE_NOT_NEW_REVIEW_ACCEPTANCE'))
     known={row['path'] for row in aliases}
-    paths=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z','--','*.glb'],cwd=ROOT).decode('utf-8').split('\0')
-    for name in sorted(set(paths)-known-{''}):
+    for name in sorted(paths-known-{''}):
         path=ROOT/name;assert path.is_file(),('Missing indexed model',name)
         if name.startswith('assets/libraries/'):collection='source_library_masters'
         elif any(s in name for s in ['/site-kits/','/previews/','/relic-review/','/crypt-review/','_kit_refined_']):collection='review_assemblies'

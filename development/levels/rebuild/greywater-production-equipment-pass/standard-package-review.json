@@ -1,0 +1,45 @@
+{
+  "standard_archive_sha256": "89ae4582c6347e4e4e6bc370067848b6dc16ce03b1af6caa6acfeb12bdda1e6b",
+  "opengl_archive_sha256": "c39b60ed838ff25ac1d2fc01c1bcfaa2f8cdb4df7941109dfed885dcdd93a358",
+  "resource_prefix": "org/beckenburg/sites/wld-13/production-equipment/",
+  "resources": {
+    "greywater-review.glb": "b93b1b150058b52a32d23b318e7e9a25d40dbd2b4f44b6389be86ba1b1b1ed6d",
+    "greywater-review.hcs2": "05345fa5049f7447e460428f9b0ee5623e042bd4adc4996713526b2286527d1e",
+    "runtime-input.tsv": "46e1143d0cb535ce9412e84f094acd2dc458193e4f3c631842ef1896324353c6",
+    "door-schedule.tsv": "7cceb30e164fcd17aff107104576f6bbe904bff13410053f9606d8224cf58926",
+    "source-hashes.tsv": "41bf83ed6fda44d72715d976038c4130ddcee6daaebd98a47687508c3d184fdf"
+  },
+  "named_revision": "4d42d17f9a9c90df2b2ecb553e5a6e0f291712d388c8517924c8f5f05254676c-1105c6f4e0edc1c9",
+  "software_views_with_exact_overlay_depth": {
+    "line-west.png": {
+      "png_sha256": "50d1e8c131e74a2be63afcff7428945732a1f9e3aac2488af7afa705f25e2db5",
+      "raw_depth_sha256": "2485712f853a0de29636778935bc41ff7e875deefffa788eff043a49ba678239",
+      "packaged_rgb_sha256": "084fd6d451884fd357f7718023ef65c418def8eac27b68bd4d100c1298232edd",
+      "overlay_rgb_sha256": "df816e8c3a9f234d743a8574f1b9a33d693b30b4c0e64ca3e0a48a31b4654dbc"
+    },
+    "seamer-face.png": {
+      "png_sha256": "26f94559ccaedfd042a3b3871b8dc975d91e8f086389d7f7a130ea7833db74de",
+      "raw_depth_sha256": "b026138b28d6b00284fa62a25c3ee69c09b18d97fccaef2d4684345f3687f585",
+      "packaged_rgb_sha256": "7ddcebce84816c30ee415d3a3d2269e3cddb53dc41e04d1cf05e0f3252b56df4",
+      "overlay_rgb_sha256": "0c80e7810df777f636a23735107c489dc2fe1e65e0e0db846bb0716cbbb2a0c5"
+    },
+    "transfer.png": {
+      "png_sha256": "d4b28a2a3e9469fcbb03189d4b4071b96a9ee9de2f770a8f4827ef705a81f842",
+      "raw_depth_sha256": "13f5a897be84dddc60a166a7913e4a145b478a760069b8231bbbf9b113659df1",
+      "packaged_rgb_sha256": "11fdb68115b7e79fbe88685cb5c7580fa8968fcad8c46867a783650a808f8e28",
+      "overlay_rgb_sha256": "ec57f9bae5a7b76c4130ed9f4893cc50495ad0a4470c299f04f726eca0c240b6"
+    },
+    "line-upstream.png": {
+      "png_sha256": "335674382972a50c85aadc755f9896746f0561a0d3037f07edf77ba5e3169b93",
+      "raw_depth_sha256": "feaa8aa9c8d70618b780cb1b6927740cfeecc0168943fd7f5c2ef162362255de",
+      "packaged_rgb_sha256": "29fde6a0b777d789143144ceda71ed772cb87061ac0dba5f632acc7da1d271b9",
+      "overlay_rgb_sha256": "b4c1a8e5a3b4e825acac029f823d9f4ee808694f630faeca28cce8c204e01e26"
+    },
+    "seamer-oblique.png": {
+      "png_sha256": "26370131f072c742604cf1f22db1047cffe2856dbc901b1d0e84c39bbeb1ff6c",
+      "raw_depth_sha256": "d9c8d22acf54453979e6052bd7cc6540f3e18f9e17f76f6e93552ad8a2f42475",
+      "packaged_rgb_sha256": "8357f8272543495a9d92c78e1c6ec8abba8e44c06d9a396f9c5499da91ad27cd",
+      "overlay_rgb_sha256": "77a4d7b94666bc1d47f347c2242cd19e74d32f8a42becd2f82c9301ad2e1bd3c"
+    }
+  }
+}

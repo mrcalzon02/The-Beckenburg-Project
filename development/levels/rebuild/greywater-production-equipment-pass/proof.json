@@ -1,0 +1,187 @@
+{
+  "parent_glb": "06af5387d20bc81992f6404ffea5a2d5300afb3342c8005617c422aa80bd087d",
+  "parent_hcs2": "efae3593f5503f9da3306cec072725f339b5080776feb8af9ecb09344fbb3bba",
+  "retained_glb": {
+    "original_binary_bytes_preserved": 10774916,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      840,
+      841
+    ]
+  },
+  "retained_hcs2_components": 522,
+  "assets": {
+    "conveyor": {
+      "id": "level_blockout_cannery_conveyor",
+      "source_sha256": "3186feafa3cf85bfe54003e1998ff41fc265e8ea079e3204232a32820e80d093",
+      "pivot_blender": [
+        42.20000076293945,
+        -42.400001525878906,
+        0.0
+      ]
+    },
+    "can seamer": {
+      "id": "level_blockout_cannery_can_seamer",
+      "source_sha256": "b838df597d474067aed3c74f4f082e76943ba0e15a00774f3ddc51530f47cf14",
+      "pivot_blender": [
+        42.057498931884766,
+        -45.79999923706055,
+        -0.004999999888241291
+      ]
+    }
+  },
+  "fitted": {
+    "Greywater conveyor refined 01": {
+      "bounds_game": [
+        [
+          41.704002380371094,
+          0.0,
+          40.81999969482422
+        ],
+        [
+          42.71999740600586,
+          1.065000057220459,
+          43.980003356933594
+        ]
+      ],
+      "floor_contacts": [
+        [
+          41.79,
+          40.98
+        ],
+        [
+          41.79,
+          42.4
+        ],
+        [
+          41.79,
+          43.82
+        ],
+        [
+          42.61,
+          40.98
+        ],
+        [
+          42.61,
+          42.4
+        ],
+        [
+          42.61,
+          43.82
+        ]
+      ],
+      "front_distance_m": 1.0180015563964844,
+      "west_facing": 1.0,
+      "triangles": 1534
+    },
+    "Greywater can seamer refined 01": {
+      "bounds_game": [
+        [
+          41.50699996948242,
+          0.0,
+          44.86000061035156
+        ],
+        [
+          42.893001556396484,
+          2.114000082015991,
+          46.73500061035156
+        ]
+      ],
+      "floor_contacts": [
+        [
+          41.75,
+          45.02
+        ],
+        [
+          41.75,
+          46.58
+        ],
+        [
+          42.68,
+          45.02
+        ],
+        [
+          42.68,
+          46.58
+        ]
+      ],
+      "front_distance_m": 1.3629989624023438,
+      "west_facing": 1.0,
+      "triangles": 2786
+    }
+  },
+  "supported_dressing": {
+    "filled tin 0": {
+      "substrate": "discharge catch plate",
+      "bottom_m": 0.971,
+      "verified_bottom_vertices": 8
+    },
+    "filled tin 1": {
+      "substrate": "discharge catch plate",
+      "bottom_m": 0.971,
+      "verified_bottom_vertices": 8
+    },
+    "filled tin 2": {
+      "substrate": "discharge catch plate",
+      "bottom_m": 0.971,
+      "verified_bottom_vertices": 8
+    },
+    "open unseamed tin 0": {
+      "substrate": "feed tray deck",
+      "bottom_m": 0.919,
+      "verified_bottom_vertices": 24
+    },
+    "open unseamed tin 1": {
+      "substrate": "feed tray deck",
+      "bottom_m": 0.919,
+      "verified_bottom_vertices": 24
+    },
+    "open unseamed tin 2": {
+      "substrate": "feed tray deck",
+      "bottom_m": 0.919,
+      "verified_bottom_vertices": 24
+    },
+    "finished tin 0": {
+      "substrate": "finished tray deck",
+      "bottom_m": 0.919,
+      "verified_bottom_vertices": 12
+    },
+    "finished tin 1": {
+      "substrate": "finished tray deck",
+      "bottom_m": 0.919,
+      "verified_bottom_vertices": 12
+    },
+    "finished tin 2": {
+      "substrate": "finished tray deck",
+      "bottom_m": 0.919,
+      "verified_bottom_vertices": 12
+    },
+    "adjustment wrench shaft": {
+      "substrate": "rolled top and fold",
+      "bottom_m": 0.894,
+      "verified_bottom_vertices": 4
+    },
+    "open ring adjustment wrench": {
+      "substrate": "rolled top and fold",
+      "bottom_m": 0.894,
+      "verified_bottom_vertices": 24
+    },
+    "adjustment wrench open jaw 46.102": {
+      "substrate": "rolled top and fold",
+      "bottom_m": 0.894,
+      "verified_bottom_vertices": 4
+    },
+    "adjustment wrench open jaw 46.157": {
+      "substrate": "rolled top and fold",
+      "bottom_m": 0.894,
+      "verified_bottom_vertices": 4
+    }
+  },
+  "payload_sha256": {
+    "door-schedule.tsv": "7cceb30e164fcd17aff107104576f6bbe904bff13410053f9606d8224cf58926",
+    "greywater-review.glb": "b93b1b150058b52a32d23b318e7e9a25d40dbd2b4f44b6389be86ba1b1b1ed6d",
+    "greywater-review.hcs2": "05345fa5049f7447e460428f9b0ee5623e042bd4adc4996713526b2286527d1e",
+    "routes.tsv": "c8e661b46bd945a4df13d5ca00c74beadad62397dbc7ea30e80f059a2ef3bfba",
+    "runtime-input.tsv": "46e1143d0cb535ce9412e84f094acd2dc458193e4f3c631842ef1896324353c6"
+  }
+}

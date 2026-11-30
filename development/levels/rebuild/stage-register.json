@@ -7653,5 +7653,13 @@
     "blackwater": "development/levels/rebuild/blackwater-prop-polish-pass/README.md",
     "defects": ["DEV-858"],
     "next_action": "Continue industrial work stations and small use-driven set dressing at Greywater. Return to the remaining site-level prop and palette checks, including Blackpine and Hollow Creek. Complete default promotion and release acceptance only against the corresponding exact packaged sources."
+  },
+  "greywater_equipment_checkpoint": {
+    "status": "NATIVE_EQUIPMENT_POLISH_AND_LIVE_TRAVERSAL_IN_NAMED_REVIEW",
+    "baseline": "2b5fae697ace7bfa8766658604849af03fd2ca26",
+    "greywater": "development/levels/rebuild/greywater-production-equipment-pass/README.md",
+    "renderer": "development/performance/hardware/2026-11-30-greywater-equipment-traversal/README.md",
+    "defects": ["DEV-859"],
+    "next_action": "Verify signed reject cans, fish refuse and return tub clusters through gameplay. Complete camp furnishing and access checks and continue site-specific room finish coverage."
   }
 }

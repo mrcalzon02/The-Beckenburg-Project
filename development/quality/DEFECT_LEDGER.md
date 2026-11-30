@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-859 — Greywater equipment pilot raised processing-aisle render cost
+
+**Status:** PILOT_COST_REDUCED_VERIFIED_REMAINING_BASELINE_COST_TRACKED · **Affected:** Greywater Cannery processing conveyor and can seamer
+
+The first model refinement increased the moving software median by 7.70 ms over the measured site finish.
+
+Cause / uncertainty: The two models added 10,072 faces over the old blockouts. Bearing caps, pressed louvres, fasteners and small rims used detailed geometry and separate images.
+
+Fix / next action: Move the bearing and louvre relief into the shared padded atlas while retaining working silhouettes. Removed 6,192 of 10,512 pilot faces and one image. The matched software median fell 4.22 ms versus the first pilot and remains 4.43 ms over the site finish. Four physical GPU runs showed overlapping warm timings and 4.49 MB of additional first-view texture upload.
+
+Evidence and verification: [Greywater equipment review](../levels/rebuild/greywater-production-equipment-pass/README.md) · [Physical RTX report](../performance/hardware/2026-11-30-greywater-equipment-traversal/README.md)
+
+Older-map obligation: Audit detailed machinery in real walking views and use surface detail for narrow repetitive parts where the working silhouette and collision allow it.
+
 ### DEV-858 — Parish wall-candle pools expose duplicate lit wall faces
 
 **Status:** DUPLICATE_RENDER_WALL_RECEIVERS_REMOVED_VERIFIED_IN_NAMED_REVIEW · **Affected:** St. Brigid nave side walls and chapel west wall behind the new devotional candles
