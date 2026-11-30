@@ -590,7 +590,7 @@ public final class HouseMap {
             for(double[] d:new double[][]{{0,0,0},{radius,0,0},{-radius,0,0},{0,half,0},{0,-half,0},{0,0,radius},{0,0,-radius}}){
                 var from=new Vec(ax+d[0],ay+d[1],az+d[2]);
                 var to=new Vec(bx+d[0],by+d[1],bz+d[2]);
-                if(!nativeSite.clearSight(from,to)||!nativeDoorSightClear(from,to,-1))return false;
+                if(!nativeSite.clearEquipmentSegment(from,to)||!nativeDoorSightClear(from,to,-1))return false;
             }
             return true;
         }

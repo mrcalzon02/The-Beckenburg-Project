@@ -223,8 +223,16 @@ public final class AuthoredSitePhysics {
         }throw new IllegalStateException("Bounded native ray grid did not terminate");
     }
     public boolean clearSight(Vec a,Vec b){
+        return clearSegment(a,b,OPTICAL);
+    }
+
+    boolean clearEquipmentSegment(Vec a,Vec b){
+        return clearSegment(a,b,OPTICAL|BODY);
+    }
+
+    private boolean clearSegment(Vec a,Vec b,int surfaces){
         if(!point(a)||!point(b)||norm2(sub(b,a))>128*128)return false;Vec d=sub(b,a);if(norm2(d)<1e-16)return true;
-        return rayCells(a,b,i->{if((flags[i]&OPTICAL)==0)return true;double t=ray(i,a,d);return !Double.isFinite(t)||t<=1e-6||t>=1-1e-6;});
+        return rayCells(a,b,i->{if((flags[i]&surfaces)==0)return true;double t=ray(i,a,d);return !Double.isFinite(t)||t<=1e-6||t>=1-1e-6;});
     }
     record OpticalHit(String component, double fraction) {}
 

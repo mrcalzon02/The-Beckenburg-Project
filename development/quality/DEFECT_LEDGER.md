@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-843 — Native equipment could pass through structurally sealed clear glazing
+
+**Status:** SHARED_NATIVE_OBJECT_SWEEP_OBEYS_GLASS_BODY_SURFACE · **Affected:** St. Brigid chancel stained glass and other native body-only panes
+
+The panes blocked actors while permitting sight. The native gear sweep used only the optical surface mask and passed through all 58 tested pane paths.
+
+Cause / uncertainty: The native object path also used the sight query for the item's collision ray.
+
+Fix / next action: Apply native BODY surfaces to equipment rays in addition to existing optical surfaces. Check actual opaque lead, clear panes, and nearby doors and routes independently.
+
+Evidence and verification: development/levels/rebuild/parish-architecture-pass/README.md
+
+Older-map obligation: Verify clear native windows with paired sight, actor and equipment queries on both sides, including existing Morrow glazing.
+
+### DEV-842 — St. Brigid's nave and chancel still read as flat generic rooms
+
+**Status:** FIRST_CHURCH_ARCHITECTURE_PASS_WITH_RETAINED_SEATING · **Affected:** St. Brigid Parish nave vault, chancel opening and north elevation
+
+The nave used a flat cap beneath actual roof volume. The main chancel had a low rectangular header and an unbroken blank altar wall.
+
+Cause / uncertainty: The measured collision blockout remained the visible shell after functional seating work.
+
+Fix / next action: Insert the closed pointed vault and bearings, raise the pointed chancel arch over the retained passage, and fit a physically grounded leaded window elevation and candle stands. Continue the other bays and lighting in separate passes.
+
+Evidence and verification: development/levels/rebuild/parish-architecture-pass/README.md
+
+Older-map obligation: Check the visible and collision shell against the intended building type, station the details against real bearings and doors, and preserve actual activity sightlines.
+
 ### DEV-841 — The inherited Morrow kitchen bench faced away from the dining table
 
 **Status:** REVERSED_BENCH_CORRECTED_AND_KITCHEN_APPROACHES_VERIFIED · **Affected:** Morrow Point Keeper kitchen and adjacent openings

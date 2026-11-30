@@ -147,7 +147,7 @@ final class ParishNaveFitReview {
         require(cuts == 80, "Expected only the two surveyed widening strips");
     }
 
-    private static void checkDoors(HouseMap map) {
+    static void checkDoors(HouseMap map) {
         int audited = 0;
         for (var door : map.nativeInvestigation().doors()) {
             var frame = door.spec();
@@ -162,7 +162,7 @@ final class ParishNaveFitReview {
         require(audited == DOORS.size(), "Incomplete door checks");
     }
 
-    private static void checkRoutes(Path packet, HouseMap old, HouseMap fitted, List<String[]> runtime, List<String> result) throws Exception {
+    static void checkRoutes(Path packet, HouseMap old, HouseMap fitted, List<String[]> runtime, List<String> result) throws Exception {
         var counts = new HashMap<String, Integer>();
         for (var line : Files.readAllLines(packet.resolve("routes.tsv"))) {
             var row = line.split("\t");
@@ -184,7 +184,7 @@ final class ParishNaveFitReview {
         pass(result, "exterior", "Three original exterior routes and the continuous van-to-vestibule trip retained");
     }
 
-    private static void bothWays(HouseMap map, List<Vec> route, String label) {
+    static void bothWays(HouseMap map, List<Vec> route, String label) {
         var reverse = new ArrayList<>(route);
         Collections.reverse(reverse);
         for (double height : new double[]{HunterPosture.STANDING_HEIGHT, HunterPosture.CROUCH_HEIGHT}) {
@@ -195,7 +195,7 @@ final class ParishNaveFitReview {
 
     private record Seat(String mesh, double x, double z) {}
 
-    private static void checkSeats(Path packet, AuthoredSitePhysics physics, Path out) throws Exception {
+    static void checkSeats(Path packet, AuthoredSitePhysics physics, Path out) throws Exception {
         var altar = Files.readString(packet.resolve("altar-target.tsv")).strip().split("\t");
         var seats = new ArrayList<Seat>();
         for (var line : Files.readAllLines(packet.resolve("seats.tsv"))) {
@@ -256,7 +256,7 @@ final class ParishNaveFitReview {
             "Matched closed-door exterior changed");
     }
 
-    private static void capture(HouseMap map, Vec from, Vec target, Path path) throws Exception {
+    static void capture(HouseMap map, Vec from, Vec target, Path path) throws Exception {
         require(map.traversable(from.x(), from.y(), from.z()), "Unsupported camera stance " + from);
         var r = new SceneRenderer();
         r.setRenderSize(880,580);

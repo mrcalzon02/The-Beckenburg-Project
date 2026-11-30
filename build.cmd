@@ -139,6 +139,8 @@ if not exist build\classes\org\beckenburg\sites\church\chapel mkdir build\classe
 for %%S in (parish-chapel-fit.glb parish-chapel-fit.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\parish-chapel-fit-pass\%%S build\classes\org\beckenburg\sites\church\chapel\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\church\nave mkdir build\classes\org\beckenburg\sites\church\nave || exit /b 1
 for %%S in (parish-nave-fit.glb parish-nave-fit.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-nave-fit-pass\%%S build\classes\org\beckenburg\sites\church\nave\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\architecture mkdir build\classes\org\beckenburg\sites\church\architecture || exit /b 1
+for %%S in (parish-architecture.glb parish-architecture.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-architecture-pass\%%S build\classes\org\beckenburg\sites\church\architecture\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\academy mkdir build\classes\org\beckenburg\sites\academy || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\flush-porch-and-threshold-pass\academy\surveyed-thresholds.%%S build\classes\org\beckenburg\sites\academy\surveyed-thresholds.%%S >nul || exit /b 1
 for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\academy-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\academy\%%S.tsv >nul || exit /b 1

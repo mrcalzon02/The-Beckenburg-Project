@@ -1,0 +1,54 @@
+{
+  "archive_sha256": "c2fec8e31efa6451dfc03655c03d7e4fdc37e5c1b13ea364c51eba84ec04b1e9",
+  "standard_revision": "74e1703087d0c32e387f7d98e6beb3f603149a6d496221ff83e36fe8de231e44-1d5c2c8ae9fad3a5",
+  "collision_sha256": "6caf8fe037817322bfd86050a0061409fb7327d8b747d93b8f0abd1947d905f2",
+  "stage": "development/levels/rebuild/parish-architecture-pass",
+  "package_entries_sha256": {
+    "org/beckenburg/sites/church/fitted-approaches.glb": "e8dcdfdba4b791fd99d870eb4293d68e5efb917efa166916290618152dead98f",
+    "org/beckenburg/sites/church/fitted-approaches.hcs2": "f9514ce4f84ff3df798b870ac61161e6cc7d2d663d5fe4f2ba5d1e38ad900f82",
+    "org/beckenburg/sites/church/runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+    "org/beckenburg/sites/church/door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "org/beckenburg/sites/church/electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "org/beckenburg/sites/church/source-hashes.tsv": "b14c688689b068bcd3e900e2180dcd0e27d97551dc93867b4d1c22ff0b947eec",
+    "org/beckenburg/sites/church/vestry/parish-vestry-fit.glb": "c8b3f937d0848f0a6505356912b6f7c64b0f128685bec55f4cd22d04297ca596",
+    "org/beckenburg/sites/church/vestry/parish-vestry-fit.hcs2": "c7e41d7b3c0ad5d34dad8815087938849aaf9223e262d56a38a0df6f151eee8d",
+    "org/beckenburg/sites/church/vestry/source-hashes.tsv": "682b4f509a5d52fd79c0ead7c606f1236198f8657bb2f52dbba0c9bbe48e5fcb",
+    "org/beckenburg/sites/church/chapel/parish-chapel-fit.glb": "8c86e9c9e63ccb8d76dba8c6aa4a2666f288ea5b62941abd3f43cbcf89c742df",
+    "org/beckenburg/sites/church/chapel/parish-chapel-fit.hcs2": "d852075f5344192887ee5acdf2967bb2a1c3333ebb86b1e862203ecbcfe1a822",
+    "org/beckenburg/sites/church/chapel/source-hashes.tsv": "96b78dfedd94f6d8176acd00529e783aecf7b137b317f2a7df4de9aa1c8a85ea",
+    "org/beckenburg/sites/church/nave/parish-nave-fit.glb": "5a73a62056487e60688e6ec25389123aa4fa98fb1f9224ec962c31adfdc360f8",
+    "org/beckenburg/sites/church/nave/parish-nave-fit.hcs2": "13196b69b3d291ee0cbc71dace155c1dd4f2ca80635841321c36ebe3660fcdce",
+    "org/beckenburg/sites/church/nave/runtime-input.tsv": "ac5ad7953c07f71a3d38fff0003e5f3f2aafade440c72d5f0445b5fdaf40b55e",
+    "org/beckenburg/sites/church/nave/source-hashes.tsv": "ae2c2d24f7291915d93c27d1fa707b2b33f6cd25c89445116754ed347514cfc1",
+    "org/beckenburg/sites/church/architecture/parish-architecture.glb": "89b83b96f1bb8837b7f5277f48e6970dc310e87d2ad3288e5631191724db6000",
+    "org/beckenburg/sites/church/architecture/parish-architecture.hcs2": "6caf8fe037817322bfd86050a0061409fb7327d8b747d93b8f0abd1947d905f2",
+    "org/beckenburg/sites/church/architecture/runtime-input.tsv": "2e719ae24418f50b992089cd25565ad8318eda750723a2e4ee497c1855548d3d",
+    "org/beckenburg/sites/church/architecture/source-hashes.tsv": "5e7f96eaf8e1cda8f9d8822252db815d9c1a156b653bddd7fef1a47b0cfb2780"
+  },
+  "checks": [
+    "PASS 58 clear-sight glazed cells stop bodies and equipment, 53 lead contacts and 380 opaque wall probes",
+    "PASS 70 native grade bearings and both exterior buttress collision controls",
+    "PASS 8 neighboring routes, 4 door audits, 3 stair routes and 120 inherited altar rays",
+    "PASS north wall interior and exterior matched player-height captures"
+  ],
+  "optical_profile_sha256": "a164d6c1bbd953d5fd8fc0fde1ed55dae12b7e0328670719c7e03ede51c0e777",
+  "images": {
+    "interior-original.png": {
+      "sha256": "c2354909ca97448f10cf88f512a94034062ca4ca5b69c09e5e312af8015a940f",
+      "matches_overlay": true
+    },
+    "interior-fitted.png": {
+      "sha256": "30f0255e2b00408c66285951f5138f77ddc96e7e20cc209fa620c990c5dc0d3e",
+      "matches_overlay": true
+    },
+    "exterior-original.png": {
+      "sha256": "8fe8c446b54b4fb23792de572ede760b9da8e5550890b46e95afe2087ebdceaa",
+      "matches_overlay": true
+    },
+    "exterior-fitted.png": {
+      "sha256": "58badd13340b20434f6a4a2e0085e6f7e93df9e7796774759a369acf891f13fd",
+      "matches_overlay": true
+    }
+  },
+  "original_local_receipt_sha256": "0cfd55ca79fdf1aed1bdd0384042bf786b8a63af8709f3a8bf4410cb97b85810"
+}

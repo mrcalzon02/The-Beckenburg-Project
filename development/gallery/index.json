@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15885,
+  "count": 15893,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -150201,6 +150201,94 @@
       "bytes": 615570,
       "sha256": "6523bdeab73a69081481e6146f9a302f47123100e8a41793a9d72676a4b38aa0",
       "git_blob_sha": "58e500eef7a7b55f0a9b07a62852dec3f77b5ea1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/chancel-candles-before.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/chancel-candles-before.png",
+      "title": "Chancel candles before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 679627,
+      "sha256": "24a4cbb3ec473dfd8b456fe00235d4cafce03216297f067d4f3ffeb426b71d18",
+      "git_blob_sha": "c442477531be8f654e2cb3de1448162ca5c750f8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/chancel-candles-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/chancel-candles-fitted.png",
+      "title": "Chancel candles fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 626763,
+      "sha256": "33640c59e59517a5fe671b3185d06c8be14dc4718032ee5b60829ca74b190361",
+      "git_blob_sha": "11bffeacdd7c1bfb0fef12f1d0070bfce831e8ad"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/nave-vault-before.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/nave-vault-before.png",
+      "title": "Nave vault before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 611767,
+      "sha256": "ecf1faaa571e5a3165054794b804ac30cd47287ac31b56b7a891a80cbeb33415",
+      "git_blob_sha": "40a8311fbdba44182395fc7934b483bed7b9fade"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/nave-vault-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/nave-vault-fitted.png",
+      "title": "Nave vault fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 395105,
+      "sha256": "66bcf945623b4e925e6f6c63a38829056ad48ac38e29f37f0302a0a5c74d7d62",
+      "git_blob_sha": "c92adb53e19a3e18e0c08a54b0e2fe419231edef"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/north-window-exterior-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/north-window-exterior-fitted.png",
+      "title": "North window exterior fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 453589,
+      "sha256": "58badd13340b20434f6a4a2e0085e6f7e93df9e7796774759a369acf891f13fd",
+      "git_blob_sha": "e09b55eb1661929eb4d7c7e6cda8aa83d2c760ae"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/north-window-exterior-original.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/north-window-exterior-original.png",
+      "title": "North window exterior original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 475203,
+      "sha256": "8fe8c446b54b4fb23792de572ede760b9da8e5550890b46e95afe2087ebdceaa",
+      "git_blob_sha": "7ac94be1e4d7dc552fe260a2a8e107b1b0141eab"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/north-window-interior-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/north-window-interior-fitted.png",
+      "title": "North window interior fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 457508,
+      "sha256": "30f0255e2b00408c66285951f5138f77ddc96e7e20cc209fa620c990c5dc0d3e",
+      "git_blob_sha": "0b9a5fbc4fd19618de679b159bf6e544d6650c67"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-architecture-pass/north-window-interior-original.png",
+      "url": "development/levels/rebuild/captures/parish-architecture-pass/north-window-interior-original.png",
+      "title": "North window interior original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 535842,
+      "sha256": "c2354909ca97448f10cf88f512a94034062ca4ca5b69c09e5e312af8015a940f",
+      "git_blob_sha": "914d243780cd2712e86dc46c47eeb7e44290bb18"
     },
     {
       "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/chapel-fitted.png",

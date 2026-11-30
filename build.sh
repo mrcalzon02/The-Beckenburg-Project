@@ -157,6 +157,10 @@ mkdir -p "$parish_resource/nave"
 for member in parish-nave-fit.glb parish-nave-fit.hcs2 runtime-input.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/parish-nave-fit-pass/$member" "$parish_resource/nave/"
 done
+mkdir -p "$parish_resource/architecture"
+for member in parish-architecture.glb parish-architecture.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-architecture-pass/$member" "$parish_resource/architecture/"
+done
 academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
 academy_runtime=development/levels/rebuild/academy-runtime-review
 academy_resource=build/classes/org/beckenburg/sites/academy

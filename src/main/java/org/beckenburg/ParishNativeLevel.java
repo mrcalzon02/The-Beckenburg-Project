@@ -16,6 +16,7 @@ final class ParishNativeLevel {
     private static final String VESTRY_PROPERTY = "beckenburg.review.parishVestryFit";
     private static final String CHAPEL_PROPERTY = "beckenburg.review.parishChapelFit";
     private static final String NAVE_PROPERTY = "beckenburg.review.parishNaveFurnishings";
+    private static final String ARCHITECTURE_PROPERTY = "beckenburg.review.parishArchitecture";
     private static final String BINDING = "parish-measured-scene";
     private static final Dock DOCK = new Dock(22, 0, 51, -Math.PI / 2);
     private static final Set<String> VAULTS = Set.of("vault-west-a", "vault-west-b", "vault-east", "vault-north");
@@ -24,7 +25,8 @@ final class ParishNativeLevel {
 
     static boolean reviewEnabled() {
         return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(VESTRY_PROPERTY)
-            || Boolean.getBoolean(CHAPEL_PROPERTY) || Boolean.getBoolean(NAVE_PROPERTY);
+            || Boolean.getBoolean(CHAPEL_PROPERTY) || Boolean.getBoolean(NAVE_PROPERTY)
+            || Boolean.getBoolean(ARCHITECTURE_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -56,7 +58,12 @@ final class ParishNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("parish-nave-fit", "nave/", true);
     }
 
+    private static final class Architecture {
+        static final PackagedInvestigationLevel.Source SOURCE = load("parish-architecture", "architecture/", true);
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(ARCHITECTURE_PROPERTY)) return Architecture.SOURCE;
         if (Boolean.getBoolean(NAVE_PROPERTY)) return Nave.SOURCE;
         if (Boolean.getBoolean(CHAPEL_PROPERTY)) return Chapel.SOURCE;
         return Boolean.getBoolean(VESTRY_PROPERTY) ? Vestry.SOURCE : Packaged.SOURCE;

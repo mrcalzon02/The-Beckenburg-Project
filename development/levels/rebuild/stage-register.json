@@ -7589,5 +7589,11 @@
       "St. Brigid Parish forty-place nave and chancel aperture"
     ],
     "next_action": "Finish the remaining room-function and prop capacity checks across the roster. Complete later stages only with each building's retained routes, services, furniture and runtime evidence established."
+  },
+  "parish_architecture_checkpoint": {
+    "status": "NAVE_VAULT_AND_CHANCEL_ELEVATION_FIRST_PASS_IN_REVIEW",
+    "baseline": "0f698541d80a0c0eeaf8b446ec3bc932bc444ec3",
+    "evidence": "development/levels/rebuild/parish-architecture-pass/README.md",
+    "next_action": "Continue the side chapel volume, other window bays, candle and coloured glass lighting, and the remaining functional parish rooms. Keep the measured forty-seat nave and clear processional routes through each pass."
   }
 }
