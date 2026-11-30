@@ -8,36 +8,45 @@ import org.beckenburg.LevelDefinition.Socket;
 /** Review-gated Hollowmere construction. Legacy saved farms retain their authored base. */
 final class FarmhouseNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.farmhouseNative";
+    private static final String DOMESTIC_PROPERTY = "beckenburg.review.farmhouseDomesticFurnishings";
     private static final String BINDING = "farmhouse-measured-scene";
     private static final Dock DOCK = new Dock(26, 0, 44, -Math.PI / 2);
 
     private FarmhouseNativeLevel() {}
 
     static boolean reviewEnabled() {
-        return Boolean.getBoolean(REVIEW_PROPERTY);
+        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(DOMESTIC_PROPERTY);
     }
 
     static LevelDefinition definition() {
-        return Packaged.SOURCE.level();
+        return selected().level();
     }
 
     static NativeInvestigationScene sceneFor(LevelDefinition definition) {
         var binding = definition.socket("native_scene", 13);
         if (binding == null || !binding.id().equals(BINDING)) return null;
-        var packaged = Packaged.SOURCE;
+        var packaged = selected();
         if (!packaged.level().equals(definition))
             throw new IllegalArgumentException("Hollowmere native geometry requires its measured scene definition");
         return packaged.scene();
     }
 
     private static final class Packaged {
-        static final PackagedInvestigationLevel.Source SOURCE = load();
+        static final PackagedInvestigationLevel.Source SOURCE = load("");
     }
 
-    private static PackagedInvestigationLevel.Source load() {
+    private static final class Domestic {
+        static final PackagedInvestigationLevel.Source SOURCE = load("domestic/");
+    }
+
+    private static PackagedInvestigationLevel.Source selected() {
+        return Boolean.getBoolean(DOMESTIC_PROPERTY) ? Domestic.SOURCE : Packaged.SOURCE;
+    }
+
+    private static PackagedInvestigationLevel.Source load(String directory) {
         var source = PackagedInvestigationLevel.load(new PackagedInvestigationLevel.Profile(
             "farmhouse", "Hollowmere Farm", "measured-architecture", DOCK,
-            "hollowmere-", "wood", "timber", null, null));
+            "hollowmere-", "wood", "timber", null, null), directory);
         var level = source.level();
         var rooms = new ArrayList<>(level.rooms());
         var cargo = level.room(HouseMap.EXTRACTION_ROOM);

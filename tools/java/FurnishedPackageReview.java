@@ -15,7 +15,11 @@ public final class FurnishedPackageReview {
     private static final List<RoomReview> ROOMS = List.of(
         new RoomReview(Site.MANSION, "mansionNative", "mansionServantsFurnishings"),
         new RoomReview(Site.CHURCH, "parishNative", "parishVestryFit"),
-        new RoomReview(Site.ACADEMY, "academyNative", "academyLectureFurnishings"));
+        new RoomReview(Site.ACADEMY, "academyNative", "academyLectureFurnishings"),
+        new RoomReview(Site.FARMHOUSE, "farmhouseNative", "farmhouseDomesticFurnishings"),
+        new RoomReview(Site.MANSION, "mansionServantsFurnishings", "mansionDiningFurnishings"),
+        new RoomReview(Site.CHURCH, "parishVestryFit", "parishChapelFit"),
+        new RoomReview(Site.ACADEMY, "academyLectureFurnishings", "academyDiningFurnishings"));
 
     private static void check(boolean value, String message) {
         if (!value) throw new AssertionError(message);

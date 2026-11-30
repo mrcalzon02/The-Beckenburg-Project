@@ -1,0 +1,69 @@
+BODY	four-seat table 1	24.15	0	10.65
+BODY	four-seat table 2	28	0	10.65
+BODY	four-seat table 3	31.85	0	10.65
+BODY	four-seat table 4	24.15	0	13.45
+BODY	four-seat table 5	31.85	0	13.45
+BODY	cooking range	35.45	0	9.54
+BODY	wash trough	38.65	0	9.48
+BODY	preparation table	39.32	0	12.25
+BODY	ingredient cupboard	34.4	0	12.75
+BODY	pickup table	38.1	0	18.39
+ROUTE	L26	32.0	0	20.5
+ROUTE	L26	28	0	20.5
+ROUTE	L26	28	0	19
+ROUTE	L26	28	0	14.0
+ROUTE	L27	28.0	0	14.0
+ROUTE	L27	34	0	17
+ROUTE	L27	37.0	0	17.0
+ROUTE	L28	37.0	0	17.0
+ROUTE	L28	37	0	15
+ROUTE	L28	37.0	0	12.0
+ROUTE	dining access	28	0	14
+ROUTE	dining access	28	0	12.05
+ROUTE	dining access	22.6	0	12.05
+ROUTE	dining cross aisle	22.6	0	12.05
+ROUTE	dining cross aisle	33.4	0	12.05
+ROUTE	cooking range: oven panel	37	0	12
+ROUTE	cooking range: oven panel	35.45	0	10.77
+ROUTE	wash trough: left tap	37	0	12
+ROUTE	wash trough: left tap	38.21	0	10.6
+ROUTE	wash trough: right tap	37	0	12
+ROUTE	wash trough: right tap	39.09	0	10.6
+ROUTE	preparation table: long work edge	37	0	12
+ROUTE	preparation table: long work edge	38.18	0	12.25
+ROUTE	ingredient cupboard: provision label	37	0	12
+ROUTE	ingredient cupboard: provision label	35.35	0	12.77
+ROUTE	pickup table: left pickup edge	37	0	17
+ROUTE	pickup table: left pickup edge	37.55	0	17.33
+ROUTE	pickup table: middle pickup edge	37	0	17
+ROUTE	pickup table: middle pickup edge	38.1	0	17.33
+ROUTE	pickup table: right pickup edge	37	0	17
+ROUTE	pickup table: right pickup edge	38.65	0	17.33
+ROUTE	table 1 end -1	22.599999999999998	0	12.05
+ROUTE	table 1 end -1	22.599999999999998	0	10.65
+ROUTE	table 1 end 1	25.7	0	12.05
+ROUTE	table 1 end 1	25.7	0	10.65
+ROUTE	table 2 end -1	26.45	0	12.05
+ROUTE	table 2 end -1	26.45	0	10.65
+ROUTE	table 2 end 1	29.55	0	12.05
+ROUTE	table 2 end 1	29.55	0	10.65
+ROUTE	table 3 end -1	30.3	0	12.05
+ROUTE	table 3 end -1	30.3	0	10.65
+ROUTE	table 3 end 1	33.4	0	12.05
+ROUTE	table 3 end 1	33.4	0	10.65
+ROUTE	table 4 end -1	22.599999999999998	0	12.05
+ROUTE	table 4 end -1	22.599999999999998	0	13.45
+ROUTE	table 4 end 1	25.7	0	12.05
+ROUTE	table 4 end 1	25.7	0	13.45
+ROUTE	table 5 end -1	30.3	0	12.05
+ROUTE	table 5 end -1	30.3	0	13.45
+ROUTE	table 5 end 1	33.4	0	12.05
+ROUTE	table 5 end 1	33.4	0	13.45
+FACE	cooking range	oven panel	kitchen	35.45	0	10.77	0	1	35.450001	0.45	9.915
+FACE	wash trough	left tap	kitchen	38.21	0	10.6	0	1	38.209999	1.14	9.429999
+FACE	wash trough	right tap	kitchen	39.09	0	10.6	0	1	39.09	1.14	9.429999
+FACE	preparation table	long work edge	kitchen	38.18	0	12.25	-1	0	38.870003	0.95	12.25
+FACE	ingredient cupboard	provision label	kitchen	35.35	0	12.77	1	0	34.505001	1.16	12.77
+FACE	pickup table	left pickup edge	serving	37.55	0	17.33	0	-1	37.549999	0.95	17.939999
+FACE	pickup table	middle pickup edge	serving	38.1	0	17.33	0	-1	38.099998	0.95	17.939999
+FACE	pickup table	right pickup edge	serving	38.65	0	17.33	0	-1	38.650002	0.95	17.939999

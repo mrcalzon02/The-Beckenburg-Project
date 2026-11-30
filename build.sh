@@ -108,6 +108,10 @@ done
 for table in runtime-input door-schedule electrical-schedule source-hashes; do
     cp "$farmhouse_runtime/$table.tsv" "$farmhouse_resource/"
 done
+mkdir -p "$farmhouse_resource/domestic"
+for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/farmhouse-domestic-furnishing-pass/$member" "$farmhouse_resource/domestic/"
+done
 mansion_source=development/levels/rebuild/interior-stair-landing-pass/mansion
 mansion_runtime=development/levels/rebuild/mansion-runtime-review
 mansion_resource=build/classes/org/beckenburg/sites/mansion
@@ -123,6 +127,10 @@ mkdir -p "$mansion_resource/servants"
 for member in blackthorn-servants-furnishings.glb blackthorn-servants-furnishings.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/blackthorn-servants-furnishing-pass/$member" "$mansion_resource/servants/"
 done
+mkdir -p "$mansion_resource/dining"
+for member in blackthorn-servants-and-dining.glb blackthorn-servants-and-dining.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-dining-furnishing-pass/$member" "$mansion_resource/dining/"
+done
 parish_source=development/levels/rebuild/native-foyer-door-pass/church
 parish_runtime=development/levels/rebuild/parish-runtime-review
 parish_resource=build/classes/org/beckenburg/sites/church
@@ -137,6 +145,10 @@ mkdir -p "$parish_resource/vestry"
 for member in parish-vestry-fit.glb parish-vestry-fit.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/parish-vestry-fit-pass/$member" "$parish_resource/vestry/"
 done
+mkdir -p "$parish_resource/chapel"
+for member in parish-chapel-fit.glb parish-chapel-fit.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-chapel-fit-pass/$member" "$parish_resource/chapel/"
+done
 academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
 academy_runtime=development/levels/rebuild/academy-runtime-review
 academy_resource=build/classes/org/beckenburg/sites/academy
@@ -150,6 +162,10 @@ done
 mkdir -p "$academy_resource/lecture"
 for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/academy-lecture-furnishing-pass/$member" "$academy_resource/lecture/"
+done
+mkdir -p "$academy_resource/dining"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-dining-furnishing-pass/$member" "$academy_resource/dining/"
 done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do

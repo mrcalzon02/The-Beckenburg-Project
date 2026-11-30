@@ -1,0 +1,315 @@
+{
+  "state": "passed_mounted_parish_chapel_review",
+  "previous_packet": "development/levels/rebuild/parish-vestry-fit-pass",
+  "baseline_hashes": {
+    "parish-vestry-fit.glb": "c8b3f937d0848f0a6505356912b6f7c64b0f128685bec55f4cd22d04297ca596",
+    "parish-vestry-fit.hcs2": "c7e41d7b3c0ad5d34dad8815087938849aaf9223e262d56a38a0df6f151eee8d",
+    "runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "authored_layout_sha256": "5fc8bd682d042ca70b84d449a4dcc2b997cdbd14ec1d07306cb4543df64577b9",
+  "fitted_identities": {
+    "parish-chapel-fit.glb": "8c86e9c9e63ccb8d76dba8c6aa4a2666f288ea5b62941abd3f43cbcf89c742df",
+    "parish-chapel-fit.hcs2": "d852075f5344192887ee5acdf2967bb2a1c3333ebb86b1e862203ecbcfe1a822",
+    "runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted_blend_sha256": "beb329a966a50248c0ab8118f9d12ba0941a9044ccf008cfa54bb24d6c076900",
+  "removed_reversed_pew": "level_blockout_pew.001",
+  "retained_native_records": 451,
+  "original_glb": {
+    "original_binary_bytes_preserved": 1646908,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      357
+    ]
+  },
+  "added_native_components": [
+    "Parish chapel fit nave chancel pew 01",
+    "Parish chapel fit altar 01",
+    "Parish chapel fit north pew 01",
+    "Parish chapel fit south pew 01",
+    "Parish chapel fit votive stand 01"
+  ],
+  "placements": [
+    {
+      "name": "nave chancel pew",
+      "function": "Replace reversed pew with a clear chancel view",
+      "room": "nave",
+      "location": [
+        24,
+        0,
+        16.7
+      ],
+      "asset": "level_blockout_pew",
+      "sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "bounds": [
+        [
+          23.139999,
+          0.0,
+          16.415001
+        ],
+        [
+          24.860001,
+          1.305,
+          16.985001
+        ]
+      ],
+      "pivot": [
+        24.0,
+        0.004999999888241291,
+        16.685001373291016
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "altar",
+      "function": "Quiet chapel focal point",
+      "room": "chapel",
+      "location": [
+        32.35,
+        0,
+        15
+      ],
+      "asset": "level_blockout_stone_altar",
+      "sha256": "95aeb6f2597b8f13cbcc9f6219b9256e3ef24253e386075172cf19597694a603",
+      "bounds": [
+        [
+          31.189999,
+          0.0,
+          14.41
+        ],
+        [
+          33.509998,
+          1.77,
+          15.59
+        ]
+      ],
+      "pivot": [
+        32.349998474121094,
+        0.0,
+        15.0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "north pew",
+      "function": "Seating facing the chapel altar",
+      "room": "chapel",
+      "location": [
+        32.35,
+        0,
+        17.05
+      ],
+      "asset": "level_blockout_pew",
+      "sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "bounds": [
+        [
+          31.489998,
+          0.0,
+          16.764999
+        ],
+        [
+          33.209999,
+          1.305,
+          17.334999
+        ]
+      ],
+      "pivot": [
+        32.349998474121094,
+        0.004999999888241291,
+        17.03499984741211
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "south pew",
+      "function": "Seating facing the chapel altar",
+      "room": "chapel",
+      "location": [
+        32.35,
+        0,
+        18.3
+      ],
+      "asset": "level_blockout_pew",
+      "sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "bounds": [
+        [
+          31.489998,
+          0.0,
+          18.014999
+        ],
+        [
+          33.209999,
+          1.305,
+          18.584999
+        ]
+      ],
+      "pivot": [
+        32.349998474121094,
+        0.004999999888241291,
+        18.28499984741211
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "votive stand",
+      "function": "Aisle-facing votive candle trays",
+      "room": "chapel",
+      "location": [
+        32.83,
+        0,
+        23.8
+      ],
+      "asset": "level_blockout_votive_candle_stand",
+      "sha256": "22d353835a2f2f9da013212c421a9bdf61ac3eb1c72eadc8c9d5afb5f6426a6e",
+      "bounds": [
+        [
+          32.570004,
+          0.0,
+          23.059999
+        ],
+        [
+          33.09,
+          1.3,
+          24.539999
+        ]
+      ],
+      "pivot": [
+        32.83000183105469,
+        -0.009999999776482582,
+        23.799999237060547
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    }
+  ],
+  "legacy_route_ids": [
+    "L08",
+    "L11",
+    "L12",
+    "L13",
+    "L16",
+    "L17",
+    "L31",
+    "L32"
+  ],
+  "routes_sha256": "de4a3e5873b8fbb943feb3bb443dfc725aa487f1dda9f2d1c032cf842258c1ef",
+  "baseline_revision": "1addb06aa92345a93e5a74db62837a7af00bb2e28bbfe1e0add7e3686da137d4-35acdf03ad6d96dc",
+  "mounted_scene_revision": "68fde4fa85deb89509bc3ffa63f382c25bd0c2cd88ca94b29129f80b6010ffe7",
+  "checks": {
+    "doors": "PASS The chapel garden and crypt leaves pass their sweep and closed/open state checks",
+    "route_access": "PASS Eight signed approaches and seven aisle and furniture access paths pass both directions and postures",
+    "fitted_fronts": "PASS The reversed nave pew was replaced, three pews face north, the chapel altar faces south, and the votive rows face the aisle",
+    "furniture_collision": "PASS Pew, altar and votive fixtures physically occupy their installed space and stop swept equipment",
+    "altar_sight": "PASS All nine sampled seating positions see their actual altar at both seated and standing eye height",
+    "matched_views": "PASS Three pairs share supported player feet, gaze and inspection lighting"
+  },
+  "runtime_review_jar_sha256": "7dff0f73cbfb169732cd37a0826f1079be2baa6ea7b9f9cf55701422e8367437",
+  "captures": [
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/chapel-original.png",
+      "sha256": "7c6544a8c92452994c960de570af549fee2fcab4ff11589da7729fa07f019eb6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/chapel-fitted.png",
+      "sha256": "a06053a15f23c59502a45bb2dc915904dbba2146fbeb6180b9f6da70d7fec622"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/nave-original.png",
+      "sha256": "443b4ecce0bf3e022b8204d91a71f3a0ee7e9bec8e59d75cd44c25062ebafc9a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/nave-fitted.png",
+      "sha256": "673a85133b948f4ccc0b2a732a7383f622063c19f5516c8733c9e729a71720a7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/votive-original.png",
+      "sha256": "bc40263577970cd1aae6de46d6ebd5084270c3d3acecbd040aca646f251d3400"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/votive-fitted.png",
+      "sha256": "fa21003ff8fda2404858ef6338d46fc6f97515cdeefbd4dfcf430ae15d9e10fc"
+    }
+  ],
+  "facing_and_sight": {
+    "archived_pew_backrest_local_z_metres": [
+      0.2,
+      0.3
+    ],
+    "replaced_nave_pew_backrest_world_z_metres": [
+      12.16,
+      12.26
+    ],
+    "new_pew_front_axis": "-Z",
+    "nave_chancel_target_xyz_metres": [
+      20.392,
+      1.52,
+      6.75
+    ],
+    "chapel_altar_target_xyz_metres": [
+      32.35,
+      1.52,
+      15
+    ],
+    "altar_front_axis": "+Z",
+    "votive_front_axis": "-X",
+    "seated_and_standing_first_hit_rays": 18
+  },
+  "deferred_nave_banks": {
+    "trial_pews": 16,
+    "west_bank_seated_sightlines": [
+      0,
+      21
+    ],
+    "west_bank_standing_sightlines": [
+      0,
+      21
+    ],
+    "east_bank_seated_sightlines": [
+      2,
+      27
+    ],
+    "east_bank_standing_sightlines": [
+      23,
+      27
+    ],
+    "reason": "The measured chancel aperture and adjacent backrests restrict actual altar sightlines. Retain the single verified chancel pew while the full seating plan is revised."
+  },
+  "source_hashes_manifest_sha256": "96b78dfedd94f6d8176acd00529e783aecf7b137b317f2a7df4de9aa1c8a85ea",
+  "standard_windows_package": {
+    "jar_sha256": "2cb9929e3ba9c659323479288da4ef069bcf8306cebfe60165411fd69eb9ebec",
+    "selection_property": "beckenburg.review.parishChapelFit",
+    "standard_fitted_revision": "1df7a98b92131f936e581e10402009ab71be1f61bea5c0c47ef64e8121549798-b7b569e0473e2ade",
+    "standard_scene_revision": "1df7a98b92131f936e581e10402009ab71be1f61bea5c0c47ef64e8121549798",
+    "selection_check": "PASS Exact chapel property selects a distinct native archive revision, and saved and default sources stay available",
+    "package_entries_sha256": {
+      "org/beckenburg/sites/church/fitted-approaches.glb": "e8dcdfdba4b791fd99d870eb4293d68e5efb917efa166916290618152dead98f",
+      "org/beckenburg/sites/church/fitted-approaches.hcs2": "f9514ce4f84ff3df798b870ac61161e6cc7d2d663d5fe4f2ba5d1e38ad900f82",
+      "org/beckenburg/sites/church/runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+      "org/beckenburg/sites/church/door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+      "org/beckenburg/sites/church/electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "org/beckenburg/sites/church/source-hashes.tsv": "b14c688689b068bcd3e900e2180dcd0e27d97551dc93867b4d1c22ff0b947eec",
+      "org/beckenburg/sites/church/vestry/parish-vestry-fit.glb": "c8b3f937d0848f0a6505356912b6f7c64b0f128685bec55f4cd22d04297ca596",
+      "org/beckenburg/sites/church/vestry/parish-vestry-fit.hcs2": "c7e41d7b3c0ad5d34dad8815087938849aaf9223e262d56a38a0df6f151eee8d",
+      "org/beckenburg/sites/church/vestry/source-hashes.tsv": "682b4f509a5d52fd79c0ead7c606f1236198f8657bb2f52dbba0c9bbe48e5fcb",
+      "org/beckenburg/sites/church/chapel/parish-chapel-fit.glb": "8c86e9c9e63ccb8d76dba8c6aa4a2666f288ea5b62941abd3f43cbcf89c742df",
+      "org/beckenburg/sites/church/chapel/parish-chapel-fit.hcs2": "d852075f5344192887ee5acdf2967bb2a1c3333ebb86b1e862203ecbcfe1a822",
+      "org/beckenburg/sites/church/chapel/source-hashes.tsv": "96b78dfedd94f6d8176acd00529e783aecf7b137b317f2a7df4de9aa1c8a85ea"
+    },
+    "checks_passed": 7,
+    "matched_capture_count": 6,
+    "archive_only": true
+  }
+}

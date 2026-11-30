@@ -14,6 +14,7 @@ import org.beckenburg.LevelDefinition.Socket;
 final class MansionNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.mansionNative";
     private static final String SERVANTS_PROPERTY = "beckenburg.review.mansionServantsFurnishings";
+    private static final String DINING_PROPERTY = "beckenburg.review.mansionDiningFurnishings";
     private static final String BINDING = "blackthorn-measured-scene";
     private static final Dock DOCK = new Dock(28, 0, 71, -Math.PI / 2);
     private static final Set<String> CONTEXT = Set.of("visitor-wc", "coats", "pantry", "cold-store", "refuse",
@@ -22,7 +23,8 @@ final class MansionNativeLevel {
     private MansionNativeLevel() {}
 
     static boolean reviewEnabled() {
-        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(SERVANTS_PROPERTY);
+        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(SERVANTS_PROPERTY)
+            || Boolean.getBoolean(DINING_PROPERTY);
     }
 
     static LevelDefinition definition() { return selected().level(); }
@@ -44,7 +46,12 @@ final class MansionNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("blackthorn-servants-furnishings", "servants/");
     }
 
+    private static final class Dining {
+        static final PackagedInvestigationLevel.Source SOURCE = load("blackthorn-servants-and-dining", "dining/");
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(DINING_PROPERTY)) return Dining.SOURCE;
         return Boolean.getBoolean(SERVANTS_PROPERTY) ? Furnished.SOURCE : Packaged.SOURCE;
     }
 

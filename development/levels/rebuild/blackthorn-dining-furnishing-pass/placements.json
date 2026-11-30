@@ -1,0 +1,1061 @@
+{
+  "status": "Two six-place formal dining groups fitted to the existing servants scene",
+  "baseline": {
+    "development/levels/rebuild/blackthorn-servants-furnishing-pass/blackthorn-servants-furnishings.blend": "5bd104e6fd5a8462ca43936a37cf492929ac9e8f68ff841550550e94d3e8337f",
+    "development/levels/rebuild/blackthorn-servants-furnishing-pass/blackthorn-servants-furnishings.glb": "29e9f6e6624fc99a75c276899122361b27bc07ed292f4493279dba0bb59b2c2c",
+    "development/levels/rebuild/blackthorn-servants-furnishing-pass/blackthorn-servants-furnishings.hcs2": "1702d0d7e98f51f95cd74b5e2d0cdbb8ffede1560ac197da910a1975106ad5f5",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/authored-layout.json": "941b29b1bfeabb850ad28bd96eb61d6f45fc618289c13542773239f01630b2e6"
+  },
+  "output_sha256": {
+    "development/levels/rebuild/blackthorn-dining-furnishing-pass/blackthorn-servants-and-dining.blend": "49bd35fc4e66f496b67dfbe67be147dc4ef383b754b56df87b9f29642a6776d8",
+    "development/levels/rebuild/blackthorn-dining-furnishing-pass/blackthorn-servants-and-dining.glb": "a010d17cb436f3f55b8b108a54b55d8c39f8d788b4560f37627ada2ff7a66f31",
+    "development/levels/rebuild/blackthorn-dining-furnishing-pass/blackthorn-servants-and-dining.hcs2": "6f8a45bc7ff7cc3cb0869af3a19876e2e872f5b11035a4b4e99975df59e7a436",
+    "development/levels/rebuild/blackthorn-dining-furnishing-pass/source-hashes.tsv": "2c6b489ede1df67f4ddcb5141529e51b94529c6467d748f7797d51b57a7f9b05"
+  },
+  "retained_records": 685,
+  "added_render_collision_meshes": 15,
+  "placements": [
+    {
+      "name": "table 1",
+      "at": [
+        30.8,
+        0,
+        34.4
+      ],
+      "parts": [
+        "Blackthorn dining table 1 01"
+      ],
+      "table": null,
+      "nearest_route": "L15",
+      "nearest_route_centre_m": 2.35,
+      "asset": "dinner_table_1",
+      "sha256": "482303ac80e40371c9ffe2462a9fad6e946f66c7aebc8417b6b2c2c73400086a",
+      "bounds": [
+        [
+          29.949999,
+          0.0,
+          33.850002
+        ],
+        [
+          31.65,
+          0.86,
+          34.950001
+        ]
+      ],
+      "pivot": [
+        30.799997329711914,
+        -1.8531864043325186e-08,
+        34.400001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 1 north seat 1",
+      "at": [
+        30.36,
+        0,
+        33.4
+      ],
+      "parts": [
+        "Blackthorn dining table 1 north seat 1 01"
+      ],
+      "table": 1,
+      "nearest_route": "L15",
+      "nearest_route_centre_m": 3.382725,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          30.102728,
+          0.0,
+          33.137299
+        ],
+        [
+          30.617275,
+          1.008264,
+          33.662704
+        ]
+      ],
+      "pivot": [
+        30.360107421875,
+        -7.823108383320232e-09,
+        33.41764831542969
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 1 north seat 2",
+      "at": [
+        31.240000000000002,
+        0,
+        33.4
+      ],
+      "parts": [
+        "Blackthorn dining table 1 north seat 2 01"
+      ],
+      "table": 1,
+      "nearest_route": "L15",
+      "nearest_route_centre_m": 2.502726,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          30.982727,
+          0.0,
+          33.137299
+        ],
+        [
+          31.497274,
+          1.008264,
+          33.662704
+        ]
+      ],
+      "pivot": [
+        31.2401065826416,
+        -7.823108383320232e-09,
+        33.41764831542969
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 1 south seat 1",
+      "at": [
+        30.36,
+        0,
+        35.4
+      ],
+      "parts": [
+        "Blackthorn dining table 1 south seat 1 01"
+      ],
+      "table": 1,
+      "nearest_route": "L10",
+      "nearest_route_centre_m": 2.338461,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          30.102728,
+          0.0,
+          35.137299
+        ],
+        [
+          30.617275,
+          1.008264,
+          35.662704
+        ]
+      ],
+      "pivot": [
+        30.359895706176758,
+        -7.823108383320232e-09,
+        35.382354736328125
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 1 south seat 2",
+      "at": [
+        31.240000000000002,
+        0,
+        35.4
+      ],
+      "parts": [
+        "Blackthorn dining table 1 south seat 2 01"
+      ],
+      "table": 1,
+      "nearest_route": "L10",
+      "nearest_route_centre_m": 2.060254,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          30.982727,
+          0.0,
+          35.137299
+        ],
+        [
+          31.497274,
+          1.008264,
+          35.662704
+        ]
+      ],
+      "pivot": [
+        31.23989486694336,
+        -7.823108383320232e-09,
+        35.382354736328125
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 1 west seat",
+      "at": [
+        29.57,
+        0,
+        34.4
+      ],
+      "parts": [
+        "Blackthorn dining table 1 west seat 01"
+      ],
+      "table": 1,
+      "nearest_route": "L10",
+      "nearest_route_centre_m": 3.540438,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          29.307297,
+          0.0,
+          34.142727
+        ],
+        [
+          29.832705,
+          1.008264,
+          34.657272
+        ]
+      ],
+      "pivot": [
+        29.587648391723633,
+        -7.823108383320232e-09,
+        34.39989471435547
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 1 east seat",
+      "at": [
+        32.03,
+        0,
+        34.4
+      ],
+      "parts": [
+        "Blackthorn dining table 1 east seat 01"
+      ],
+      "table": 1,
+      "nearest_route": "L15",
+      "nearest_route_centre_m": 1.707298,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          31.767296,
+          0.0,
+          34.142731
+        ],
+        [
+          32.292702,
+          1.008264,
+          34.657276
+        ]
+      ],
+      "pivot": [
+        32.012351989746094,
+        -7.823108383320232e-09,
+        34.400108337402344
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 2",
+      "at": [
+        37.22,
+        0,
+        34.4
+      ],
+      "parts": [
+        "Blackthorn dining table 2 01"
+      ],
+      "table": null,
+      "nearest_route": "L13",
+      "nearest_route_centre_m": 2.049999,
+      "asset": "dinner_table_1",
+      "sha256": "482303ac80e40371c9ffe2462a9fad6e946f66c7aebc8417b6b2c2c73400086a",
+      "bounds": [
+        [
+          36.369999,
+          0.0,
+          33.850002
+        ],
+        [
+          38.07,
+          0.86,
+          34.950001
+        ]
+      ],
+      "pivot": [
+        37.21999740600586,
+        -1.8531864043325186e-08,
+        34.400001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 2 north seat 1",
+      "at": [
+        36.78,
+        0,
+        33.4
+      ],
+      "parts": [
+        "Blackthorn dining table 2 north seat 1 01"
+      ],
+      "table": 2,
+      "nearest_route": "L15",
+      "nearest_route_centre_m": 2.522728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          36.522728,
+          0.0,
+          33.137299
+        ],
+        [
+          37.037273,
+          1.008264,
+          33.662704
+        ]
+      ],
+      "pivot": [
+        36.78010559082031,
+        -7.823108383320232e-09,
+        33.41764831542969
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 2 north seat 2",
+      "at": [
+        37.66,
+        0,
+        33.4
+      ],
+      "parts": [
+        "Blackthorn dining table 2 north seat 2 01"
+      ],
+      "table": 2,
+      "nearest_route": "L13",
+      "nearest_route_centre_m": 3.337296,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          37.402729,
+          0.0,
+          33.137299
+        ],
+        [
+          37.917274,
+          1.008264,
+          33.662704
+        ]
+      ],
+      "pivot": [
+        37.66010665893555,
+        -7.823108383320232e-09,
+        33.41764831542969
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 2 south seat 1",
+      "at": [
+        36.78,
+        0,
+        35.4
+      ],
+      "parts": [
+        "Blackthorn dining table 2 south seat 1 01"
+      ],
+      "table": 2,
+      "nearest_route": "L13",
+      "nearest_route_centre_m": 1.337296,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          36.522724,
+          0.0,
+          35.137299
+        ],
+        [
+          37.03727,
+          1.008264,
+          35.662704
+        ]
+      ],
+      "pivot": [
+        36.77989196777344,
+        -7.823108383320232e-09,
+        35.382354736328125
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 2 south seat 2",
+      "at": [
+        37.66,
+        0,
+        35.4
+      ],
+      "parts": [
+        "Blackthorn dining table 2 south seat 2 01"
+      ],
+      "table": 2,
+      "nearest_route": "L13",
+      "nearest_route_centre_m": 1.337296,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          37.402725,
+          0.0,
+          35.137299
+        ],
+        [
+          37.917271,
+          1.008264,
+          35.662704
+        ]
+      ],
+      "pivot": [
+        37.65989303588867,
+        -7.823108383320232e-09,
+        35.382354736328125
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 2 west seat",
+      "at": [
+        35.99,
+        0,
+        34.4
+      ],
+      "parts": [
+        "Blackthorn dining table 2 west seat 01"
+      ],
+      "table": 2,
+      "nearest_route": "L15",
+      "nearest_route_centre_m": 1.727299,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          35.727299,
+          0.0,
+          34.142727
+        ],
+        [
+          36.252705,
+          1.008264,
+          34.657272
+        ]
+      ],
+      "pivot": [
+        36.00764846801758,
+        -7.823108383320232e-09,
+        34.39989471435547
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "table 2 east seat",
+      "at": [
+        38.449999999999996,
+        0,
+        34.4
+      ],
+      "parts": [
+        "Blackthorn dining table 2 east seat 01"
+      ],
+      "table": 2,
+      "nearest_route": "L13",
+      "nearest_route_centre_m": 2.342724,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          38.187298,
+          0.0,
+          34.142731
+        ],
+        [
+          38.712704,
+          1.008264,
+          34.657276
+        ]
+      ],
+      "pivot": [
+        38.43235397338867,
+        -7.823108383320232e-09,
+        34.400108337402344
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "serving sideboard",
+      "at": [
+        28.45,
+        0,
+        36.15
+      ],
+      "parts": [
+        "Blackthorn dining serving sideboard 01"
+      ],
+      "table": null,
+      "nearest_route": "L10",
+      "nearest_route_centre_m": 1.747644,
+      "asset": "level_lived_sideboard_worn",
+      "sha256": "e8b8c49566cf79f525007920b043668f31bc0ea7a1e25753200401adc2560a4f",
+      "bounds": [
+        [
+          28.171501,
+          0.0,
+          35.385002
+        ],
+        [
+          28.7285,
+          1.14,
+          36.915001
+        ]
+      ],
+      "pivot": [
+        28.436500549316406,
+        0.0,
+        36.150001525878906
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    }
+  ],
+  "door_lanes": [
+    {
+      "id": "L10",
+      "a": "hall",
+      "b": "dining",
+      "axis": "x",
+      "points": [
+        [
+          24.0,
+          0,
+          40.0
+        ],
+        [
+          28,
+          0,
+          39
+        ],
+        [
+          34.0,
+          0,
+          37.0
+        ]
+      ],
+      "threshold": [
+        28,
+        0,
+        39
+      ]
+    },
+    {
+      "id": "L12",
+      "a": "dining",
+      "b": "morning",
+      "axis": "z",
+      "points": [
+        [
+          34.0,
+          0,
+          37.0
+        ],
+        [
+          34,
+          0,
+          42
+        ],
+        [
+          34.0,
+          0,
+          46.0
+        ]
+      ],
+      "threshold": [
+        34,
+        0,
+        42
+      ]
+    },
+    {
+      "id": "L13",
+      "a": "dining",
+      "b": "ballroom",
+      "axis": "x",
+      "points": [
+        [
+          34.0,
+          0,
+          37.0
+        ],
+        [
+          40,
+          0,
+          37
+        ],
+        [
+          47.0,
+          0,
+          40.0
+        ]
+      ],
+      "threshold": [
+        40,
+        0,
+        37
+      ]
+    },
+    {
+      "id": "L15",
+      "a": "dining",
+      "b": "service-pass",
+      "axis": "z",
+      "points": [
+        [
+          34.0,
+          0,
+          37.0
+        ],
+        [
+          34,
+          0,
+          32
+        ],
+        [
+          34.0,
+          0,
+          30.0
+        ]
+      ],
+      "threshold": [
+        34,
+        0,
+        32
+      ]
+    }
+  ],
+  "chair_fronts": [
+    {
+      "name": "table 1 north seat 1",
+      "mesh": "Blackthorn dining table 1 north seat 1 01",
+      "front_world_xz": [
+        0,
+        1
+      ],
+      "target_table": 1,
+      "max_back_projection_m": -0.183596,
+      "leading_seat_projection_m": 0.262704,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 1 north seat 2",
+      "mesh": "Blackthorn dining table 1 north seat 2 01",
+      "front_world_xz": [
+        0,
+        1
+      ],
+      "target_table": 1,
+      "max_back_projection_m": -0.183596,
+      "leading_seat_projection_m": 0.262704,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 1 south seat 1",
+      "mesh": "Blackthorn dining table 1 south seat 1 01",
+      "front_world_xz": [
+        0,
+        -1
+      ],
+      "target_table": 1,
+      "max_back_projection_m": -0.183599,
+      "leading_seat_projection_m": 0.262701,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 1 south seat 2",
+      "mesh": "Blackthorn dining table 1 south seat 2 01",
+      "front_world_xz": [
+        0,
+        -1
+      ],
+      "target_table": 1,
+      "max_back_projection_m": -0.183599,
+      "leading_seat_projection_m": 0.262701,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 1 west seat",
+      "mesh": "Blackthorn dining table 1 west seat 01",
+      "front_world_xz": [
+        1,
+        0
+      ],
+      "target_table": 1,
+      "max_back_projection_m": -0.183596,
+      "leading_seat_projection_m": 0.262705,
+      "metres_to_table_centre": 1.23
+    },
+    {
+      "name": "table 1 east seat",
+      "mesh": "Blackthorn dining table 1 east seat 01",
+      "front_world_xz": [
+        -1,
+        0
+      ],
+      "target_table": 1,
+      "max_back_projection_m": -0.183596,
+      "leading_seat_projection_m": 0.262704,
+      "metres_to_table_centre": 1.23
+    },
+    {
+      "name": "table 2 north seat 1",
+      "mesh": "Blackthorn dining table 2 north seat 1 01",
+      "front_world_xz": [
+        0,
+        1
+      ],
+      "target_table": 2,
+      "max_back_projection_m": -0.183596,
+      "leading_seat_projection_m": 0.262704,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 2 north seat 2",
+      "mesh": "Blackthorn dining table 2 north seat 2 01",
+      "front_world_xz": [
+        0,
+        1
+      ],
+      "target_table": 2,
+      "max_back_projection_m": -0.183596,
+      "leading_seat_projection_m": 0.262704,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 2 south seat 1",
+      "mesh": "Blackthorn dining table 2 south seat 1 01",
+      "front_world_xz": [
+        0,
+        -1
+      ],
+      "target_table": 2,
+      "max_back_projection_m": -0.183599,
+      "leading_seat_projection_m": 0.262701,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 2 south seat 2",
+      "mesh": "Blackthorn dining table 2 south seat 2 01",
+      "front_world_xz": [
+        0,
+        -1
+      ],
+      "target_table": 2,
+      "max_back_projection_m": -0.183599,
+      "leading_seat_projection_m": 0.262701,
+      "metres_to_table_centre": 1.09252
+    },
+    {
+      "name": "table 2 west seat",
+      "mesh": "Blackthorn dining table 2 west seat 01",
+      "front_world_xz": [
+        1,
+        0
+      ],
+      "target_table": 2,
+      "max_back_projection_m": -0.183596,
+      "leading_seat_projection_m": 0.262705,
+      "metres_to_table_centre": 1.23
+    },
+    {
+      "name": "table 2 east seat",
+      "mesh": "Blackthorn dining table 2 east seat 01",
+      "front_world_xz": [
+        -1,
+        0
+      ],
+      "target_table": 2,
+      "max_back_projection_m": -0.183598,
+      "leading_seat_projection_m": 0.262702,
+      "metres_to_table_centre": 1.23
+    }
+  ],
+  "chair_approaches": {
+    "table 1 north seat 1": [
+      [
+        34.0,
+        0,
+        34.4
+      ],
+      [
+        34.0,
+        0,
+        32.63
+      ],
+      [
+        30.36,
+        0,
+        32.63
+      ]
+    ],
+    "table 1 north seat 2": [
+      [
+        34.0,
+        0,
+        34.4
+      ],
+      [
+        34.0,
+        0,
+        32.63
+      ],
+      [
+        31.240000000000002,
+        0,
+        32.63
+      ]
+    ],
+    "table 1 south seat 1": [
+      [
+        34.0,
+        0,
+        37.0
+      ],
+      [
+        34.0,
+        0,
+        36.25
+      ],
+      [
+        30.36,
+        0,
+        36.25
+      ]
+    ],
+    "table 1 south seat 2": [
+      [
+        34.0,
+        0,
+        37.0
+      ],
+      [
+        34.0,
+        0,
+        36.25
+      ],
+      [
+        31.240000000000002,
+        0,
+        36.25
+      ]
+    ],
+    "table 1 west seat": [
+      [
+        34.0,
+        0,
+        37.0
+      ],
+      [
+        29.04,
+        0,
+        38.0
+      ],
+      [
+        29.04,
+        0,
+        34.4
+      ],
+      [
+        28.95,
+        0,
+        34.4
+      ]
+    ],
+    "table 1 east seat": [
+      [
+        34.0,
+        0,
+        34.4
+      ],
+      [
+        32.75,
+        0,
+        34.4
+      ]
+    ],
+    "table 2 north seat 1": [
+      [
+        34.0,
+        0,
+        34.4
+      ],
+      [
+        34.0,
+        0,
+        32.63
+      ],
+      [
+        36.78,
+        0,
+        32.63
+      ]
+    ],
+    "table 2 north seat 2": [
+      [
+        34.0,
+        0,
+        34.4
+      ],
+      [
+        34.0,
+        0,
+        32.63
+      ],
+      [
+        37.66,
+        0,
+        32.63
+      ]
+    ],
+    "table 2 south seat 1": [
+      [
+        34.0,
+        0,
+        37.0
+      ],
+      [
+        34.0,
+        0,
+        36.25
+      ],
+      [
+        36.78,
+        0,
+        36.25
+      ]
+    ],
+    "table 2 south seat 2": [
+      [
+        34.0,
+        0,
+        37.0
+      ],
+      [
+        34.0,
+        0,
+        36.25
+      ],
+      [
+        37.66,
+        0,
+        36.25
+      ]
+    ],
+    "table 2 west seat": [
+      [
+        34.0,
+        0,
+        34.4
+      ],
+      [
+        35.27,
+        0,
+        34.4
+      ]
+    ],
+    "table 2 east seat": [
+      [
+        34.0,
+        0,
+        37.0
+      ],
+      [
+        39.17,
+        0,
+        37.0
+      ],
+      [
+        39.17,
+        0,
+        34.4
+      ]
+    ]
+  },
+  "sideboard_drawers": [
+    {
+      "stance": [
+        29.45,
+        0,
+        35.68
+      ],
+      "first_hit": [
+        28.7285,
+        0.59,
+        35.68
+      ],
+      "range_m": 0.7215
+    },
+    {
+      "stance": [
+        29.45,
+        0,
+        36.15
+      ],
+      "first_hit": [
+        28.7285,
+        0.59,
+        36.150002
+      ],
+      "range_m": 0.7215
+    },
+    {
+      "stance": [
+        29.45,
+        0,
+        36.62
+      ],
+      "first_hit": [
+        28.7285,
+        0.59,
+        36.619999
+      ],
+      "range_m": 0.7215
+    }
+  ]
+}

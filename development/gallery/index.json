@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15846,
+  "count": 15864,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -123880,6 +123880,50 @@
       "git_blob_sha": "79dca37c5cb0b00c0a41511342e7e8b842b9a768"
     },
     {
+      "path": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-dining-baseline.png",
+      "url": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-dining-baseline.png",
+      "title": "Academy dining baseline",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 475109,
+      "sha256": "8d03dcf5ecf43f4292bce67f1f57574a2b55e30bb12d3c9474a8875b90529438",
+      "git_blob_sha": "10c7c8b5db104862c210d5d1704d844419daa386"
+    },
+    {
+      "path": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-dining-fitted.png",
+      "url": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-dining-fitted.png",
+      "title": "Academy dining fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 447032,
+      "sha256": "e0a0a40391847fd10a4f2dc2c81c246e149696dc63dfbe22a6c8131358705b84",
+      "git_blob_sha": "c1fcb7518a17ce4b8667e3231b83d25cf39cdb58"
+    },
+    {
+      "path": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-kitchen-fitted.png",
+      "url": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-kitchen-fitted.png",
+      "title": "Academy kitchen fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 413671,
+      "sha256": "3ea574be78a0a949ea3bb4cb87507ad2f31d0e27efa5e6703ca99c99a9857dc2",
+      "git_blob_sha": "3b91c50a6888d4d1403ca1a4d297dc5acceca961"
+    },
+    {
+      "path": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-serving-fitted.png",
+      "url": "development/levels/rebuild/captures/academy-dining-furnishing-review/academy-serving-fitted.png",
+      "title": "Academy serving fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 419669,
+      "sha256": "73e31dbb41722d3873cf704d915337b2602ad7c401c33cf9fee767cd497cf292",
+      "git_blob_sha": "5743ed07c6371b3372da5c806089385ff8058f31"
+    },
+    {
       "path": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-rear-fitted.png",
       "url": "development/levels/rebuild/captures/academy-lecture-furnishing-review/academy-lecture-rear-fitted.png",
       "title": "Academy lecture rear fitted",
@@ -138246,6 +138290,50 @@
       "git_blob_sha": "5d2d04f5a6ef30ad91835a1cc23cc900c159fb98"
     },
     {
+      "path": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-furnished.png",
+      "url": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-furnished.png",
+      "title": "Blackthorn dining furnished",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 183972,
+      "sha256": "054ae08cd19273f2b63e107454732f27e8fb27bba41733be1921a3a0afd49a1f",
+      "git_blob_sha": "40dd27ccd36dbd6aa5baa4c5c9723c0a8fb547c6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-original.png",
+      "url": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-original.png",
+      "title": "Blackthorn dining original",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 184650,
+      "sha256": "7cc45e2bd24dffa09397b421666c46ee8761a8117ea70d3926d87a75a732753d",
+      "git_blob_sha": "143c55bb84704c7a72969748a00351938a40e1b7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-work-aisle-furnished.png",
+      "url": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-work-aisle-furnished.png",
+      "title": "Blackthorn dining work aisle furnished",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 205205,
+      "sha256": "685992a702ae0247c6c0e7accb1c7f4aa29b3675d96f3120778ebbd916a1fd96",
+      "git_blob_sha": "144bcf86d90e144c2c9f0bae972d8ee8004b8037"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-work-aisle-original.png",
+      "url": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-work-aisle-original.png",
+      "title": "Blackthorn dining work aisle original",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 205988,
+      "sha256": "156a4320cf25538c412efd1adb55c90d99653ce172236de1807bf2faf4a100e0",
+      "git_blob_sha": "938d673cabd89e4062bb245b846e726f146f1fd5"
+    },
+    {
       "path": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-closed.png",
       "url": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-closed.png",
       "title": "Blackthorn foyer closed",
@@ -143238,6 +143326,50 @@
       "bytes": 1145749,
       "sha256": "a9017c67a63c5f42bd12ce4997b4f7f91f49755e00cd2c8a38aeb690d8716470",
       "git_blob_sha": "dc734e78427677b789df375580add451680ecc71"
+    },
+    {
+      "path": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-dining-fitted.png",
+      "url": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-dining-fitted.png",
+      "title": "Farm dining fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 175799,
+      "sha256": "aa407f32c3bea2d4903306c8a17ab1676f60fcc554e16d7299fafd163c2ade4f",
+      "git_blob_sha": "dd703d3e8ce63cffb799cb08ea37652fcbd2c905"
+    },
+    {
+      "path": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-dining-measured.png",
+      "url": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-dining-measured.png",
+      "title": "Farm dining measured",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 177401,
+      "sha256": "04fde50c37e7392a6a1e655862190963ced2b91857bf97fd0d72c95655cc7d39",
+      "git_blob_sha": "49e7e2e09d65fe02a688d328bcd3831dae533d9c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-parlour-fitted.png",
+      "url": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-parlour-fitted.png",
+      "title": "Farm parlour fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 152246,
+      "sha256": "27bc824c21200d4342ab7f805cf9433222455224e14a8e850521a21efddb7dc6",
+      "git_blob_sha": "9c899a240c75522c7fbc8af4cc5456b1490b2bf8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-parlour-measured.png",
+      "url": "development/levels/rebuild/captures/farmhouse-domestic-furnishing-pass/farm-parlour-measured.png",
+      "title": "Farm parlour measured",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 165161,
+      "sha256": "4c6303b268e3a5f68691c346b5d70f62836f5c180fe963d5ac0c2e6131d7b0f3",
+      "git_blob_sha": "39edd296cc527a055e14ed32362fcfcd8143640e"
     },
     {
       "path": "development/levels/rebuild/captures/farmhouse-runtime-review/farmhouse-native-arrival.png",
@@ -149904,6 +150036,72 @@
       "bytes": 615570,
       "sha256": "6523bdeab73a69081481e6146f9a302f47123100e8a41793a9d72676a4b38aa0",
       "git_blob_sha": "58e500eef7a7b55f0a9b07a62852dec3f77b5ea1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/chapel-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-chapel-fit-pass/chapel-fitted.png",
+      "title": "Chapel fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 614086,
+      "sha256": "a06053a15f23c59502a45bb2dc915904dbba2146fbeb6180b9f6da70d7fec622",
+      "git_blob_sha": "1cbedb3216bd55318eaff9d6dd6714f41cd54925"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/chapel-original.png",
+      "url": "development/levels/rebuild/captures/parish-chapel-fit-pass/chapel-original.png",
+      "title": "Chapel original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 645822,
+      "sha256": "7c6544a8c92452994c960de570af549fee2fcab4ff11589da7729fa07f019eb6",
+      "git_blob_sha": "761ef7e98a05e78f7805c50b80ea8dfd4fd0d05a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/nave-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-chapel-fit-pass/nave-fitted.png",
+      "title": "Nave fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 615643,
+      "sha256": "673a85133b948f4ccc0b2a732a7383f622063c19f5516c8733c9e729a71720a7",
+      "git_blob_sha": "497509a2569bf8fd2b2631155efcbd5c6873c4ae"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/nave-original.png",
+      "url": "development/levels/rebuild/captures/parish-chapel-fit-pass/nave-original.png",
+      "title": "Nave original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 619116,
+      "sha256": "443b4ecce0bf3e022b8204d91a71f3a0ee7e9bec8e59d75cd44c25062ebafc9a",
+      "git_blob_sha": "4006aa98ca399841064b2c8f665f272c95ca49ad"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/votive-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-chapel-fit-pass/votive-fitted.png",
+      "title": "Votive fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 493001,
+      "sha256": "fa21003ff8fda2404858ef6338d46fc6f97515cdeefbd4dfcf430ae15d9e10fc",
+      "git_blob_sha": "8bd43d159f1469c2b7269c21a632a63bd02787ed"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-chapel-fit-pass/votive-original.png",
+      "url": "development/levels/rebuild/captures/parish-chapel-fit-pass/votive-original.png",
+      "title": "Votive original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 511425,
+      "sha256": "bc40263577970cd1aae6de46d6ebd5084270c3d3acecbd040aca646f251d3400",
+      "git_blob_sha": "ebcc90932fec71c3be84a91f35ccbb0a45ea1016"
     },
     {
       "path": "development/levels/rebuild/captures/parish-runtime-review/parish-native-arrival.png",

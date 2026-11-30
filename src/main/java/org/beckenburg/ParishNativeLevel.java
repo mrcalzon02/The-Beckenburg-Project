@@ -14,6 +14,7 @@ import org.beckenburg.LevelDefinition.Socket;
 final class ParishNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.parishNative";
     private static final String VESTRY_PROPERTY = "beckenburg.review.parishVestryFit";
+    private static final String CHAPEL_PROPERTY = "beckenburg.review.parishChapelFit";
     private static final String BINDING = "parish-measured-scene";
     private static final Dock DOCK = new Dock(22, 0, 51, -Math.PI / 2);
     private static final Set<String> VAULTS = Set.of("vault-west-a", "vault-west-b", "vault-east", "vault-north");
@@ -21,7 +22,8 @@ final class ParishNativeLevel {
     private ParishNativeLevel() {}
 
     static boolean reviewEnabled() {
-        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(VESTRY_PROPERTY);
+        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(VESTRY_PROPERTY)
+            || Boolean.getBoolean(CHAPEL_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -45,7 +47,12 @@ final class ParishNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("parish-vestry-fit", "vestry/");
     }
 
+    private static final class Chapel {
+        static final PackagedInvestigationLevel.Source SOURCE = load("parish-chapel-fit", "chapel/");
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(CHAPEL_PROPERTY)) return Chapel.SOURCE;
         return Boolean.getBoolean(VESTRY_PROPERTY) ? Vestry.SOURCE : Packaged.SOURCE;
     }
 

@@ -7564,5 +7564,17 @@
       "Stock Farm parlour, Asylum day room and Manor drawing room armchairs"
     ],
     "next_action": "Continue S07 in the retained installed rooms. Verify the real model front, room function, standing and crouched access, approach clearance and door travel before beginning S08 or S09 for the affected rooms."
+  },
+  "second_furnishing_checkpoint": {
+    "status": "CUMULATIVE_ROOM_FITS_ROSTER_FILL_IN_PROGRESS",
+    "baseline": "92f9a06f33e9c783a90585bd1846079683e991ba",
+    "evidence": "development/levels/rebuild/verification/furnishing-runtime-second-pass/README.md",
+    "repairs": [
+      "Hollowmere Farm measured parlour and six-place dining room",
+      "Blackthorn Manor twelve-place dining room",
+      "St. Brigid Parish side chapel and backwards nave pew",
+      "St. Alban Academy twenty-place dining room, kitchen and servery"
+    ],
+    "next_action": "Continue room-by-room furnishing and orientation checks. The measured Blackthorn drawing room and the Parish nave seating capacity need further fit work."
   }
 }

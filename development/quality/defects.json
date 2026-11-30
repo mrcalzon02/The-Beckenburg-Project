@@ -707,15 +707,59 @@
   },
   "issues": [
     {
+      "id": "DEV-839",
+      "title": "Hosted ghost hearing check intermittently misses the recent-audio status",
+      "status": "HOSTED_ASSERTION_REPRODUCED_CAUSE_UNVERIFIED",
+      "affected": "LanGhostLegacyHearingIntegrationTest in the advisory Windows suite",
+      "symptom": "The assertion that the ghost receives a permissible recent-audio status failed in one exact hosted checkpoint. An earlier hosted run passed the same check.",
+      "cause": "Undetermined. Inspect the queued tick and event order to distinguish a real gameplay loss from a test sample taken before the sound event.",
+      "action": "Collect matched TCP tick and sound-event traces on failing and passing replays before changing the hearing path or its test.",
+      "older_maps": "Replay standard guest hearing with authoritative event ordering while preserving the ghost privacy checks.",
+      "evidence": "https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46407138094/job/141808424172#step:12:1"
+    },
+    {
+      "id": "DEV-838",
+      "title": "The advisory regression manifest consumed the required Windows acceptance deadline",
+      "status": "ADVISORY_JOB_SEPARATED_HOSTED_REPLAY_PENDING",
+      "affected": "Beckenburg Full Multiplayer Acceptance workflow",
+      "symptom": "The packaged TCP round passed. The optional suite used 35 minutes of the job, and the 45-minute hosted cap cancelled it before desktop and portable executable acceptance.",
+      "cause": "Required package verification and the longer advisory suite shared one job timeout.",
+      "action": "Run the full advisory manifest in an independently bounded job. Keep TCP, packaged furnishing dispatch, desktop launch and the native executable on the required job.",
+      "older_maps": "Check the job histories of map changes for actual packaged launch and portable executable completion.",
+      "evidence": "development/levels/rebuild/verification/furnishing-runtime-second-pass/README.md"
+    },
+    {
+      "id": "DEV-837",
+      "title": "The measured Blackthorn drawing room used backwards mortuary seating",
+      "status": "REPRODUCED_IN_MEASURED_DRAWING_ROOM_PENDING_FIT",
+      "affected": "Blackthorn Manor named measured drawing room",
+      "symptom": "The only inherited seating group points away from its own pedestal and does not serve a visitor reception layout.",
+      "cause": "The combined seats and pedestal came from a mortuary rough asset with their facing relationship already locked into the mesh.",
+      "action": "Fit a room-appropriate visitor seating group with supported usable fronts and a shared surface. Preserve the two measured routes through the drawing room.",
+      "older_maps": "Verify the function and internal orientation of reused joined furnishing assemblies in their receiving rooms.",
+      "evidence": "development/levels/rebuild/blackthorn-dining-furnishing-pass/README.md"
+    },
+    {
+      "id": "DEV-836",
+      "title": "The retained St. Brigid nave pew faced away from the chancel",
+      "status": "CHANCEL_FACING_REPLACEMENT_AND_CHAPEL_SEATING_FIT_VERIFIED",
+      "affected": "St. Brigid Parish named measured nave and side chapel",
+      "symptom": "The highest backrest vertices were on the chancel side of the pew. A full trial seating bank also concealed the altar behind the existing aperture and preceding pews.",
+      "cause": "The inherited placement used the wrong side of the seat and had no player-height sightline gate for the altar.",
+      "action": "Fit a corrected pew where standing and seated positions see the retained altar. Verify side chapel seating against its separate altar and preserve both chapel door lanes. Keep the remaining nave capacity open for a layout that passes the measured sightlines.",
+      "older_maps": "Test rows over actual player-height sightlines to the real activity target in addition to working front and collision checks.",
+      "evidence": "development/levels/rebuild/parish-chapel-fit-pass/construction.json"
+    },
+    {
       "id": "DEV-835",
       "title": "Several packaged rooms lacked the furnishings required for their activities",
-      "status": "ROSTER_GAPS_MEASURED_AND_FOUR_TARGETED_FITOUTS_PACKAGED",
-      "affected": "Morrow Point, Blackthorn Manor, St. Brigid Parish and St. Alban Academy furnishing review",
+      "status": "ROSTER_GAPS_MEASURED_AND_TWO_PACKAGED_FITOUT_BATCHES_IN_REVIEW",
+      "affected": "Morrow Point, Hollowmere Farm, Blackthorn Manor, St. Brigid Parish and St. Alban Academy furnishing review",
       "symptom": "Large working and social rooms rendered as shells with little or no usable furniture.",
       "cause": "Existing allocation counts tracked rough source meshes without validating the required contents and practical working positions in each packaged room.",
       "action": "Count actual mounted room meshes, fit the required objects from approved sources, and verify the physical working fronts and circulation. Hold surface work until the furnishing pass establishes the room contents.",
       "older_maps": "Inspect rooms in the actual archive and distinguish installed fixtures, staged candidates and missing functional capacity.",
-      "evidence": "development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md"
+      "evidence": "development/levels/rebuild/verification/furnishing-runtime-second-pass/README.md"
     },
     {
       "id": "DEV-834",
