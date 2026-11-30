@@ -43,7 +43,7 @@ public final class LevelPlans {
         var source=buildSource(site);
         if(site==HouseMap.Site.SEACLIFF||site==HouseMap.Site.BLACKPINE||site==HouseMap.Site.LOOKOUT||site==HouseMap.Site.MINE||site==HouseMap.Site.WHARF
             ||site==HouseMap.Site.CEMETERY||site==HouseMap.Site.MORTUARY||site==HouseMap.Site.NORTHWATCH||site==HouseMap.Site.BLACKWATER
-            ||site==HouseMap.Site.MONASTERY||site==HouseMap.Site.RED_MESA||site==HouseMap.Site.MOURNING_MARSH||site==HouseMap.Site.GREYWATER||site==HouseMap.Site.GALLOWS||site==HouseMap.Site.MORROW||site==HouseMap.Site.ELARA||site==HouseMap.Site.PINES||site==HouseMap.Site.CINDER)return source;
+            ||site==HouseMap.Site.MONASTERY||site==HouseMap.Site.RED_MESA||site==HouseMap.Site.MOURNING_MARSH||site==HouseMap.Site.GREYWATER||site==HouseMap.Site.GALLOWS||site==HouseMap.Site.ELARA||site==HouseMap.Site.PINES||site==HouseMap.Site.CINDER)return source;
         if(site==HouseMap.Site.ASYLUM&&AsylumNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,AsylumNativeLevel::definition);
         if(site==HouseMap.Site.PRISON&&PrisonNativeLevel.reviewEnabled())
@@ -52,6 +52,8 @@ public final class LevelPlans {
             return LevelAuthoringSession.apply(site,source,SchoolNativeLevel::definition);
         if(site==HouseMap.Site.COLLEGE&&CollegeNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,CollegeNativeLevel::definition);
+        if(site==HouseMap.Site.FARMHOUSE&&FarmhouseNativeLevel.reviewEnabled())
+            return LevelAuthoringSession.apply(site,source,FarmhouseNativeLevel::definition);
         return LevelAuthoringSession.apply(site,source);
     }
     static boolean editableTemplate(HouseMap.Site site) {
@@ -59,6 +61,10 @@ public final class LevelPlans {
             && site!=HouseMap.Site.SEACLIFF && site!=HouseMap.Site.BLACKPINE && site!=HouseMap.Site.LOOKOUT && site!=HouseMap.Site.MINE && site!=HouseMap.Site.WHARF
             && site!=HouseMap.Site.CEMETERY && site!=HouseMap.Site.MORTUARY && site!=HouseMap.Site.NORTHWATCH && site!=HouseMap.Site.BLACKWATER
             && site!=HouseMap.Site.MONASTERY && site!=HouseMap.Site.RED_MESA && site!=HouseMap.Site.MOURNING_MARSH && site!=HouseMap.Site.GREYWATER && site!=HouseMap.Site.GALLOWS && site!=HouseMap.Site.MORROW && site!=HouseMap.Site.ELARA && site!=HouseMap.Site.PINES && site!=HouseMap.Site.CINDER;
+    }
+
+    static boolean editableMission(HouseMap.Site site) {
+        return site==HouseMap.Site.MORROW || editableTemplate(site);
     }
 
     /** Unmodified shipped authoring source; shared by editor and gameplay. */

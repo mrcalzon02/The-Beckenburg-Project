@@ -329,6 +329,7 @@ MergedMaterialMetadataTest
 BlackpineLightingTest
 BlackpineDeckDepthTest
 OpticalEvidenceTest
+MorrowNativeAuthoringTest
 HandheldSurfaceOcclusionTest
 LanOpticalEvidenceNetworkTest
 HollowCreekFacilitiesAssetTest

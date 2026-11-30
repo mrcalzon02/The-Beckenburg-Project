@@ -98,6 +98,16 @@ for extension in glb hcs2; do
     cp "$college_packet/college/college-residence.$extension" "build/classes/org/beckenburg/sites/college-native.$extension"
 done
 cp "$college_packet/verification/runtime.tsv" build/classes/org/beckenburg/sites/college-runtime.tsv
+farmhouse_source=development/levels/rebuild/measured-arrival-and-approach-pass/farmhouse
+farmhouse_runtime=development/levels/rebuild/farmhouse-runtime-review
+farmhouse_resource=build/classes/org/beckenburg/sites/farmhouse
+mkdir -p "$farmhouse_resource"
+for extension in glb hcs2; do
+    cp "$farmhouse_source/measured-architecture.$extension" "$farmhouse_resource/"
+done
+for table in runtime-input door-schedule electrical-schedule source-hashes; do
+    cp "$farmhouse_runtime/$table.tsv" "$farmhouse_resource/"
+done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do
     cp "$school_packet/school-electrical.$extension" "build/classes/org/beckenburg/sites/school-electrical.$extension"

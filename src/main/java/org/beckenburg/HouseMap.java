@@ -17,7 +17,9 @@ public final class HouseMap {
     private final SiteTerrain terrain;
     private final AuthoredSitePhysics nativeSite;
     private final NativeInvestigationScene nativeInvestigation;
+    private final NativePropCollision nativePropCollision;
     NativeInvestigationScene nativeInvestigation(){return nativeInvestigation;}
+    boolean hasNativePropOverlay(){return nativePropCollision!=null;}
     private final List<List<Portal>> wallPortals;
     /** Immutable owner-only portal index for repeated cold architectural
      * shadow rays. Unlike wallPortals, this must not inherit child-room
@@ -92,6 +94,7 @@ public final class HouseMap {
     HouseMap(Site site,LevelDefinition definition,AuthoredSitePhysics worldSurface){
         this(site,definition,worldSurface,switch(site){
             case ASYLUM -> AsylumNativeLevel.sceneFor(definition);
+            case FARMHOUSE -> FarmhouseNativeLevel.sceneFor(definition);
             case PRISON -> PrisonNativeLevel.sceneFor(definition);
             case SCHOOL -> SchoolNativeLevel.sceneFor(definition);
             case SEACLIFF -> SeacliffNativeLevel.sceneFor(definition);
@@ -144,6 +147,9 @@ public final class HouseMap {
                 throw new IllegalArgumentException("Native leaf is missing its shared portal: "+door.spec().frameId());
         this.nativeInvestigation=nativeInvestigation;
         nativeSite=nativeInvestigation!=null?nativeInvestigation.physics():HollowCreekLevel.is(level)?HollowCreekLevel.physics():null;
+        // Morrow's checked source binding admits additive props over its fixed native scene.
+        nativePropCollision=site==Site.MORROW&&nativeInvestigation!=null&&!level.props().isEmpty()
+            ?new NativePropCollision(level.colliders()):null;
         Dock d=level.dock();van=new VanStaging(new VanStaging.Placement(d.x(),d.y(),d.z(),d.yaw()));
         horizontalBounds=horizontalBounds(level,nativeInvestigation);
         // Fixture anchors must be fixed before door state or difficulty can change.
@@ -464,6 +470,7 @@ public final class HouseMap {
         if(services!=null&&services.physics().bodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
         if(parcelBoundary!=null&&parcelBoundary.bodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
         if(nativeSite!=null){
+            if(nativePropCollision!=null&&nativePropCollision.blocksBody(x,y,z,bodyHeight,radius))return false;
             if(nativeDoorBodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
             Double sy=van.supportHeight(x,z);boolean blocked=van.collides(x,z,radius)&&y+bodyHeight>van.placement().y()&&y<van.placement().y()+VanStaging.ROOF_Y;
             if(sy!=null)return (!grounded||Math.abs(y-sy)<.08)&&!blocked&&!nativeSite.bodyBlocked(new Vec(x,y,z),bodyHeight,radius);
@@ -576,6 +583,7 @@ public final class HouseMap {
             }
         }
         if(nativeSite!=null){
+            if(nativePropCollision!=null&&nativePropCollision.blocksPath(ax,ay,az,bx,by,bz,radius,half))return false;
             for(double[] d:new double[][]{{0,0,0},{radius,0,0},{-radius,0,0},{0,half,0},{0,-half,0},{0,0,radius},{0,0,-radius}}){
                 var from=new Vec(ax+d[0],ay+d[1],az+d[2]);
                 var to=new Vec(bx+d[0],by+d[1],bz+d[2]);
@@ -610,6 +618,7 @@ public final class HouseMap {
         if(services!=null&&!services.physics().clearSight(new Vec(ax,ay,az),new Vec(bx,by,bz)))return false;
         if(parcelBoundary!=null&&!parcelBoundary.clearSight(new Vec(ax,ay,az),new Vec(bx,by,bz)))return false;
         if(nativeSite!=null){
+            if(nativePropCollision!=null&&nativePropCollision.blocksPath(ax,ay,az,bx,by,bz,0,0))return false;
             var from=new Vec(ax,ay,az);
             var to=new Vec(bx,by,bz);
             return nativeSite.clearSight(from,to)&&nativeDoorSightClear(from,to,selectedPortal)

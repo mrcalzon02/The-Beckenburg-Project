@@ -106,12 +106,13 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     public LevelAuthoringSession(HouseMap.Site site) throws IOException {
         Objects.requireNonNull(site);
         this.builtInHouse=site==HouseMap.Site.HOUSE;
-        this.documentId=sceneId(site);this.document=path(site);
         this.source=LevelPlans.buildSource(site);
+        this.documentId=sceneId(site,source);this.document=path(site);
         var loaded=loadRevision(document,documentId,source);restore(loaded.state());diskFingerprint=loaded.fingerprint();
     }
     public String id(){return documentId;}
-    private static String sceneId(HouseMap.Site site){
+    private static String sceneId(HouseMap.Site site,LevelDefinition source){
+        if(site==HouseMap.Site.MORROW)return "beckenburg/morrow/"+source.revision();
         return site==HouseMap.Site.USER
             ?"beckenburg/user/"+UserLevelLibrary.activeId()
             :"beckenburg/"+site.name().toLowerCase(Locale.ROOT);
@@ -120,8 +121,14 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     public Path documentPath(){return document;}
     public static Path path(HouseMap.Site site){
         if(site==HouseMap.Site.USER)return UserLevelLibrary.activeDocument();
+        String file=site==HouseMap.Site.MORROW?"morrow-native.bscn":site.name().toLowerCase(Locale.ROOT)+".bscn";
         return Path.of(System.getProperty("user.home"),".beckenburg","editor","levels",
-            site.name().toLowerCase(Locale.ROOT)+".bscn").toAbsolutePath().normalize();
+            file).toAbsolutePath().normalize();
+    }
+    boolean surveyedPropsOnly(){return MorrowNativeLevel.is(source);}
+    boolean canEditStructure(){return !surveyedPropsOnly()&&!HollowCreekLevel.is(source);}
+    private void requireStructuralEdits(){
+        if(surveyedPropsOnly())throw new UnsupportedOperationException("Morrow Point supports floor prop edits");
     }
     public synchronized List<Prop> props(){return List.copyOf(props);}
     public synchronized int size(){return props.size();}
@@ -138,6 +145,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     /** Move a source stair's upper cut through its actual terminal riser.
      * Geometry, guarded edge, renderer and body solver consume one Void. */
     public synchronized void extendStairOpening(int stairId,double extension){
+        requireStructuralEdits();
         if(HollowCreekLevel.is(source))
             throw new UnsupportedOperationException("Outdoor stair landing adapter is not implemented");
         if(!Double.isFinite(extension)||extension!=0&&(extension<.01||extension>.16))
@@ -211,6 +219,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
 
     /** Existing upper decks become physical slabs with a genuine underside. */
     public synchronized void setFloorDepth(int roomId,double depth){
+        requireStructuralEdits();
         if(HollowCreekLevel.is(source))
             throw new UnsupportedOperationException("Outdoor floor adapter is not implemented");
         if(!Double.isFinite(depth)||depth!=0&&(depth<.12||depth>.45))
@@ -265,6 +274,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         return List.copyOf(result);
     }
     public synchronized void placeWall(MissionStructuralWall candidate){
+        requireStructuralEdits();
         if(MissionArchitecturalRoom.reserved(candidate.id()))
             throw new IllegalArgumentException("Use build-room for complete native architectural enclosures");
         if(HollowCreekLevel.is(source))
@@ -282,6 +292,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     public synchronized void buildRoom(String id,int zone,double x0,double z0,
                                        double x1,double z1,double height,
                                        int material,String doorSide){
+        requireStructuralEdits();
         if(HollowCreekLevel.is(source))
             throw new UnsupportedOperationException("Outdoor native child-room adapter unavailable");
         if(architecturalRooms().stream().anyMatch(r->r.id().equals(id)))
@@ -302,6 +313,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         walls.clear();walls.addAll(candidate);revision++;
     }
     public synchronized void removeRoom(String nodeId){
+        requireStructuralEdits();
         if(nodeId==null||!nodeId.startsWith(MissionArchitecturalRoom.NODE_STEM))
             throw new IllegalArgumentException("Expected native architectural room identity");
         String id=nodeId.substring(MissionArchitecturalRoom.NODE_STEM.length());
@@ -320,6 +332,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     }
     /** Edit the same native wall node and scene history, never a shadow mesh. */
     public synchronized void setWallOpening(String nodeId,double offset,double width,double clearHeight){
+        requireStructuralEdits();
         requireIndependentWall(nodeId);
         if(nodeId==null||!nodeId.startsWith(WALL_PREFIX))
             throw new IllegalArgumentException("Expected authored structural wall node");
@@ -339,6 +352,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
      * Its network/interaction portal ID is persisted on the same native wall.
      * This does not create a new investigation zone or substitute a room graph. */
     public synchronized void setWallDoor(String nodeId,boolean installed){
+        requireStructuralEdits();
         requireIndependentWall(nodeId);
         if(nodeId==null||!nodeId.startsWith(WALL_PREFIX))
             throw new IllegalArgumentException("Expected native wall node");
@@ -366,6 +380,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         walls.set(index,next);revision++;
     }
     public synchronized void removeWall(String nodeId){
+        requireStructuralEdits();
         requireIndependentWall(nodeId);
         if(nodeId==null||!nodeId.startsWith(WALL_PREFIX))
             throw new IllegalArgumentException("Expected stable structural wall node ID");
@@ -398,10 +413,12 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         return index;
     }
     public synchronized void put(int index,Prop prop){
-        checkProp(prop);HouseAuthoringAttachments.change(source,props.get(index),prop,propIds.get(index));props.set(index,prop);revision++;
+        checkPlacement(prop,index);
+        HouseAuthoringAttachments.change(source,props.get(index),prop,propIds.get(index));
+        props.set(index,prop);revision++;
     }
     public synchronized void add(Prop prop){
-        checkProp(prop);
+        checkPlacement(prop,-1);
         if(props.size()>=4096)throw new IllegalStateException("Level object limit");
         props.add(prop);propIds.add("prop-"+java.util.UUID.randomUUID());revision++;
     }
@@ -410,6 +427,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     public synchronized void validate(){
         snapshot();
         for(Prop prop:props)checkProp(prop);
+        if(surveyedPropsOnly())MorrowNativeLevel.validateOverlap(props);
         HouseAuthoringAttachments.validate(source,props);
         validateDoorWidths(source,doorWidths);
         validateWalls(source,walls,props);
@@ -419,6 +437,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     /** Resize only an existing physical DOOR. Apertures, leaves and player
      * collision all consume the same LevelDefinition portal. */
     public synchronized void resizeDoor(int id,double width){
+        requireStructuralEdits();
         if(HollowCreekLevel.is(source))throw new UnsupportedOperationException(
             "Native outdoor site structural door adapter is not implemented");
         var candidate=new java.util.LinkedHashMap<>(doorWidths);
@@ -473,7 +492,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         // A corrupt primary cannot select its architecture. The validated
         // recovery candidate carries that authority, including rebuilt House.
         var fallback=site==HouseMap.Site.HOUSE?LevelPlans.legacyHouseSource():LevelPlans.buildSource(site);
-        recoverPreviousDocument(path(site),sceneId(site),fallback);
+        recoverPreviousDocument(path(site),sceneId(site,fallback),fallback);
     }
     private static void recoverPreviousDocument(Path document,String documentId,LevelDefinition source)throws IOException{
         RuntimeSceneDocument.restorePrevious(document,path->{
@@ -489,6 +508,10 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     private void checkProp(Prop p){
         checkProp(p,source);
     }
+    private void checkPlacement(Prop prop,int replaced){
+        checkProp(prop);
+        if(surveyedPropsOnly())MorrowNativeLevel.validateOverlap(prop,props,replaced,props.size());
+    }
     private static void checkProp(Prop p,LevelDefinition source){
         Objects.requireNonNull(p);
         if(p.room()<0||p.room()>=source.rooms().size()
@@ -497,6 +520,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
                 +p.halfX()+p.halfZ()+p.height())
             ||p.scale()<=0||p.scale()>10||p.halfX()<0||p.halfZ()<0||p.height()<0)
             throw new IllegalArgumentException("Invalid mission prop");
+        if(MorrowNativeLevel.is(source))MorrowNativeLevel.validateProp(p);
     }
     public synchronized void resetToSource(){
         var state=sourceState(documentId,source.props());
@@ -523,7 +547,9 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         if(!documentId.equals(snapshot.sceneId()))throw new IllegalArgumentException("Snapshot belongs to another mission");
         if(builtInHouse&&snapshot.ids().contains(HouseSourceVersions.NODE))throw new IllegalArgumentException("Reserved House source metadata ID");
         var restoredSource=builtInHouse?HouseSourceVersions.source(snapshot.architecture()==null?UserLevelLibrary.HOUSE_ORIGINAL:snapshot.architecture()):source;
+        requirePropsOnly(restoredSource,snapshot.doorWidths(),snapshot.walls(),snapshot.floorDepths(),snapshot.stairExtensions());
         for(Prop prop:snapshot.props())checkProp(prop,restoredSource);
+        if(MorrowNativeLevel.is(restoredSource))MorrowNativeLevel.validateOverlap(snapshot.props());
         validateDoorWidths(restoredSource,snapshot.doorWidths());
         validateWalls(restoredSource,snapshot.walls(),snapshot.props());
         validateStairExtensions(restoredSource,snapshot.stairExtensions());
@@ -592,7 +618,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     }
     public List<Asset> assets(){
         ArrayList<Asset> result=new ArrayList<>();
-        for(String mesh:GlbProps.availableModels())
+        for(String mesh:surveyedPropsOnly()?MorrowNativeLevel.PROP_MODELS:GlbProps.availableModels())
             result.add(new Asset("assets://models/"+mesh,"Models",mesh));
         return List.copyOf(result);
     }
@@ -828,6 +854,8 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         var architecture=id.equals("beckenburg/house")?HouseSourceVersions.generation(scene):null;
         var authority=architecture==null?source:HouseSourceVersions.source(architecture);
         try{
+            requirePropsOnly(authority,widths,walls,floorDepths,stairExtensions);
+            if(MorrowNativeLevel.is(authority))MorrowNativeLevel.validateOverlap(result);
             validateDoorWidths(authority,widths);
             validateWalls(authority,walls,result);
             validateStairExtensions(authority,stairExtensions);
@@ -846,7 +874,7 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         try{
             RuntimeSceneDocument.recoverPending(path(site));
             if(!Files.exists(path(site)))return unedited.get();
-            var state=loadState(path(site),sceneId(site),source);
+            var state=loadState(path(site),sceneId(site,source),source);
             var authority=site==HouseMap.Site.HOUSE?HouseSourceVersions.source(state.architecture()):source;
             return compose(authority,state.props(),state.doorWidths(),state.walls(),
                 state.floorDepths(),state.stairExtensions());
@@ -854,6 +882,13 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
         catch(IOException bad){
             throw new IllegalStateException("Cannot load authored "+site+" level",bad);
         }
+    }
+    private static void requirePropsOnly(LevelDefinition source,Map<Integer,Double> widths,
+                                         List<MissionStructuralWall> walls,Map<Integer,Double> depths,
+                                         Map<Integer,Double> stairExtensions){
+        if(MorrowNativeLevel.is(source)&&(!widths.isEmpty()||!walls.isEmpty()||!depths.isEmpty()
+                ||!stairExtensions.isEmpty()))
+            throw new IllegalArgumentException("Morrow Point documents support floor props only");
     }
     /**
      * The authored props replace their native source entries, and their
@@ -877,6 +912,10 @@ public final class LevelAuthoringSession implements EditorProject<LevelAuthoring
     static LevelDefinition compose(LevelDefinition source,List<Prop> edited,Map<Integer,Double> widths,
                                    List<MissionStructuralWall> walls,Map<Integer,Double> floorDepths,
                                    Map<Integer,Double> stairExtensions){
+        if(MorrowNativeLevel.is(source)){
+            requirePropsOnly(source,widths,walls,floorDepths,stairExtensions);
+            return MorrowNativeLevel.withProps(edited);
+        }
         HouseAuthoringAttachments.validate(source,edited);
         validateDoorWidths(source,widths);
         validateWalls(source,walls,edited);

@@ -1,6 +1,9 @@
 
 water-module/reference/ocean_surface.gdshader -text
 
+# The packaged Farmhouse adapter verifies native schedules byte for byte.
+development/levels/rebuild/farmhouse-runtime-review/*.tsv -text
+
 # Preserve exact multiplayer evidence bytes across operating systems.
 docs/network/receipts/* -text -whitespace
 

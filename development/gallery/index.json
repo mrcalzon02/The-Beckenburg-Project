@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15801,
+  "count": 15804,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -143053,6 +143053,17 @@
       "git_blob_sha": "dc734e78427677b789df375580add451680ecc71"
     },
     {
+      "path": "development/levels/rebuild/captures/farmhouse-runtime-review/farmhouse-native-arrival.png",
+      "url": "development/levels/rebuild/captures/farmhouse-runtime-review/farmhouse-native-arrival.png",
+      "title": "Farmhouse native arrival",
+      "kind": "Runtime capture",
+      "width": 320,
+      "height": 200,
+      "bytes": 18403,
+      "sha256": "adaab5af9994e9463bd0f97f0f372991f615b3798ad61e98067d7bf8db2355d4",
+      "git_blob_sha": "edf9a75dd4c883637d1cf4019b38d45e2959ed83"
+    },
+    {
       "path": "development/levels/rebuild/captures/flat-circulation-batch/academy-threshold-after.png",
       "url": "development/levels/rebuild/captures/flat-circulation-batch/academy-threshold-after.png",
       "title": "Academy threshold after",
@@ -149420,6 +149431,28 @@
       "bytes": 1240929,
       "sha256": "9d38d9af5b6845b9bf9c34205a3f403e09bc9801a76ba6c228b11447d688de5b",
       "git_blob_sha": "98319a1a0a79cd94d0395a82fb3c5022ea56efb3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-edited.png",
+      "url": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-edited.png",
+      "title": "Runtime edited",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 158379,
+      "sha256": "72c452ba55406311a713e978bcb2a8c849621934bc6fe55b923ee85c9c84a598",
+      "git_blob_sha": "6ea02f5455c7060ee4fd91a44c3c6b20c7336e12"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-stock.png",
+      "url": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-stock.png",
+      "title": "Runtime stock",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 157835,
+      "sha256": "8e483fba94bd9f64781b1b32f6f4671bbc00b1d0dc0079824776bc8f51c936cf",
+      "git_blob_sha": "30cc6fa2b4de9382f6113634be36c53913c81120"
     },
     {
       "path": "development/levels/rebuild/captures/native-foyer-door-batch/eight-pines-office-to-manager.png",

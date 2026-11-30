@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-822 — Hollowmere Farm measured architecture had no playable package adapter
+
+**Status:** REVIEW_DISPATCH_SOLO_AND_TCP_VERIFIED · **Affected:** Hollowmere Farm native arrival, fitted doors and investigation launch
+
+The measured construction could not be played from Solo or LAN, and the legacy room descriptions could not describe its rotated arrival or door thresholds.
+
+Cause / uncertainty: The measured GLB and collision export had no pinned native schedule with actual owner points, operable portal fits and canonical van footprint.
+
+Fix / next action: Bind the measured source through a review launch, validate all fifteen supported owner starts and fourteen fitted doors, and walk the rotated cargo route through the ordinary Solo and LAN runtime.
+
+Evidence and verification: development/levels/rebuild/verification/farmhouse-native-2026-11-30/receipt.json
+
+Older-map obligation: Check the canonical van cargo exit along its transformed bearing, measured doorway states and existing save loading before promoting a native review.
+
+### DEV-821 — Morrow Point floor prop edits lacked a playable native scene binding
+
+**Status:** NATIVE_PROP_AUTHORING_AND_GAMEPLAY_VERIFIED · **Affected:** Morrow Point Lightstation live editor, saved scene loading and native collision
+
+The editor omitted the lightstation and an adapted definition could not reach the packaged renderer or movement solver.
+
+Cause / uncertainty: The surveyed scene loader required an exact stock definition, and the native runtime returned before consuming authored prop instances or bodies.
+
+Fix / next action: Bind measured floor props to the packaged scene revision, validate their support and footprint, and use the same authored instances and collision bodies in the editor and ordinary gameplay.
+
+Evidence and verification: development/levels/rebuild/verification/morrow-native-editor-2026-11-30/
+
+Older-map obligation: Verify each native adapter through intended editor operations, saved-document recovery, normal case loading and peer revision checks on the exact packaged scene.
+
 ### DEV-820 — Sound, shadow-retention and companion fixtures bypassed current authored controls
 
 **Status:** FOCUSED_CURRENT_PACKAGE_CHECKS_PASS · **Affected:** SoundVolumeTest, StationaryDoorShadowRetentionTest and CampaignHunterInvestigatorTest
@@ -5074,15 +5102,15 @@ Older-map obligation: Castle saved-scene upgrade only; other map/model intersect
 
 ### DEV-293 — Development gallery deployment times out while syncing oversized whole-repository artifact
 
-**Status:** deployment recovered; actual main Pages HTML/index/native/sky PNG bytes verified atdd70440f; future checkpoints require their own deployment readback · **Affected:** Shared GitHub Pages development gallery at main25578d283ec4a77971229172098f267da4c66ad3
+**Status:** BOUNDED_ACTIONS_CANDIDATE_VERIFIED_PRODUCTION_READBACK_PENDING · **Affected:** Shared GitHub Pages development gallery and all linked map evidence
 
-Pages42339395744 builds successfully then exceeds deployment deadline syncing files. Artifact3883804673 bytes exceeds advertised1GB allowance.
+Legacy whole-repository deployments exceeded the sync deadline. The latest failed artifact from main was approximately 8.51 GB.
 
-Cause / uncertainty: Observed deployment timeout while syncing a3.88GB legacy root artifact. Size warning was diagnostic, not proof of a hard failure threshold; a later same-scale deployment succeeded without a pipeline change.
+Cause / uncertainty: The legacy main/root Pages source traverses the entire authoring repository and media archive even though the public index can resolve originals by pinned revision.
 
-Fix / next action: Retain original captures and verify actual deployed bytes after each checkpoint. Successful42344777413 atdd70440f is independently read back; union-index newly captured resident evidence before the next merge.
+Fix / next action: Stage the public routes in a bounded Actions artifact, preserve original media URLs and verify deployed document, image and animation bytes. Production requires the Actions Pages source and an explicit main deploy.
 
-Evidence and verification: Source verification: verification/castle-story-2026-11-06/main-pages-recovered.json; actual deployed gallery HTML/index plus native museum/cellar and fixed-sky PNGs matchdd70440f bytes. Later story/loose captures remain distinct deployment gates.
+Evidence and verification: The current staging workflow and Python verifier tests cover archive size, stale documents, revision drift and altered media. The earlier production recovery and exact readback remain in verification/castle-story-2026-11-06/main-pages-recovered.json.
 
 Older-map obligation: Shared publication issue affects all locations; no loss or acceptance of their runtime content is inferred.
 

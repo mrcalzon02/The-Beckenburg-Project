@@ -1475,7 +1475,8 @@ public final class SceneRenderer {
         long started=System.nanoTime();
         String revision=map.level().revision()+":"+map.hidingDensity();
         boolean sameShell=map==shellSourceMap&&revision.equals(shellSourceRevision);
-        boolean sameScenery=map==scenerySourceMap&&revision.equals(sceneryRevision);
+        boolean sameScenery=map==scenerySourceMap&&map.level().revision().equals(sceneryRevision)
+            &&map.hidingDensity()==sceneryHidingDensity;
         // Native sites have a separate terrain owner and cache lifecycle.
         // Do not report stale House geometry from an earlier renderer scene
         // as though it had been prebaked for a native level.
@@ -1509,6 +1510,7 @@ public final class SceneRenderer {
     private boolean instancedScenery=true;
     private SceneryInstances sceneryInstances;
     private String sceneryRevision;
+    private int sceneryHidingDensity;
     private HouseMap scenerySourceMap;
     private List<Face> expandedScenery;
     private static final long PREPARED_SCENERY_TRIANGLE_LIMIT=120_000;
@@ -1533,19 +1535,21 @@ public final class SceneRenderer {
     }
     private Point[] instancePoints=new Point[0];
     public record InstanceStats(int instances,int visible,int culled,int templates,long expandedTriangles,long sharedTriangles,long submittedTriangles){}
-    private InstanceStats instanceStats=new InstanceStats(0,0,0,0,0,0,0);
+    private static final InstanceStats NO_SCENERY_STATS=new InstanceStats(0,0,0,0,0,0,0);
+    private InstanceStats instanceStats=NO_SCENERY_STATS;
     public InstanceStats instanceStats(){return instanceStats;}
     /** Reference path for visual/performance comparison; UI and authoritative world state are unaffected. */
     public void setInstancedScenery(boolean enabled){instancedScenery=enabled;if(enabled)expandedScenery=null;}
     private SceneryInstances scenery(HouseMap map){
-        String key=map.level().revision()+":"+map.hidingDensity();
-        if(map!=scenerySourceMap||!key.equals(sceneryRevision)){
+        String revision=map.level().revision();
+        int hidingDensity=map.hidingDensity();
+        if(map!=scenerySourceMap||!revision.equals(sceneryRevision)||hidingDensity!=sceneryHidingDensity){
             for(var chunk:residentScenery.values())releaseWorldChunk(chunk);
             residentScenery.clear();
             for(var auxiliary:auxiliaryWorld.values())for(var chunk:auxiliary.chunks())releaseWorldChunk(chunk);
             auxiliaryWorld.clear();authoredFixtureGeometry.clear();
-            sceneryInstances=new SceneryInstances(map.level(),map.hidingDensity());
-            scenerySourceMap=map;sceneryRevision=key;expandedScenery=null;
+            sceneryInstances=new SceneryInstances(map.level(),hidingDensity);
+            scenerySourceMap=map;sceneryRevision=revision;sceneryHidingDensity=hidingDensity;expandedScenery=null;
             preparedScenery.clear();preparedSceneryTriangles=0;
         }
         return sceneryInstances;
@@ -2623,7 +2627,14 @@ public final class SceneRenderer {
     }
 
     private void levelArchitecture(List<Face> out,HouseMap map){
-        if(map.nativeSite()){nativeArchitecture(out,map);return;}
+        if(map.nativeSite()){
+            boolean props=map.hasNativePropOverlay();
+            // Resolve the overlay cache before appending native resident chunks.
+            if(props)scenery(map);
+            nativeArchitecture(out,map);
+            if(props)appendSceneryInstances(out,map);
+            return;
+        }
         // Scene/source revision invalidation must precede *all* new resident
         // submissions. Previously we appended the map's services first and
         // then scenery(map) cleared auxiliaryWorld mid-frame: the first frame
@@ -3306,6 +3317,7 @@ public final class SceneRenderer {
         }
         if(scenerySourceMap!=owner){
             scenerySourceMap=null;sceneryRevision=null;sceneryInstances=null;expandedScenery=null;
+            instanceStats=NO_SCENERY_STATS;
             preparedScenery.clear();preparedSceneryTriangles=0;
         }
         if(stableGpuMap!=null&&stableGpuMap!=owner)releaseStableGpuCache();

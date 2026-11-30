@@ -1,6 +1,7 @@
 """Stage public review pages without copying the complete source archive."""
 
 import argparse
+import hashlib
 from html import escape, unescape
 from html.parser import HTMLParser
 import json
@@ -24,6 +25,10 @@ CSS_URL = re.compile(r'''url\(\s*(["']?)(.*?)\1\s*\)''', re.I)
 
 def git(*args):
     return subprocess.check_output(('git', *args), cwd=ROOT).decode('utf-8')
+
+
+def original_media_base(revision):
+    return f'https://raw.githubusercontent.com/{REPOSITORY}/{revision}/'
 
 
 class HtmlLinks(HTMLParser):
@@ -116,12 +121,12 @@ def stage_gallery(content, tracked, raw):
     return content, len(media)
 
 
-def stage(destination):
+def stage(destination, readback=None):
     if destination.exists():
         raise ValueError(f'Choose a new staging directory: {destination}')
     revision = git('rev-parse', 'HEAD').strip()
     tracked = tracked_files(revision)
-    raw = f'https://raw.githubusercontent.com/{REPOSITORY}/{revision}/'
+    raw = original_media_base(revision)
     paths = {path for path in tracked if path.endswith('.html') and path != 'development/gallery/template.html'}
     pending = sorted(paths | {'.nojekyll', MANIFEST}, reverse=True)
     processed = {}
@@ -150,10 +155,20 @@ def stage(destination):
             output.write_bytes(content)
         else:
             shutil.copyfile(content, output)
+    if readback is not None:
+        files = {
+            path: hashlib.sha256((destination / path).read_bytes()).hexdigest()
+            for path in sorted(processed)
+            if path.endswith(('.html', '.css')) or path == MANIFEST
+        }
+        receipt = dict(version=1, commit=revision, files=files)
+        readback.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     print(f'PASS Pages staging: {len(processed):,} files, {size:,} bytes, {gallery_media:,} immutable gallery media links at {revision}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path, help='New directory for the staged site')
-    stage(parser.parse_args().destination.resolve())
+    parser.add_argument('--readback', type=Path, help='Write an exact staging receipt for deployed verification')
+    args = parser.parse_args()
+    stage(args.destination.resolve(), args.readback)
