@@ -1,0 +1,28 @@
+{
+  "repeated_bake_exact_runtime_files": [
+    "hollow-creek-scene.tsv",
+    "hollow-creek-physics.bin",
+    "source-hashes.tsv",
+    "foot-probes.tsv",
+    "models/level_hc_native_387_0.glb",
+    "models/level_hc_native_388_0.glb",
+    "models/level_hc_native_389_0.glb"
+  ],
+  "chair_models_identical_to_measured_raw_source_refit": true,
+  "independent_clutter_visual_physics_matches": 2,
+  "matched_clutter_collision_triangles": 288,
+  "all_clutter_faces_optical_and_body_without_standing_support": true,
+  "tray_model_embedded_pngs": 4,
+  "tray_world_bounds": [
+    [
+      16.705999,
+      0.41,
+      32.167999
+    ],
+    [
+      17.134001,
+      0.5785,
+      32.431999
+    ]
+  ]
+}

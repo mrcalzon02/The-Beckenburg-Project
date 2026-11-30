@@ -10,6 +10,7 @@ import org.beckenburg.LevelDefinition.Socket;
 /** Fitted camp furnishings derived from the ordinary graded Blackpine definition. */
 final class BlackpineCampFurnishings {
     static final String REVIEW_PROPERTY="beckenburg.review.blackpineFurnishings";
+    static final String REVISION="blackpine-camp-furnishings-v1";
     static final Set<Integer> DESKS=Set.of(1,3,4,6,7,9,10,11);
     static final String CHAIR="chair_mp_5", BENCH="level_camp_bench", TABLE="dinner_table_1";
     static final String OFFCUTS="level_work_timber_offcuts";
@@ -72,7 +73,7 @@ final class BlackpineCampFurnishings {
             var s=sockets.get(i);
             if(s.id().equals("blackpine-story-SERVICE")) sockets.set(i,new Socket(s.id(),s.type(),s.room(),newNote.x(),newNote.y(),newNote.z(),s.yaw(),s.style()));
         }
-        return new LevelDefinition(source.id(),"blackpine-camp-furnishings-v1",source.title(),source.rooms(),source.portals(),
+        return new LevelDefinition(source.id(),REVISION,source.title(),source.rooms(),source.portals(),
             source.stairs(),source.voids(),props,sockets,colliders,source.dock(),source.ambience(),source.water(),source.sounds());
     }
 

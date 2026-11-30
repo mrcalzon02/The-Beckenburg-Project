@@ -2828,14 +2828,14 @@
             "DEV-861",
             "DEV-862"
           ],
-          "next_action": "Audit the remaining room and outdoor furnishings, then add the Blackpine room palette around the verified fits."
+          "next_action": "Audit the remaining room and outdoor furnishings before extending the occupied-room palette."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e47037a56a6847d96f16a4a30d8dbd10d94a485f",
+          "evidence": ["development/levels/rebuild/blackpine-site-finish-pass/README.md"],
+          "defects": ["DEV-866"],
+          "next_action": "Check the four occupied-room finishes on hardware and extend to remaining rooms after their functional prop fit."
         },
         "S09": {
           "status": "NOT_AUDITED",
@@ -2954,15 +2954,16 @@
         },
         "S07": {
           "status": "IN_PROGRESS",
-          "source_sha": "c1c0f0b707697100a33d644357c2834d514792fd",
+          "source_sha": "e47037a56a6847d96f16a4a30d8dbd10d94a485f",
           "evidence": [
-            "development/levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json"
+            "development/levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json",
+            "development/levels/rebuild/hollow-creek-picnic-seating-pass/README.md"
           ],
           "defects": [
             "DEV-863",
             "DEV-864"
           ],
-          "next_action": "Reposition and seat both west picnic chairs and audit the remaining occupied zones."
+          "next_action": "Audit the remaining occupied zones, including tent pitches and the washhouse approach, for supported furnishings and distinct camp belongings."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -7687,5 +7688,14 @@
       "DEV-864"
     ],
     "next_action": "Continue supported furniture and clutter, west picnic seating, and distinctive palettes. Complete per-site runtime promotion and release gates."
+  },
+  "camp_surfaces_picnic_and_refuse_performance": {
+    "status": "SCOPED_MAP_REFINEMENTS_AND_RTX_UPLOAD_VERIFIED",
+    "baseline": "e47037a56a6847d96f16a4a30d8dbd10d94a485f",
+    "blackpine": "development/levels/rebuild/blackpine-site-finish-pass/README.md",
+    "hollow_creek": "development/levels/rebuild/hollow-creek-picnic-seating-pass/README.md",
+    "greywater_hardware": "development/performance/hardware/2026-11-30-greywater-refuse/README.md",
+    "defects": ["DEV-864", "DEV-865", "DEV-866"],
+    "next_action": "Continue work-specific storage and refuse at the next occupied locations. Verify Blackpine's new texture roles on hardware and continue the production promotion and installation gates."
   }
 }

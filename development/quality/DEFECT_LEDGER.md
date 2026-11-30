@@ -16,17 +16,45 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-866 — Blackpine material-only revisions duplicate the exterior terrain texture
+
+**Status:** NAMED_TERRAIN_IDENTITY_VERIFIED · **Affected:** Blackpine Camp occupied-room finish review
+
+The initial room palette caused the same exterior terrain to acquire a new diffuse texture ID when the level revision changed.
+
+Cause / uncertainty: The terrain cache used the full level revision even when the only difference was the signed palette digest.
+
+Fix / next action: Resolve the approved Blackpine palette to its identical furnished terrain revision. Archive checks verify shared texture identity and exact exterior shell coordinates.
+
+Evidence and verification: [Blackpine packaged parity](../levels/rebuild/blackpine-site-finish-pass/isolated-package-receipt.json)
+
+Older-map obligation: Verify shared terrain identity when introducing alternate room-only material revisions.
+
+### DEV-865 — Moveable Greywater tin uploads texels for stationary refuse bins
+
+**Status:** COMPACT_TEXTURE_VERIFIED_ON_RTX_5070 · **Affected:** Greywater named refuse review with both moveable tins
+
+The extra imported material added one 768 × 512 RGBA image to the first OpenGL view even though the model used only four patches.
+
+Cause / uncertainty: The standalone tin embedded the full stationary refuse atlas under a separate material ID.
+
+Fix / next action: Pack those four original patches into 660 × 258. First-view upload falls by 891,744 bytes with exact matched render hashes and the same triangle counts.
+
+Evidence and verification: [Matched hardware traversal and software views](../performance/hardware/2026-11-30-greywater-refuse/README.md)
+
+Older-map obligation: Measure first-view texture uploads when moveable details are exported separately from a larger scenery atlas.
+
 ### DEV-864 — Hollow Creek west picnic seating still needs supported orientation
 
-**Status:** PLACEMENT_AND_TERRAIN_REFIT_OPEN · **Affected:** Two western chairs around the Camp Hollow Creek picnic table
+**Status:** NAMED_PICNIC_SEATING_REFIT_VERIFIED · **Affected:** Two western chairs around the Camp Hollow Creek picnic table
 
 The original forward vectors only partially face the table. Rotating one chair at its existing anchor makes its feet uneven, and the second chair has incomplete walking support under most measured feet.
 
 Cause / uncertainty: The scene uses fixed chair placement across uneven authored terrain. The existing angles and support heights were not fitted to the working table side.
 
-Fix / next action: Reposition and refit both chairs in a separate measured revision, preserving the surrounding approach and physically seating every foot.
+Fix / next action: Refit both chairs to the table and native ground. All eight feet bear on the terrain, both standing and crouched approaches remain clear, and the 641 lateral L09 sweeps retain their original clearance.
 
-Evidence and verification: [Native furnishing and seating review](../levels/rebuild/hollow-creek-furnishing-pass/README.md) · [West seating gameplay](../levels/rebuild/captures/hollow-creek-furnishing-pass/west-table-seating-audit.png)
+Evidence and verification: [Named seating fit and live evidence](../levels/rebuild/hollow-creek-picnic-seating-pass/README.md) · [Original West seating](../levels/rebuild/captures/hollow-creek-furnishing-pass/west-table-seating-audit.png)
 
 Older-map obligation: Audit outdoor seating with exact support rays under each leg before changing furniture yaw.
 

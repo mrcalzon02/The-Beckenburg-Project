@@ -1,0 +1,14 @@
+mode	flat
+driver	OpenGL NVIDIA GeForce RTX 5070/PCIe/SSE2 / 3.3.0 NVIDIA 616.64
+revision	blackpine-room-finishes-v1-c8bac4109b41966df02583a5e34cbef465b589fe7aac13739dbfac4c0d35eb4b-305b1ad2437e78f0
+depth_sha256	7e878021ab50bc74db59e3ac743b49f8c450d14f9e9989cbe39b95c1e8f1a733
+dark_mips	2
+dark_extra_mip_bytes	1419920
+dark_uploads	220
+dark_upload_bytes	13514032
+lit_mips	0
+lit_extra_mip_bytes	0
+lit_uploads	0
+lit_upload_bytes	0
+warm_p50_worker_ns	2392600
+warm_p95_worker_ns	3391300

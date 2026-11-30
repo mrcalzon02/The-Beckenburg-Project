@@ -107,4 +107,16 @@ for k in range(12):
 place("residue",im)
 
 atlas.save(out/"greywater-refuse-albedo.png",optimize=True)
-(out/"atlas-layout.json").write_text(json.dumps({"size":atlas.size,"regions":regions})+"\n",encoding="utf-8")
+
+# Keep the four original tin patches and their edge padding at source resolution.
+# The moveable tin does not need to upload the surfaces used by the fixed bins.
+tin_atlas=Image.new("RGB",(660,258),(62,71,66))
+tin_regions={}
+for name,tx,ty in (("tub floor",4,4),("tin",284,4),("lid",530,4),("inside",284,136)):
+    x,y,w,h=regions[name]
+    tin_regions[name]=(tx,ty,w,h)
+    assert tx+w+4<=tin_atlas.width and ty+h+4<=tin_atlas.height
+    tin_atlas.paste(atlas.crop((x-4,y-4,x+w+4,y+h+4)),(tx-4,ty-4))
+tin_atlas.save(out/"greywater-loose-tin-albedo.png",optimize=True)
+(out/"atlas-layout.json").write_text(json.dumps({"size":atlas.size,"regions":regions,
+    "loose_tin":{"size":tin_atlas.size,"regions":tin_regions}})+"\n",encoding="utf-8")

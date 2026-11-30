@@ -33,24 +33,26 @@ def p(x,y,z):
 def world(v):
     return v.x,v.z,-v.y
 
-def uv(role,u,v):
-    x,y,w,h=atlas["regions"][role]
-    W,H=atlas["size"]
+def uv(role,u,v,layout):
+    x,y,w,h=layout["regions"][role]
+    W,H=layout["size"]
     return (x+.5+u*(w-1))/W,1-(y+.5+(1-v)*(h-1))/H
 
-def material():
-    m=bpy.data.materials.new("Greywater refuse and wash return / shared albedo")
+def material(loose=False):
+    name="Greywater loose reject tin / compact albedo" if loose else "Greywater refuse and wash return / shared albedo"
+    image="greywater-loose-tin-albedo.png" if loose else "greywater-refuse-albedo.png"
+    m=bpy.data.materials.new(name)
     m.use_nodes=True
     s=m.node_tree.nodes.get("Principled BSDF")
     s.inputs["Metallic"].default_value=.24
     s.inputs["Roughness"].default_value=.68
     t=m.node_tree.nodes.new("ShaderNodeTexImage")
-    t.image=bpy.data.images.load(str(out/"greywater-refuse-albedo.png"),check_existing=True)
+    t.image=bpy.data.images.load(str(out/image),check_existing=True)
     t.extension="EXTEND"
     m.node_tree.links.new(t.outputs["Color"],s.inputs["Base Color"])
     return m
 
-def mesh(name,vertices,patches,mat):
+def mesh(name,vertices,patches,mat,layout=atlas):
     """Each patch carries its atlas region and local footprint UVs."""
     m=bpy.data.meshes.new(name)
     m.from_pydata(vertices,[],[patch[0] for patch in patches])
@@ -63,10 +65,10 @@ def mesh(name,vertices,patches,mat):
     for face,(_,role,st,smooth) in zip(m.polygons,patches,strict=True):
         face.use_smooth=smooth
         for index,(u,v) in zip(face.loop_indices,st,strict=True):
-            layer.data[index].uv=uv(role,u,v)
+            layer.data[index].uv=uv(role,u,v,layout)
     return o
 
-def circular(name,pos,profile,roles,mat,segments=12,sideways=False):
+def circular(name,pos,profile,roles,mat,segments=12,sideways=False,layout=atlas):
     x,y,z=pos
     vertices=[]
     for radius,height in profile:
@@ -94,13 +96,13 @@ def circular(name,pos,profile,roles,mat,segments=12,sideways=False):
             ids.reverse()
         st=[((cos(2*pi*(i%n)/n)+1)/2,(sin(2*pi*(i%n)/n)+1)/2) for i in ids]
         patches.append((ids,role,st,False))
-    return mesh(name,vertices,patches,mat)
+    return mesh(name,vertices,patches,mat,layout)
 
-def tin(name,pos,mat,sideways=False):
+def tin(name,pos,mat,sideways=False,layout=atlas):
     shape=[(.012,0),(.046,0),(.05,.004),(.046,.010),(.045,.079),(.05,.083),
            (.050,.088),(.046,.090),(.041,.087),(.041,.014),(.012,.012)]
     o=circular(name,pos,shape,["lid","lid","lid","tin","lid","lid","lid","lid","inside","tub floor"],
-               mat,segments=12,sideways=sideways)
+               mat,segments=12,sideways=sideways,layout=layout)
     o["source_asset"]="level_blockout_cannery_can_seamer"
     return o
 
@@ -294,7 +296,7 @@ def main():
     packet.mkdir(exist_ok=True)
     payload=out/"refuse-static.glb"
     export(payload,selected)
-    standalone=tin("Greywater loose rusted reject tin",(0,0,0),mat)
+    standalone=tin("Greywater loose rusted reject tin",(0,0,0),material(loose=True),layout=atlas["loose_tin"])
     export(packet/"level_loose_fish_tin_worn.glb",[standalone])
     bpy.data.objects.remove(standalone,do_unlink=True)
     static=packet/"greywater-review.glb"

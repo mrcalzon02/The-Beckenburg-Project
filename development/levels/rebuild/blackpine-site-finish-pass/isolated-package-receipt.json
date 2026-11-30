@@ -1,0 +1,40 @@
+{
+  "archive_sha256": "dfface6c63a74837586e013ff200003df146d64755f323934d19db5abb3d6886",
+  "assembly": "isolated rebuild from verified 3da15f36 archive and the new packaged production classes on e47037a56",
+  "base_archive_sha256": "3da15f36590ae26aba6f2849871e20e5f211d54ab1ff70c8895ed2b2a0551e69",
+  "furnished_revision": "blackpine-camp-furnishings-v1-305b1ad2437e78f0",
+  "palette_revision": "blackpine-room-finishes-v1-c8bac4109b41966df02583a5e34cbef465b589fe7aac13739dbfac4c0d35eb4b-305b1ad2437e78f0",
+  "named_and_default_network_dispatch": "pass",
+  "signed_jar_inputs": "byte-identical",
+  "unchanged_props_collision_rooms_and_routes": true,
+  "shared_exterior_terrain_identity": true,
+  "identical_shell_faces": 40888,
+  "scoped_rebound_faces": 210,
+  "authored_material_mip_estimate_bytes": 4500068,
+  "native_depth_differences": 0,
+  "paired_render_rgb_changes": {
+    "mess_aisle": 221811,
+    "kitchen": 225828,
+    "foreman": 164439,
+    "logging": 227113
+  },
+  "live_mess_normal_relief_rgb_changes": 30260,
+  "captures_match_scratch_byte_for_byte": 9,
+  "default_runtime_tests": [
+    "BlackpineGrayboxTest",
+    "BlackpineDressingTest",
+    "BlackpineLightingTest",
+    "BlackpineRitualAcceptanceTest"
+  ],
+  "capture_sha256": {
+    "foreman-limewash-fitted.png": "31cf43df66a4002fc1012dc39a4dd0c82c082c5ab71063a1cbf3e193c88d7faa",
+    "foreman-limewash-source.png": "838d33e4a0dd04b75ff0824674f78cee23f8460dc9604cffdf9fd99b598c3f1e",
+    "kitchen-prep-fitted.png": "929597fe63890f8e7fc1d8897a108bb5827a9768c5f3df1ccaef4a9ca83955fc",
+    "kitchen-prep-source.png": "2c0c158ef4fedd7a61507bde69acee2aed917d93ec5107eed553226c3ff75f8c",
+    "logging-cabin-fitted.png": "098870ad89dedc91b08c555c37cc0e627fbee8c2768d465b6bffcebe6cecf102",
+    "logging-cabin-source.png": "26476cea7479d71fd68fd21e89a3ab596bebbade32d127ec5cabe0539f7e2445",
+    "mess-aisle-fitted-diffuse-only.png": "c7cde8d60dab344a1b4db4aa0c70c77d5f048b128500552ffcb0f5ea6d97227e",
+    "mess-aisle-fitted.png": "37e95693a28de5e852cd1f98d9ddd53e7952681a3037e8d8408387ad06b8f307",
+    "mess-aisle-source.png": "e087491c2a9955a4565ba368a7f4b1a958fc0dfdeffa788ad87b2ea729bf0074"
+  }
+}

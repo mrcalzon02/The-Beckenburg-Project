@@ -93,6 +93,11 @@ mkdir -p build/classes/org/beckenburg/sites/hollow-creek/furnishings
 for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
     cp "$hollow_creek_furnishings/$payload" "build/classes/org/beckenburg/sites/hollow-creek/furnishings/$payload"
 done
+hollow_creek_picnic=development/levels/rebuild/hollow-creek-picnic-seating-pass
+mkdir -p build/classes/org/beckenburg/sites/hollow-creek/picnic-seating
+for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
+    cp "$hollow_creek_picnic/$payload" "build/classes/org/beckenburg/sites/hollow-creek/picnic-seating/$payload"
+done
 seacliff_packet=development/levels/rebuild/seacliff-room-services
 for extension in glb hcs2; do
     cp "$seacliff_packet/battery.$extension" "build/classes/org/beckenburg/sites/seacliff-native.$extension"
@@ -419,7 +424,15 @@ done
 for model in level_hc_native_384_0 level_hc_native_385_0 level_hc_native_386_0; do
     cp "$hollow_creek_furnishings/models/$model.glb" "build/classes/org/beckenburg/models/$model.glb"
 done
+for model in level_hc_native_387_0 level_hc_native_388_0 level_hc_native_389_0; do
+    cp "$hollow_creek_picnic/models/$model.glb" "build/classes/org/beckenburg/models/$model.glb"
+done
 cp development/levels/rebuild/blackpine-functional-furnishing-pass/level_work_timber_offcuts.glb build/classes/org/beckenburg/models/
+blackpine_finishes=build/classes/org/beckenburg/sites/wld-01/site-finishes
+mkdir -p "$blackpine_finishes"
+for payload in blackpine-room-finishes.glb source-hashes.tsv; do
+    cp "development/levels/rebuild/blackpine-site-finish-pass/$payload" "$blackpine_finishes/"
+done
 mkdir -p build/classes/org/beckenburg/level-textures
 while IFS= read -r name || [ -n "$name" ]; do
     name="${name%$'\r'}"

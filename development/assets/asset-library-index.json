@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2184,
-  "unique_local_file_hashes": 2003,
+  "local_files": 2188,
+  "unique_local_file_hashes": 2007,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 221,
+    "additional_custom_model_sources": 225,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -20442,8 +20442,8 @@
       "path": "assets/runtime/models/level_loose_fish_tin_worn.glb",
       "collection": "existing_runtime_library",
       "status": "EXISTING_SHIPPED_SOURCE_NOT_NEW_REVIEW_ACCEPTANCE",
-      "sha256": "aecdd35a092b7623754ba0bbf5799e20f651222f957b801e5072cb6b6b7057a8",
-      "bytes": 431544
+      "sha256": "3c58d7b3a87be589cdf53aa2ba93ea413df3d2c106710891deefe0649080bccf",
+      "bytes": 194664
     },
     {
       "id": "level_loose_frame",
@@ -26678,6 +26678,18 @@
       "bytes": 220380
     },
     {
+      "id": "blackpine-room-finishes",
+      "label": "blackpine-room-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackpine-site-finish-pass/blackpine-room-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "c8bac4109b41966df02583a5e34cbef465b589fe7aac13739dbfac4c0d35eb4b",
+      "bytes": 6172884
+    },
+    {
       "id": "blackthorn-servants-and-dining",
       "label": "blackthorn-servants-and-dining",
       "maps": [],
@@ -29364,6 +29376,42 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "39f47cf1d61c5fc9f077264b5f77f714c04a944b59c13a4ffb1d28e18022ed31",
       "bytes": 24376
+    },
+    {
+      "id": "level_hc_native_387_0",
+      "label": "level_hc_native_387_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-picnic-seating-pass/models/level_hc_native_387_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "4579b67dd600e1b6c686c4e12c541ba69cdc5c926e7e6812134c350b07db5389",
+      "bytes": 382852
+    },
+    {
+      "id": "level_hc_native_388_0",
+      "label": "level_hc_native_388_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-picnic-seating-pass/models/level_hc_native_388_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6869a13c4379c416020debb8e05cf81d67e3f0f54aafc0031d0202d3dd457886",
+      "bytes": 382852
+    },
+    {
+      "id": "level_hc_native_389_0",
+      "label": "level_hc_native_389_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-picnic-seating-pass/models/level_hc_native_389_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "2ec7b7912a34f57bf54318cccb7d49181b132604f75dd9536b595027e3b5ff47",
+      "bytes": 63388
     },
     {
       "id": "authored-bays",

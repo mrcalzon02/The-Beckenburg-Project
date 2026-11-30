@@ -12,7 +12,7 @@ public final class SiteTerrain {
     /** Saved manual terrain revisions are picked up when loading a map again. */
     public static synchronized SiteTerrain of(LevelDefinition level){
         if(!level.id().equals("blackpine"))return null;
-        String key=level.revision();
+        String key=BlackpineRoomFinishes.terrainRevision(level);
         SiteTerrain found=CACHE.get(key);if(found!=null)return found;
         var terrain=new SiteTerrain(level);
         var binding=level.socket("terrain_profile",12);
@@ -130,7 +130,7 @@ public final class SiteTerrain {
         }
         return best;
     }
-    public synchronized int material(){if(material<0)material=GlbProps.surfaceMaterial(VERSION+":"+level.revision(),diffuse());return material;}
+    public synchronized int material(){if(material<0)material=GlbProps.surfaceMaterial(VERSION+":"+BlackpineRoomFinishes.terrainRevision(level),diffuse());return material;}
     public static boolean patio(double x,double z){return Math.abs(x-27)<=2&&Math.abs(z-17.25)<=1.5||Math.abs(x-18)<=2&&Math.abs(z-47.25)<=1.5;}
     private static double foundation(int room){return grade(new double[]{32,32,38,38,20,39,12,8,50,8,23,32}[room]);}
     /** Lift the complete authored level together, preserving shared floors, portals and the canonical road/van. */

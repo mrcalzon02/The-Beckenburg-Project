@@ -1661,6 +1661,12 @@ public final class SceneRenderer {
             levelWallPatchPlain(out,alongX,plane,from,to,Math.max(bottom,r.y()+.15),Math.min(top,r.y()+.88),LevelMaterials.WOOD);
             levelWallPatchPlain(out,alongX,plane,from,to,Math.max(bottom,r.y()+.88),Math.min(top,r.y()+.925),LevelMaterials.WOOD);
             levelWallPatchPlain(out,alongX,plane,from,to,Math.max(bottom,r.y()+.925),top,material);
+        }else if(BlackpineRoomFinishes.isWall(material)){
+            double u0=BlackpineRoomFinishes.wallU(r,alongX,plane,from),u1=BlackpineRoomFinishes.wallU(r,alongX,plane,to);
+            double v0=1-(bottom-r.y())/r.height(),v1=1-(top-r.y())/r.height();
+            texturedQuad(out,new Point(alongX?from:plane,bottom,alongX?plane:from),
+                new Point(alongX?to:plane,bottom,alongX?plane:to),new Point(alongX?to:plane,top,alongX?plane:to),
+                new Point(alongX?from:plane,top,alongX?plane:from),material,u0,v0,u1,v0,u1,v1,u0,v1,0xffffff);
         }else levelWallPatchPlain(out,alongX,plane,from,to,bottom,top,material);
         if(bottom<=r.y()+.01){
             double length=to-from,xx=alongX?from:plane-.025,zz=alongX?plane-.025:from;
@@ -1727,7 +1733,7 @@ public final class SceneRenderer {
             levelTallWall(out,r,alongX,plane,facePlane,from,to,openings);
             return;
         }
-        double at=from;int mat=LevelMaterials.wall(r);
+        double at=from;int mat=BlackpineRoomFinishes.wall(level,r);
         for(var p:openings){
             double mid=alongX?p.x():p.z(),lo=Math.max(from,mid-p.width()/2),hi=Math.min(to,mid+p.width()/2);
             if(hi<=from||lo>=to)continue;
@@ -1806,6 +1812,7 @@ public final class SceneRenderer {
             if(indoor.x0()>r.x0()&&indoor.x0()<r.x1())xs.add(indoor.x0());if(indoor.x1()>r.x0()&&indoor.x1()<r.x1())xs.add(indoor.x1());
             if(indoor.z0()>r.z0()&&indoor.z0()<r.z1())zs.add(indoor.z0());if(indoor.z1()>r.z0()&&indoor.z1()<r.z1())zs.add(indoor.z1());
         }
+        int roomFinish=ceiling?-1:BlackpineRoomFinishes.floor(level,r);
         var floorPatches=level.sockets().stream().filter(p->p.room()==r.id()&&(p.type().equals("floor_finish")||p.type().equals("floor_cutout"))).toList();
         if(!ceiling)for(var patch:floorPatches){String[] shape=patch.style().split(":");double w=Double.parseDouble(shape[0])/2,d=Double.parseDouble(shape[1])/2;
             for(double edge:new double[]{patch.x()-w,patch.x()+w})if(edge>r.x0()&&edge<r.x1())xs.add(edge);
@@ -1825,7 +1832,12 @@ public final class SceneRenderer {
             boolean cut=false;if(!ceiling)for(var patch:floorPatches){String[] shape=patch.style().split(":");if(Math.abs(mx-patch.x())<Double.parseDouble(shape[0])/2&&Math.abs(mz-patch.z())<Double.parseDouble(shape[1])/2){if(patch.type().equals("floor_cutout"))cut=true;else mat=LevelMaterials.TILE;}}
             if(cut)continue;
             if(ceiling)texturedQuad(out,new Point(x0,surface,z0),new Point(x1,surface,z0),new Point(x1,surface,z1),new Point(x0,surface,z1),mat,x0/4,z0/4,x1/4,z0/4,x1/4,z1/4,x0/4,z1/4,0xffffff);
-            else texturedQuad(out,new Point(x0,surface,z1),new Point(x1,surface,z1),new Point(x1,surface,z0),new Point(x0,surface,z0),mat,x0/4,z1/4,x1/4,z1/4,x1/4,z0/4,x0/4,z0/4,0xffffff);
+            else if(roomFinish>=0 && mat==LevelMaterials.floor(r)){
+                double width=r.x1()-r.x0(),length=r.z1()-r.z0();
+                double u0=(x0-r.x0())/width,u1=(x1-r.x0())/width,v0=(z0-r.z0())/length,v1=(z1-r.z0())/length;
+                texturedQuad(out,new Point(x0,surface,z1),new Point(x1,surface,z1),new Point(x1,surface,z0),new Point(x0,surface,z0),
+                    roomFinish,u0,v1,u1,v1,u1,v0,u0,v0,0xffffff);
+            }else texturedQuad(out,new Point(x0,surface,z1),new Point(x1,surface,z1),new Point(x1,surface,z0),new Point(x0,surface,z0),mat,x0/4,z1/4,x1/4,z1/4,x1/4,z0/4,x0/4,z0/4,0xffffff);
         }
         if(!ceiling)for(var cell:DeckSlabs.cells(level,r)){
             double x0=cell.x0(),x1=cell.x1(),z0=cell.z0(),z1=cell.z1(),bottom=cell.bottom(),top=cell.top();

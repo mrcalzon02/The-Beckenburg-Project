@@ -20,11 +20,13 @@ final class GreywaterGpuTraversalReview {
     private static final Vec WORKSTATION=new Vec(42.2,.99,43.9);
 
     public static void main(String[] args)throws Exception{
-        if(args.length!=2||!List.of("finishes","equipment").contains(args[1]))
-            throw new IllegalArgumentException("GreywaterGpuTraversalReview <output> finishes|equipment");
+        if(args.length!=2||!List.of("finishes","equipment","refuse").contains(args[1]))
+            throw new IllegalArgumentException("GreywaterGpuTraversalReview <output> finishes|equipment|refuse");
         Path output=Files.createDirectories(Path.of(args[0]));
         System.setProperty(GreywaterNativeLevel.FINISH_PROPERTY,"true");
-        System.setProperty(GreywaterNativeLevel.EQUIPMENT_PROPERTY,Boolean.toString(args[1].equals("equipment")));
+        System.setProperty(GreywaterNativeLevel.EQUIPMENT_PROPERTY,Boolean.toString(!args[1].equals("finishes")));
+        boolean refuse=args[1].equals("refuse");
+        System.setProperty(GreywaterNativeLevel.REFUSE_PROPERTY,Boolean.toString(refuse));
         var boot=GpuDesktop.class.getDeclaredMethod("startGpu");
         var stop=GpuDesktop.class.getDeclaredMethod("stopReviewGpu");
         boot.setAccessible(true);
@@ -33,8 +35,12 @@ final class GreywaterGpuTraversalReview {
             boot.invoke(null);
             var gpu=(OpenGlWorldRenderer)GpuWorldRenderer.active();
             Files.writeString(output.resolve("renderer.txt"),gpu.rendererDescription()+"\n");
-            GreywaterInvestigationReview.run(output.resolve("route.tsv"),
-                (host,map,scout,lighting,feet)->traverse(output,gpu,map,scout,lighting,feet));
+            GreywaterInvestigationReview.run(output.resolve("route.tsv"),(host,map,scout,lighting,feet)->{
+                long tins=map.clutter().states().stream().filter(item->item.kind()==LooseClutter.Kind.FISH_TIN).count();
+                require(tins==(refuse?2:0),"Unexpected visible fish tin count for "+args[1]+": "+tins);
+                Files.writeString(output.resolve("map.txt"),map.level().revision()+"\nfish tins\t"+tins+"\n");
+                traverse(output,gpu,map,scout,lighting,feet);
+            });
         }finally{
             stop.invoke(null);
         }

@@ -3,6 +3,7 @@ import java.util.*;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.io.*;
+import org.beckenburg.HollowCreekLevel.Review;
 import org.beckenburg.LevelDefinition.Vec;
 /** Bounded original local meshes and exact source world matrices. */
 public final class HollowCreekScene {
@@ -19,28 +20,38 @@ public final class HollowCreekScene {
   }
  }
  private record Data(String hash,String source,List<Instance> instances,Set<String> ids){}
- private record FurnishingPacket(Data scene,AuthoredSitePhysics physics){}
- private static final String FURNISHING_DIRECTORY="/org/beckenburg/sites/hollow-creek/furnishings/";
+ private record ReviewSource(Data scene,String physicsPath,String physicsHash,String revision){}
+ private static final String REVIEW_DIRECTORY="/org/beckenburg/sites/hollow-creek/";
  private static final Set<String> FURNISHING_MODELS=Set.of("level_hc_native_384_0","level_hc_native_385_0","level_hc_native_386_0");
+ private static final Set<String> PICNIC_MODELS=Set.of("level_hc_native_387_0","level_hc_native_388_0","level_hc_native_389_0");
  private static final class Holder{static final Data DATA=load("/org/beckenburg/sites/hollow-creek-scene.tsv");}
- private static final class Furnished{static final FurnishingPacket PACKET=loadFurnishings();}
+ private static final class Furnished{static final ReviewSource SOURCE=loadReview("furnishings",FURNISHING_MODELS);}
+ private static final class Picnic{static final ReviewSource SOURCE=loadReview("picnic-seating",PICNIC_MODELS);}
+ private static final class FurnishedPhysics{static final AuthoredSitePhysics PHYSICS=readPhysics(Furnished.SOURCE);}
+ private static final class PicnicPhysics{static final AuthoredSitePhysics PHYSICS=readPhysics(Picnic.SOURCE);}
 
- private static FurnishingPacket loadFurnishings(){
-  try(var manifest=resource(FURNISHING_DIRECTORY+"source-hashes.tsv");
-      var physics=resource(FURNISHING_DIRECTORY+"hollow-creek-physics.bin")){
+ private static ReviewSource loadReview(String directory,Set<String> addedModels){
+  String path=REVIEW_DIRECTORY+directory+"/";
+  try(var manifest=resource(path+"source-hashes.tsv")){
    var hashes=new HashMap<String,String>();
    for(var row:WharfNativeLevel.rows(manifest))
     if(row.length!=2||!row[1].matches("[0-9a-f]{64}")||hashes.putIfAbsent(row[0],row[1])!=null)
      throw new IOException("Invalid Hollow Creek furnishing source hash");
    if(!hashes.keySet().equals(Set.of("hollow-creek-scene.tsv","hollow-creek-physics.bin")))
     throw new IOException("Incomplete Hollow Creek furnishing source hashes");
-   var scene=load(FURNISHING_DIRECTORY+"hollow-creek-scene.tsv");
+   var scene=load(path+"hollow-creek-scene.tsv");
    if(!scene.hash().equals(hashes.get("hollow-creek-scene.tsv"))||!scene.source().equals(Holder.DATA.source())
-       ||!scene.ids().containsAll(FURNISHING_MODELS))
-    throw new IOException("Hollow Creek furnishing scene does not match its signed source");
-   return new FurnishingPacket(scene,AuthoredSitePhysics.read(physics,hashes.get("hollow-creek-physics.bin"),
-       HollowCreekContract.blockers()));
-  }catch(IOException invalid){throw new IllegalStateException("Cannot load Hollow Creek furnishings",invalid);}
+       ||!scene.ids().containsAll(FURNISHING_MODELS)||!scene.ids().containsAll(addedModels))
+    throw new IOException("Hollow Creek review scene does not match its signed source");
+   String physicsHash=hashes.get("hollow-creek-physics.bin");
+   return new ReviewSource(scene,path+"hollow-creek-physics.bin",physicsHash,scene.hash()+"|"+physicsHash);
+  }catch(IOException invalid){throw new IllegalStateException("Cannot load Hollow Creek review "+directory,invalid);}
+ }
+
+ private static AuthoredSitePhysics readPhysics(ReviewSource source){
+  try(var physics=resource(source.physicsPath())){
+   return AuthoredSitePhysics.read(physics,source.physicsHash(),HollowCreekContract.blockers());
+  }catch(IOException invalid){throw new IllegalStateException("Cannot load Hollow Creek collision "+source.physicsPath(),invalid);}
  }
 
  private static InputStream resource(String path)throws IOException{
@@ -64,15 +75,32 @@ public final class HollowCreekScene {
  }
  public static List<Instance> instances(){return Holder.DATA.instances;}
  static List<Instance> instances(LevelDefinition level){
-  return HollowCreekLevel.furnished(level)?Furnished.PACKET.scene().instances():instances();
+  return switch(HollowCreekLevel.review(level)){
+   case LEGACY -> instances();
+   case FURNISHINGS -> Furnished.SOURCE.scene().instances();
+   case PICNIC -> Picnic.SOURCE.scene().instances();
+  };
  }
  public static boolean approved(String id){
   return id.startsWith("level_hc_native_")&&(Holder.DATA.ids.contains(id)
-      ||FURNISHING_MODELS.contains(id)&&Furnished.PACKET.scene().ids().contains(id));
+      ||FURNISHING_MODELS.contains(id)&&Furnished.SOURCE.scene().ids().contains(id)
+      ||PICNIC_MODELS.contains(id)&&Picnic.SOURCE.scene().ids().contains(id));
  }
  public static String revision(){return Holder.DATA.hash;}
- static String furnishingRevision(){return Furnished.PACKET.scene().hash()+"|"+furnishingPhysics().sha256();}
- static AuthoredSitePhysics furnishingPhysics(){return Furnished.PACKET.physics();}
+ static String revision(Review review){
+  return switch(review){
+   case LEGACY -> revision()+"|"+HollowCreekContract.SHA256;
+   case FURNISHINGS -> Furnished.SOURCE.revision();
+   case PICNIC -> Picnic.SOURCE.revision();
+  };
+ }
+ static AuthoredSitePhysics physics(Review review){
+  return switch(review){
+   case LEGACY -> HollowCreekLevel.physics();
+   case FURNISHINGS -> FurnishedPhysics.PHYSICS;
+   case PICNIC -> PicnicPhysics.PHYSICS;
+  };
+ }
  public static String sourceSha(){return Holder.DATA.source;}
  private static final Set<String> VERIFIED=new HashSet<>();
  public static synchronized GlbProps.Model model(Instance instance){

@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16133,
+  "count": 16152,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -138774,6 +138774,127 @@
       "git_blob_sha": "5d2d04f5a6ef30ad91835a1cc23cc900c159fb98"
     },
     {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/foreman-limewash-fitted.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/foreman-limewash-fitted.png",
+      "title": "Foreman limewash fitted",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 371581,
+      "sha256": "31cf43df66a4002fc1012dc39a4dd0c82c082c5ab71063a1cbf3e193c88d7faa",
+      "git_blob_sha": "791ab71352c8b7b056302944c815ccb7b27bd776"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/foreman-limewash-source.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/foreman-limewash-source.png",
+      "title": "Foreman limewash source",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 427547,
+      "sha256": "838d33e4a0dd04b75ff0824674f78cee23f8460dc9604cffdf9fd99b598c3f1e",
+      "git_blob_sha": "0d435a6780022adc49b260855da562ef2c1c14d0"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/kitchen-prep-fitted.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/kitchen-prep-fitted.png",
+      "title": "Kitchen prep fitted",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 360514,
+      "sha256": "929597fe63890f8e7fc1d8897a108bb5827a9768c5f3df1ccaef4a9ca83955fc",
+      "git_blob_sha": "b1895db7bdde42ba03e5a041d41aaa20d1d3e96f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/kitchen-prep-source.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/kitchen-prep-source.png",
+      "title": "Kitchen prep source",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 350810,
+      "sha256": "2c0c158ef4fedd7a61507bde69acee2aed917d93ec5107eed553226c3ff75f8c",
+      "git_blob_sha": "b50de02f26c8911a70ff18485568324c44aab633"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/logging-cabin-fitted.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/logging-cabin-fitted.png",
+      "title": "Logging cabin fitted",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 382991,
+      "sha256": "098870ad89dedc91b08c555c37cc0e627fbee8c2768d465b6bffcebe6cecf102",
+      "git_blob_sha": "3a585102ad6df66d9725adde9604fd7b8da535c0"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/logging-cabin-source.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/logging-cabin-source.png",
+      "title": "Logging cabin source",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 483911,
+      "sha256": "26476cea7479d71fd68fd21e89a3ab596bebbade32d127ec5cabe0539f7e2445",
+      "git_blob_sha": "5ef6d24a47730c6fc8cc482180cae4f3231298fc"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-fitted-diffuse-only.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-fitted-diffuse-only.png",
+      "title": "Mess aisle fitted diffuse only",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 377217,
+      "sha256": "c7cde8d60dab344a1b4db4aa0c70c77d5f048b128500552ffcb0f5ea6d97227e",
+      "git_blob_sha": "7a70e8cefe3dc5c572d92da8702c839d270b83c5"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-fitted.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-fitted.png",
+      "title": "Mess aisle fitted",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 378429,
+      "sha256": "37e95693a28de5e852cd1f98d9ddd53e7952681a3037e8d8408387ad06b8f307",
+      "git_blob_sha": "8c37bf8e61a9f3863ad2a0410aebb5fdc92ef89d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-rtx-flat.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-rtx-flat.png",
+      "title": "Mess aisle rtx flat",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 640,
+      "height": 400,
+      "bytes": 393357,
+      "sha256": "11450ab27ef497d0b0db93772c26b025d5a5c90d25e00392cdda7c0214f98fb8",
+      "git_blob_sha": "ed03b4ad79b700b79222c1d94bd34992eb205e50"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-rtx-mapped.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-rtx-mapped.png",
+      "title": "Mess aisle rtx mapped",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 640,
+      "height": 400,
+      "bytes": 394173,
+      "sha256": "9871561a92e8b75704d65c6d3b4dc6fc9fa9b04fb6e5e47b52ba332f3a57e1bb",
+      "git_blob_sha": "ede15780b2f735e9a11c1a32b28c76987f01ee7d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-source.png",
+      "url": "development/levels/rebuild/captures/blackpine-site-finish-pass/mess-aisle-source.png",
+      "title": "Mess aisle source",
+      "kind": "Runtime Blackpine fitted room floors, walls and flashlight relief",
+      "width": 680,
+      "height": 450,
+      "bytes": 472617,
+      "sha256": "e087491c2a9955a4565ba368a7f4b1a958fc0dfdeffa788ad87b2ea729bf0074",
+      "git_blob_sha": "c0de9f6851711bd3cb91be6ac80efcce07bd798c"
+    },
+    {
       "path": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-furnished.png",
       "url": "development/levels/rebuild/captures/blackthorn-dining-furnishing-pass/blackthorn-dining-furnished.png",
       "title": "Blackthorn dining furnished",
@@ -149013,6 +149134,94 @@
       "bytes": 753518,
       "sha256": "3666dd1db46a79bd596c576f6255fd7c72c4b5e9775fcac7770a40bd8a6a3d85",
       "git_blob_sha": "c2f3633de20a3e6a4504a5e2bec024e576c74407"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/inward-east-chair-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/inward-east-chair-before.png",
+      "title": "Inward east chair before",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 995324,
+      "sha256": "fec1b321784d717fc9b9f463eaf469c228645205c49bb198a13e63a4b59c3c5d",
+      "git_blob_sha": "11033a57cc9951967fde0282a07c1fa7c85e82cc"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/inward-east-chair-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/inward-east-chair-fitted.png",
+      "title": "Inward east chair fitted",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 969082,
+      "sha256": "5f0369be229a634e959a836ba9982f1b258fc286d8f567df4bcfbf7b66a62a6d",
+      "git_blob_sha": "761a97899af03f4c5d001df4c010a9d021553296"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/picnic-overview-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/picnic-overview-before.png",
+      "title": "Picnic overview before",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 729497,
+      "sha256": "28ebf96e5747657d5b096319f960ab83f9e21dd859ef5d1f20130b07d06f0931",
+      "git_blob_sha": "cd9e8788ef2569469aab60df6e7252f8fbe16427"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/picnic-overview-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/picnic-overview-fitted.png",
+      "title": "Picnic overview fitted",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 725284,
+      "sha256": "4a1ddb2795a7ff7bc2207890895da63ea124ad931557ee19422bb0824ac24a20",
+      "git_blob_sha": "4079f6cbf23148709dda7ca8bf7564f7aea1e718"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/table-tray-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/table-tray-before.png",
+      "title": "Table tray before",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 763633,
+      "sha256": "4fb3000a651c1b06c322969c7e5aa9611bfe917c135196fee842f1797066b8a3",
+      "git_blob_sha": "711ee0b22a5c0977e5849a5c4a70566401cb9014"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/table-tray-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/table-tray-fitted.png",
+      "title": "Table tray fitted",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 767985,
+      "sha256": "8a733d53cca3dc28371f6cbeeac898847d9932d1f46f06fab410f6a1e5697052",
+      "git_blob_sha": "f328e7326d223bb62029af959cc2c4502ace9f03"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/west-foot-contact-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/west-foot-contact-before.png",
+      "title": "West foot contact before",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 805010,
+      "sha256": "1e737912b822de9e91c53787f17e7e6ed3054ee4f2ee21ce1b37d5177ac3ac5d",
+      "git_blob_sha": "6884d81951cc8de1dc3520ed4d79df3be10a2387"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/west-foot-contact-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-picnic-seating-pass/west-foot-contact-fitted.png",
+      "title": "West foot contact fitted",
+      "kind": "Runtime Hollow Creek supported picnic chairs and camp table belongings",
+      "width": 880,
+      "height": 620,
+      "bytes": 802092,
+      "sha256": "06a2f8044b7179ff40844da2353a76df2b1182e62ba64fc8538fbbeb815f4408",
+      "git_blob_sha": "02110ac958ed51adfe01478b13166a6569b10639"
     },
     {
       "path": "development/levels/rebuild/captures/house-fence-clearance-2026-11-30/house-south-fence-after.png",

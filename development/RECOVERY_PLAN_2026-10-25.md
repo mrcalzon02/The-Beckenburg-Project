@@ -1,5 +1,15 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Blackpine finishes, Hollow Creek picnic fit and tighter refuse texture
+
+The combined Windows archive `212d5e49c1634686d62f525e87c5fca36bd21d6ba68a60625834206e069d895c` passed the independent three-seat settlement and exact named package checks. Greywater's two compact tins passed TCP pickup, rotation, drop and next-case reset. The 660 × 258 loose-tin texture saves 891,744 first-view upload bytes on an RTX 5070. It reproduced the seven prior software views, the tabletop closeup and the two sampled OpenGL PNGs. [Greywater measurements](performance/hardware/2026-11-30-greywater-refuse/README.md) · [Combined full round](levels/rebuild/blackpine-site-finish-pass/combined-full-round.txt)
+
+Blackpine's mess hall, kitchen, foreman cabin and logging cabin now have baked floor and wall finishes fitted around the verified props. The package retained 40,888 shell faces and exact depth. The RTX 5070 checks reproduced lamp-off color and depth, with flashlight relief changing 39,096 lit pixels. Two diffuse and two normal chains built at first use in the mess aisle and remained ready for the warm sample. Hollow Creek's picnic chairs now face the table with eight measured terrain contacts, carrying all 641 L09 sweeps forward. The table has a supported enamel tray and worn tea tin. Four peers passed the named map's van exit and return. [Blackpine palette and hardware](levels/rebuild/blackpine-site-finish-pass/README.md) · [Hollow Creek exact archive](levels/rebuild/hollow-creek-picnic-seating-pass/standard-package-review.json)
+
+The authorized preceding checkpoint `e47037a56a6847d96f16a4a30d8dbd10d94a485f` was confirmed on draft PR #88, with exact readback for the gallery and representative images. Hosted gallery and Pages staging succeeded. [Gallery run](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46534219654) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46534219736) · [Hosted Windows run](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46534219850)
+
+Continue room-specific belongings and wear on the unverified locations, beginning with Blackwater's measured shift-records surface. Default promotion, installed play and production publication remain open.
+
 ## 2026-11-30 — Cannery refuse, logging camp furnishings and dock access
 
 The exact Windows archive `3da15f36590ae26aba6f2849871e20e5f211d54ab1ff70c8895ed2b2a0551e69` retains the named site packages and passed the independent three-seat TCP round. Both reject tins passed actual focus, pickup, rotation, drop and next-case reset. Greywater’s pail, aged tubs and receiving pans have floor supports and clearances, and all 18 measured routes and 16 doors remain usable. [Greywater artwork and case](levels/rebuild/greywater-refuse-pass/README.md) · [Independent full round](levels/rebuild/greywater-refuse-pass/packaged-full-round.txt)

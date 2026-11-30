@@ -1,0 +1,2 @@
+*.glb -text
+*.tsv text eol=lf

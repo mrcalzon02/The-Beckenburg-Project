@@ -33,7 +33,9 @@ The live host accepted the normal focus interaction for each rusted tin. A hunte
 
 ## Loose reject tins
 
-The bottom-origin `level_loose_fish_tin_worn.glb` has a 0.05 m radius and 0.09 m height. Its own embedded PNG matches the static atlas byte for byte. Both signed rows name `Greywater can seamer refined 01` as the support, and five probes per pose contact the measured top at Y = 0.894 m. Local runtime sight checks passed from the west-side standing positions. The host-owned mechanism uses this geometry and the two signed poses. [Image identity](independent-images.json)
+The bottom-origin `level_loose_fish_tin_worn.glb` has a 0.05 m radius and 0.09 m height. Both signed rows name `Greywater can seamer refined 01` as the support, and five probes per pose contact the measured top at Y = 0.894 m. Local runtime sight checks passed from the west-side standing positions. The host-owned mechanism uses this geometry and the two signed poses.
+
+The original packaged tin embedded the full stationary refuse atlas. The current tin uses a dedicated 660 × 258 map with the same four padded source patches and retains the same render hashes. The final model digest is `3c58d7b3a87be589cdf53aa2ba93ea413df3d2c106710891deefe0649080bccf`. Both compact tins passed actual focus, pickup, rotation, drop and next-case reset again in combined Windows archive `212d5e49c1634686d62f525e87c5fca36bd21d6ba68a60625834206e069d895c`. [Original archive image identity](independent-images.json) · [Compact export and hardware check](../../../performance/hardware/2026-11-30-greywater-refuse/README.md) · [Compact tin live interaction](compact-clutter-actions.tsv)
 
 | Socket suffix | X, Y bottom, Z in metres | Yaw in radians | Standing feet |
 | --- | --- | ---: | --- |
