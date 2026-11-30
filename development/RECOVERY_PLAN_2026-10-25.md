@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — published review branch and packaged round
+
+The remote review branch includes the map-picker improvement, native replay repairs, campaign coverage, and all-map GPU diagnostics. [Review commit `f88035723`](https://github.com/mrcalzon02/The-Beckenburg-Project/commit/f88035723e1b7dafdeb1b7cd739211e05c9484f2) is the source under [native map CI](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46386221648) and [GPU acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46386228664). Both runs were active when checked. The local GPU archive completed a real three-peer TCP round through ABSOLVED and winning settlement. The exact candidate Pages tar is 796,222,464 bytes and retains the links to all 15,829 gallery media objects. A production Pages deployment remains open. [Packaged round receipt](levels/rebuild/verification/native-case-replay-2026-11-29/packaged-full-round.txt)
+
+The restored Windows regression suite continues to surface fixtures tied to the original House. Current-source replacements pass for instrument range and the apparition and combat eye rays with the physical doorway closed and open. Native editor work should start with a Morrow Point prop overlay pinned to the packaged scene, verifying placement, undo, save/reopen, dispatch and native collision. Hollowmere Farm has the strongest measured starting packet for the next missing native mission adapter. Its cargo approaches, floor ownership, rotated van dock and electrical controls need a packaged case before promotion.
+
 ## 2026-11-29 — resumed map development and runtime verification
 
 GitHub main at `cad0f82176d732062fd0095c98c8c9e0b3eb458d` contains the saved map checkpoint `d9f706f44984aaf05cadaf0911eb058880056bb2` through merge `b8dbc2e984335622cadafef05d6af7a997f1115e`. The local checkout fast-forwarded to that main. Its pre-existing editor GUI test edit was saved in a scoped Git stash.

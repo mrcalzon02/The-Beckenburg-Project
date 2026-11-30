@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-812",
+      "title": "House spatial evidence and doorway fixtures used retired geometry assumptions",
+      "status": "THREE_CURRENT_MAP_FIXTURES_PASS",
+      "affected": "LanSpatialEvidenceTest, LanApparitionTest and LanSpatialCombatTest",
+      "symptom": "The Windows advisory regression run rejected the evidence body as outside its room and failed both door sight checks.",
+      "cause": "The evidence fixture reused offsets from the original building. The doorway checks used 2D shortcuts while host apparition and combat use elevation-aware eye rays.",
+      "action": "Locate supported same-room bodies at the instrument test ranges. Test the real room owners and door ID at the dining passage, with a fully settled leaf and the host's actual eye-height ray.",
+      "older_maps": "Use active source coordinates and sight queries for future evidence, apparition and combat checks.",
+      "evidence": "All three focused Windows Java 17 reruns pass on the rebuilt House. Door 5 blocks the real ray when closed and clears it when open. The wider advisory report remains separate."
+    },
+    {
       "id": "DEV-811",
       "title": "Campaign regression expected thirteen available destinations to remain locked",
       "status": "FULL_22_CHAPTER_SEQUENCE_VERIFIED",

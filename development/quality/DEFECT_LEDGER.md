@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-812 — House spatial evidence and doorway fixtures used retired geometry assumptions
+
+**Status:** THREE_CURRENT_MAP_FIXTURES_PASS · **Affected:** LanSpatialEvidenceTest, LanApparitionTest and LanSpatialCombatTest
+
+The Windows advisory regression run rejected the evidence body as outside its room and failed both door sight checks.
+
+Cause / uncertainty: The evidence fixture reused offsets from the original building. The doorway checks used 2D shortcuts while host apparition and combat use elevation-aware eye rays.
+
+Fix / next action: Locate supported same-room bodies at the instrument test ranges. Test the real room owners and door ID at the dining passage, with a fully settled leaf and the host's actual eye-height ray.
+
+Evidence and verification: All three focused Windows Java 17 reruns pass on the rebuilt House. Door 5 blocks the real ray when closed and clears it when open. The wider advisory report remains separate.
+
+Older-map obligation: Use active source coordinates and sight queries for future evidence, apparition and combat checks.
+
 ### DEV-811 — Campaign regression expected thirteen available destinations to remain locked
 
 **Status:** FULL_22_CHAPTER_SEQUENCE_VERIFIED · **Affected:** CampaignStoryProgressionTest after roster integration

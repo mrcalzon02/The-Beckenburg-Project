@@ -34,9 +34,11 @@ public final class LanSpatialCombatTest {
         hit=LanSpatialCombat.victims(map,world,pose.pose(),rooms,connected,spatial);
         check(!hit[0]&&hit[1],"legacy room client remains targetable without coordinates");
         var door=AuthoredTestSupport.door(map,3,4);var a=AuthoredTestSupport.side(map,door,3,.7);var b=AuthoredTestSupport.side(map,door,4,.7);
-        check(!LanSpatialCombat.lineOfSight(map,a.x(),a.z(),b.x(),b.z()),"closed door blocks spectral line of sight");
-        check(map.toggleNearestDoor(a.x(),a.y(),a.z()),"door exists at test threshold");
-        check(LanSpatialCombat.lineOfSight(map,a.x(),a.z(),b.x(),b.z()),"opened door restores sight");
+        check(map.roomAt(a.x(),a.y(),a.z())==3&&map.roomAt(b.x(),b.y(),b.z())==4,"fixture straddles the physical doorway");
+        check(!AuthoredTestSupport.eyeLineOfSight(map,a,b),"closed door blocks spectral line of sight");
+        check(map.toggleNearestDoor(a.x(),a.y(),a.z())&&map.doorOpen(door.id()),"interaction opens the fixture door");
+        map.doorOpenFraction(door.id(),System.nanoTime()+HouseMap.DOOR_SWING_NANOS);
+        check(AuthoredTestSupport.eyeLineOfSight(map,a,b),"opened door restores sight");
         check(!LanSpatialCombat.lineOfSight(map,a.x()-8,a.z(),b.x(),b.z()),"six meter attempt is out of range");
 
         LanCase mission=new LanCase(4);
