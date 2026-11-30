@@ -1,0 +1,12 @@
+id	frame	space_a	space_b	sweep	closed	open
+1600	MANSION bay indexed door 0	hall	grand-stair	PASS	PASS	PASS
+1601	MANSION bay indexed door 1	grand-stair	library	PASS	PASS	PASS
+1602	MANSION bay indexed door 2	cellar-stair	cellar-pass	PASS	PASS	PASS
+1603	MANSION bay indexed door 4	service	service-stair	PASS	PASS	PASS
+1604	MANSION bay indexed door 5	upper-service	upper-service-stair	PASS	PASS	PASS
+1605	MANSION bay indexed door 6	attic-stair	attic-passage	PASS	PASS	PASS
+1606	foyer s exterior doorway	entry	foyer	PASS	PASS	PASS
+1607	receiving n exterior doorway	receiving	garden	PASS	PASS	PASS
+1608	service-stair n exterior doorway	service-stair	garden	PASS	PASS	PASS
+1609	library w exterior doorway	library	garden	PASS	PASS	PASS
+1610	ballroom e exterior doorway	ballroom	garden	PASS	PASS	PASS

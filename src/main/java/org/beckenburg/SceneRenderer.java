@@ -4413,6 +4413,7 @@ public final class SceneRenderer {
         int color=tint;
         // Information screens should not inherit PSX vertex jitter or affine UV skew.
         boolean readableSurface=material>=GlbProps.TEXTURE_BASE&&GlbProps.isVanDisplayMaterial(material);
+        boolean registeredUv=readableSurface||RuntimeTextureMipPolicy.bakedFloor(material);
         double x0=renderWidth*.5+a.x/a.z*focal,y0=renderHeight*.5-a.y/a.z*focal;
         double x1=renderWidth*.5+b.x/b.z*focal,y1=renderHeight*.5-b.y/b.z*focal;
         double x2=renderWidth*.5+c.x/c.z*focal,y2=renderHeight*.5-c.y/c.z*focal;
@@ -4446,9 +4447,9 @@ public final class SceneRenderer {
                 // distorts strongly at PS-era FOV and is unsuitable for room walls.
                 double perspU=(u*va.u/a.z + v*vb.u/b.z + w*vc.u/c.z)/inv;
                 double perspV=(u*va.v/a.z + v*vb.v/b.z + w*vc.v/c.z)/inv;
-                double uu=readableSurface?perspU:PsxPipeline.uv(
+                double uu=registeredUv?perspU:PsxPipeline.uv(
                     perspU,u*va.u+v*vb.u+w*vc.u,psxPreset);
-                double vv=readableSurface?perspV:PsxPipeline.uv(
+                double vv=registeredUv?perspV:PsxPipeline.uv(
                     perspV,u*va.v+v*vb.v+w*vc.v,psxPreset);
                 if(material==UV_RESIDUE&&GlbProps.sampleAlpha(material,uu,vv)<.5)continue;
                 int texel;

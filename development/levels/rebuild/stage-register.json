@@ -7454,5 +7454,21 @@
       "replayed_collision_receipts": 6
     },
     "next_action": "Complete native editor/save parity and the remaining work in the 26 November map diagnostic. Verify installed and sustained performance before any final location acceptance."
+  },
+  "native_and_material_review_checkpoint": {
+    "status": "OPT_IN_ADAPTERS_AND_FIRST_FLOOR_BAKES_IN_REVIEW",
+    "baseline": "fe3553d1bed655e948b032048d7637bc8ec4a55a",
+    "integration_evidence": "development/levels/rebuild/verification/native-material-integration-2026-11-30/README.md",
+    "native_review": {
+      "farm": "development/levels/rebuild/farmhouse-runtime-review/README.md",
+      "parish": "development/levels/rebuild/parish-runtime-review/verification.json",
+      "blackthorn_doors": "development/levels/rebuild/blackthorn-fitted-door-pass/README.md",
+      "morrow_editor": "development/levels/rebuild/verification/morrow-native-editor-2026-11-30/physical-overlay.md"
+    },
+    "material_review": {
+      "morrow_keeper_entrance": "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md",
+      "blackthorn_kitchen": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
+    },
+    "next_action": "Extend measured baked floor work to adjacent rooms, wall and object surfaces. Verify runtime normal shading and moving mip behavior. Complete the remaining services, editor and acceptance work across the native roster."
   }
 }

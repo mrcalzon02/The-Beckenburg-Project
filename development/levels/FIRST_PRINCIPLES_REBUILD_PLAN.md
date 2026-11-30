@@ -176,6 +176,8 @@ Create new assets only for demonstrated gaps after library search and fit inspec
 
 **Work:** First complete frames, skirtings, sills, joints, fasteners, brackets, conduits and purposeful built-in fittings. Then refine material scale, normals, UV seams, roughness and transitions under actual room lighting. Prioritize silhouette and construction readability at player distance. Check ceiling/floor corners, window returns and adjacent light states; do not bury bad joins under clutter or darkness.
 
+Build a location-specific floor finish room by room on measured surfaces. Bake traffic lanes, tracked dirt, floor joints, repairs and small debris from the actual entrances, work zones and furniture. Carry the same approach into wall and object surfaces using their own exposure and touch patterns. Bake tangent-space normals from the relief pass and review both near detail and mip transitions in gameplay. Reserve low-poly pieces for debris that needs recognizable volume or interaction. Verify depth and collision against the previous construction after each material pass.
+
 Build shared kits by actual function/material family: domestic fittings, institutional sanitation, secure cells, timber camp structures, dock equipment, industrial service hardware and fixtures. Batch asset production after site dimensions are known, then inspect fit independently in each location. Shared fixes invalidate affected site evidence and reopen relevant gates.
 
 **Deliverables:** Refined architectural kits and furnished in-room comparisons; updated per-site fit records.

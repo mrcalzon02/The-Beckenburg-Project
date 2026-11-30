@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15804,
+  "count": 15812,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -138191,6 +138191,28 @@
       "git_blob_sha": "5d2d04f5a6ef30ad91835a1cc23cc900c159fb98"
     },
     {
+      "path": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-closed.png",
+      "url": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-closed.png",
+      "title": "Blackthorn foyer closed",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 144655,
+      "sha256": "b97a15fe9abf1f82761795d65880dc84ccb5cc4fd5ad6428e367790c1bae3637",
+      "git_blob_sha": "5b018fa38288bd2d85adf286188e89501c329f63"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-open.png",
+      "url": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-open.png",
+      "title": "Blackthorn foyer open",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 162984,
+      "sha256": "1cb76fc7d84c5ff68478c2505592a613adabc6515de641270be4b5f9b840bc76",
+      "git_blob_sha": "0729b814e77d5bb5632c8217d4fd3e8482913322"
+    },
+    {
       "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "url": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "title": "Kitchen switch after",
@@ -149433,6 +149455,50 @@
       "git_blob_sha": "98319a1a0a79cd94d0395a82fb3c5022ea56efb3"
     },
     {
+      "path": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-baked-opengl.png",
+      "url": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-baked-opengl.png",
+      "title": "Entrance baked opengl",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 135567,
+      "sha256": "84620ad0afdca4143004a56a09ca740c3121dc93084e8ba334350fd41a7ca04b",
+      "git_blob_sha": "936569b923bdd748a757106762cf8369fc3ea7e7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-baked-software.png",
+      "url": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-baked-software.png",
+      "title": "Entrance baked software",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 159231,
+      "sha256": "944ba62587d9b8625244478f5419ccd5c5d86cf031f569607ffe0ee11dccc67c",
+      "git_blob_sha": "daab7d24a7efd9c50a02f53583889883a571eeb6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-stock-opengl.png",
+      "url": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-stock-opengl.png",
+      "title": "Entrance stock opengl",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 181039,
+      "sha256": "c048cfbaf537bde92c8a4da505b84cb1a7071d1187cd66a76b2f815996f56234",
+      "git_blob_sha": "f7ae53d7eba8d10d5c34d2b9b93bacec794eaba4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-stock-software.png",
+      "url": "development/levels/rebuild/captures/morrow-entrance-floor-2026-11-30/entrance-stock-software.png",
+      "title": "Entrance stock software",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 191843,
+      "sha256": "d5332f7637e0f91f3abe8218b0919a7553816a0b5ef131192dd12462ed528ab1",
+      "git_blob_sha": "f724ff3a918693ef45c8ebc803d82fb2c6e9e47a"
+    },
+    {
       "path": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-edited.png",
       "url": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-edited.png",
       "title": "Runtime edited",
@@ -149574,6 +149640,17 @@
       "bytes": 615570,
       "sha256": "6523bdeab73a69081481e6146f9a302f47123100e8a41793a9d72676a4b38aa0",
       "git_blob_sha": "58e500eef7a7b55f0a9b07a62852dec3f77b5ea1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-runtime-review/parish-native-arrival.png",
+      "url": "development/levels/rebuild/captures/parish-runtime-review/parish-native-arrival.png",
+      "title": "Parish native arrival",
+      "kind": "Runtime capture",
+      "width": 320,
+      "height": 200,
+      "bytes": 19810,
+      "sha256": "31ddd89cc8afe3275a6f53ee330842281f24818d3630a038fc9963e24e0cb6bb",
+      "git_blob_sha": "b701a03c189c594b60ec8c3afa096e005e0532ed"
     },
     {
       "path": "development/levels/rebuild/captures/retaining-shoulder-batch/rejected-cinder-6-stubs/wld-18-isolated-construction.png",
@@ -168109,6 +168186,17 @@
       "bytes": 130866,
       "sha256": "fc2307fd53e29b07445dac63be49e482018688be6afac98bbd1bc72777b32569",
       "git_blob_sha": "302eb1c8aad289f9de2402f4be324990cde2d215"
+    },
+    {
+      "path": "development/levels/rebuild/previews/blackthorn-kitchen-floor-pass/kitchen-floor-comparison.png",
+      "url": "development/levels/rebuild/previews/blackthorn-kitchen-floor-pass/kitchen-floor-comparison.png",
+      "title": "Kitchen floor comparison",
+      "kind": "Development review",
+      "width": 800,
+      "height": 536,
+      "bytes": 524187,
+      "sha256": "07d5b0c99f5252ecf689d40a44fe305ed99d1e91e761bd4d231b72992d0667e3",
+      "git_blob_sha": "a7d25efce9b683faeb69a807f4e62fb2cae071b0"
     },
     {
       "path": "development/levels/rebuild/previews/briar-rebuild-blender-basement-terrain-cutaway.png",

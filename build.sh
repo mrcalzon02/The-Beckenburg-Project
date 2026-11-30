@@ -108,6 +108,16 @@ done
 for table in runtime-input door-schedule electrical-schedule source-hashes; do
     cp "$farmhouse_runtime/$table.tsv" "$farmhouse_resource/"
 done
+parish_source=development/levels/rebuild/native-foyer-door-pass/church
+parish_runtime=development/levels/rebuild/parish-runtime-review
+parish_resource=build/classes/org/beckenburg/sites/church
+mkdir -p "$parish_resource"
+for extension in glb hcs2; do
+    cp "$parish_source/fitted-approaches.$extension" "$parish_resource/"
+done
+for table in runtime-input door-schedule electrical-schedule source-hashes; do
+    cp "$parish_runtime/$table.tsv" "$parish_resource/"
+done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do
     cp "$school_packet/school-electrical.$extension" "build/classes/org/beckenburg/sites/school-electrical.$extension"

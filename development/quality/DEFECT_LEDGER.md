@@ -16,6 +16,62 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-826 — Morrow Keeper entrance used repeated floor finish without location-specific wear
+
+**Status:** ENTRANCE_FLOOR_BAKE_IN_RENDER_REVIEW · **Affected:** Morrow Point Lightstation Keeper entrance floor and runtime material sampling
+
+The shared tiling finish repeated its pattern through the approaches and changed plank direction across affine UV triangle seams.
+
+Cause / uncertainty: The room used a shared planar material and had no measured atlas for doorway traffic, tracked grit, and edge dirt.
+
+Fix / next action: Bake the measured floor with a unique diffuse and tangent normal source, apply the diffuse to the existing walking face with continuous perspective UVs, and verify its bounded OpenGL mip chain.
+
+Evidence and verification: development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md
+
+Older-map obligation: Fit each new atlas to the measured surface and compare close, distant and angled gameplay views while preserving depth and collision.
+
+### DEV-825 — Blackthorn Manor fitted frames lacked a verified operation schedule
+
+**Status:** SOURCE_FITTED_DOOR_SCHEDULE_VERIFIED · **Affected:** Blackthorn Manor retained estate geometry and eleven measured door thresholds
+
+Construction verification retained the frames but had no reviewed set of dynamic door poses for the native adapter.
+
+Cause / uncertainty: The architecture packet checked measured circulation before fitting canonical operable door leaves.
+
+Fix / next action: Fit existing leaf geometry to each real frame and preserve a measured, repeatable audit of swing, reach, collision, sight and acoustics.
+
+Evidence and verification: development/levels/rebuild/blackthorn-fitted-door-pass/README.md
+
+Older-map obligation: Verify door states, both postures and both physical traversal directions on the target geometry before dispatch.
+
+### DEV-824 — St. Brigid Parish measured construction was unavailable through case dispatch
+
+**Status:** REVIEW_DISPATCH_SOLO_AND_TCP_VERIFIED · **Affected:** St. Brigid Parish native arrival, vestibule, vertical routes and protected vaults
+
+The retained construction had no named package path for Solo or LAN review.
+
+Cause / uncertainty: The exact collision, fitted doors, rite sockets, fifteen gameplay owners and rotated van were only represented in development evidence.
+
+Fix / next action: Bind the measured source to an opt-in runtime and verify the ordinary case entry, three TCP peers, fitted vestibule and supported choir, belfry and crypt.
+
+Evidence and verification: development/levels/rebuild/parish-runtime-review/verification.json
+
+Older-map obligation: Retain existing save authority and exercise the real investigation and physical barriers before selecting a native map as default.
+
+### DEV-823 — Castle first-draw shadow rays repeatedly recomputed slab bottom bounds
+
+**Status:** PREPARED_BOUNDS_MATCH_PHYSICAL_RENDER_AND_EDITOR_RAYS · **Affected:** Castle Beckenburg cold courtyard render and editable upper floors
+
+The first completed courtyard draw spent most sampled caller time in shadow rays, including repeated slab bounds searches.
+
+Cause / uncertainty: Each candidate slab recalculated its lower bound from the same authoring revision and floor order.
+
+Fix / next action: Prepare exact slab bounds alongside the cached structure revision and reuse them in Castle shadow intersections.
+
+Evidence and verification: development/performance/hardware/2026-11-30-castle-shadow-slabs/README.md
+
+Older-map obligation: Profile real first frames and verify both fixed-frame depth and edit invalidation when precomputing static shadow geometry.
+
 ### DEV-822 — Hollowmere Farm measured architecture had no playable package adapter
 
 **Status:** REVIEW_DISPATCH_SOLO_AND_TCP_VERIFIED · **Affected:** Hollowmere Farm native arrival, fitted doors and investigation launch

@@ -118,6 +118,9 @@ copy /Y development\levels\rebuild\college-residence-pass\verification\runtime.t
 if not exist build\classes\org\beckenburg\sites\farmhouse mkdir build\classes\org\beckenburg\sites\farmhouse || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\measured-arrival-and-approach-pass\farmhouse\measured-architecture.%%S build\classes\org\beckenburg\sites\farmhouse\measured-architecture.%%S >nul || exit /b 1
 for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\farmhouse-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\farmhouse\%%S.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church mkdir build\classes\org\beckenburg\sites\church || exit /b 1
+for %%S in (glb hcs2) do copy /Y development\levels\rebuild\native-foyer-door-pass\church\fitted-approaches.%%S build\classes\org\beckenburg\sites\church\fitted-approaches.%%S >nul || exit /b 1
+for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\parish-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\church\%%S.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\school-electrical-pass\school-electrical.%%S build\classes\org\beckenburg\sites\school-electrical.%%S >nul || exit /b 1
 for %%S in (circulation door-schedule mission) do copy /Y development\levels\rebuild\school-electrical-pass\%%S.tsv build\classes\org\beckenburg\sites\school-%%S.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\prison-vehicle-sally-pass\prison-vehicle-sally.%%S build\classes\org\beckenburg\sites\prison-vehicle-sally.%%S >nul || exit /b 1

@@ -263,7 +263,8 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   // readable signage, camera displays or a glTF alpha/evidence material.
   boolean display=GlbProps.isVanDisplayMaterial(material);
   boolean label=CastleShelfLabels.isLabelMaterial(material);
-  boolean mip=staticWorldMipmaps&&RuntimeTextureMipPolicy.eligible(material,
+  boolean bakedFloor=RuntimeTextureMipPolicy.bakedFloor(material);
+  boolean mip=(bakedFloor||staticWorldMipmaps)&&RuntimeTextureMipPolicy.eligible(material,
       bitmap.getWidth(),bitmap.getHeight(),revision>=0,display||label);
   Texture image=new Texture(bitmap,mip);
   frameTextureUploads++;frameTextureBytes+=4L*bitmap.getWidth()*bitmap.getHeight();
@@ -278,8 +279,8 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   Texture.TextureFilter filter=display||label
       ?Texture.TextureFilter.Linear:Texture.TextureFilter.Nearest;
   image.setFilter(mip?Texture.TextureFilter.MipMapNearestNearest:filter,filter);
-  image.setWrap(display?Texture.TextureWrap.ClampToEdge:Texture.TextureWrap.Repeat,
-      display?Texture.TextureWrap.ClampToEdge:Texture.TextureWrap.Repeat);
+  var wrap=display||bakedFloor?Texture.TextureWrap.ClampToEdge:Texture.TextureWrap.Repeat;
+  image.setWrap(wrap,wrap);
   textures.put(material,image);if(revision>=0)textureRevisions.put(material,revision);return image;
  }
  private Mesh mesh(MeshKey key,int vertices){
@@ -344,17 +345,17 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   int fogRgb=fog==null?0:fog.fogRgb();
   shader.setUniformf("u_fogColour",((fogRgb>>>16)&255)/255f,((fogRgb>>>8)&255)/255f,(fogRgb&255)/255f);
   shader.setUniformf("u_fogRangeSquared",fog==null?36:fog.clearMetres()*fog.clearMetres(),fog==null?576:fog.opaqueMetres()*fog.opaqueMetres());
-  int lastDisplayMode=-1,lastBoundMaterial=Integer.MIN_VALUE;
+  int lastSurfaceMode=-1,lastBoundMaterial=Integer.MIN_VALUE;
   for(Surface surface:frame.surfaces()){
    int vertexCount=surface.vertexCount();
    if(vertexCount==0)continue;
-   // The retro distortion remains on scenery, never on the readable faces.
-   int displayMode=surface.material()>=GlbProps.TEXTURE_BASE
-       &&GlbProps.isVanDisplayMaterial(surface.material())?1:0;
-   if(displayMode!=lastDisplayMode){
-    shader.setUniformf("u_vertexSnap",displayMode==1?0f:frame.vertexSnap());
-    shader.setUniformf("u_affineWarp",displayMode==1?0f:frame.affineWarp());
-    lastDisplayMode=displayMode;
+   // Keep metre-aligned floor marks continuous across the original triangles.
+   boolean display=surface.material()>=GlbProps.TEXTURE_BASE&&GlbProps.isVanDisplayMaterial(surface.material());
+   int surfaceMode=display?2:RuntimeTextureMipPolicy.bakedFloor(surface.material())?1:0;
+   if(surfaceMode!=lastSurfaceMode){
+    shader.setUniformf("u_vertexSnap",surfaceMode==2?0f:frame.vertexSnap());
+    shader.setUniformf("u_affineWarp",surfaceMode==0?frame.affineWarp():0f);
+    lastSurfaceMode=surfaceMode;
    }
    MeshKey key=new MeshKey(surface.material(),surface.resourceId());
    boolean resident=surface.resourceId()>0;

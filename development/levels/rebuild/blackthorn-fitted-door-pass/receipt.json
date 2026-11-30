@@ -1,0 +1,16 @@
+{
+  "game_kernel_sha256": "b671d2f93ddd74ac22ada69d58dad729d601143a23e455c16285c35200a82922",
+  "source": {
+    "authored-layout.json": "941b29b1bfeabb850ad28bd96eb61d6f45fc618289c13542773239f01630b2e6",
+    "interior-stair-landings.glb": "38637985f51a5b79639a62d67c990e259992bfefa0b20a2c0dc8a30bd9034093",
+    "interior-stair-landings.hcs2": "667917ce7806310b8d44c63418bf4066a5e6ea68771c4e42f53d57650e173dee"
+  },
+  "leaf_sha256": "f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9",
+  "schedule_sha256": "b9d7d57b72a18acce09a9c7b786bcf4473034acdd4a36f4f71d5c05a9c2138a2",
+  "verified_frames": 11,
+  "evidence": {
+    "verified-doors.tsv": "f6f19b0c93b4250d8a6f0b823c5cf7fc9ad55f8d047aa2c72d52411bc6a1b204",
+    "blackthorn-foyer-closed.png": "b97a15fe9abf1f82761795d65880dc84ccb5cc4fd5ad6428e367790c1bae3637",
+    "blackthorn-foyer-open.png": "1cb76fc7d84c5ff68478c2505592a613adabc6515de641270be4b5f9b840bc76"
+  }
+}

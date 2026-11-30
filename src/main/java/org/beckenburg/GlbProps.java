@@ -86,10 +86,14 @@ public final class GlbProps {
         if(readableCover)image=readableBookCover(image);
         // Convert through the source color model once. All materials sharing this PNG
         // then sample the same straight-alpha sRGB pixels, including transparent RGB.
+        var packed=packedPicture(image);
+        sourcePictures.put(key,new java.lang.ref.WeakReference<>(packed));return packed;
+    }
+    private static BufferedImage packedPicture(BufferedImage image){
         var packed=new BufferedImage(image.getWidth(),image.getHeight(),BufferedImage.TYPE_INT_ARGB);
         int[] pixels=((java.awt.image.DataBufferInt)packed.getRaster().getDataBuffer()).getData();
         image.getRGB(0,0,image.getWidth(),image.getHeight(),pixels,0,image.getWidth());
-        sourcePictures.put(key,new java.lang.ref.WeakReference<>(packed));return packed;
+        return packed;
     }
     // glTF 2.0 origin is upper-left. Apply it to vehicles and new authored
     // surface atlases; legacy art keeps its previously reviewed mapping.
@@ -257,6 +261,13 @@ public final class GlbProps {
         Integer cached=surfaceMaterials.get(name);if(cached!=null)return cached;
         if(image==null||image.getWidth()>2048||image.getHeight()>2048)throw new IllegalArgumentException("terrain diffuse budget");
         int id=TEXTURE_BASE+textures.size();textures.add(image);staticSamplers.add(null);vehicleUvMaterials.add(false);samplerWrapS.add(10497);samplerWrapT.add(10497);materialNames.add(name);diffuseFactors.add(new double[]{1,1,1,1});surfaceMaterials.put(name,id);return id;
+    }
+    static synchronized int bakedLevelMaterial(String name,BufferedImage image){
+        var packed=packedPicture(image);
+        int id=surfaceMaterial(name,packed),index=id-TEXTURE_BASE;
+        samplerWrapS.set(index,33071);samplerWrapT.set(index,33071);
+        staticSamplers.set(index,new StaticSampler(packed,false,33071,33071,new double[]{1,1,1,1},false,-1));
+        return id;
     }
     /** Sixteen bounded texel variants per leaf material. Source UVs and shared source pixels remain intact. */
     public static synchronized int foliageMaterial(int original,long seed){
@@ -584,10 +595,15 @@ public final class GlbProps {
             materialNames.add(material.name());diffuseFactors.add(material.color());if("monitoring_screen_mp_1".equals(resourceName)&&"crt_screen_mp_2".equals(material.name()))vanCrtMaterial=materialIds[i];
         }
         var finishes=new java.util.IdentityHashMap<org.beckenburg.editor.EditorGlbReader.Primitive,LevelSurfaceFinish.Selection>();
+        java.util.Set<org.beckenburg.editor.EditorGlbReader.Primitive> entranceFloors=null;
         if(resourceName==null){
             boolean ship=source.materials().stream().anyMatch(material->material.name().equals("Saint Elara painted bulkheads"));
+            if(BakedMorrowFloor.enabled(source))entranceFloors=java.util.Collections.newSetFromMap(
+                new java.util.IdentityHashMap<org.beckenburg.editor.EditorGlbReader.Primitive,Boolean>());
             for(var primitive:source.primitives()){
-                var finish=LevelSurfaceFinish.finish(source.nodeName(primitive.node()),source.materials().get(primitive.material()),ship);
+                String name=source.nodeName(primitive.node());
+                if(entranceFloors!=null&&name.equals("Floor foyer"))entranceFloors.add(primitive);
+                var finish=LevelSurfaceFinish.finish(name,source.materials().get(primitive.material()),ship);
                 if(finish!=null)finishes.put(primitive,finish);
             }
         }
@@ -600,6 +616,10 @@ public final class GlbProps {
             var c=primitive.world().get(primitive.indices().get(i+2));
             int material=primitive.material();
             var triangle=new Triangle(runtimeCorner(a),runtimeCorner(b),runtimeCorner(c),materialIds[material]);
+            if(entranceFloors!=null&&entranceFloors.contains(primitive)){
+                var baked=BakedMorrowFloor.apply(triangle);
+                if(baked!=triangle){result.add(baked);continue;}
+            }
             var finish=finishes.get(primitive);
             result.add(finish==null?triangle:LevelSurfaceFinish.apply(triangle,finish,source.materials().get(material)));
         }

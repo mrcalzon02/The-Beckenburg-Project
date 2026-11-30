@@ -95,6 +95,7 @@ public final class HouseMap {
         this(site,definition,worldSurface,switch(site){
             case ASYLUM -> AsylumNativeLevel.sceneFor(definition);
             case FARMHOUSE -> FarmhouseNativeLevel.sceneFor(definition);
+            case CHURCH -> ParishNativeLevel.sceneFor(definition);
             case PRISON -> PrisonNativeLevel.sceneFor(definition);
             case SCHOOL -> SchoolNativeLevel.sceneFor(definition);
             case SEACLIFF -> SeacliffNativeLevel.sceneFor(definition);
