@@ -162,6 +162,7 @@ public final class WorldResidencyTest {
         renderer.drawCastle(castle,4.3,true);
         check(!resident(backend.frame).isEmpty(),"Returning to Castle must recover the correct scene resources");
         CastleLevelEdits.current().reset();
-        System.out.println("PASS real Castle and all10 map-type submission residency, portable flashlight/firelight transitions, light updates, occlusion, UV, resize, editor and scene transitions (recording backend)");
+        System.out.println("PASS Castle and "+HouseMap.Site.values().length+
+            " investigation sources: submission residency, portable light, occlusion, UV, resize, editing and scene transitions (recording backend)");
     }
 }

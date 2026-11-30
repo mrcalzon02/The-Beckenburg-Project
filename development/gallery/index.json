@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15799,
+  "count": 15801,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -138167,6 +138167,28 @@
       "bytes": 993983,
       "sha256": "0d25c9103bf0688879c78146074a6c87c39eb356918295933efebf5a1b2964b0",
       "git_blob_sha": "c692cf222c24b22a850f0a9b7a8edf5de4bcb838"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-loft-lighting-2026-11-30/blackpine-loft-after.png",
+      "url": "development/levels/rebuild/captures/blackpine-loft-lighting-2026-11-30/blackpine-loft-after.png",
+      "title": "Blackpine loft after",
+      "kind": "Runtime software Blackpine loft stair lighting",
+      "width": 640,
+      "height": 400,
+      "bytes": 324055,
+      "sha256": "befdbecf89e7a017661307fd2f354fa69d1745006927b9044e05fa85cdb753fa",
+      "git_blob_sha": "fd0afa68c29f43bf4b5120d2c57081fdef97dee3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackpine-loft-lighting-2026-11-30/blackpine-loft-before.png",
+      "url": "development/levels/rebuild/captures/blackpine-loft-lighting-2026-11-30/blackpine-loft-before.png",
+      "title": "Blackpine loft before",
+      "kind": "Runtime software Blackpine loft stair lighting",
+      "width": 640,
+      "height": 400,
+      "bytes": 323958,
+      "sha256": "3e3e4aee6a3edc4ab23e189be3eaa9ac363a74297d6b4dd3615dbee230795473",
+      "git_blob_sha": "5d2d04f5a6ef30ad91835a1cc23cc900c159fb98"
     },
     {
       "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",

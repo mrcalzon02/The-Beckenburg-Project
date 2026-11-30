@@ -185,7 +185,9 @@ class GallerySources:
 def classify_capture(path):
     p = Path(path)
     kind='Development review'
-    if '/house-fence-clearance-2026-11-30/' in path:
+    if '/blackpine-loft-lighting-2026-11-30/' in path:
+        kind='Runtime software Blackpine loft stair lighting'
+    elif '/house-fence-clearance-2026-11-30/' in path:
         kind='Runtime software House parcel fence clearance'
     elif '/map-integration-2026-11-26/' in path:
         if p.name == 'diagnostic-first-frame-after-open-command.png':

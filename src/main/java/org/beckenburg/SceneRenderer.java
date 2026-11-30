@@ -3375,10 +3375,14 @@ public final class SceneRenderer {
         for(var e:residentScenery.entrySet())
             for(var batch:e.getValue().batches.entrySet())
                 owners.put(batch.getValue().id(),"scenery "+e.getKey().mesh+" material "+batch.getKey());
-        for(var e:auxiliaryWorld.entrySet())
+        for(var e:auxiliaryWorld.entrySet()){
+            var key=e.getKey();
+            // The native scene record contains the full mesh. Identify it by its bound revision.
+            String owner=key instanceof NativeInvestigationScene scene?"native scene "+scene.revision():String.valueOf(key);
             for(var chunk:e.getValue().chunks())
                 for(var batch:chunk.batches.entrySet())
-                    owners.put(batch.getValue().id(),"aux "+e.getKey()+" material "+batch.getKey());
+                    owners.put(batch.getValue().id(),"aux "+owner+" material "+batch.getKey());
+        }
         for(var chunk:castleStaticChunks)
             for(var batch:chunk.batches.entrySet())
                 owners.put(batch.getValue().id(),"castle-static material "+batch.getKey());

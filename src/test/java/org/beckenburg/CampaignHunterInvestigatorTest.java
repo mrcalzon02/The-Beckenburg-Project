@@ -1,5 +1,8 @@
 package org.beckenburg;
 
+import java.util.LinkedHashSet;
+import java.util.List;
+
 /** Controlled observation/decision cases. The live TCP scenario separately checks actual travel. */
 public final class CampaignHunterInvestigatorTest {
     private static void require(boolean condition,String why){
@@ -74,44 +77,51 @@ public final class CampaignHunterInvestigatorTest {
         System.out.println(type+" -> "+type.rite()+" -> "+mission.outcome());
     }
     private static void windup(HouseMap map){
-        LanWorld.Body initial=body(map,0);
-        LanWorld.Body hunter=initial;
-        int room=hunter.room();
-        var ai=new CampaignHunterInvestigator(map,1);ai.assignSeat(1);
-        ai.decide(100,hunter,null);
-        // Select a legal open side at the actual room spawn for this test map.
+        var world=new LanWorld(map);
+        // The furnished vestibule is too narrow for a 1.8 m strike and a clear retreat.
+        int seat=1,sittingRoom=1;
+        world.setRoom(seat,sittingRoom);
+        var initial=world.body(seat);
+        var ai=new CampaignHunterInvestigator(map,1);ai.assignSeat(seat);
+        ai.decide(100,initial,null);
+        var start=new LevelDefinition.Vec(initial.x(),initial.y(),initial.z());
+        LanGhostSpatial.Pose attacker=null;
         double angle=0;
         while(angle<2*Math.PI){
-            double gx=hunter.x()+1.8*Math.sin(angle),gz=hunter.z()+1.8*Math.cos(angle);
-            if(map.traversable(gx,hunter.y(),gz)&&map.roomAt(gx,hunter.y(),gz)==room
-                    &&map.resolveMove(new LevelDefinition.Vec(hunter.x(),hunter.y(),hunter.z()),
-                    hunter.x()-.31*Math.sin(angle),hunter.z()-.31*Math.cos(angle))!=null)break;
+            double gx=initial.x()+1.8*Math.sin(angle),gz=initial.z()+1.8*Math.cos(angle);
+            var candidate=new LanGhostSpatial.Pose(sittingRoom,gx,initial.y(),gz,0);
+            if(map.traversable(gx,initial.y(),gz)&&map.roomAt(gx,initial.y(),gz)==sittingRoom
+                    &&LanSpatialCombat.canStrike(map,world,candidate,seat)
+                    &&map.resolveMove(start,initial.x()-.31*Math.sin(angle),initial.z()-.31*Math.cos(angle))!=null){
+                attacker=candidate;
+                break;
+            }
             angle+=Math.PI/4;
         }
-        require(angle<2*Math.PI,"Find a fair wind-up position");
-        double gx=hunter.x()+1.8*Math.sin(angle),gz=hunter.z()+1.8*Math.cos(angle);
-        String sight="APPARITION|VISIBLE|"+Math.round(gx*1000)+"|"+Math.round(hunter.y()*1000)+"|"+Math.round(gz*1000);
-        ai.accept(sight+"|100");ai.accept("THREAT|START|8|1");
+        require(attacker!=null,"Find a fair wind-up position");
+        String sight=LanApparition.frame(map,initial,true,attacker,true,100);
+        require(sight.startsWith("APPARITION|VISIBLE|"),"The hunter can see the approaching attacker");
+        ai.accept(sight);ai.accept("THREAT|START|8|1");
         for(int tick=101;tick<=108;tick++){
-            var step=ai.decide(tick,hunter,null);
+            var step=ai.decide(tick,world.body(seat),null);
             if(step.action()!=CampaignGuestBot.Action.WALK)continue;
-            double size=.31/Math.hypot(step.dx(),step.dz());
-            var next=map.resolveMove(new LevelDefinition.Vec(hunter.x(),hunter.y(),hunter.z()),
-                hunter.x()+step.dx()*size,hunter.z()+step.dz()*size);
-            require(next!=null,"Evading hunter attempted an obstructed step");
-            hunter=new LanWorld.Body(next.x(),next.y(),next.z(),0,map.roomAt(next.x(),next.y(),next.z()));
+            require(world.move(seat,step.dx(),step.dz(),tick),"Evading hunter must take a legal host step");
         }
-        require(Math.hypot(hunter.x()-gx,hunter.z()-gz)>1.8,"Targeted hire increased distance from the perceived attacker");
+        var hunter=world.body(seat);
+        require(Math.hypot(hunter.x()-attacker.x(),hunter.z()-attacker.z())>1.8
+                &&!LanSpatialCombat.canStrike(map,world,attacker,seat),"Targeted hire escaped the strike");
+        world.setRoom(seat,sittingRoom);
         ai.accept("THREAT|EVADED|1");
         ai.accept("CHAT|RADIO|0|109|H2 hold");
-        ai.decide(109,initial,null);
-        ai.accept("COUNTERAMMO|1|2|3");ai.accept(sight+"|110");ai.accept("THREAT|START|8|0");
-        var cover=ai.decide(110,initial,null);
+        ai.decide(109,world.body(seat),null);
+        ai.accept("COUNTERAMMO|1|2|3");ai.accept(LanApparition.frame(map,world.body(seat),true,attacker,true,110));
+        ai.accept("THREAT|START|8|0");
+        var cover=ai.decide(110,world.body(seat),null);
         require(cover.action()==CampaignGuestBot.Action.CROSS,"Stationary hire protects an attacked teammate");
         require(Math.abs(Math.floorMod(cover.heading()-(int)Math.round(Math.toDegrees(angle))+180,360)-180)<2,
             "Cross aimed at visible apparition");
         ai.accept("THREAT|EVADED|0");ai.accept("COUNTERAMMO|0|2|3");ai.accept("THREAT|START|8|1");
-        require(ai.decide(111,initial,null).action()==CampaignGuestBot.Action.WAIT,"Hold and finite stock respected");
+        require(ai.decide(111,world.body(seat),null).action()==CampaignGuestBot.Action.WAIT,"Hold and finite stock respected");
     }
     private static void abandonedRoomLead(HouseMap map)throws ReflectiveOperationException{
         var ai=new CampaignHunterInvestigator(map,1);ai.assignSeat(0);
@@ -150,9 +160,11 @@ public final class CampaignHunterInvestigatorTest {
         investigator.accept("IDENTIFIED|SPIRIT|ABSOLUTION");
         investigator.accept("PROGRESS|100|0|1|0|1|0|ACTIVE");
         var site=RitualSites.site(map,GhostIdentity.Rite.ABSOLUTION);
+        var visited=new LinkedHashSet<Integer>();
         int doors=0;
         for(int tick=5;tick<=1500;tick+=5){
             var body=world.body(0);
+            visited.add(body.room());
             var action=investigator.decide(tick,body,null);
             switch(action.action()){
                 case WALK -> {
@@ -161,8 +173,12 @@ public final class CampaignHunterInvestigatorTest {
                 }
                 case DOOR -> {if(world.door(0,tick))doors++;}
                 case RITE -> {
-                    require(doors>0&&site.near(body)&&action.rite()==GhostIdentity.Rite.ABSOLUTION,
+                    require(site.near(body)&&action.rite()==GhostIdentity.Rite.ABSOLUTION,
                         "Approach the physical Memorial Lectern and select its correct rite");
+                    if(origin==HouseMap.EXTRACTION_ROOM){
+                        require(doors==0&&List.copyOf(visited).equals(List.of(origin,13,site.room())),
+                            "The van route uses the open street-to-garden approach");
+                    }else require(doors>0,"The interior route operates physical doors");
                     require(mission.performRite(0,action.rite(),body.room(),site.near(body)).accepted(),
                         "The host must accept the rite at the actual arrival pose");
                     System.out.println("PASS "+map.roomName(origin)+" to Memorial Lectern: Absolution accepted at tick "+tick);

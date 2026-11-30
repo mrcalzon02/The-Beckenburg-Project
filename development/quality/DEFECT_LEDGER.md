@@ -16,6 +16,48 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-820 — Sound, shadow-retention and companion fixtures bypassed current authored controls
+
+**Status:** FOCUSED_CURRENT_PACKAGE_CHECKS_PASS · **Affected:** SoundVolumeTest, StationaryDoorShadowRetentionTest and CampaignHunterInvestigatorTest
+
+An edit to the retired sound source failed to change the active revision. A receiver near a directional shade recorded too few rays. Companion tests assumed legacy wind-up positions and an operable door on the outdoor rite route.
+
+Cause / uncertainty: These fixtures predate the active House source, its fitted light and body geometry, and the open van-to-garden route.
+
+Fix / next action: Edit the selected map's sound document, sample valid same-side receiver points, and verify actual host movement, visibility and both physical ritual approaches.
+
+Evidence and verification: The sound test confirms a changed revision and immutable previous map. Shadow retention verifies five retained same-side rays and fresh RGB parity. The companion test passes three full current-package runs including indoor doors and the open outdoor route.
+
+Older-map obligation: Use active source IDs and standing or optical positions verified on current exported geometry.
+
+### DEV-819 — Blackpine loft stair opening was opaque to architectural lighting rays
+
+**Status:** MEASURED_OPENING_AND_BLOCKED_NEIGHBORS_VERIFIED · **Affected:** Blackpine mill inspection loft north edge and authored stair aperture
+
+Valid rays at X 50.50 across Z 30 passed physical and visual checks, but the architectural lighting kernel rejected them as wall hits.
+
+Cause / uncertainty: The loft room edge is a virtual wall in the shadow calculation. The placed railing has a gap at the authored stair void.
+
+Fix / next action: Use the strict authored void at this loft edge. Keep both neighboring railing controls blocked and test the opening in both directions. Move the separate House cellar test rays off their embedded wall endpoints while retaining those blocked controls.
+
+Evidence and verification: AllMapArchitecturalJoinTest passes 8,295 closed and 2,048 open probes on shared-geometry dispatch sources. Independent allocation-heavy ray parity passes on six maps including five Blackpine door states.
+
+Older-map obligation: Audit each individual apparent stair aperture against its real railing and wall geometry.
+
+### DEV-818 — Native scene residency diagnostics expanded full geometry into each owner label
+
+**Status:** BOUNDED_LABEL_AND_FULL_RESIDENCY_CHECK_VERIFIED · **Affected:** Cross-map GPU residency diagnostics and native map review
+
+The Windows residency check timed out in the advisory run and then exhausted the Java heap in diagnosticResidentOwners.
+
+Cause / uncertainty: The resident native scene key is a record containing the mesh. Concatenating that key into each material batch label formatted the full vertex list repeatedly.
+
+Fix / next action: Describe native ownership by its bound scene revision and compute the auxiliary owner label once per source. Keep per-resource ID and material tracking.
+
+Evidence and verification: The isolated Windows Java 17 rerun passed in 67.47 seconds across Castle and all 29 investigation sources using the recording backend. The previous runtime logged a Java heap error from scene-record string construction. Physical RTX results are retained separately.
+
+Older-map obligation: Keep all built-in maps and the real persisted USER case in the residency check.
+
 ### DEV-817 — Clutter and doorway light regressions sampled positions changed by the fitted House
 
 **Status:** FOCUSED_DYNAMIC_GEOMETRY_CONTROLS_PASS · **Affected:** House object flight, fixture lighting and directional cache tests

@@ -69,14 +69,18 @@ public final class ArchitecturalLightOcclusion {
                     double y=ay+(by-ay)*t,tangent=alongX?ax+(bx-ax)*t:az+(bz-az)*t;
                     double start=alongX?r.x0():r.z0(),end=alongX?r.x1():r.z1();
                     if(y<r.y()-1e-7||y>r.y()+r.height()+1e-7||tangent<start-HALF||tangent>end+HALF)continue;
-                    if(!aperture(map,r.id(),alongX,centre,tangent,y))return false;
+                    if(!aperture(map,r,alongX,centre,tangent,y))return false;
                 }
             }
         }
         return true;
     }
-    private static boolean aperture(HouseMap map,int room,boolean alongX,double plane,double tangent,double y){
-        for(var p:map.lightPortals(room))if(p.alongX()==alongX&&!p.kind().equals("stair")&&Math.abs((alongX?p.z():p.x())-plane)<.01){
+    private static boolean aperture(HouseMap map,Room room,boolean alongX,double plane,double tangent,double y){
+        // The Blackpine inspection loft's north railing has a physical cut
+        // wherever this edge crosses the authored stair void.
+        if(map.site()==HouseMap.Site.BLACKPINE&&room.id()==11&&alongX&&plane==room.z0()
+                &&map.level().floorVoid(tangent,room.y(),plane))return true;
+        for(var p:map.lightPortals(room.id()))if(p.alongX()==alongX&&!p.kind().equals("stair")&&Math.abs((alongX?p.z():p.x())-plane)<.01){
             if(Math.abs(tangent-(alongX?p.x():p.z()))>=p.width()/2-.001)continue;
             if(p.kind().equals("window")){if(y>p.y()+1.0&&y<p.y()+2.35)return true;}
             else if((!p.door()||map.doorOpen(p.id()))&&y>=p.y()-.10&&y<=p.y()+2.45)return true;

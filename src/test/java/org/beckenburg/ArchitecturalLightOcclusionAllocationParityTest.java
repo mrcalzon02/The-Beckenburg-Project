@@ -7,9 +7,8 @@ import org.beckenburg.LevelDefinition.Room;
 import org.beckenburg.LevelDefinition.Vec;
 
 /**
- * Differential check of the old allocation-heavy architectural ray loop
- * against the allocation-free production loop. No collision, light, portal
- * or acoustic semantics are relaxed; closed/open doors are checked directly.
+ * Differential check of the allocation-heavy reference ray loop against
+ * the production loop, including measured voids and real door states.
  */
 public final class ArchitecturalLightOcclusionAllocationParityTest {
     private static final double HALF=LevelDefinition.WALL_HALF_THICKNESS;
@@ -18,9 +17,14 @@ public final class ArchitecturalLightOcclusionAllocationParityTest {
         return Math.abs(b-a)<1e-10?-1:(plane-a)/(b-a);
     }
     private static boolean hit(double t){return t>1e-7&&t<1-1e-7;}
-    private static boolean aperture(HouseMap map,int room,boolean alongX,
+    private static boolean aperture(HouseMap map,Room room,boolean alongX,
             double plane,double tangent,double y){
-        for(var p:map.level().portals())if((p.a()==room||p.b()==room)
+        if(map.site()==HouseMap.Site.BLACKPINE&&room.id()==11&&alongX&&plane==room.z0()){
+            // Evaluate the actual recorded cut independently of the hot-path void lookup.
+            for(var hole:map.level().voids())if(Math.abs(hole.y()-room.y())<.05
+                    &&tangent>hole.x0()&&tangent<hole.x1()&&plane>hole.z0()&&plane<hole.z1())return true;
+        }
+        for(var p:map.level().portals())if((p.a()==room.id()||p.b()==room.id())
                 &&p.alongX()==alongX&&!p.kind().equals("stair")
                 &&Math.abs((alongX?p.z():p.x())-plane)<.01){
             if(Math.abs(tangent-(alongX?p.x():p.z()))>=p.width()/2-.001)continue;
@@ -31,7 +35,7 @@ public final class ArchitecturalLightOcclusionAllocationParityTest {
         }
         return false;
     }
-    /** Independent copy of the previous production visibility loop. */
+    /** Independent reference loop with the verified Blackpine railing cut. */
     private static boolean legacy(HouseMap map,double ax,double ay,double az,
             double bx,double by,double bz){
         for(var r:map.level().rooms())if(!r.outside()){
@@ -54,7 +58,7 @@ public final class ArchitecturalLightOcclusionAllocationParityTest {
                     double start=alongX?r.x0():r.z0(),end=alongX?r.x1():r.z1();
                     if(y<r.y()-1e-7||y>r.y()+r.height()+1e-7
                             ||tangent<start-HALF||tangent>end+HALF)continue;
-                    if(!aperture(map,r.id(),alongX,centre,tangent,y))return false;
+                    if(!aperture(map,r,alongX,centre,tangent,y))return false;
                 }
             }
         }
