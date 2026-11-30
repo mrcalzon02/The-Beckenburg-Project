@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15797,
+  "count": 15799,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -146725,6 +146725,28 @@
       "bytes": 1021266,
       "sha256": "9f0306bc08ed4f24136fd087b23e21d1bcb2a1e47c07a407d1e38823f8aa5c79",
       "git_blob_sha": "e876bcae202cbcd6cca60c1b37cbea1d48f1b7c4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/house-fence-clearance-2026-11-30/house-south-fence-after.png",
+      "url": "development/levels/rebuild/captures/house-fence-clearance-2026-11-30/house-south-fence-after.png",
+      "title": "House south fence after",
+      "kind": "Runtime software House parcel fence clearance",
+      "width": 640,
+      "height": 400,
+      "bytes": 330125,
+      "sha256": "6c751368fa19d7f9d046cb7ab80818c77725f6a102aa3fb68e29f203c732704f",
+      "git_blob_sha": "79f243b8e4a7d6679d02c90924e3cbee3967fe7f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/house-fence-clearance-2026-11-30/house-south-fence-before.png",
+      "url": "development/levels/rebuild/captures/house-fence-clearance-2026-11-30/house-south-fence-before.png",
+      "title": "House south fence before",
+      "kind": "Runtime software House parcel fence clearance",
+      "width": 640,
+      "height": 400,
+      "bytes": 329068,
+      "sha256": "3a2933274d42be5eaac71720fe741dbad45df851437fd52b78044b085a820a24",
+      "git_blob_sha": "ffdb60688ee81ad7d42709e78c01cb87eaaee346"
     },
     {
       "path": "development/levels/rebuild/captures/house-graybox/house_rebuild/00-entrance-and-coat-vestibule/east.png",

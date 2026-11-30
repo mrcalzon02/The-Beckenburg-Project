@@ -24,3 +24,7 @@ pwsh -File tools/profile_world_performance.ps1 -AllPlayable -Runs 1 -Samples 3 -
 ## GPU package and atmosphere capture
 
 The standard Maven package now compiles its shared diagnostic helper alongside the two GPU test sources. Two independent real OpenGL runs passed the far-surface fog/depth control. The whole-roster run captured 58 completed runtime views at 640 × 400 with the post-repair kitchen and the same RTX 5070. Package SHA-256 `015ea067147214bf0a03929240c63515439fe749f9927700c0764ff14d6de71f`. [Per-view coverage](../../../levels/rebuild/captures/atmosphere-all-levels/roster-2026-11-29/runtime-coverage.csv)
+
+## House cellar navigation
+
+Seven scripted trials per version started at the same recorded kitchen approach. The earlier navigator stalled in all seven under a 240-decision limit. The repaired navigator reached the cellar at y = −2.4 m in 84 decisions in every trial. Median total decision time fell from **1,338.6 ms to 294.2 ms** as it stopped retrying the blocked search. Individual decisions cost more at the tail. Median p95 rose from 10.77 to 13.59 ms and median p99 from 13.79 to 31.57 ms. The versions ran sequentially with one warmup each. Separate real TCP round trips covered House and Farmhouse. [Before](cellar-nav-before.csv) · [After](cellar-nav-after.csv)

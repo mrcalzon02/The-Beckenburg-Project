@@ -11,12 +11,7 @@ public final class HouseRebuildFittingsTest {
         var map=HouseRebuildFittings.map();var level=map.level();var base=HouseRebuild.source();
         check(base.props().isEmpty()&&base.colliders().isEmpty(),"Empty graybox changed");
         check(level.rooms().equals(base.rooms())&&level.stairs().equals(base.stairs())&&level.voids().equals(base.voids()),"Structural authority changed");
-        var originalSwitch=base.socket("switch",2);var kitchenSwitch=level.socket("switch",2);
-        var expectedSockets=new ArrayList<>(base.sockets());
-        expectedSockets.set(expectedSockets.indexOf(originalSwitch),kitchenSwitch);
-        check(level.sockets().equals(expectedSockets)&&level.dock().equals(base.dock()),"Unrelated services/terrain/van changed");
-        check(kitchenSwitch.id().equals(originalSwitch.id())&&kitchenSwitch.y()==originalSwitch.y()
-            &&!kitchenSwitch.equals(originalSwitch),"Kitchen rocker keeps its circuit identity at the new mount");
+        check(level.sockets().equals(base.sockets())&&level.dock().equals(base.dock()),"Services/terrain/van changed");
         check(level.props().size()==5&&level.colliders().size()==5,"Missing measured fixtures");
         for(int i=0;i<5;i++){
             var p=level.props().get(i);var solid=level.colliders().get(i);var r=level.room(p.room());

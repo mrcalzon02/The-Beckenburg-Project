@@ -103,7 +103,13 @@ public final class LanHunterStairNavigationTest {
         HouseMap map=new HouseMap(HouseMap.Site.HOUSE);
         LanWorld world=new LanWorld(map);
         var nav=new HunterFieldNavigation(map);
-        AuthoredTestSupport.place(map,world,0,new LevelDefinition.Vec(22.497,0,16.025));
+        var flight=map.level().stairs().stream().filter(s->s.a()==4&&s.b()==5).findFirst().orElseThrow();
+        double underUpperFlight=.8;
+        var beneath=new LevelDefinition.Vec(flight.x0()+underUpperFlight*(flight.x1()-flight.x0()),flight.y0(),
+            flight.z0()+underUpperFlight*(flight.z1()-flight.z0()));
+        if(map.roomAt(beneath.x(),beneath.y(),beneath.z())!=flight.a())
+            throw new AssertionError("Fixture must begin inside the authored stair room below the upper flight");
+        AuthoredTestSupport.place(map,world,0,beneath);
         for(int tick=5;tick<500;tick+=5){
             var body=world.body(0);
             if(body.y()>=1.5)return;
@@ -114,8 +120,8 @@ public final class LanHunterStairNavigationTest {
     }
     public static void main(String[] args)throws Exception{
         approachFromBelow();
-        roundTrip(6,"Master bedroom");
-        roundTrip(9,"Cellar stair landing");
-        roundTrip(0,"Foyer");
+        roundTrip(6,"Parents bedroom and dressing");
+        roundTrip(9,"Cellar work passage");
+        roundTrip(0,"Entrance and coat vestibule");
     }
 }

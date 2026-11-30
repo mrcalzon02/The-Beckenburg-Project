@@ -23,7 +23,8 @@ public final class HouseRebuildEnvelope {
     private static final Map<Key,Geometry> CACHE=new java.util.concurrent.ConcurrentHashMap<>();
     public static HouseMap map(){return new HouseMap(HouseMap.Site.HOUSE,source());}
     public static LevelDefinition source(){
-        var base=HouseRebuildLandscape.source();var sockets=new ArrayList<>(base.sockets());
+        var base=HouseRebuildLandscape.source(HouseRebuildLandscape.currentParcelEdges());
+        var sockets=new ArrayList<>(base.sockets());
         sockets.replaceAll(socket->socket.type().equals("world-terrain")
             ?new Socket(socket.id(),socket.type(),socket.room(),socket.x(),socket.y(),socket.z(),socket.yaw(),PORCH_WORLD)
             :socket);

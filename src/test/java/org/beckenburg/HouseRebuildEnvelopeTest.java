@@ -36,8 +36,10 @@ public final class HouseRebuildEnvelopeTest {
         return at;
     }
     public static void main(String[] args)throws Exception{
-        var map=HouseRebuildEnvelope.map();var level=map.level();var base=HouseRebuildLandscape.source();var g=map.envelope();
-        check(base.revision().equals("first-principles-landscape-v1-09a90b8dc9035bf9"),"Frozen landscape network revision changed");
+        check(HouseRebuildLandscape.source().revision().equals("first-principles-landscape-v1-09a90b8dc9035bf9"),
+            "Frozen landscape network revision changed");
+        var map=HouseRebuildEnvelope.map();var level=map.level();var g=map.envelope();
+        var base=HouseRebuildLandscape.source(HouseRebuildLandscape.currentParcelEdges());
         check(g.digest().equals(HouseRebuildEnvelope.fingerprint(level.rooms(),level.portals(),level.sockets())),"Network geometry fingerprint differs from actual physics");
         double porchFloor=map.groundHeight(19.8,21.7,13),soil=map.worldSurface().support(19.8,21.7,0,1).y();
         check(porchFloor>soil+.01,"Porch slab does not clear rendered terrain: deck="+porchFloor+" soil="+soil);

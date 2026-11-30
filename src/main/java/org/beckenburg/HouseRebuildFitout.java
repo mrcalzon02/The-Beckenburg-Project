@@ -7,6 +7,12 @@ public final class HouseRebuildFitout {
     public static HouseMap map(){return new HouseMap(HouseMap.Site.HOUSE,source());}
     public static LevelDefinition source(){
         var base=HouseRebuildFunctions.source();var props=new ArrayList<>(base.props());var sockets=new ArrayList<>(base.sockets());var solids=new ArrayList<>(base.colliders());
+        // The fitted counter occupies the earlier switch's east-wall approach.
+        var oldSwitch=base.socket("switch",2);
+        var kitchen=base.room(2);
+        var kitchenSwitch=new Socket(oldSwitch.id(),oldSwitch.type(),oldSwitch.room(),15.60,oldSwitch.y(),
+            kitchen.z1()-LevelDefinition.WALL_HALF_THICKNESS-.005,Math.PI,oldSwitch.style());
+        sockets.set(sockets.indexOf(oldSwitch),kitchenSwitch);
         for(var p:base.props())if(p.mesh().equals("bed_4")||p.mesh().equals("bed_5")){
             String mesh=p.mesh().equals("bed_4")?"level_bedding_double":"level_bedding_single";var b=SceneRenderer.castleBounds(mesh);
             props.add(new Prop(mesh,p.room(),p.x(),p.y(),p.z(),1,p.yaw(),b[3]/2,b[5]/2,b[4],"source-bed-origin:"+p.room()));
@@ -23,7 +29,8 @@ public final class HouseRebuildFitout {
         run(sockets,"BHR-SOURCE",13,"black","source-and-buried",new Vec(gx,gy,gz),new Vec(gx,gy,gz+.04),new Vec(gx,-1.1,gz+.04),new Vec(25.8,-1.1,gz+.04),new Vec(25.8,-1.1,10.9),new Vec(21.508,-1.1,10.9),new Vec(21.508,-.14,10.9),new Vec(21.508,-.14,10.092),new Vec(15.092,-.14,10.092),new Vec(15.092,-.14,10.76),new Vec(15.092,-.66,10.76));
         run(sockets,"BHR-RISER",10,"ivory","wall",new Vec(15.092,-.66,11.04),new Vec(15.092,-.052,11.04),new Vec(15.092,-.052,10.092),new Vec(18.092,-.052,10.092),new Vec(18.092,5.548,10.092));
         for(var room:base.rooms())if(!room.outside()){
-            var sw=base.socket("switch",room.id());var light=base.socket("light",room.id());double top=room.y()+room.height()-.052;
+            var sw=room.id()==kitchen.id()?kitchenSwitch:base.socket("switch",room.id());
+            var light=base.socket("light",room.id());double top=room.y()+room.height()-.052;
             String id=String.format(java.util.Locale.ROOT,"BHR-L%02d",room.id()+1);
             run(sockets,id,room.id(),"ivory","ceiling-and-wall",new Vec(18.092,top,10.092),new Vec(18.092,top,sw.z()),new Vec(sw.x(),top,sw.z()),new Vec(sw.x(),sw.y()+SceneRenderer.castleBounds("light_switch_1")[1]+SceneRenderer.castleBounds("light_switch_1")[4],sw.z()));
             run(sockets,id+"-LOAD",room.id(),"ivory","ceiling",new Vec(sw.x(),top,sw.z()),new Vec(light.x(),top,sw.z()),new Vec(light.x(),top,light.z()),new Vec(light.x(),light.y(),light.z()));

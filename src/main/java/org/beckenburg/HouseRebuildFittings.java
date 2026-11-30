@@ -17,20 +17,13 @@ public final class HouseRebuildFittings {
             var p=portals.get(i);
             if(p.door()&&p.joins(2,3))portals.set(i,new Portal(p.id(),p.a(),p.b(),p.x(),p.y(),10.85,p.width(),p.alongX(),p.kind(),p.loss()));
         }
-        // The cooking run occupies the graybox switch's east-wall approach.
-        // Put the rocker beside the sitting-room entrance on the kitchen side.
-        var oldSwitch=base.socket("switch",2);
-        var sockets=new ArrayList<>(base.sockets());
-        var kitchen=base.room(2);
-        sockets.set(sockets.indexOf(oldSwitch),new Socket(oldSwitch.id(),oldSwitch.type(),oldSwitch.room(),
-            15.60,oldSwitch.y(),kitchen.z1()-LevelDefinition.WALL_HALF_THICKNESS-.005,Math.PI,oldSwitch.style()));
         fit(base,props,solids,"level_kitchen_counter",2,17.565,12.95,Math.PI/2);
         fit(base,props,solids,"level_bathtub",8,21.13,11.5,Math.PI/2);
         fit(base,props,solids,"toilet_mp_1",8,18.47,10.65,0);
         fit(base,props,solids,"level_bath_basin",8,19.85,10.34,0);
         fit(base,props,solids,"level_laundry_washer",10,19,10.49,0);
         return new LevelDefinition(base.id(),"first-principles-fixture-fit-v1",base.title().replace("graybox","fixture fit"),
-            base.rooms(),portals,base.stairs(),base.voids(),props,sockets,solids,base.dock(),base.ambience(),base.water(),base.sounds());
+            base.rooms(),portals,base.stairs(),base.voids(),props,base.sockets(),solids,base.dock(),base.ambience(),base.water(),base.sounds());
     }
     private static void fit(LevelDefinition base,ArrayList<Prop> props,ArrayList<Collider> solids,
             String mesh,int room,double cx,double cz,double yaw){

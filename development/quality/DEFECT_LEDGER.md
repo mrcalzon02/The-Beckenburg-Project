@@ -16,6 +16,48 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-817 — Clutter and doorway light regressions sampled positions changed by the fitted House
+
+**Status:** FOCUSED_DYNAMIC_GEOMETRY_CONTROLS_PASS · **Affected:** House object flight, fixture lighting and directional cache tests
+
+The old dining-room throwing line had no clear lane. The old sitting-room light receiver was on the exterior wall and could not respond to its chosen door.
+
+Cause / uncertainty: The rebuilt rooms, objects and fixtures use positions different from the earlier House fixture data.
+
+Fix / next action: Use a supported 2.5 m throwing lane and the actual kitchen door and emitters. Check open/closed lighting, cache restoration, projectile hit and miss controls, and visible wall and ceiling collision.
+
+Evidence and verification: LooseClutterTest, PhysicalLightingTest and LightingCacheRetentionTest pass. The lighting controls exercise both cached portal transfer and direct rays. Related regional revision and six-map ray parity also pass.
+
+Older-map obligation: Place each regression fixture on the active authored geometry and keep the negative and positive controls on the same path.
+
+### DEV-816 — Briar House south fence penetrated the neighboring masonry
+
+**Status:** PLACED_MESH_CLEARANCE_AND_PHYSICAL_BOUNDARY_VERIFIED · **Affected:** Briar House south parcel return and west roadside residences
+
+The panel centerline was 50 mm from the residence wall. At façade height the placed mesh reached z=39.452 while the masonry started at z=39.450.
+
+Cause / uncertainty: The measured fence centerline did not allow space for the placed model thickness.
+
+Fix / next action: Fit the active parcel return 250 mm inward, including both end joins, using the saved terrain supports. Preserve the frozen landscape pilot and relocate the kitchen switch at the fit-out layer so its persisted source and conduit stay aligned.
+
+Evidence and verification: The final mesh reaches z=39.202 in the same frontage. HouseParcelBoundaryTest passes 66 seams and 396 sweeps. SurroundingClearanceTest checks actual laid-out fences and residences. Captures are in development/levels/rebuild/captures/house-fence-clearance-2026-11-30/.
+
+Older-map obligation: Check actual fence placements, full mesh thickness and neighboring residence coordinates at other roadside arrivals.
+
+### DEV-815 — Companion navigation stalled at adjacent House doors and the cellar landing
+
+**Status:** REAL_TCP_ROUND_TRIPS_AND_LOCAL_TIMING_VERIFIED · **Affected:** HunterFieldNavigation, Briar House vestibule and cellar stair
+
+The companion oscillated near the vestibule door, then the earlier cardinal search could not trace the narrow approach to the cellar.
+
+Cause / uncertainty: The normal approach was closer to a different door. The tight supported stair lane fell between cardinal search rows even though a swept standing-body path exists.
+
+Fix / next action: Use a closer supported stance when the intended door loses the nearest-door check. Search legal host movement headings near stairs with finer visited cells and bounded candidate probes per decision.
+
+Evidence and verification: All seven real TCP House and Farmhouse round trips passed. Controlled cellar trials reached the cellar in 7 of 7 patched runs versus 0 of 7 baseline runs. Median total decision time was 1,338.6 ms before and 294.2 ms after. Median p99 per decision rose from 13.79 to 31.57 ms. See development/performance/hardware/2026-11-29-map-roster/README.md.
+
+Older-map obligation: Verify other tight stair approaches under the host's ordinary movement and record individual decision-time tails.
+
 ### DEV-814 — Advisory fixtures diverged from the active map, command sequence and training clocks
 
 **Status:** FOCUSED_REPLACEMENTS_VERIFIED · **Affected:** House equipment, cover, nameplate, apparition, multiplayer controls and Ghost Practice regressions
