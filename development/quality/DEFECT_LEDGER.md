@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-827 — Blackpine terrain bake measured distant paths for every texel
+
+**Status:** BOUNDED_WEAR_BAKE_AND_PHYSICAL_FIRST_DRAW_VERIFIED · **Affected:** Blackpine native terrain texture and cold van arrival draw
+
+Startup sampled every authored path segment at every ground-albedo texel even where the path could not change the wear value.
+
+Cause / uncertainty: The diffuse bake used the general nearest-path function across the whole atlas despite its bounded wear radius.
+
+Fix / next action: Select only relevant path bounds for each atlas row and column, retain the exact distance and falloff in range, and compare the full atlas and cold GPU draws.
+
+Evidence and verification: development/performance/hardware/2026-11-30-blackpine-terrain/README.md
+
+Older-map obligation: Use authoring constraints to skip work only where the same texture and collision results can be proven.
+
 ### DEV-826 — Morrow Keeper entrance used repeated floor finish without location-specific wear
 
 **Status:** ENTRANCE_FLOOR_BAKE_IN_RENDER_REVIEW · **Affected:** Morrow Point Lightstation Keeper entrance floor and runtime material sampling

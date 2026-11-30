@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-827",
+      "title": "Blackpine terrain bake measured distant paths for every texel",
+      "status": "BOUNDED_WEAR_BAKE_AND_PHYSICAL_FIRST_DRAW_VERIFIED",
+      "affected": "Blackpine native terrain texture and cold van arrival draw",
+      "symptom": "Startup sampled every authored path segment at every ground-albedo texel even where the path could not change the wear value.",
+      "cause": "The diffuse bake used the general nearest-path function across the whole atlas despite its bounded wear radius.",
+      "action": "Select only relevant path bounds for each atlas row and column, retain the exact distance and falloff in range, and compare the full atlas and cold GPU draws.",
+      "older_maps": "Use authoring constraints to skip work only where the same texture and collision results can be proven.",
+      "evidence": "development/performance/hardware/2026-11-30-blackpine-terrain/README.md"
+    },
+    {
       "id": "DEV-826",
       "title": "Morrow Keeper entrance used repeated floor finish without location-specific wear",
       "status": "ENTRANCE_FLOOR_BAKE_IN_RENDER_REVIEW",

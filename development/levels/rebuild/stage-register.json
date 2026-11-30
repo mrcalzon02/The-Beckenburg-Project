@@ -885,11 +885,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/verification/native-material-integration-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-823"
+          ],
+          "next_action": "Review installed journeys and sustained host and guest behavior across the courtyard and main hubs."
         }
       },
       "arrival_bearing_pass": {
@@ -1064,11 +1068,15 @@
           "next_action": "Inspect joined roof, wall, foundation and floor assemblies through the full optical and functional check."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/parish-runtime-review/verification.json"
+          ],
+          "defects": [
+            "DEV-824"
+          ],
+          "next_action": "Fit and verify installed lighting, power, controls and refuge in the measured Parish."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -1110,11 +1118,16 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/parish-runtime-review/verification.json",
+            "development/levels/rebuild/verification/native-material-integration-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-824"
+          ],
+          "next_action": "Verify native editor save, final presentation and installed complete case acceptance."
         }
       },
       "arrival_bearing_pass": {
@@ -1532,11 +1545,15 @@
           "next_action": "Inspect joined roof, wall, foundation and floor assemblies through the full optical and functional check."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/farmhouse-runtime-review/README.md"
+          ],
+          "defects": [
+            "DEV-822"
+          ],
+          "next_action": "Fit and test the measured workyard and farmhouse services, lighting and refuge."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -1578,11 +1595,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/verification/farmhouse-native-2026-11-30/final-integration-receipt.json"
+          ],
+          "defects": [
+            "DEV-822"
+          ],
+          "next_action": "Complete installed review, editorial save authority and final service and presentation gates."
         }
       },
       "arrival_bearing_pass": {
@@ -2131,16 +2152,18 @@
         },
         "S05": {
           "status": "IN_PROGRESS",
-          "source_sha": "442ee3a827d30a57c00016ac0bd23624ff11ba23",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
           "evidence": [
             "development/levels/rebuild/estate-parish-pass/checkpoint.json",
-            "development/levels/rebuild/interior-stair-landing-pass/checkpoint.json"
+            "development/levels/rebuild/interior-stair-landing-pass/checkpoint.json",
+            "development/levels/rebuild/blackthorn-fitted-door-pass/README.md"
           ],
           "defects": [
             "DEV-561",
-            "DEV-572"
+            "DEV-572",
+            "DEV-825"
           ],
-          "next_action": "Finish full roof, wall, foundation and floor inspection. Carry forward the four fitted frames and verify their jambs, lintels, sills and bearing-wall joints."
+          "next_action": "Complete permanent context barriers, surviving structure and native dispatch measurements."
         },
         "S06": {
           "status": "NOT_AUDITED",
@@ -2170,18 +2193,22 @@
           "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Bind checker tile to the measured kitchen surface and review near and distant render behavior."
         },
         "S09": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/blackthorn-kitchen-floor-pass/manifest.json"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Inspect the baked service routes, range grime and perimeter grit in ordinary Manor lighting."
         },
         "S10": {
           "status": "NOT_AUDITED",
@@ -5701,7 +5728,7 @@
         },
         "S07": {
           "status": "IN_PROGRESS",
-          "source_sha": "14b843618bd0a04d6001e2258117ade9cf6f0937",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-14/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
@@ -5713,28 +5740,38 @@
             "development/levels/rebuild/verification/roster-basements-2026-11-07/preservation.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-revision-routes/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json",
-            "development/levels/rebuild/coast-entrances-pass/checkpoint.json"
+            "development/levels/rebuild/coast-entrances-pass/checkpoint.json",
+            "development/levels/rebuild/verification/morrow-native-editor-2026-11-30/physical-overlay.md"
           ],
           "defects": [
             "DEV-370",
             "DEV-371",
-            "DEV-554"
+            "DEV-554",
+            "DEV-821"
           ],
-          "next_action": "Review supported indexed fixtures and capacity and integrate placed circuit utilities and normal host behavior."
+          "next_action": "Continue functional furniture and service fit review on the same editable measured map."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-826"
+          ],
+          "next_action": "Extend building-specific atlases and verify active tangent normals, moving mip behavior and wall and object finishes."
         },
         "S09": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-826"
+          ],
+          "next_action": "Apply wear and exposure to adjacent rooms and verify routes, readable traces and loose debris."
         },
         "S10": {
           "status": "NOT_AUDITED",

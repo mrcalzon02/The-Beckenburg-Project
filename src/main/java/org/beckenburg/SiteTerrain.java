@@ -28,6 +28,10 @@ public final class SiteTerrain {
     private final String editRevision;
     private final LevelDefinition level;private BufferedImage diffuse;private int material=-1;
     private record Pad(double x0,double z0,double x1,double z1,double y){}
+    private record WearSegment(double x,double z,double dx,double dz,double lengthSquared,
+                               double left,double right,double near,double far){}
+    // The rough edge is at most .99 + .045 + .025m from a centreline.
+    private static final double WEAR_REACH=1.07;
     private final List<Pad> pads=new ArrayList<>();
     private SiteTerrain(LevelDefinition level){
         this.level=level;
@@ -88,16 +92,43 @@ public final class SiteTerrain {
     public synchronized BufferedImage diffuse(){
         if(diffuse!=null)return diffuse;
         int grass=GlbProps.model("level_woodland_floor").triangles().get(0).material(),soil=GlbProps.model("level_woodland_track").triangles().get(0).material();
+        var segments=wearSegments();
+        var active=new WearSegment[segments.size()];
         diffuse=new BufferedImage(1024,1024,BufferedImage.TYPE_INT_RGB);
-        for(int pz=0;pz<1024;pz++)for(int px=0;px<1024;px++){
-            double x=x0+(px+.5)/1024*(x1-x0),z=z0+(pz+.5)/1024*(z1-z0),d=BlackpineDressing.distanceToPath(x,z);
-            double rough=.045*Math.sin(x*4.8+z*1.9)+.025*Math.sin(z*8.1-x*2.7),wear=1-smooth(.55,.99+rough,d);
-            if(patio(x,z))wear=0;
-            double scuff=.5+.5*Math.sin(x*.73+Math.sin(z*.35)*2)*Math.sin(z*.61+x*.15);wear=Math.max(wear,.18*smooth(.68,.93,scuff));
-            int a=GlbProps.sample(grass,x*.32,z*.32),b=GlbProps.sample(soil,x*.48,z*.48),rgb=0;
-            for(int shift:new int[]{16,8,0})rgb|=(int)(((a>>shift)&255)*(1-wear)+((b>>shift)&255)*wear)<<shift;
-            diffuse.setRGB(px,pz,rgb);
+        for(int pz=0;pz<1024;pz++){
+            double z=z0+(pz+.5)/1024*(z1-z0);
+            int count=0;
+            for(var segment:segments)
+                if(z>=segment.near()&&z<=segment.far())active[count++]=segment;
+            for(int px=0;px<1024;px++){
+                double x=x0+(px+.5)/1024*(x1-x0),d=wearDistance(x,z,active,count);
+                double rough=.045*Math.sin(x*4.8+z*1.9)+.025*Math.sin(z*8.1-x*2.7),wear=1-smooth(.55,.99+rough,d);
+                if(patio(x,z))wear=0;
+                double scuff=.5+.5*Math.sin(x*.73+Math.sin(z*.35)*2)*Math.sin(z*.61+x*.15);wear=Math.max(wear,.18*smooth(.68,.93,scuff));
+                int a=GlbProps.sample(grass,x*.32,z*.32),b=GlbProps.sample(soil,x*.48,z*.48),rgb=0;
+                for(int shift:new int[]{16,8,0})rgb|=(int)(((a>>shift)&255)*(1-wear)+((b>>shift)&255)*wear)<<shift;
+                diffuse.setRGB(px,pz,rgb);
+            }
         }return diffuse;
+    }
+    private static List<WearSegment> wearSegments(){
+        var segments=new ArrayList<WearSegment>();
+        for(var route:BlackpineDressing.ROUTES)for(int i=0;i<route.length-2;i+=2){
+            double x=route[i],z=route[i+1],endX=route[i+2],endZ=route[i+3],dx=endX-x,dz=endZ-z;
+            segments.add(new WearSegment(x,z,dx,dz,dx*dx+dz*dz,Math.min(x,endX)-WEAR_REACH,
+                Math.max(x,endX)+WEAR_REACH,Math.min(z,endZ)-WEAR_REACH,Math.max(z,endZ)+WEAR_REACH));
+        }
+        return segments;
+    }
+    private static double wearDistance(double x,double z,WearSegment[] segments,int count){
+        double best=WEAR_REACH;
+        for(int i=0;i<count;i++){
+            var s=segments[i];
+            if(x<s.left()||x>s.right())continue;
+            double t=Math.max(0,Math.min(1,((x-s.x())*s.dx()+(z-s.z())*s.dz())/s.lengthSquared()));
+            best=Math.min(best,Math.hypot(x-s.x()-s.dx()*t,z-s.z()-s.dz()*t));
+        }
+        return best;
     }
     public synchronized int material(){if(material<0)material=GlbProps.surfaceMaterial(VERSION+":"+level.revision(),diffuse());return material;}
     public static boolean patio(double x,double z){return Math.abs(x-27)<=2&&Math.abs(z-17.25)<=1.5||Math.abs(x-18)<=2&&Math.abs(z-47.25)<=1.5;}
