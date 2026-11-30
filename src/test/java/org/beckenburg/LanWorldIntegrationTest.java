@@ -44,7 +44,7 @@ public final class LanWorldIntegrationTest {
             }
             ok(body!=null&&body.split("\\|").length==7,"replicated movement changed explicit XYZ position");
             a.c.send("STEP|100|0|1");ok(a.waitFor("REJECT|").contains("stale"),"replayed motion rejected");
-            a.c.send("DOOR|999");ok(a.waitFor("REJECT|").contains("reachable"),"far door denied");
+            a.c.door();ok(a.waitFor("REJECT|").contains("reachable"),"far door denied");
             // A neutral HINPUT must be accepted rather than rejected as a
             // zero-length STEP. Its sequenced transition disables legacy STEP.
             a.c.moveInput(0,0,false);

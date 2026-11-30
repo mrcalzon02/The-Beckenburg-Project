@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-814 — Advisory fixtures diverged from the active map, command sequence and training clocks
+
+**Status:** FOCUSED_REPLACEMENTS_VERIFIED · **Affected:** House equipment, cover, nameplate, apparition, multiplayer controls and Ghost Practice regressions
+
+The restored advisory suite reached tests that assumed old hiding pockets and 2D visibility, a retired join version, a literal door command sequence, and an earlier strike timing model.
+
+Cause / uncertainty: These fixtures bypassed current authored geometry or client rules. The baseline manifest stopped after 279 passes and 12 failures, with 135 entries still unrun.
+
+Fix / next action: Use supported fitted-room positions, current native cover and eye-height checks. Use current supported joins and typed client commands. Honor the real Ghost Practice cooldown and the displayed action costs.
+
+Evidence and verification: EquipmentSightTest, VanHidingTest, LanHunterNameplateTest, LanApparitionIntegrationTest, LanWorldIntegrationTest and GhostPracticeTest pass their focused Windows Java 17 reruns. TCP and privacy assertions remain part of the affected tests.
+
+Older-map obligation: Keep the remaining baseline failures visible and repeat the complete manifest on the reconciled review source.
+
+### DEV-813 — Windows GPU acceptance could not compile a shared map test dependency
+
+**Status:** TEST_SOURCE_PATH_REPAIRED_LOCALLY · **Affected:** GPU renderer acceptance Windows stationary world and lighting checks
+
+Run 46386228664 passed the Linux Java build. The Windows job stopped when javac could not resolve LanSafeAreaBarrierTest from AuthoredTestSupport, and the Mesa job was skipped.
+
+Cause / uncertainty: The isolated javac command supplied the helper explicitly but omitted the shared test source path used by the adjacent commands.
+
+Fix / next action: Supply the shared test source path to the existing compile. Keep its renderer and lighting checks intact.
+
+Evidence and verification: The exact failed workflow log identifies AuthoredTestSupport lines 35 through 37. The corrected isolated Java 17 compilation resolves the transitive test dependency locally.
+
+Older-map obligation: Use the follow-up Windows and Mesa results alongside local physical GPU evidence for renderer acceptance.
+
 ### DEV-812 — House spatial evidence and doorway fixtures used retired geometry assumptions
 
 **Status:** THREE_CURRENT_MAP_FIXTURES_PASS · **Affected:** LanSpatialEvidenceTest, LanApparitionTest and LanSpatialCombatTest

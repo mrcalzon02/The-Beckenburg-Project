@@ -3,6 +3,12 @@ package org.beckenburg;
 /** Real player-origin actions, filtered observation and encounter timing in the same ghost rules. */
 public final class GhostPracticeTest {
     private static void ok(boolean b,String why){if(!b)throw new AssertionError(why);}
+    private static boolean canPrepareStrike(GhostPracticeSession session,int energy){
+        var slots=session.abilities().slots();
+        var strike=slots.stream().filter(entry->entry.slot()==GhostAbilityBar.Slot.STRIKE).findFirst().orElseThrow();
+        var manifest=slots.stream().filter(entry->entry.slot()==GhostAbilityBar.Slot.MANIFEST).findFirst().orElseThrow();
+        return strike.remaining()==0&&energy>=strike.cost()+manifest.cost();
+    }
     public static void main(String[] args){
         GhostPracticeSession a=new GhostPracticeSession(new HouseMap(),20261015L);
         GhostPracticeSession b=new GhostPracticeSession(new HouseMap(),20261015L);
@@ -34,12 +40,15 @@ public final class GhostPracticeTest {
             var seen=a.observation();
             if(seen.legalActions().contains(GhostDomain.Action.STRIKE))
                 a.act(GhostDomain.Action.STRIKE,seen.room());
-            else if(seen.hearsHunter()&&seen.legalActions().contains(GhostDomain.Action.MANIFEST))
+            // Reserve enough energy for both actions and wait for the physical strike to recover.
+            else if(seen.hearsHunter()&&seen.legalActions().contains(GhostDomain.Action.MANIFEST)
+                    &&canPrepareStrike(a,seen.energy()))
                 a.act(GhostDomain.Action.MANIFEST,seen.room());
             else if(!seen.hearsHunter()&&tick%40==0&&seen.legalActions().contains(GhostDomain.Action.DRIFT))
                 a.act(GhostDomain.Action.DRIFT,seen.exits().get(patrol.nextInt(seen.exits().size())));
         }
-        ok(a.strikes()==2 && a.outcome()==GhostPracticeSession.Outcome.TWO_STRIKES,"training completion");
+        ok(a.strikes()==2 && a.outcome()==GhostPracticeSession.Outcome.TWO_STRIKES,
+            "training completion: strikes="+a.strikes()+", last observation="+a.observation());
         int stopped=a.tickCount();a.tick();
         ok(a.tickCount()==stopped && a.act(GhostDomain.Action.WHISPER,a.ghostRoom())==null,"finished match immutable");
         GhostPracticeSession dis=new GhostPracticeSession(new HouseMap(),20261015L);
