@@ -16,6 +16,76 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-852 — Resident chunk preparation allocates temporary receivers before packing
+
+**Status:** DIRECT_PREPARED_VERTEX_WRITE_AND_PHYSICAL_PARITY_VERIFIED · **Affected:** Initial resident OpenGL world chunks and occluder-triggered chunk rebuilds
+
+Greywater's first fitted processing view allocates about 195 MB on the main thread in the matched baseline median.
+
+Cause / uncertainty: The resident build samples prepared light, creates a temporary RGB and renderer vertex, then writes the final vertex. Resident-only updates already have a packed writer.
+
+Fix / next action: Reuse the exact prepared writer during initial construction and rebuild. Compare first-view allocations and actual RGB, depth, normal and shadow work across cold, reused and changed-door views.
+
+Evidence and verification: development/performance/hardware/2026-11-30-resident-first-discovery/README.md
+
+Older-map obligation: Preserve per-material vertex ordering and verify shared prepared batches and stationary light behaviour on existing maps.
+
+### DEV-851 — Hollowmere preparation wall has a visible inherited seam
+
+**Status:** OPEN_INHERITED_FACE_SEAM_OPACITY_VERIFIED · **Affected:** Hollowmere garden preparation room wall seam in the native measured model
+
+A thin line crosses the retained preparation wall in the matched game-camera baseline and furnished views.
+
+Cause / uncertainty: The line predates the furniture fit. Seventeen measured controls found the wall opaque and equipment-blocking. Surface alignment still needs inspection.
+
+Fix / next action: Inspect the existing join and surface normals at player height and grazing angle. Repair the existing assembly if the surfaces disagree and preserve the verified doorway and work aisle.
+
+Evidence and verification: development/levels/rebuild/farmhouse-service-furnishing-pass/README.md
+
+Older-map obligation: Inspect visible seams at standing and crouched height and replay physical and optical controls after repair.
+
+### DEV-850 — St. Alban study, dorm and wash spaces lacked functional furnishings
+
+**Status:** ACCESSIBLE_RESIDENTIAL_AND_SANITARY_FIT_IN_NAMED_REVIEW · **Affected:** St. Alban Academy study, dormitory 3, student toilet, showers and lockers, and visitor washroom
+
+The measured rooms had no usable fittings. The trial divider admitted sight and the trial shower lips blocked normal entry.
+
+Cause / uncertainty: The earlier model fit stopped after the lecture and dining wing. The original screen and shower assets had gaps or raised edges at their tested positions.
+
+Fix / next action: Fit appropriate room equipment, add a continuous screen inset, and fit the original shower trays flush. Verify working faces, privacy rays, ladder fronts, and complete two-posture approaches in the signed build.
+
+Evidence and verification: development/levels/rebuild/academy-residential-furnishing-pass/README.md
+
+Older-map obligation: Check actual divider sightlines and walk onto all sanitary fixtures intended as occupied standing surfaces.
+
+### DEV-849 — Hollowmere lacked furnishings in the children's room and service spaces
+
+**Status:** FOUR_SUPPORTED_ROOM_FITS_IN_NAMED_REVIEW · **Affected:** Hollowmere Farm children, prep, pantry, and laundry rooms
+
+The measured packet had empty rooms where beds, dry goods, preparation and washing belong.
+
+Cause / uncertainty: The cumulative domestic pass had furnished the parlour and family dining room first.
+
+Fix / next action: Fit the actual headboards and linen, side-access storage, dry pantry, prep bench, washer, and supported wall shelf. Compare working faces and clearance with the prior archive.
+
+Evidence and verification: development/levels/rebuild/farmhouse-service-furnishing-pass/README.md
+
+Older-map obligation: Verify actual linen contact, back-to-wall supports, and access from the machine's service side.
+
+### DEV-848 — Blackthorn breakfast, ballroom, bedrooms and archive lacked functional room fittings
+
+**Status:** MEASURED_ROOM_FIT_IN_NAMED_REVIEW · **Affected:** Blackthorn Manor morning room, ballroom, guest bedroom A, staff bedrooms A and B, and estate archive
+
+Five rooms lacked their principal furnishings and staff bedroom A had only one bed. There were no seated ballroom places facing the dance floor.
+
+Cause / uncertainty: The earlier cumulative fit covered the servants wing, formal dining and drawing room.
+
+Fix / next action: Fit breakfast seats and worktop, ballroom-side sofas and ceiling fixture, accessible beds and storage, and an archive work station. Audit real model fronts, the dance-floor clearance, and standing and crouched movement.
+
+Evidence and verification: development/levels/rebuild/blackthorn-domestic-furnishing-pass/README.md
+
+Older-map obligation: Keep the centre of public rooms open for its intended use and verify each seat's field of view and approach against its real model.
+
 ### DEV-847 — Blackwater's office and workshop lacked seated records and maintenance furnishings
 
 **Status:** WRITING_AND_MAINTENANCE_STATIONS_IN_NAMED_REVIEW · **Affected:** Blackwater Hydroelectric Dam control office and lower workshop

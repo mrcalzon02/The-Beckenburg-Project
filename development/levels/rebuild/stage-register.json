@@ -267,6 +267,7 @@
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
+            "development/levels/rebuild/academy-residential-furnishing-pass/README.md",
             "development/levels/rebuild/furnishings/academy/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
@@ -277,9 +278,10 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-850"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Continue remaining dorms, teaching and service rooms after the verified study, dormitory 3 and sanitary fits. Confirm local working faces and traffic before placing room wear."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -1568,6 +1570,7 @@
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
+            "development/levels/rebuild/farmhouse-service-furnishing-pass/README.md",
             "development/levels/rebuild/furnishings/farmhouse/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
@@ -1578,9 +1581,11 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-849",
+            "DEV-851"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Continue unfilled stall and feed work areas and correct the measured prep-room wall seam. Tie room wear to the verified household fit."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -2189,6 +2194,7 @@
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
+            "development/levels/rebuild/blackthorn-domestic-furnishing-pass/README.md",
             "development/levels/rebuild/furnishings/mansion/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
@@ -2201,9 +2207,10 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-848"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Review the remaining library, principal suite, stores and service approach furnishings. Use the checked breakfast, ballroom, bedroom and archive layouts for their material passes."
         },
         "S08": {
           "status": "IN_PROGRESS",
@@ -7610,5 +7617,14 @@
     "blackwater_evidence": "development/levels/rebuild/blackwater-functional-furnishing-pass/README.md",
     "performance": "development/levels/rebuild/verification/greywater-furnishing-performance/README.md",
     "next_action": "Continue the remaining roster furniture and room-function reviews. Follow accepted layouts with surface refinement and complete the representative live performance and S11 acceptance results."
+  },
+  "domestic_residential_and_renderer_checkpoint": {
+    "status": "MANOR_FARM_AND_ACADEMY_ROOM_FITS_AND_RESIDENT_RENDER_PREPARATION_IN_REVIEW",
+    "baseline": "7a37102d23f7f9572c99e3741cf34fc82204ed95",
+    "manor": "development/levels/rebuild/blackthorn-domestic-furnishing-pass/README.md",
+    "farm": "development/levels/rebuild/farmhouse-service-furnishing-pass/README.md",
+    "academy": "development/levels/rebuild/academy-residential-furnishing-pass/README.md",
+    "performance": "development/performance/hardware/2026-11-30-resident-first-discovery/README.md",
+    "next_action": "Continue usable furniture and service checks across the roster, including institutional sites. Refine the surfaces of accepted layouts, repair the inherited Hollowmere seam, and gather final live and publication acceptance at the scope of each location."
   }
 }

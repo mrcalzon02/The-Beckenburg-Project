@@ -1,0 +1,9 @@
+check	result
+legacy_dispatch	PASS Default and saved Academy retain the legacy source
+named_revision	0eddf6c61f5317cf2107800f21df65252f0cc938bfa85fbdc8815b9c293993d6-9e37fcd07395b2d4
+collision_sha256	e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7
+measured_scope	PASS 38 searchable volumes, 23 sealed owners excluded, 15 supported spawns and three rites
+fitted_doors	PASS Four fitted assemblies pass native body, sight, item, acoustics and handle checks
+continuous_routes	PASS Rotated van, lower archive and upper study pass in both directions and postures
+solo_dispatch	PASS Normal Solo starts on the named Academy revision
+lan_archive_and_study	PASS Three TCP peers shared the revision, crossed fitted leaves and observed lower and upper evidence

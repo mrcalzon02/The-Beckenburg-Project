@@ -1,0 +1,136 @@
+{
+  "standard_archive_sha256": "0b55395b07fbac2af56ba2cd1bf01259ed2f28bb2879a230a1648609a63c2e9a",
+  "named_variants": {
+    "dining": {
+      "resource_hashes": {
+        "surveyed-thresholds.glb": "0c6d163893f3f3c2a38cd7ac02b77cbd921b13f58c107ae406d5eec0e7715de5",
+        "surveyed-thresholds.hcs2": "2d5822a796abd873683a896379115e30e77ab5265778aac80b2dd3afa544719a",
+        "source-hashes.tsv": "29655c9225af5f0d5cf242f24db083f8a828bda203f59c7a3c182119b1e02d85"
+      },
+      "runtime": {
+        "revision": "5583ed33924b070d2fb6ef9ee28f47ee1a0cdb0c1b6bfc144a1acc99cd691e1b-02dc5d754aff4793",
+        "collision": "2d5822a796abd873683a896379115e30e77ab5265778aac80b2dd3afa544719a",
+        "working_faces": "18",
+        "routes": "28",
+        "shower_access": "bare parent slabs"
+      }
+    },
+    "residential": {
+      "resource_hashes": {
+        "surveyed-thresholds.glb": "ea7ac1987ade50c89f69433ad2be986973b948e30246b7457379caf9a5945bd1",
+        "surveyed-thresholds.hcs2": "e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7",
+        "source-hashes.tsv": "8893ecfd7abc40e765873d2416797d3b224670d3b80c0aecc9d2f0fb389ec50a"
+      },
+      "runtime": {
+        "revision": "0eddf6c61f5317cf2107800f21df65252f0cc938bfa85fbdc8815b9c293993d6-9e37fcd07395b2d4",
+        "collision": "e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7",
+        "working_faces": "18",
+        "routes": "28",
+        "shower_access": "two enterable flush trays"
+      }
+    }
+  },
+  "shared_schedule_hashes": {
+    "runtime-input.tsv": "f2c53ff7ee5e3e293d669b159a70ff0e346a6daaeb0a7deda90e16097459a443",
+    "door-schedule.tsv": "2c2c85c2599fcde98e5b3f4b4065df89ce2a874862c43ee10e2f9fb409be31c8",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "retained_collision_records": 737,
+  "new_collision_records": 22,
+  "native_triangles": {
+    "parent": 39698,
+    "residential": 52014
+  },
+  "recorded_collision_clearance_m": 0.4165,
+  "prior_dining_replay": {
+    "revision": "0eddf6c61f5317cf2107800f21df65252f0cc938bfa85fbdc8815b9c293993d6-9e37fcd07395b2d4",
+    "collision_sha256": "e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7",
+    "retained_lecture_stations": "16",
+    "native_triangles": "52014",
+    "new_dining_and_service_meshes": "11",
+    "body_contacts": "10",
+    "work_approaches": "8 unobstructed in both postures",
+    "swept_routes": "23 both directions and postures"
+  },
+  "capture_hashes": {
+    "academy-dormitory-before.png": {
+      "sha256": "be7547ba22c358af767c75d4ad18be83d9fa97bbd790c3480e0cd348f04e2ad6",
+      "checked_in": true
+    },
+    "academy-student-change-before.png": {
+      "sha256": "e6307b6c100709a4a44561c85dfca5f9ac1543d911f49d80d8fe42b2e5a38e3c",
+      "checked_in": true
+    },
+    "academy-student-handwash-before.png": {
+      "sha256": "50b0b8ffe98cacb95a47e06dc31a9e3abad7a21e832e8eb060b649d4945d123b",
+      "checked_in": false
+    },
+    "academy-student-shower-before.png": {
+      "sha256": "ffb69d9a44225b15f41906f64cad739a8b5db03c6e2faefeaccc1ac629036a42",
+      "checked_in": true
+    },
+    "academy-student-wc-before.png": {
+      "sha256": "0efca2d08a78cd9e1f5e400ee3773cb2f782148d464d9cbcb20804af24f8d8f6",
+      "checked_in": true
+    },
+    "academy-study-desks-before.png": {
+      "sha256": "219ed09f1aadc131dfe57c4aa17180667f8f3be7200d9e5c036e898e58093866",
+      "checked_in": false
+    },
+    "academy-study-before.png": {
+      "sha256": "8d7a0d1fa8c4162876a9c3f7c3a6dc45891bd7ba981d77e8f5dc76fc0fd2d195",
+      "checked_in": true
+    },
+    "academy-visitor-wc-before.png": {
+      "sha256": "a12468d21c7437225aedd4c0108de437b1e010df222e64dbcf5ca5c6331eb8c2",
+      "checked_in": true
+    },
+    "academy-dormitory-fitted.png": {
+      "sha256": "c29a6d9c55df25ea4f92933a0759ea0528a69f5eaea0ce137c1a0c1c2eeee452",
+      "checked_in": true
+    },
+    "academy-student-change-fitted.png": {
+      "sha256": "61ecdb297210212ad9a6cb9975dbda6df7b0ef063256442be07b352a3f8caef0",
+      "checked_in": true
+    },
+    "academy-student-handwash-fitted.png": {
+      "sha256": "9fe265372eb72481327a1d89de9e7a54865ad17efc227ac492d6d80db408d7bb",
+      "checked_in": false
+    },
+    "academy-student-shower-fitted.png": {
+      "sha256": "375aaa5a703a1de858d050b9b8c00f40ceeda0d3e75b3b1f441a798e8688fd71",
+      "checked_in": true
+    },
+    "academy-student-wc-fitted.png": {
+      "sha256": "66f8e2b7c704571fe11ceb7b5f1d30d7ae48f42363bdecf22a80209707d366ab",
+      "checked_in": true
+    },
+    "academy-study-desks-fitted.png": {
+      "sha256": "ac34d6d361fcfe5763d5c548245b1f1f0d04d6c6277d8525952cebe030e8e604",
+      "checked_in": false
+    },
+    "academy-study-fitted.png": {
+      "sha256": "088055071a985594342acc47053d679207e64576139d04c6fced5d1ceb568c49",
+      "checked_in": true
+    },
+    "academy-visitor-wc-fitted.png": {
+      "sha256": "6d5a42b161423b90620bc6f502b9a68395c7dd43e5cc00774ef23e9b00592fe9",
+      "checked_in": true
+    }
+  },
+  "solo_lan_review": {
+    "archive_file": "solo-lan-review.tsv",
+    "sha256": "13a22d1d822198cf27b141560ef4bb342b791e47ac69af67cc77b56fe5cc231d",
+    "mode": "Existing Academy native review with Residential dispatch selected",
+    "checks": {
+      "legacy_dispatch": "PASS Default and saved Academy retain the legacy source",
+      "named_revision": "0eddf6c61f5317cf2107800f21df65252f0cc938bfa85fbdc8815b9c293993d6-9e37fcd07395b2d4",
+      "collision_sha256": "e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7",
+      "measured_scope": "PASS 38 searchable volumes, 23 sealed owners excluded, 15 supported spawns and three rites",
+      "fitted_doors": "PASS Four fitted assemblies pass native body, sight, item, acoustics and handle checks",
+      "continuous_routes": "PASS Rotated van, lower archive and upper study pass in both directions and postures",
+      "solo_dispatch": "PASS Normal Solo starts on the named Academy revision",
+      "lan_archive_and_study": "PASS Three TCP peers shared the revision, crossed fitted leaves and observed lower and upper evidence"
+    }
+  }
+}

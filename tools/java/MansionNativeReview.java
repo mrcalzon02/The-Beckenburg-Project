@@ -15,9 +15,14 @@ final class MansionNativeReview {
     private static final int FOYER = 1606, GREAT_STAIR = 1600;
 
     public static void main(String[] args) throws Exception {
+        boolean domestic = args.length == 2 && args[1].equals("--domestic");
+        if (args.length != 1 && !domestic) {
+            throw new IllegalArgumentException("MansionNativeReview <output> [--domestic]");
+        }
         Path output = Path.of(args[0]);
         var report = new ArrayList<>(List.of("check\tresult"));
         legacy(output, report);
+        if (domestic) System.setProperty(MansionNativeLevel.DOMESTIC_PROPERTY, "true");
         var map = new HouseMap(SITE);
         require(map.nativeSite() && map.valid() && RitualSites.valid(map), "Invalid measured Blackthorn mission");
         var scene = map.nativeInvestigation();
@@ -46,12 +51,13 @@ final class MansionNativeReview {
             routes(map, rows, report);
         }
         capture(map, output);
-        replay(map, output, report);
+        replay(map, output, report, domestic);
         Files.writeString(output.resolve("case.tsv"), String.join("\n", report) + "\n");
     }
 
     private static void legacy(Path output, List<String> report) throws Exception {
         System.clearProperty(MansionNativeLevel.REVIEW_PROPERTY);
+        System.clearProperty(MansionNativeLevel.DOMESTIC_PROPERTY);
         var stock = new HouseMap(SITE);
         require(stock.valid() && !stock.nativeSite(), "The ordinary default Manor did not use legacy geometry");
         System.setProperty(MansionNativeLevel.REVIEW_PROPERTY, "true");
@@ -135,7 +141,7 @@ final class MansionNativeReview {
             "Cannot write actual Blackthorn forecourt render");
     }
 
-    private static void replay(HouseMap named, Path output, List<String> report) throws Exception {
+    private static void replay(HouseMap named, Path output, List<String> report, boolean domestic) throws Exception {
         try (var solo = new LocalInvestigation(new ProfileStore(output.resolve("solo-profile.properties")),
                 SiteCatalog.Location.MANSION, CharacterVisuals.Hunter.OBSERVER, MissionWeather.Mode.FIXED,
                 EvidenceSignals.Weather.CLEAR, 1, null, 0)) {
@@ -146,8 +152,11 @@ final class MansionNativeReview {
         }
         pass(report, "solo_dispatch", "Ordinary Solo selection starts on the measured Manor");
         var replica = HouseMap.forNetworkRevision(SITE, named.level().revision());
-        try (var host = new LanHost("127.0.0.1", 0, GhostIdentity.Type.SPIRIT,
-                CustomContract.standard(2), false, false, SITE);
+        var type = domestic ? GhostIdentity.Type.WRAITH : GhostIdentity.Type.SPIRIT;
+        var contract = domestic
+            ? new CustomContract(2,100,150,100,100,100,100,100,CustomContract.Sprint.LIMITED,100,true,true)
+            : CustomContract.standard(2);
+        try (var host = new LanHost("127.0.0.1", 0, type, contract, false, false, SITE);
              var scout = new Peer(host, false, "Blackthorn investigator");
              var witness = new Peer(host, false, "Blackthorn witness");
              var ghost = new Peer(host, true, "Blackthorn Spirit")) {
@@ -170,6 +179,10 @@ final class MansionNativeReview {
                 new Vec(24, 0, 58.6), new Vec(22, 0, 54));
             at = NorthwatchDoorRuntime.open(map, replica, map.nativeInvestigation(), scout, witness, at, FOYER);
             at = NorthwatchDoorRuntime.walk(scout, at, map.spawn(0), new Vec(22, 0, 42.9), new Vec(24, 0, 40));
+            if (domestic) {
+                settleDomestic(host, scout, witness, ghost, map, at, type, report);
+                return;
+            }
             at = NorthwatchDoorRuntime.open(map, replica, map.nativeInvestigation(), scout, witness, at, GREAT_STAIR);
             at = NorthwatchDoorRuntime.walk(scout, at, new Vec(23.5, 0, 32.5));
             require("grand-stair".equals(map.architecturalRoomAt(at.x(), at.y(), at.z())), "Live grand stair missed " + at);
@@ -181,6 +194,40 @@ final class MansionNativeReview {
                 "The witness did not receive a real Blackthorn reading");
         }
         pass(report, "lan_arrival", "Three TCP peers shared the revision, crossed the rotated ramp and two doors, and observed EMF");
+    }
+
+    private static void settleDomestic(LanHost host, Peer scout, Peer witness, Peer ghost, HouseMap map, Vec at,
+                                       GhostIdentity.Type type, List<String> report) throws Exception {
+        at = NorthwatchDoorRuntime.walk(scout,at,new Vec(26.6,0,43),new Vec(28,0,43),new Vec(29.4,0,43),
+            new Vec(34,0,46),new Vec(35.53,0,47.02),new Vec(35.53,0,48.10));
+        require(owner(map,at)==6,"The live case could not reach the breakfast table " + at);
+        pass(report,"lan_morning","All three peers selected the fitted source, and the hunter walked from the rotated cargo ramp to the breakfast aisle");
+        at = NorthwatchDoorRuntime.walk(scout,at,new Vec(35.53,0,47.02),new Vec(34,0,46),
+            new Vec(40,0,46),new Vec(47,0,40));
+        require(owner(map,at)==4 && RitualSites.site(map,type.rite()).near(new LanWorld.Body(at.x(),at.y(),at.z(),0,4)),
+            "The live case missed the ballroom ritual installation " + at);
+        scout.client.scan(LanCase.Tool.EMF);
+        scout.await("ACCEPT|SCAN|READING EMF in 4");
+        String finding = witness.awaitMatching(frame -> frame.startsWith("CASEFILE|") && frame.contains("|EMF|"),
+            "witnessed ballroom EMF",5000);
+        require(LanEvidenceJournal.Entry.decode(finding).finding()==LanEvidenceJournal.Finding.OBSERVED,
+            "The witness did not receive ballroom evidence");
+        scout.client.identify(type);
+        scout.await("ACCEPT|IDENTIFY|ENTITY HYPOTHESIS RECORDED " + type);
+        witness.awaitExact("IDENTIFIED|" + type + "|BANISHMENT");
+        scout.client.ward();
+        scout.await("ACCEPT|WARD|ANCHOR WARD PREPARED");
+        scout.client.banish();
+        scout.await("ACCEPT|BANISH|RITUAL STARTED");
+        witness.awaitExact("RITUAL|STARTED|BANISHMENT");
+        NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.BANISHED);
+        witness.awaitExact("RESULT|BANISHED");
+        ghost.awaitExact("RESULT|BANISHED");
+        var payout=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));
+        require(payout.outcome()==LanCase.Outcome.BANISHED && payout.credits()>0 && payout.xp()>0,
+            "No verified Blackthorn payout");
+        pass(report,"lan_ballroom","Shared ballroom EMF, ward and BANISHED settlement for " + payout.credits()
+            + " credits and " + payout.xp() + " XP");
     }
 
     private static List<Vec> route(List<String[]> rows, String name) {

@@ -2023,14 +2023,23 @@ public final class SceneRenderer {
         float[] values=new float[192];
         int count;
         final List<WorldVertexLight> lights=new ArrayList<>();
-        void vertex(Vertex v,int tint){
+        private void position(Point point,double u,double v){
             if(count+8>values.length)values=Arrays.copyOf(values,values.length*2);
-            values[count++]=(float)v.p.x;values[count++]=(float)v.p.y;
-            values[count++]=(float)v.p.z;values[count++]=(float)v.u;
-            values[count++]=(float)v.v;
+            values[count++]=(float)point.x;values[count++]=(float)point.y;
+            values[count++]=(float)point.z;values[count++]=(float)u;
+            values[count++]=(float)v;
+        }
+        void vertex(Vertex v,int tint){
+            position(v.p,v.u,v.v);
             values[count++]=(float)(Math.max(.03,v.r)*((tint>>16)&255)/255.0);
             values[count++]=(float)(Math.max(.03,v.g)*((tint>>8)&255)/255.0);
             values[count++]=(float)(Math.max(.03,v.b)*(tint&255)/255.0);
+        }
+        void vertex(Point point,double u,double v,FixtureLighting.VertexProbe probe,int tint){
+            int offset=count;
+            position(point,u,v);
+            probe.writeTinted(values,offset,tint);
+            count+=3;
         }
         void append(float[] prepared){
             if(prepared.length==0)return;
@@ -2058,7 +2067,7 @@ public final class SceneRenderer {
         if(preparingWorldProbes){
             var probe=fixtureLighting.prepareVertex(room,material,p.x,p.y,p.z,
                 normal==null?0:normal.x,normal==null?0:normal.y,normal==null?0:normal.z,normal!=null);
-            var rgb=probe.sample();dst.vertex(new Vertex(p,u,v,rgb.r(),rgb.g(),rgb.b()),tint);
+            dst.vertex(p,u,v,probe,tint);
             // Constant ambient probes never depend on source factors. Retain
             // only live receivers, with their actual material-buffer offsets.
             if(!changedOnlyLighting()||!probe.constant())

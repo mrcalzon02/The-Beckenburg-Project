@@ -1,0 +1,33 @@
+check	result
+original_revision	e66cd9ca0a4cf99d26416a1075d5db3f4d8ccbe0cc6419a87cc5ac558f19712f-8dabe030aa0003bf
+fitted_revision	e6e77a1bb7000c5d6a92125d5bf2e47bec11a0d274547e1bb2ade8e212f462f0-6e2ecec40bd327dc
+collision_sha256	fcde8c25c1c4690edb70b183c0f56590a583155e4bb038cefdd46426ef59b6f3
+garden-door	PASS Closed/open body, equipment, optical and acoustic states, plus leaf sweep
+L11	PASS Bidirectional standing and crouched in both revisions
+L12	PASS Bidirectional standing and crouched in both revisions
+L13	PASS Bidirectional standing and crouched in both revisions
+L14	PASS Bidirectional standing and crouched in both revisions
+L30	PASS Bidirectional standing and crouched in both revisions
+L36	PASS Bidirectional standing and crouched in both revisions
+L37	PASS Bidirectional standing and crouched in both revisions
+L46	PASS Bidirectional standing and crouched in both revisions
+L47	PASS Bidirectional standing and crouched in both revisions
+L52	PASS Bidirectional standing and crouched in both revisions
+breakfast-north	PASS Bidirectional standing and crouched in both revisions
+breakfast-south	PASS Bidirectional standing and crouched in both revisions
+breakfast-west	PASS Bidirectional standing and crouched in both revisions
+breakfast-east	PASS Bidirectional standing and crouched in both revisions
+breakfast-sideboard	PASS Bidirectional standing and crouched in both revisions
+ballroom-north-rest	PASS Bidirectional standing and crouched in both revisions
+ballroom-south-rest	PASS Bidirectional standing and crouched in both revisions
+guest-bedside	PASS Bidirectional standing and crouched in both revisions
+guest-bed-north	PASS Bidirectional standing and crouched in both revisions
+guest-wardrobe	PASS Bidirectional standing and crouched in both revisions
+staff-a-beds	PASS Bidirectional standing and crouched in both revisions
+staff-b-beds	PASS Bidirectional standing and crouched in both revisions
+staff-b-storage	PASS Bidirectional standing and crouched in both revisions
+archive-cabinets	PASS Bidirectional standing and crouched in both revisions
+archive-desk	PASS Bidirectional standing and crouched in both revisions
+real-working-faces	PASS Archive pulls, bedside drawer, wardrobe and table-side reach use actual collision
+dance-floor	PASS Clear centre floor, sight from both sofa banks, and overhead mount in real collision
+matched-views	PASS Eight room viewpoints use identical exact viewer coordinates and settings

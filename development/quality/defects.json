@@ -707,6 +707,61 @@
   },
   "issues": [
     {
+      "id": "DEV-852",
+      "title": "Resident chunk preparation allocates temporary receivers before packing",
+      "status": "DIRECT_PREPARED_VERTEX_WRITE_AND_PHYSICAL_PARITY_VERIFIED",
+      "affected": "Initial resident OpenGL world chunks and occluder-triggered chunk rebuilds",
+      "symptom": "Greywater's first fitted processing view allocates about 195 MB on the main thread in the matched baseline median.",
+      "cause": "The resident build samples prepared light, creates a temporary RGB and renderer vertex, then writes the final vertex. Resident-only updates already have a packed writer.",
+      "action": "Reuse the exact prepared writer during initial construction and rebuild. Compare first-view allocations and actual RGB, depth, normal and shadow work across cold, reused and changed-door views.",
+      "older_maps": "Preserve per-material vertex ordering and verify shared prepared batches and stationary light behaviour on existing maps.",
+      "evidence": "development/performance/hardware/2026-11-30-resident-first-discovery/README.md"
+    },
+    {
+      "id": "DEV-851",
+      "title": "Hollowmere preparation wall has a visible inherited seam",
+      "status": "OPEN_INHERITED_FACE_SEAM_OPACITY_VERIFIED",
+      "affected": "Hollowmere garden preparation room wall seam in the native measured model",
+      "symptom": "A thin line crosses the retained preparation wall in the matched game-camera baseline and furnished views.",
+      "cause": "The line predates the furniture fit. Seventeen measured controls found the wall opaque and equipment-blocking. Surface alignment still needs inspection.",
+      "action": "Inspect the existing join and surface normals at player height and grazing angle. Repair the existing assembly if the surfaces disagree and preserve the verified doorway and work aisle.",
+      "older_maps": "Inspect visible seams at standing and crouched height and replay physical and optical controls after repair.",
+      "evidence": "development/levels/rebuild/farmhouse-service-furnishing-pass/README.md"
+    },
+    {
+      "id": "DEV-850",
+      "title": "St. Alban study, dorm and wash spaces lacked functional furnishings",
+      "status": "ACCESSIBLE_RESIDENTIAL_AND_SANITARY_FIT_IN_NAMED_REVIEW",
+      "affected": "St. Alban Academy study, dormitory 3, student toilet, showers and lockers, and visitor washroom",
+      "symptom": "The measured rooms had no usable fittings. The trial divider admitted sight and the trial shower lips blocked normal entry.",
+      "cause": "The earlier model fit stopped after the lecture and dining wing. The original screen and shower assets had gaps or raised edges at their tested positions.",
+      "action": "Fit appropriate room equipment, add a continuous screen inset, and fit the original shower trays flush. Verify working faces, privacy rays, ladder fronts, and complete two-posture approaches in the signed build.",
+      "older_maps": "Check actual divider sightlines and walk onto all sanitary fixtures intended as occupied standing surfaces.",
+      "evidence": "development/levels/rebuild/academy-residential-furnishing-pass/README.md"
+    },
+    {
+      "id": "DEV-849",
+      "title": "Hollowmere lacked furnishings in the children's room and service spaces",
+      "status": "FOUR_SUPPORTED_ROOM_FITS_IN_NAMED_REVIEW",
+      "affected": "Hollowmere Farm children, prep, pantry, and laundry rooms",
+      "symptom": "The measured packet had empty rooms where beds, dry goods, preparation and washing belong.",
+      "cause": "The cumulative domestic pass had furnished the parlour and family dining room first.",
+      "action": "Fit the actual headboards and linen, side-access storage, dry pantry, prep bench, washer, and supported wall shelf. Compare working faces and clearance with the prior archive.",
+      "older_maps": "Verify actual linen contact, back-to-wall supports, and access from the machine's service side.",
+      "evidence": "development/levels/rebuild/farmhouse-service-furnishing-pass/README.md"
+    },
+    {
+      "id": "DEV-848",
+      "title": "Blackthorn breakfast, ballroom, bedrooms and archive lacked functional room fittings",
+      "status": "MEASURED_ROOM_FIT_IN_NAMED_REVIEW",
+      "affected": "Blackthorn Manor morning room, ballroom, guest bedroom A, staff bedrooms A and B, and estate archive",
+      "symptom": "Five rooms lacked their principal furnishings and staff bedroom A had only one bed. There were no seated ballroom places facing the dance floor.",
+      "cause": "The earlier cumulative fit covered the servants wing, formal dining and drawing room.",
+      "action": "Fit breakfast seats and worktop, ballroom-side sofas and ceiling fixture, accessible beds and storage, and an archive work station. Audit real model fronts, the dance-floor clearance, and standing and crouched movement.",
+      "older_maps": "Keep the centre of public rooms open for its intended use and verify each seat's field of view and approach against its real model.",
+      "evidence": "development/levels/rebuild/blackthorn-domestic-furnishing-pass/README.md"
+    },
+    {
       "id": "DEV-847",
       "title": "Blackwater's office and workshop lacked seated records and maintenance furnishings",
       "status": "WRITING_AND_MAINTENANCE_STATIONS_IN_NAMED_REVIEW",

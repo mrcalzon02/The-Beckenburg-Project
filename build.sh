@@ -112,6 +112,10 @@ mkdir -p "$farmhouse_resource/domestic"
 for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/farmhouse-domestic-furnishing-pass/$member" "$farmhouse_resource/domestic/"
 done
+mkdir -p "$farmhouse_resource/service-furnishings"
+for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/farmhouse-service-furnishing-pass/$member" "$farmhouse_resource/service-furnishings/"
+done
 mansion_source=development/levels/rebuild/interior-stair-landing-pass/mansion
 mansion_runtime=development/levels/rebuild/mansion-runtime-review
 mansion_resource=build/classes/org/beckenburg/sites/mansion
@@ -134,6 +138,10 @@ done
 mkdir -p "$mansion_resource/drawing"
 for member in blackthorn-servants-dining-and-drawing.glb blackthorn-servants-dining-and-drawing.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/blackthorn-drawing-furnishing-pass/$member" "$mansion_resource/drawing/"
+done
+mkdir -p "$mansion_resource/domestic"
+for member in blackthorn-domestic-furnishings.glb blackthorn-domestic-furnishings.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-domestic-furnishing-pass/$member" "$mansion_resource/domestic/"
 done
 parish_source=development/levels/rebuild/native-foyer-door-pass/church
 parish_runtime=development/levels/rebuild/parish-runtime-review
@@ -186,6 +194,10 @@ done
 mkdir -p "$academy_resource/dining"
 for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/academy-dining-furnishing-pass/$member" "$academy_resource/dining/"
+done
+mkdir -p "$academy_resource/residential"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-residential-furnishing-pass/$member" "$academy_resource/residential/"
 done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do

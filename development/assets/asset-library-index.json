@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2166,
-  "unique_local_file_hashes": 1985,
+  "local_files": 2169,
+  "unique_local_file_hashes": 1988,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 581,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 204,
+    "additional_custom_model_sources": 207,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -26079,6 +26079,18 @@
       "bytes": 5360212
     },
     {
+      "id": "surveyed-thresholds",
+      "label": "surveyed-thresholds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/academy-residential-furnishing-pass/surveyed-thresholds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ea7ac1987ade50c89f69433ad2be986973b948e30246b7457379caf9a5945bd1",
+      "bytes": 7392628
+    },
+    {
       "id": "access-routes",
       "label": "access-routes",
       "maps": [],
@@ -26641,6 +26653,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "a010d17cb436f3f55b8b108a54b55d8c39f8d788b4560f37627ada2ff7a66f31",
       "bytes": 5229560
+    },
+    {
+      "id": "blackthorn-domestic-furnishings",
+      "label": "blackthorn-domestic-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackthorn-domestic-furnishing-pass/blackthorn-domestic-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a5edfe9a5215661820e7cd937b9c152a33ad42f9c6cf5cc842cd955aa1ceb8cc",
+      "bytes": 9149996
     },
     {
       "id": "blackthorn-servants-dining-and-drawing",
@@ -27409,6 +27433,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "d39fb7a9b8c7af8e2739c529b652ebc72ab71976634c362c5e964e92bada8c96",
       "bytes": 3844832
+    },
+    {
+      "id": "measured-architecture",
+      "label": "measured-architecture",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/farmhouse-service-furnishing-pass/measured-architecture.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b36682e0165a6d75eff1ddade636f268ed896a6ac18043b478a12d1aaa20bab7",
+      "bytes": 6355512
     },
     {
       "id": "open-circulation",

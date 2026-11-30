@@ -9,13 +9,15 @@ import org.beckenburg.LevelDefinition.Socket;
 final class FarmhouseNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.farmhouseNative";
     private static final String DOMESTIC_PROPERTY = "beckenburg.review.farmhouseDomesticFurnishings";
+    static final String SERVICE_PROPERTY = "beckenburg.review.farmhouseServiceFurnishings";
     private static final String BINDING = "farmhouse-measured-scene";
     private static final Dock DOCK = new Dock(26, 0, 44, -Math.PI / 2);
 
     private FarmhouseNativeLevel() {}
 
     static boolean reviewEnabled() {
-        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(DOMESTIC_PROPERTY);
+        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(DOMESTIC_PROPERTY)
+            || Boolean.getBoolean(SERVICE_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -39,7 +41,12 @@ final class FarmhouseNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("domestic/");
     }
 
+    private static final class Service {
+        static final PackagedInvestigationLevel.Source SOURCE = load("service-furnishings/");
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(SERVICE_PROPERTY)) return Service.SOURCE;
         return Boolean.getBoolean(DOMESTIC_PROPERTY) ? Domestic.SOURCE : Packaged.SOURCE;
     }
 
