@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15864,
+  "count": 15885,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -138334,6 +138334,50 @@
       "git_blob_sha": "938d673cabd89e4062bb245b846e726f146f1fd5"
     },
     {
+      "path": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-furnished.png",
+      "url": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-furnished.png",
+      "title": "Blackthorn drawing furnished",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 196846,
+      "sha256": "98ee941bd000dec5534f5335666722eba5c938167fae0b874a2920ce0b899b2b",
+      "git_blob_sha": "4ef6be0ae736a116e641da81ccd29d6fce9f2fed"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-original.png",
+      "url": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-original.png",
+      "title": "Blackthorn drawing original",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 199916,
+      "sha256": "4bd3faef21e2c52719bbc3a7a77bda15d0757ac8d6d1d57f9a2f5b2557cb0c6a",
+      "git_blob_sha": "b1e6ab46d0e74eed1ed021819eb0e43a98c6a9cb"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-reception-furnished.png",
+      "url": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-reception-furnished.png",
+      "title": "Blackthorn drawing reception furnished",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 186099,
+      "sha256": "90c2cb8c20b7fd3a2682f039604f3cc64e53d207e12241001ab1da1b5e127a62",
+      "git_blob_sha": "1d362b82eeebb5eff0aef39777480b9ca4df048d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-reception-original.png",
+      "url": "development/levels/rebuild/captures/blackthorn-drawing-furnishing-pass/blackthorn-drawing-reception-original.png",
+      "title": "Blackthorn drawing reception original",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 199500,
+      "sha256": "c69c21388b7289ba4ceb288ee968d602ac8d9295824c6928274025b65decd1de",
+      "git_blob_sha": "e2cfffb3c80406987ed449986d0a810943e671fa"
+    },
+    {
       "path": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-closed.png",
       "url": "development/levels/rebuild/captures/blackthorn-fitted-door-pass/blackthorn-foyer-closed.png",
       "title": "Blackthorn foyer closed",
@@ -149895,6 +149939,72 @@
       "git_blob_sha": "867e4b506f2ed942739d98f8c0a4cf01cdede0c7"
     },
     {
+      "path": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-dining-before.png",
+      "url": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-dining-before.png",
+      "title": "Morrow kitchen dining before",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 162188,
+      "sha256": "7cfe70d2c15467e915d6bb41dbfb01dec7135a0d654d75c24ec11dafaeeb331d",
+      "git_blob_sha": "336ce456413753d07f1438fb1377f328abcbc36c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-dining-fitted.png",
+      "url": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-dining-fitted.png",
+      "title": "Morrow kitchen dining fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 161254,
+      "sha256": "54008566aed9053ebbca0b8ca8e960f41653f9dd84ef366af2226ce10ded5b4a",
+      "git_blob_sha": "3ef708628944db80da4f02f6e9cbf156ee0ad746"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-prep-before.png",
+      "url": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-prep-before.png",
+      "title": "Morrow kitchen prep before",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 180309,
+      "sha256": "5e2ca0b796fe8947010c0372828db82bc36eb8fee76d8adb8f767c5feab4f076",
+      "git_blob_sha": "3b02864df4593086dfbc2696b39320623b1e7cdb"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-prep-fitted.png",
+      "url": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-prep-fitted.png",
+      "title": "Morrow kitchen prep fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 170694,
+      "sha256": "a6da778da68ff4549c9fbf7a02d78a4b8c9cb92600b130eee722ac7ab8456de8",
+      "git_blob_sha": "a6703a5369f3f89447dd56da2b3c0ab7c729220b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-range-before.png",
+      "url": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-range-before.png",
+      "title": "Morrow kitchen range before",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 176007,
+      "sha256": "3ddd31d2c2a3e9856f06fb2912caef16b0a1663773d64fda5ec3582484719c2d",
+      "git_blob_sha": "c809f062858c2a824b4c48de77ac0213047c92d3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-range-fitted.png",
+      "url": "development/levels/rebuild/captures/morrow-kitchen-furnishing-pass/morrow-kitchen-range-fitted.png",
+      "title": "Morrow kitchen range fitted",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 171344,
+      "sha256": "9dadd8e6fac4007d4d71351993931cdcf04531657899f7128e692d1a0fa4e986",
+      "git_blob_sha": "8d997cf37b33855888cc009be2edeeb8cf98864e"
+    },
+    {
       "path": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-edited.png",
       "url": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-edited.png",
       "title": "Runtime edited",
@@ -149915,6 +150025,61 @@
       "bytes": 157835,
       "sha256": "8e483fba94bd9f64781b1b32f6f4671bbc00b1d0dc0079824776bc8f51c936cf",
       "git_blob_sha": "30cc6fa2b4de9382f6113634be36c53913c81120"
+    },
+    {
+      "path": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/east-stilt-house-baseline.png",
+      "url": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/east-stilt-house-baseline.png",
+      "title": "East stilt house baseline",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 446489,
+      "sha256": "d42623d2f89c44675fd2b4679855e66f3910fd8637c895c6b064ab564bfb1f8d",
+      "git_blob_sha": "4d15029d2d004f2579521ccde255e56d70b48cf3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/east-stilt-house-fitted.png",
+      "url": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/east-stilt-house-fitted.png",
+      "title": "East stilt house fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 448321,
+      "sha256": "903569635ffdebd424a9229545bd0de5ea71e7905fd2c68647926ff0294fac03",
+      "git_blob_sha": "c6ee8cd5cdc1e08d61b8ae7efed7fdf75cc64403"
+    },
+    {
+      "path": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/fishing-shack-baseline.png",
+      "url": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/fishing-shack-baseline.png",
+      "title": "Fishing shack baseline",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 428245,
+      "sha256": "b484e47b009da663e9d29fa9c5f326bf7beea337d12229d4792958c495c10644",
+      "git_blob_sha": "46ba5c72fd11f2394c9cc3a35d0ba7d8e66224eb"
+    },
+    {
+      "path": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/fishing-shack-fitted.png",
+      "url": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/fishing-shack-fitted.png",
+      "title": "Fishing shack fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 420707,
+      "sha256": "e9346afd36db6db6a1aec4a650ace8f9bbbc517a4130ad084cc714222db6c943",
+      "git_blob_sha": "8629a62b27f7f16aad87c62a66af541778ab7ee6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/fishing-shack-sorting-fitted.png",
+      "url": "development/levels/rebuild/captures/mourning-marsh-room-furnishing-review/fishing-shack-sorting-fitted.png",
+      "title": "Fishing shack sorting fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 465890,
+      "sha256": "0b342b7d947fb7741b26193283f7f38af1526ea4976c94d86d2c9541edeba0c0",
+      "git_blob_sha": "19d608eec9c6e3d03fc939d733ac85c28797d185"
     },
     {
       "path": "development/levels/rebuild/captures/native-foyer-door-batch/eight-pines-office-to-manager.png",
@@ -150102,6 +150267,72 @@
       "bytes": 511425,
       "sha256": "bc40263577970cd1aae6de46d6ebd5084270c3d3acecbd040aca646f251d3400",
       "git_blob_sha": "ebcc90932fec71c3be84a91f35ccbb0a45ea1016"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-fitted.png",
+      "title": "Exterior fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 367271,
+      "sha256": "db00a74646b43ac540f9a43071a72e092452e1f6a9583f7f72ea4560fc0bd100",
+      "git_blob_sha": "b9e23dd4fc2b793a11bf3626188e865f64987f9b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-original.png",
+      "url": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-original.png",
+      "title": "Exterior original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 367271,
+      "sha256": "db00a74646b43ac540f9a43071a72e092452e1f6a9583f7f72ea4560fc0bd100",
+      "git_blob_sha": "b9e23dd4fc2b793a11bf3626188e865f64987f9b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/nave-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-nave-fit-pass/nave-fitted.png",
+      "title": "Nave fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 527537,
+      "sha256": "c3cd5a1d105633289ce98dae11b170a8551761bdd8a2e2390676b21bc4c87aad",
+      "git_blob_sha": "1e3b2e4d6c154b41389910a0a3afd19a65d9e271"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/nave-original.png",
+      "url": "development/levels/rebuild/captures/parish-nave-fit-pass/nave-original.png",
+      "title": "Nave original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 567807,
+      "sha256": "7111cc9feee185302a8e85d906ccafbefd5a539b14bd50c99d192da2848a1d1d",
+      "git_blob_sha": "fb49eb20c5f7d070df52c35dcb2f4bb8a1a0ca1c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/portal-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-nave-fit-pass/portal-fitted.png",
+      "title": "Portal fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 672570,
+      "sha256": "4abc7bf0f6da3634f41cd95211e37f4a3b258e32b103f801c0e1ec144f39e3f7",
+      "git_blob_sha": "a7e3cde561098f53749c031cf2c50bb33e3013d8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/portal-original.png",
+      "url": "development/levels/rebuild/captures/parish-nave-fit-pass/portal-original.png",
+      "title": "Portal original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 684270,
+      "sha256": "06501d90f8ef661b53645c0a5b9aa77621fcc0466ffe1eb1b85a91b0e3bb74e8",
+      "git_blob_sha": "69dbe7a87081488f6a9f21a9ca46bb25e56ae8ef"
     },
     {
       "path": "development/levels/rebuild/captures/parish-runtime-review/parish-native-arrival.png",

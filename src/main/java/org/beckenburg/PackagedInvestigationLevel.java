@@ -33,6 +33,15 @@ final class PackagedInvestigationLevel {
 
     /** A fitted derivative ships geometry and its manifest alongside the same room schedules. */
     static Source load(Profile profile, String geometryDirectory) {
+        return load(profile, geometryDirectory, "");
+    }
+
+    /** A derivative with changed physical openings carries its own verified runtime layout. */
+    static Source loadWithLocalLayout(Profile profile, String geometryDirectory) {
+        return load(profile, geometryDirectory, geometryDirectory);
+    }
+
+    private static Source load(Profile profile, String geometryDirectory, String layoutDirectory) {
         String stem = profile.stem();
         try (var manifest = resource(profile, geometryDirectory + "source-hashes.tsv");
              var model = resource(profile, geometryDirectory + stem + ".glb");
@@ -48,13 +57,13 @@ final class PackagedInvestigationLevel {
             check(hashes.keySet().equals(expected), "Incomplete native resource identity for " + profile.id());
             var water = WorldWater.defaults(profile.id());
             if (profile.waterResource() != null) {
-                try (var stream = verified(profile, profile.waterResource(), hashes)) {
+                try (var stream = verified(profile, "", profile.waterResource(), hashes)) {
                     water = WaterDocument.read(stream);
                 }
             }
-            return read(profile, WharfNativeLevel.rows(verified(profile, "runtime-input.tsv", hashes)),
-                WharfNativeLevel.rows(verified(profile, "door-schedule.tsv", hashes)),
-                WharfNativeLevel.rows(verified(profile, "electrical-schedule.tsv", hashes)),
+            return read(profile, WharfNativeLevel.rows(verified(profile, layoutDirectory, "runtime-input.tsv", hashes)),
+                WharfNativeLevel.rows(verified(profile, "", "door-schedule.tsv", hashes)),
+                WharfNativeLevel.rows(verified(profile, "", "electrical-schedule.tsv", hashes)),
                 water, model, hashes.get(stem + ".glb"), physics, hashes.get(stem + ".hcs2"));
         } catch (IOException error) {
             throw new IllegalStateException("Cannot load " + profile.id(), error);
@@ -68,8 +77,8 @@ final class PackagedInvestigationLevel {
         return stream;
     }
 
-    private static InputStream verified(Profile profile, String name, Map<String, String> hashes) throws IOException {
-        try (var stream = resource(profile, name)) {
+    private static InputStream verified(Profile profile, String directory, String name, Map<String, String> hashes) throws IOException {
+        try (var stream = resource(profile, directory + name)) {
             byte[] bytes = stream.readNBytes(2_000_001);
             check(bytes.length <= 2_000_000, "Oversized native schedule " + name);
             var actual = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));

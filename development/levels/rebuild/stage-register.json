@@ -7575,6 +7575,19 @@
       "St. Brigid Parish side chapel and backwards nave pew",
       "St. Alban Academy twenty-place dining room, kitchen and servery"
     ],
-    "next_action": "Continue room-by-room furnishing and orientation checks. The measured Blackthorn drawing room and the Parish nave seating capacity need further fit work."
+    "next_action": "Continue room-by-room furnishing and orientation checks. See the following checkpoint for the measured Blackthorn drawing room and Parish nave repairs."
+  },
+  "third_furnishing_checkpoint": {
+    "status": "CUMULATIVE_ARCHITECTURE_AND_ROOM_FITS_ROSTER_FILL_IN_PROGRESS",
+    "baseline": "7b3d55c9f52efc6e9a057b6515d9d7f77b455585",
+    "evidence": "development/levels/rebuild/verification/furnishing-runtime-third-pass/README.md",
+    "performance": "development/performance/hardware/2026-11-30-furnished-rooms/README.md",
+    "repairs": [
+      "Morrow Point keeper kitchen working stations and reversed dining bench",
+      "Blackthorn Manor drawing room visitor seating and restored pedestal footprint",
+      "Mourning Marsh east stilt house and net-mending shack",
+      "St. Brigid Parish forty-place nave and chancel aperture"
+    ],
+    "next_action": "Finish the remaining room-function and prop capacity checks across the roster. Complete later stages only with each building's retained routes, services, furniture and runtime evidence established."
   }
 }

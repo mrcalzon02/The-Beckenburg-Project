@@ -79,6 +79,7 @@ public final class EditorGlbReader {
         if(views.size()>resourceLimit||accessors.size()>resourceLimit||nodes.size()>nodeLimit||meshes.size()>nodeLimit
             ||images.size()>64||sourceMaterials.size()>256)throw new IOException("GLB budget exceeded");
         var materials=new ArrayList<Material>();var textured=new boolean[sourceMaterials.size()];long decodedPixels=0;
+        var validatedImages = new byte[images.size()][];
         for(int i=0;i<sourceMaterials.size();i++){
             var material=obj(sourceMaterials.get(i));var pbr=obj(material.get("pbrMetallicRoughness"));var base=pbr.get("baseColorTexture");
             int wrapS=10497,wrapT=10497;
@@ -93,15 +94,28 @@ public final class EditorGlbReader {
                 var sampling=sampler<0?Map.<String,Object>of():obj(samplers.get(sampler));
                 wrapS=get(sampling,"wrapS",10497);wrapT=get(sampling,"wrapT",10497);
                 if(!wrap(wrapS)||!wrap(wrapT))throw new IOException("Invalid glTF wrap");
-                var image=obj(images.get(integer(texture.get("source"))));
-                if(!"image/png".equals(image.get("mimeType"))||!image.containsKey("bufferView"))throw new IOException("Unsupported embedded image");
-                var view=obj(views.get(integer(image.get("bufferView"))));int offset=get(view,"byteOffset",0),length=get(view,"byteLength",-1);
-                if(get(view,"buffer",0)!=0||length<33||offset<0||(long)offset+length>binaryLength)throw new IOException("Image buffer bounds");
-                png=Arrays.copyOfRange(bytes,binaryStart+offset,binaryStart+offset+length);
+                int imageIndex = integer(texture.get("source"));
+                png = validatedImages[imageIndex];
+                boolean firstUse = png == null;
+                if (firstUse) {
+                    var image = obj(images.get(imageIndex));
+                    if (!"image/png".equals(image.get("mimeType")) || !image.containsKey("bufferView"))
+                        throw new IOException("Unsupported embedded image");
+                    var view = obj(views.get(integer(image.get("bufferView"))));
+                    int offset = get(view, "byteOffset", 0), length = get(view, "byteLength", -1);
+                    if (get(view, "buffer", 0) != 0 || length < 33 || offset < 0 || (long)offset + length > binaryLength)
+                        throw new IOException("Image buffer bounds");
+                    png = Arrays.copyOfRange(bytes, binaryStart + offset, binaryStart + offset + length);
+                }
                 int w=ByteBuffer.wrap(png).getInt(16),h=ByteBuffer.wrap(png).getInt(20);
+                // Each material still counts against the existing decoded-pixel budget.
                 if(w<2||h<2||w>2048||h>2048||(decodedPixels+=(long)w*h)>67_108_864)throw new IOException("Invalid/oversized embedded PNG");
-                var picture=ImageIO.read(new ByteArrayInputStream(png));
-                if(picture==null||picture.getWidth()!=w||picture.getHeight()!=h)throw new IOException("Invalid PNG");
+                if (firstUse) {
+                    var picture = ImageIO.read(new ByteArrayInputStream(png));
+                    if (picture == null || picture.getWidth() != w || picture.getHeight() != h)
+                        throw new IOException("Invalid PNG");
+                    validatedImages[imageIndex] = png;
+                }
             }
             String alpha=String.valueOf(material.getOrDefault("alphaMode","OPAQUE"));if(!Set.of("OPAQUE","MASK","BLEND").contains(alpha))throw new IOException("Unsupported glTF alpha mode");
             double cutoff=.5;

@@ -44,7 +44,7 @@ PIECES = (
 SEAT_TARGETS = {"arrival bench": (26.1, 50.62), "visitor armchair": SITTING_TABLE, "keeper armchair": SITTING_TABLE}
 
 
-def seat_facing(parts, centre, target, top):
+def seat_facing(parts, centre, target, top, *, minimum_agreement=.90):
     # The highest portion of these specific source seats is the actual backrest.
     vertices = [world(part.matrix_world @ vertex.co) for part in parts for vertex in part.data.vertices]
     backrest = [point for point in vertices if point[1] >= .88 * top]
@@ -55,7 +55,7 @@ def seat_facing(parts, centre, target, top):
     front = tuple(component / length for component in vector)
     to_target = (target[0] - centre[0], target[1] - centre[1])
     agreement = sum(a * b for a, b in zip(front, to_target)) / math.hypot(*to_target)
-    assert agreement > .90, (centre, back, front, target, agreement)
+    assert agreement > minimum_agreement, (centre, back, front, target, agreement)
     return dict(backrest=back, front=front, toward=target, directional_agreement=round(agreement, 4))
 
 

@@ -1,0 +1,12 @@
+check	value
+revision	30e649772457bcf146430ea69dbbe0fd67f900b327af620910f5fb5322c6f0a6-3c73c132302dfd09
+collision_sha256	3035bfc8ac1c63184df5c910959f2e3a21523cb81d57cc91b3c91307581032fa
+native_triangles	30895
+furnishing_assemblies	0
+furnishing_meshes	0
+floor_contacts	0
+routes	14 both directions and postures
+working_faces	5 reached in both postures
+retained_doors	981 and 985 passed open/closed swings, optical and movement replay
+retained_refuge	east house entry, rear and reversible exterior access passed in both postures
+retained_switches	both wall switch faces reachable in both postures

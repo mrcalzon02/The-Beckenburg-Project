@@ -8,6 +8,8 @@ import org.beckenburg.LevelDefinition.Vec;
 
 /** Packaged scene of Morrow Point Lightstation. */
 final class MorrowNativeLevel {
+    private static final String ENTRY_PROPERTY = "beckenburg.review.morrowEntryFurnishings";
+    private static final String KITCHEN_PROPERTY = "beckenburg.review.morrowKitchenFurnishings";
     static final List<String> PROP_MODELS = List.of("chair_mp_5", "wooden_crate_1", "wooden_crate_2");
     private MorrowNativeLevel() {}
 
@@ -20,12 +22,21 @@ final class MorrowNativeLevel {
             "wld-14", "lightstation-furnished-entry", "morrow", "coast", "/org/beckenburg/sites/wld-14/furnished/");
     }
 
+    private static final class Kitchen {
+        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load(
+            "wld-14", "lightstation-furnished-kitchen", "morrow", "coast", "/org/beckenburg/sites/wld-14/kitchen/");
+    }
+
     static boolean reviewFurnishings() {
-        return Boolean.getBoolean("beckenburg.review.morrowEntryFurnishings");
+        return Boolean.getBoolean(ENTRY_PROPERTY) || Boolean.getBoolean(KITCHEN_PROPERTY);
+    }
+
+    private static SurveyedNativeLevel.Source fittedSource() {
+        return Boolean.getBoolean(KITCHEN_PROPERTY) ? Kitchen.SOURCE : Furnished.SOURCE;
     }
 
     static LevelDefinition furnishedDefinition() {
-        return Furnished.SOURCE.level();
+        return fittedSource().level();
     }
 
     static LevelDefinition definition() {
@@ -56,7 +67,7 @@ final class MorrowNativeLevel {
 
     static NativeInvestigationScene sceneFor(LevelDefinition level) {
         if (definition().equals(level)) return Packaged.SOURCE.scene();
-        if (level.props().isEmpty() && reviewFurnishings()) return Furnished.SOURCE.sceneFor(level);
+        if (level.props().isEmpty() && reviewFurnishings()) return fittedSource().sceneFor(level);
         if (!withProps(level.props()).equals(level))
             throw new IllegalArgumentException("Morrow Point requires its packaged scene and valid floor props");
         return Packaged.SOURCE.scene();

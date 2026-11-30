@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-841 — The inherited Morrow kitchen bench faced away from the dining table
+
+**Status:** REVERSED_BENCH_CORRECTED_AND_KITCHEN_APPROACHES_VERIFIED · **Affected:** Morrow Point Keeper kitchen and adjacent openings
+
+The bench backrest was on the table side. The room had no cooking range or food preparation surface.
+
+Cause / uncertainty: The original seating pose used the library orientation without checking the target side of the installed dining table.
+
+Fix / next action: Turn the seating face toward the table, provide a supported approach and fit the usable cooking, prep and storage fronts within the retained shell.
+
+Evidence and verification: development/levels/rebuild/morrow-kitchen-furnishing-pass/placements.json
+
+Older-map obligation: Check actual backrest position and verify each seated activity and approach in the installed room.
+
+### DEV-840 — Repeated GLB image validation increased furnished map startup cost
+
+**Status:** SHARED_IMAGE_VALIDATION_COST_REDUCED_FARM_STARTUP_REVIEW_OPEN · **Affected:** Hollowmere Farm and other native GLBs with repeated PNG references
+
+The paired fitted Farmhouse launch took about 230 ms longer. An isolated native load split attributed the largest increase to visual decoding.
+
+Cause / uncertainty: The reader repeatedly decompressed and checked the same embedded PNG for each referencing material.
+
+Fix / next action: Validate a referenced image once per GLB and keep the previous per-material pixel budget. Verify fixed-scene decode time and packaged render parity.
+
+Evidence and verification: development/performance/hardware/2026-11-30-furnished-rooms/README.md
+
+Older-map obligation: Measure first draw on installed hardware with repeated source PNGs and verify shader, material and UV output together.
+
 ### DEV-839 — Hosted ghost hearing check intermittently misses the recent-audio status
 
 **Status:** HOSTED_ASSERTION_REPRODUCED_CAUSE_UNVERIFIED · **Affected:** LanGhostLegacyHearingIntegrationTest in the advisory Windows suite
@@ -32,7 +60,7 @@ Older-map obligation: Replay standard guest hearing with authoritative event ord
 
 ### DEV-838 — The advisory regression manifest consumed the required Windows acceptance deadline
 
-**Status:** ADVISORY_JOB_SEPARATED_HOSTED_REPLAY_PENDING · **Affected:** Beckenburg Full Multiplayer Acceptance workflow
+**Status:** HOSTED_REQUIRED_WINDOWS_CHECKS_PASS_WITH_INDEPENDENT_ADVISORY_JOB · **Affected:** Beckenburg Full Multiplayer Acceptance workflow
 
 The packaged TCP round passed. The optional suite used 35 minutes of the job, and the 45-minute hosted cap cancelled it before desktop and portable executable acceptance.
 
@@ -40,13 +68,13 @@ Cause / uncertainty: Required package verification and the longer advisory suite
 
 Fix / next action: Run the full advisory manifest in an independently bounded job. Keep TCP, packaged furnishing dispatch, desktop launch and the native executable on the required job.
 
-Evidence and verification: development/levels/rebuild/verification/furnishing-runtime-second-pass/README.md
+Evidence and verification: https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46499995548/job/142135078074
 
 Older-map obligation: Check the job histories of map changes for actual packaged launch and portable executable completion.
 
 ### DEV-837 — The measured Blackthorn drawing room used backwards mortuary seating
 
-**Status:** REPRODUCED_IN_MEASURED_DRAWING_ROOM_PENDING_FIT · **Affected:** Blackthorn Manor named measured drawing room
+**Status:** CORRECTED_DRAWING_ROOM_RECEPTION_LAYOUT_VERIFIED · **Affected:** Blackthorn Manor named measured drawing room
 
 The only inherited seating group points away from its own pedestal and does not serve a visitor reception layout.
 
@@ -54,27 +82,27 @@ Cause / uncertainty: The combined seats and pedestal came from a mortuary rough 
 
 Fix / next action: Fit a room-appropriate visitor seating group with supported usable fronts and a shared surface. Preserve the two measured routes through the drawing room.
 
-Evidence and verification: development/levels/rebuild/blackthorn-dining-furnishing-pass/README.md
+Evidence and verification: development/levels/rebuild/blackthorn-drawing-furnishing-pass/README.md
 
 Older-map obligation: Verify the function and internal orientation of reused joined furnishing assemblies in their receiving rooms.
 
 ### DEV-836 — The retained St. Brigid nave pew faced away from the chancel
 
-**Status:** CHANCEL_FACING_REPLACEMENT_AND_CHAPEL_SEATING_FIT_VERIFIED · **Affected:** St. Brigid Parish named measured nave and side chapel
+**Status:** FORTY_CHANCEL_FACING_SEATS_AND_RETAINED_CHAPEL_LAYOUT_VERIFIED · **Affected:** St. Brigid Parish named measured nave and side chapel
 
 The highest backrest vertices were on the chancel side of the pew. A full trial seating bank also concealed the altar behind the existing aperture and preceding pews.
 
 Cause / uncertainty: The inherited placement used the wrong side of the seat and had no player-height sightline gate for the altar.
 
-Fix / next action: Fit a corrected pew where standing and seated positions see the retained altar. Verify side chapel seating against its separate altar and preserve both chapel door lanes. Keep the remaining nave capacity open for a layout that passes the measured sightlines.
+Fix / next action: Fit forty chancel-facing seats with an independently checked four-metre arch, a centred altar, and working eye-height visibility. Preserve the side chapel, vestry, and exterior approaches.
 
-Evidence and verification: development/levels/rebuild/parish-chapel-fit-pass/construction.json
+Evidence and verification: development/levels/rebuild/parish-nave-fit-pass/construction.json
 
 Older-map obligation: Test rows over actual player-height sightlines to the real activity target in addition to working front and collision checks.
 
 ### DEV-835 — Several packaged rooms lacked the furnishings required for their activities
 
-**Status:** ROSTER_GAPS_MEASURED_AND_TWO_PACKAGED_FITOUT_BATCHES_IN_REVIEW · **Affected:** Morrow Point, Hollowmere Farm, Blackthorn Manor, St. Brigid Parish and St. Alban Academy furnishing review
+**Status:** ROSTER_GAPS_MEASURED_AND_THREE_PACKAGED_FITOUT_BATCHES_IN_REVIEW · **Affected:** Morrow Point, Hollowmere Farm, Blackthorn Manor, St. Brigid Parish, St. Alban Academy and Mourning Marsh furnishing review
 
 Large working and social rooms rendered as shells with little or no usable furniture.
 
@@ -82,7 +110,7 @@ Cause / uncertainty: Existing allocation counts tracked rough source meshes with
 
 Fix / next action: Count actual mounted room meshes, fit the required objects from approved sources, and verify the physical working fronts and circulation. Hold surface work until the furnishing pass establishes the room contents.
 
-Evidence and verification: development/levels/rebuild/verification/furnishing-runtime-second-pass/README.md
+Evidence and verification: development/levels/rebuild/verification/furnishing-runtime-third-pass/README.md
 
 Older-map obligation: Inspect rooms in the actual archive and distinguish installed fixtures, staged candidates and missing functional capacity.
 

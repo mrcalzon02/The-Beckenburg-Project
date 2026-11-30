@@ -1,0 +1,266 @@
+{
+  "removed": "Morrow keeper kitchen bench 01",
+  "original_facing": {
+    "backrest": [
+      35.0,
+      51.792309
+    ],
+    "front": [
+      0.0,
+      1.0
+    ],
+    "toward": [
+      35,
+      51
+    ],
+    "directional_agreement": -1.0
+  },
+  "source": {
+    "blend": "18d6b29087e00b2fe7f38d41168c4dd060c412e1f2da70b4107508658ce2b37e",
+    "glb": "81290547a138c36ed1ff01acc6036d71df95da69229a5736e4a5e26f53a7a7f1",
+    "hcs2": "125254a26267a073a594260fa4ab916b96c013eb7b86ced92fabba6203ab7a51"
+  },
+  "exports": {
+    "blend": "106431edfe95fdb37d167141c70301341a1f46335434ba6af4eeed6a42b3885e",
+    "glb": "b2cf2d7456a1f9595709b4ac43f4bd1d69c7103cdcc2f0290ee49394fc7dd6db",
+    "hcs2": "974cc0d606b1bcaac226318d9fe3f848ef0161a0bcac03d90ad338245264acdf"
+  },
+  "retained_components": 1610,
+  "added_components": 5,
+  "furnishings": [
+    {
+      "name": "dining bench",
+      "at": [
+        35,
+        0,
+        52.48
+      ],
+      "nearest_route": "route-18",
+      "route_clearance_m": 2.5187,
+      "parts": [
+        "Morrow kitchen fit dining bench 01"
+      ],
+      "asset": "level_camp_bench",
+      "sha256": "b5e0c987b80c1b7d4ab71ce43996a439571608e46324aa9a77c45b4afe22b84f",
+      "bounds": [
+        [
+          34.125,
+          0.0,
+          52.172691
+        ],
+        [
+          35.875,
+          0.88,
+          52.787304
+        ]
+      ],
+      "pivot": [
+        35.0,
+        0.0,
+        52.44769287109375
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          35.0,
+          52.747692
+        ],
+        "front": [
+          0.0,
+          -1.0
+        ],
+        "toward": [
+          35,
+          51
+        ],
+        "directional_agreement": 1.0
+      }
+    },
+    {
+      "name": "keeper range",
+      "at": [
+        33.58,
+        0,
+        42.59
+      ],
+      "nearest_route": "route-07",
+      "route_clearance_m": 1.949,
+      "parts": [
+        "Morrow kitchen fit keeper range 01"
+      ],
+      "asset": "level_blockout_domestic_kitchen_range",
+      "sha256": "9a024553c055d319ecbe298eaf4868045c7ed7ec3d6dfffd8912b452183ef396",
+      "bounds": [
+        [
+          33.100002,
+          0.0,
+          42.215
+        ],
+        [
+          34.060001,
+          1.535,
+          42.965
+        ]
+      ],
+      "pivot": [
+        33.58000183105469,
+        0.0,
+        42.584999084472656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab",
+      "working_face": {
+        "stance": [
+          33.58,
+          0,
+          44.08
+        ],
+        "hit": [
+          33.580002,
+          0.45,
+          42.965
+        ],
+        "reach_m": 1.115,
+        "material": "blockout_industrial.001"
+      }
+    },
+    {
+      "name": "preparation table",
+      "at": [
+        41.29,
+        0,
+        44.88
+      ],
+      "nearest_route": "route-10",
+      "route_clearance_m": 3.2604,
+      "parts": [
+        "Morrow kitchen fit preparation table 01"
+      ],
+      "asset": "table_large_2",
+      "sha256": "4752307917e8b5e6532aff42c779ddb99c967527f9bb7ff111d5be60dd23b279",
+      "bounds": [
+        [
+          40.840004,
+          0.0,
+          44.030003
+        ],
+        [
+          41.740002,
+          0.96,
+          45.730003
+        ]
+      ],
+      "pivot": [
+        41.29000473022461,
+        -1.8531864043325186e-08,
+        44.8800048828125
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "working_face": {
+        "stance": [
+          40.25,
+          0,
+          45.23
+        ],
+        "hit": [
+          40.840004,
+          0.95,
+          45.23
+        ],
+        "reach_m": 0.59,
+        "material": "wood_1.003"
+      }
+    },
+    {
+      "name": "provisions cupboard",
+      "at": [
+        41.52,
+        0,
+        47.23
+      ],
+      "nearest_route": "route-10",
+      "route_clearance_m": 3.255,
+      "parts": [
+        "Morrow kitchen fit provisions cupboard 01"
+      ],
+      "asset": "level_lived_pantry_worn",
+      "sha256": "941273b6a4c428fac053bc9659d03bd15b1827239a32b1c36ae45a08439a672b",
+      "bounds": [
+        [
+          41.295002,
+          0.0,
+          46.5625
+        ],
+        [
+          41.744999,
+          1.8625,
+          47.897499
+        ]
+      ],
+      "pivot": [
+        41.52000045776367,
+        0.0,
+        47.22999954223633
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "working_face": {
+        "stance": [
+          40.55,
+          0,
+          47.25
+        ],
+        "hit": [
+          41.415001,
+          1.16,
+          47.25
+        ],
+        "reach_m": 0.865,
+        "material": "Rebuild Original paper worn.002"
+      }
+    },
+    {
+      "name": "preparation bowls and utensils",
+      "at": [
+        41.28,
+        0.9610000381469727,
+        44.75
+      ],
+      "nearest_route": "route-10",
+      "route_clearance_m": 3.4875,
+      "parts": [
+        "Morrow kitchen fit preparation bowls and utensils 01"
+      ],
+      "asset": "level_lived_kitchenware_worn",
+      "sha256": "8f31cfcee5d4dad028013c8d3bef0d480dd2a0055ece30b3e8dc4771fde650a7",
+      "bounds": [
+        [
+          41.047501,
+          0.961,
+          44.421864
+        ],
+        [
+          41.512501,
+          1.232068,
+          45.078136
+        ]
+      ],
+      "pivot": [
+        41.272499084472656,
+        0.9610000252723694,
+        44.746864318847656
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": [
+        "Morrow kitchen fit preparation table 01"
+      ]
+    }
+  ]
+}

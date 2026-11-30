@@ -1,0 +1,799 @@
+{
+  "rooms": {
+    "house-b": [
+      1,
+      [
+        52,
+        38,
+        66,
+        54
+      ]
+    ],
+    "shack": [
+      6,
+      [
+        52,
+        18,
+        64,
+        32
+      ]
+    ]
+  },
+  "original_hashes": {
+    "marsh-review.blend": "29e5eafbc28dd8dcd523d8ff7e8a0676aa246688bf3ee97d75c97f90ff591541",
+    "marsh-review.glb": "bf20a91a15eb0b3aead99b8d6a0a643de3099afdb2e3d0adb40771295283ab5a",
+    "marsh-review.hcs2": "3035bfc8ac1c63184df5c910959f2e3a21523cb81d57cc91b3c91307581032fa"
+  },
+  "output_hashes": {
+    "marsh-review.blend": "4018deccb0c1b29fed15cabceca94df4759f989403b1bbee388f0a79098bfb89",
+    "marsh-review.glb": "030517dd9b76c5d40df7fc7697de27ad25d1b336f1126b2fc9729d5c00983fc5",
+    "marsh-review.hcs2": "6bcbf7ae915a239ec38b9a3da7408484be717314df022a870ccf626a7e25860d",
+    "runtime-input.tsv": "b045896b423951a413046b7f465b1842baffcb0d97ff9ad11fc10f9184a4684c",
+    "door-schedule.tsv": "b23df474c680620f772b05da67a0ed042fe91270c6efaa30dfe98dd702d822cd"
+  },
+  "retained_collision_records": 426,
+  "appended_collision_records": 12,
+  "placements": {
+    "house bed": {
+      "nodes": [
+        "Marsh house bed"
+      ],
+      "id": "WLD-11:house-b:house-bed",
+      "room": "house-b",
+      "owner": 1,
+      "at": [
+        63.6,
+        1.2,
+        40.95
+      ],
+      "route_clearance_m": 0.734664,
+      "nearest_route": "drawer approach",
+      "asset": "bed_5",
+      "sha256": "402cd296a440fd6b6e0320acba190c1f6773f1fc3c4622c2a524725d1278652c",
+      "bounds": [
+        [
+          62.854664,
+          1.2,
+          39.579662
+        ],
+        [
+          64.345337,
+          2.162134,
+          42.320335
+        ]
+      ],
+      "pivot": [
+        63.60499954223633,
+        1.2000000476837158,
+        40.95000076293945
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "bedside drawer": {
+      "nodes": [
+        "Marsh bedside drawer 01",
+        "Marsh bedside drawer 02"
+      ],
+      "id": "WLD-11:house-b:bedside-drawer",
+      "room": "house-b",
+      "owner": 1,
+      "at": [
+        62.12,
+        1.2,
+        39.83
+      ],
+      "route_clearance_m": 0.950851,
+      "nearest_route": "drawer approach",
+      "asset": "bedside_table_1",
+      "sha256": "89f2a871791cd9388fd04035ea35ef6197978a96d840cf00eeb4ce254e55bc80",
+      "bounds": [
+        [
+          61.839996,
+          1.2,
+          39.570854
+        ],
+        [
+          62.399998,
+          1.84,
+          40.089149
+        ]
+      ],
+      "pivot": [
+        62.119998931884766,
+        1.1999998092651367,
+        39.82085418701172
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "house dining table": {
+      "nodes": [
+        "Marsh house dining table"
+      ],
+      "id": "WLD-11:house-b:house-dining-table",
+      "room": "house-b",
+      "owner": 1,
+      "at": [
+        57.6,
+        1.2,
+        42.5
+      ],
+      "route_clearance_m": 0.548179,
+      "nearest_route": "north seat access",
+      "asset": "dinner_table_1",
+      "sha256": "482303ac80e40371c9ffe2462a9fad6e946f66c7aebc8417b6b2c2c73400086a",
+      "bounds": [
+        [
+          56.749996,
+          1.2,
+          41.950001
+        ],
+        [
+          58.449997,
+          2.06,
+          43.049999
+        ]
+      ],
+      "pivot": [
+        57.59999465942383,
+        1.2000000476837158,
+        42.5
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "north dining chair": {
+      "nodes": [
+        "Marsh north dining chair"
+      ],
+      "id": "WLD-11:house-b:north-dining-chair",
+      "room": "house-b",
+      "owner": 1,
+      "at": [
+        57.6,
+        1.2,
+        41.42
+      ],
+      "route_clearance_m": 0.732728,
+      "nearest_route": "north seat access",
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          57.342728,
+          1.2,
+          41.157295
+        ],
+        [
+          57.857273,
+          2.208264,
+          41.682701
+        ]
+      ],
+      "pivot": [
+        57.60010528564453,
+        1.2000000476837158,
+        41.437644958496094
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "south dining chair": {
+      "nodes": [
+        "Marsh south dining chair"
+      ],
+      "id": "WLD-11:house-b:south-dining-chair",
+      "room": "house-b",
+      "owner": 1,
+      "at": [
+        57.6,
+        1.2,
+        43.58
+      ],
+      "route_clearance_m": 0.732724,
+      "nearest_route": "south seat access",
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          57.342724,
+          1.2,
+          43.317299
+        ],
+        [
+          57.857269,
+          2.208264,
+          43.842705
+        ]
+      ],
+      "pivot": [
+        57.599891662597656,
+        1.2000000476837158,
+        43.562355041503906
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "house provisions": {
+      "nodes": [
+        "Marsh house provisions"
+      ],
+      "id": "WLD-11:house-b:house-provisions",
+      "room": "house-b",
+      "owner": 1,
+      "at": [
+        60.15,
+        1.2,
+        53.43
+      ],
+      "route_clearance_m": 1.005002,
+      "nearest_route": "provisions approach",
+      "asset": "level_lived_pantry_worn",
+      "sha256": "941273b6a4c428fac053bc9659d03bd15b1827239a32b1c36ae45a08439a672b",
+      "bounds": [
+        [
+          59.482502,
+          1.2,
+          53.205002
+        ],
+        [
+          60.817501,
+          3.0625,
+          53.654999
+        ]
+      ],
+      "pivot": [
+        60.150001525878906,
+        1.2000000476837158,
+        53.43000030517578
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "fish sorting bench": {
+      "nodes": [
+        "Marsh fish sorting bench"
+      ],
+      "id": "WLD-11:shack:fish-sorting-bench",
+      "room": "shack",
+      "owner": 6,
+      "at": [
+        59.65,
+        1.2,
+        20.25
+      ],
+      "route_clearance_m": 0.847499,
+      "nearest_route": "sorting approach",
+      "asset": "level_blockout_fish_sorting_bench",
+      "sha256": "7903a1648b2d1743a979e67bb8e18d50c4f44557f0f6f70217e4cdc982160d2d",
+      "bounds": [
+        [
+          58.52,
+          1.2,
+          19.747501
+        ],
+        [
+          60.780003,
+          2.275,
+          20.752501
+        ]
+      ],
+      "pivot": [
+        59.650001525878906,
+        1.2000000476837158,
+        20.252500534057617
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "net drying frame": {
+      "nodes": [
+        "Marsh net drying frame"
+      ],
+      "id": "WLD-11:shack:net-drying-frame",
+      "room": "shack",
+      "owner": 6,
+      "at": [
+        60.95,
+        1.2,
+        29.42
+      ],
+      "route_clearance_m": 0.71375,
+      "nearest_route": "net approach",
+      "asset": "level_blockout_net_drying_frame",
+      "sha256": "1244e8840a0a63b04ffcf5175bbc4e11e0edfb3164ff1c8dd5b1307c8e9c3b5b",
+      "bounds": [
+        [
+          59.709999,
+          1.2,
+          28.76375
+        ],
+        [
+          62.190002,
+          3.425,
+          30.07625
+        ]
+      ],
+      "pivot": [
+        60.95000076293945,
+        1.2000000476837158,
+        29.408750534057617
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "shack tool shelf": {
+      "nodes": [
+        "Marsh shack tool shelf"
+      ],
+      "id": "WLD-11:shack:shack-tool-shelf",
+      "room": "shack",
+      "owner": 6,
+      "at": [
+        63.55,
+        1.2,
+        23.2
+      ],
+      "route_clearance_m": 0.959999,
+      "nearest_route": "shack shelf approach",
+      "asset": "shelf_mp_6",
+      "sha256": "87a77253220e18ebc2679b70a08d5c8a1ba37a76d6b1310d7790cde73e722754",
+      "bounds": [
+        [
+          63.439999,
+          1.2,
+          22.789999
+        ],
+        [
+          63.66,
+          2.49,
+          23.610003
+        ]
+      ],
+      "pivot": [
+        63.54999923706055,
+        1.2000000476837158,
+        23.20000457763672
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "shack dry crate": {
+      "nodes": [
+        "Marsh shack dry crate"
+      ],
+      "id": "WLD-11:shack:shack-dry-crate",
+      "room": "shack",
+      "owner": 6,
+      "at": [
+        55.2,
+        1.2,
+        30.35
+      ],
+      "route_clearance_m": 0.748,
+      "nearest_route": "shack crate approach",
+      "asset": "wooden_crate_1",
+      "sha256": "29532c345664c083f7db82e8410b9115111ac6a16a55b0b239381fac17bc9b9c",
+      "bounds": [
+        [
+          54.84,
+          1.2,
+          30.098
+        ],
+        [
+          55.560001,
+          1.56,
+          30.602001
+        ]
+      ],
+      "pivot": [
+        55.20000076293945,
+        1.2000000476837158,
+        30.350000381469727
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "house dishes": {
+      "nodes": [
+        "Marsh house dishes"
+      ],
+      "id": "WLD-11:house-b:tabletop-dishes",
+      "room": "house-b",
+      "owner": 1,
+      "at": [
+        57.9,
+        2.060599942779541,
+        42.49
+      ],
+      "asset": "level_lived_kitchenware_worn",
+      "sha256": "8f31cfcee5d4dad028013c8d3bef0d480dd2a0055ece30b3e8dc4771fde650a7",
+      "bounds": [
+        [
+          57.571865,
+          2.0606,
+          42.2575
+        ],
+        [
+          58.228138,
+          2.331668,
+          42.7225
+        ]
+      ],
+      "pivot": [
+        57.89686584472656,
+        2.0606000423431396,
+        42.497501373291016
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": [
+        "Marsh house dining table"
+      ]
+    }
+  },
+  "routes": {
+    "L08": [
+      [
+        50.0,
+        38.0
+      ],
+      [
+        50.0,
+        46.0
+      ],
+      [
+        52.0,
+        46.0
+      ],
+      [
+        59.0,
+        46.0
+      ]
+    ],
+    "L12": [
+      [
+        50.0,
+        38.0
+      ],
+      [
+        50.0,
+        25.0
+      ],
+      [
+        52.0,
+        25.0
+      ],
+      [
+        58.0,
+        25.0
+      ]
+    ],
+    "house refuge approach": [
+      [
+        59,
+        46
+      ],
+      [
+        61.5,
+        49
+      ],
+      [
+        63.26,
+        49
+      ],
+      [
+        64.5,
+        49
+      ]
+    ],
+    "house switch approach": [
+      [
+        59,
+        46
+      ],
+      [
+        54,
+        46
+      ],
+      [
+        53.3,
+        43.1
+      ]
+    ],
+    "bed access": [
+      [
+        59,
+        46
+      ],
+      [
+        61.05,
+        44.55
+      ],
+      [
+        61.05,
+        40.95
+      ]
+    ],
+    "drawer approach": [
+      [
+        59,
+        46
+      ],
+      [
+        61.05,
+        44.55
+      ],
+      [
+        61.05,
+        41.04
+      ],
+      [
+        62.12,
+        41.04
+      ]
+    ],
+    "north seat access": [
+      [
+        59,
+        46
+      ],
+      [
+        55.92,
+        45.6
+      ],
+      [
+        55.92,
+        41.42
+      ],
+      [
+        56.61,
+        41.42
+      ]
+    ],
+    "south seat access": [
+      [
+        59,
+        46
+      ],
+      [
+        55.92,
+        45.6
+      ],
+      [
+        55.92,
+        43.58
+      ],
+      [
+        56.61,
+        43.58
+      ]
+    ],
+    "provisions approach": [
+      [
+        59,
+        46
+      ],
+      [
+        59,
+        50.5
+      ],
+      [
+        60.17,
+        52.2
+      ]
+    ],
+    "shack switch approach": [
+      [
+        58,
+        25
+      ],
+      [
+        54,
+        25
+      ],
+      [
+        53.3,
+        27.5
+      ]
+    ],
+    "sorting approach": [
+      [
+        58,
+        25
+      ],
+      [
+        58.1,
+        22.0
+      ],
+      [
+        59.65,
+        21.6
+      ]
+    ],
+    "net approach": [
+      [
+        58,
+        25
+      ],
+      [
+        60.95,
+        26.5
+      ],
+      [
+        60.95,
+        28.05
+      ]
+    ],
+    "shack shelf approach": [
+      [
+        58,
+        25
+      ],
+      [
+        62.48,
+        25
+      ],
+      [
+        62.48,
+        23.2
+      ]
+    ],
+    "shack crate approach": [
+      [
+        58,
+        25
+      ],
+      [
+        56.6,
+        28.7
+      ],
+      [
+        55.2,
+        29.35
+      ]
+    ]
+  },
+  "working_faces": [
+    {
+      "name": "bedside drawer",
+      "feature": "drawer pull",
+      "room": "house-b",
+      "stance": [
+        62.12,
+        1.2,
+        41.04
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        62.119999,
+        1.729,
+        40.088989
+      ],
+      "material": "metal_6",
+      "reach_m": 0.951012
+    },
+    {
+      "name": "house provisions",
+      "feature": "provision label",
+      "room": "house-b",
+      "stance": [
+        60.17,
+        1.2,
+        52.2
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        60.169998,
+        2.36,
+        53.325001
+      ],
+      "material": "Rebuild Original paper worn.001",
+      "reach_m": 1.125
+    },
+    {
+      "name": "fish sorting bench",
+      "feature": "sorting surface",
+      "room": "shack",
+      "stance": [
+        59.65,
+        1.2,
+        21.6
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        59.650002,
+        2.23,
+        20.647501
+      ],
+      "material": "blockout_canvas.002",
+      "reach_m": 0.952499
+    },
+    {
+      "name": "net drying frame",
+      "feature": "woven surface",
+      "room": "shack",
+      "stance": [
+        60.95,
+        1.2,
+        28.05
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        60.950001,
+        2.62,
+        29.39875
+      ],
+      "material": "blockout_canvas.003",
+      "reach_m": 1.348751
+    },
+    {
+      "name": "shack tool shelf",
+      "feature": "upper shelf edge",
+      "room": "shack",
+      "stance": [
+        62.48,
+        1.2,
+        23.2
+      ],
+      "facing_xz": [
+        -1,
+        0
+      ],
+      "hit": [
+        63.450001,
+        2.175,
+        23.200001
+      ],
+      "material": "wood_1.005",
+      "reach_m": 0.970001
+    }
+  ],
+  "dining_chairs": [
+    {
+      "name": "north dining chair",
+      "direction_z": 1,
+      "seat_z": 41.451605,
+      "backrest_z": 41.196848,
+      "approach": [
+        56.61,
+        1.2,
+        41.42
+      ]
+    },
+    {
+      "name": "south dining chair",
+      "direction_z": -1,
+      "seat_z": 43.548395,
+      "backrest_z": 43.803152,
+      "approach": [
+        56.61,
+        1.2,
+        43.58
+      ]
+    }
+  ]
+}

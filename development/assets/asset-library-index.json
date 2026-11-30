@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2157,
-  "unique_local_file_hashes": 1976,
+  "local_files": 2161,
+  "unique_local_file_hashes": 1980,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 581,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 195,
+    "additional_custom_model_sources": 199,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -26643,6 +26643,18 @@
       "bytes": 5229560
     },
     {
+      "id": "blackthorn-servants-dining-and-drawing",
+      "label": "blackthorn-servants-dining-and-drawing",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9f162769bf0200be54f02b8d4d175354443d9769dd8ab2e2a77f1c8e9e5652b5",
+      "bytes": 6034680
+    },
+    {
       "id": "blackthorn-servants-furnishings",
       "label": "blackthorn-servants-furnishings",
       "maps": [],
@@ -29775,6 +29787,18 @@
       "bytes": 10584804
     },
     {
+      "id": "lightstation-furnished-kitchen",
+      "label": "lightstation-furnished-kitchen",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/morrow-kitchen-furnishing-pass/lightstation-furnished-kitchen.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b2cf2d7456a1f9595709b4ac43f4bd1d69c7103cdcc2f0290ee49394fc7dd6db",
+      "bytes": 11057460
+    },
+    {
       "id": "lightstation",
       "label": "lightstation",
       "maps": [],
@@ -29797,6 +29821,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "bf20a91a15eb0b3aead99b8d6a0a643de3099afdb2e3d0adb40771295283ab5a",
       "bytes": 4298900
+    },
+    {
+      "id": "marsh-review",
+      "label": "marsh-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mourning-marsh-room-furnishing-pass/marsh-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "030517dd9b76c5d40df7fc7697de27ad25d1b336f1126b2fc9729d5c00983fc5",
+      "bytes": 5524412
     },
     {
       "id": "fitted-approaches",
@@ -29977,6 +30013,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "8c86e9c9e63ccb8d76dba8c6aa4a2666f288ea5b62941abd3f43cbcf89c742df",
       "bytes": 2324704
+    },
+    {
+      "id": "parish-nave-fit",
+      "label": "parish-nave-fit",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-nave-fit-pass/parish-nave-fit.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "5a73a62056487e60688e6ec25389123aa4fa98fb1f9224ec962c31adfdc360f8",
+      "bytes": 2426160
     },
     {
       "id": "parish-vestry-fit",

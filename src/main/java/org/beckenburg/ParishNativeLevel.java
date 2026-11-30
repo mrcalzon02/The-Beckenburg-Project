@@ -15,6 +15,7 @@ final class ParishNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.parishNative";
     private static final String VESTRY_PROPERTY = "beckenburg.review.parishVestryFit";
     private static final String CHAPEL_PROPERTY = "beckenburg.review.parishChapelFit";
+    private static final String NAVE_PROPERTY = "beckenburg.review.parishNaveFurnishings";
     private static final String BINDING = "parish-measured-scene";
     private static final Dock DOCK = new Dock(22, 0, 51, -Math.PI / 2);
     private static final Set<String> VAULTS = Set.of("vault-west-a", "vault-west-b", "vault-east", "vault-north");
@@ -23,7 +24,7 @@ final class ParishNativeLevel {
 
     static boolean reviewEnabled() {
         return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(VESTRY_PROPERTY)
-            || Boolean.getBoolean(CHAPEL_PROPERTY);
+            || Boolean.getBoolean(CHAPEL_PROPERTY) || Boolean.getBoolean(NAVE_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -40,25 +41,32 @@ final class ParishNativeLevel {
     }
 
     private static final class Packaged {
-        static final PackagedInvestigationLevel.Source SOURCE = load("fitted-approaches", "");
+        static final PackagedInvestigationLevel.Source SOURCE = load("fitted-approaches", "", false);
     }
 
     private static final class Vestry {
-        static final PackagedInvestigationLevel.Source SOURCE = load("parish-vestry-fit", "vestry/");
+        static final PackagedInvestigationLevel.Source SOURCE = load("parish-vestry-fit", "vestry/", false);
     }
 
     private static final class Chapel {
-        static final PackagedInvestigationLevel.Source SOURCE = load("parish-chapel-fit", "chapel/");
+        static final PackagedInvestigationLevel.Source SOURCE = load("parish-chapel-fit", "chapel/", false);
+    }
+
+    private static final class Nave {
+        static final PackagedInvestigationLevel.Source SOURCE = load("parish-nave-fit", "nave/", true);
     }
 
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(NAVE_PROPERTY)) return Nave.SOURCE;
         if (Boolean.getBoolean(CHAPEL_PROPERTY)) return Chapel.SOURCE;
         return Boolean.getBoolean(VESTRY_PROPERTY) ? Vestry.SOURCE : Packaged.SOURCE;
     }
 
-    private static PackagedInvestigationLevel.Source load(String stem, String directory) {
-        var source = PackagedInvestigationLevel.load(new PackagedInvestigationLevel.Profile(
-            "church", "St. Brigid Parish", stem, DOCK, "parish-", "stone", "masonry", null, null), directory);
+    private static PackagedInvestigationLevel.Source load(String stem, String directory, boolean useLocalLayout) {
+        var profile = new PackagedInvestigationLevel.Profile(
+            "church", "St. Brigid Parish", stem, DOCK, "parish-", "stone", "masonry", null, null);
+        var source = useLocalLayout ? PackagedInvestigationLevel.loadWithLocalLayout(profile, directory)
+            : PackagedInvestigationLevel.load(profile, directory);
         var raw = source.scene();
         var spaces = raw.spaces().stream().map(space -> VAULTS.contains(space.id())
             ? new NativeInvestigationScene.Space(space.id(), space.owner(), space.x0(), space.z0(),

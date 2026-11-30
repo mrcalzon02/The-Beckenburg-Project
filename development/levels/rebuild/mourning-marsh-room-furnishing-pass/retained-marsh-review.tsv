@@ -1,0 +1,13 @@
+check	result
+revision	980ea98f9a2f854fb1df486af15f5d985dfb4a19bb40064db99be0e9d5b8c0fb-3c73c132302dfd09
+collision_sha256	6bcbf7ae915a239ec38b9a3da7408484be717314df022a870ccf626a7e25860d
+causeway_turn	The supported outside edge retains the causeway owner at normal step length
+physical_door_states	7 fitted doors; standing and crouched crossing, object, sight, aim and acoustics
+route_replays	56
+owner_spawns	14 native-supported regions and the expedition van
+deck_guards	3 supported edge sweeps in each posture stopped on the actual rails
+marsh-house-b-cupboard_protected_floor_samples	69
+marsh-house-a-cupboard_protected_floor_samples	69
+marsh-chapel-cupboard_protected_floor_samples	69
+mourning_marsh_cover	3 measured thresholds, standing/crouched entry and exit, both rear sides, full head-height protection, ghost sweep exclusion and zero-percent loss
+renderer	Software
