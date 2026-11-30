@@ -101,15 +101,27 @@ final class GreywaterInvestigationReview {
             var generator=map.level().socket("generator",2);
             var breaker=RoomLighting.breaker(map);
             var lights=(RoomLighting)NativeSchoolInteriorReview.field(host,"lights");
-            at=walk(scout,at,new Vec(16,0,35),new Vec(generator.x(),0,generator.z()+1.18));
+            var generatorApproach=new Vec(generator.x(),0,generator.z()+1.18);
+            var breakerApproach=new Vec(breaker.x(),0,breaker.z()+1.18);
+            at=walk(scout,at,new Vec(16,0,35),generatorApproach);
             WharfPowerChecks.use(map,scout,at,generator);
             witness.awaitExact("SOURCE|0");
             require(!lights.sourceRunning()&&!lights.supplied(),"The generator stop left power on");
+            // A real ghost electrical event can trip the breaker independently
+            // of the source. Reconnect it at its panel while the source is off.
+            if(!lights.breaker()){
+                at=walk(scout,at,breakerApproach);
+                WharfPowerChecks.use(map,scout,at,breaker);
+                require(witness.await("LIGHTS|").endsWith("|1")&&lights.breaker()&&!lights.supplied(),
+                    "Reconnecting the breaker alone did not preserve the generator outage");
+                at=walk(scout,at,generatorApproach);
+            }
             Thread.sleep(400);
             WharfPowerChecks.use(map,scout,at,generator);
             witness.awaitExact("SOURCE|1");
-            require(lights.supplied(),"The generator restart did not restore power");
-            at=walk(scout,at,new Vec(breaker.x(),0,breaker.z()+1.18));
+            require(lights.supplied(),"The generator restart did not restore power: running="
+                +lights.sourceRunning()+", breaker="+lights.breaker());
+            at=walk(scout,at,breakerApproach);
             WharfPowerChecks.use(map,scout,at,breaker);
             require(!lights.breaker()&&!lights.supplied(),"The breaker did not disconnect the supply");
             Thread.sleep(400);
@@ -133,7 +145,7 @@ final class GreywaterInvestigationReview {
             scout.client.absolve();
             scout.await("ACCEPT|ABSOLVE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|ABSOLUTION");
-            scout.await("RESULT|ABSOLVED",15000);
+            NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.ABSOLVED);
             witness.awaitExact("RESULT|ABSOLVED");
             ghost.awaitExact("RESULT|ABSOLVED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));

@@ -1,0 +1,12 @@
+named_revision	129cde5587785856bf6c75f3c2706ebd46ad5ae4f3bca12374194cbc74ea1962-ee79bf4ace32ef4f
+arrival	PASS Walked off the van deck, aimed at both gatehouse leaves and crossed their actual thresholds
+monastery-dorm-cupboard	PASS Standing and crouched TCP entry, concealment, reveal and exit. Protection from threshold to rear and spectral sweep exclusion
+monastery-archive-cupboard	PASS Standing and crouched TCP entry, concealment, reveal and exit. Protection from threshold to rear and spectral sweep exclusion
+measured_EMF	PASS ACCEPT|SCAN|READING EMF in 4 - EMF 6/10
+measured_THERMOMETER	PASS ACCEPT|SCAN|READING THERMOMETER in 4 - Air 15.7?C / 60.3?F
+measured_SPIRIT_BOX	PASS ACCEPT|SCAN|READING SPIRIT_BOX in 4 - Vocal fragment heard: "I'm here."
+identification_and_anchor	PASS Explicit hunter identification and a real anchor ward in the refectory
+bell_stair	PASS Both flights traversed to +6 m and back to ground
+monastery-chamber-cupboard	PASS Standing and crouched TCP entry, concealment, reveal and exit. Protection from threshold to rear and spectral sweep exclusion
+banishment_and_settlement	PASS Guarded the lower circle until all three peers received BANISHED. PAYOUT|9f885e41-eb4d-4233-b7a2-4bdc0585cfc1|BANISHED|645|174|1|1|5|3
+closed_case	PASS A new scan after settlement was rejected

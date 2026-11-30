@@ -1,0 +1,268 @@
+{
+  "date": "2026-11-29",
+  "scope": "Windows local software package with isolated homes and Java 17. The four full cases each use three loopback TCP peers. School verifies physical routes, doors, refuges, and power with four peers.",
+  "base_commit": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+  "archive_sha256": "f50cbcc91abb8f58e2d0e693dc094901f9f00b2d0999ab73d52b9fae2d357935",
+  "archive_size_bytes": 427207649,
+  "host_tick_milliseconds": 100,
+  "cases": [
+    {
+      "site": "ASYLUM",
+      "entrypoint": "AsylumContinuousReview",
+      "exit": 0,
+      "elapsed_seconds": 299.81,
+      "outcome": "ABSOLVED",
+      "configured_rite_ticks": 1050,
+      "result": "PASS Physical anchor ward and day-room rite yielded ABSOLVED and 479 credits / 146 XP",
+      "revision": "8962ca516a9b89a25045dcdb895660e8b20cc1ec590d38576a74daf5870e3f87-bf962dda717fbe41",
+      "receipt": "asylum.tsv",
+      "raw_receipt_sha256": "e9d20c8d2e35b2e41701bdb4fe662a2785a42e95e4e95515db2848b0fc1eabbc",
+      "receipt_sha256": "75c378f96fb47d3db08f8457a7c412e1d8d6db2cc6724809e7027b5bffc135bd",
+      "review_sources": {
+        "AsylumContinuousReview.java": "9643ff741b252f33e222f95229e23f793bb7faf573229700e8eea1f81b16a637",
+        "NativeSchoolInteriorReview.java": "9214db3a29b1169e79289b1c8c3de9c28448228910f766a7e71b2c3f54b1b56d",
+        "NorthwatchDoorRuntime.java": "239b059703dee77779be264684d09dc95daa54c706d807f75a8bc997077ad1d2"
+      },
+      "resources": [
+        {
+          "source_file": "development/levels/rebuild/asylum-enclosure-pass/asylum-stair.glb",
+          "archive_entry": "org/beckenburg/sites/asylum-stair.glb",
+          "sha256": "81445871322f28b78ddda557c27dbb291ab08febc19ae87ea13ce980d70cb3d1"
+        },
+        {
+          "source_file": "development/levels/rebuild/asylum-enclosure-pass/asylum-stair.hcs2",
+          "archive_entry": "org/beckenburg/sites/asylum-stair.hcs2",
+          "sha256": "7e3088c8b7f06d684ef277d05a222a9f48281b51bd0a38343e386ab52d07dc43"
+        },
+        {
+          "source_file": "development/levels/rebuild/asylum-enclosure-pass/arrival.tsv",
+          "archive_entry": "org/beckenburg/sites/asylum-arrival.tsv",
+          "sha256": "b8992a93debcf696119da0cb69d9feb8f50cbe403d555a1050a5b82d5cb16c58"
+        },
+        {
+          "source_file": "development/levels/rebuild/asylum-enclosure-pass/door-survey.tsv",
+          "archive_entry": "org/beckenburg/sites/asylum-door-survey.tsv",
+          "sha256": "d6f57e067cd12eeb7c9771b2773dceeb11336243afa211359a4ff433e542537d"
+        },
+        {
+          "source_file": "development/levels/rebuild/asylum-enclosure-pass/mission.tsv",
+          "archive_entry": "org/beckenburg/sites/asylum-mission.tsv",
+          "sha256": "9f5386bc53f4a42ade52f3d3124709def54bc2ebc9d702e5d459a8706e7a0008"
+        },
+        {
+          "source_file": "development/levels/rebuild/asylum-enclosure-pass/services.tsv",
+          "archive_entry": "org/beckenburg/sites/asylum-services.tsv",
+          "sha256": "a52718fc89f097dce64efac48c4eb06630d94d3814c87fa03723481eedd4b83f"
+        }
+      ],
+      "credits": 479,
+      "xp": 146,
+      "failed_fixture_receipt": {
+        "path": "asylum-door-fixture-before.log",
+        "sha256": "6f4ea4b9be1e650f6948436737f6992695962b693d665b0c8c921c3b106a1150",
+        "finding": "The host accepted the door interaction. The assertion read door state from a separate named map instance. The corrected replay reads the open-door snapshot from both TCP clients."
+      }
+    },
+    {
+      "site": "MINE",
+      "entrypoint": "MineInvestigationReview",
+      "exit": 0,
+      "elapsed_seconds": 212.9,
+      "outcome": "CLEANSED",
+      "configured_rite_ticks": 750,
+      "result": "PASS CLEANSED reported to all three peers; 479 credits and 146 XP",
+      "revision": "5fbc699368ff1eeb093700664f07f423e185f81a5ced77cad80dcf8fbf2dd3cd-70534907b585b21c",
+      "receipt": "mine.tsv",
+      "raw_receipt_sha256": "eca5e006fe7f3a28962c4c2183167e81c2b1647870fc9bf0e00bd597ff649080",
+      "receipt_sha256": "876aee92e74fbc89d1e4197a5f0c9fec5c8496ba35a2805d41140e50edf0332e",
+      "review_sources": {
+        "MineInvestigationReview.java": "3db8542fef79dea36689a8376fb0f032fcc7303258f6b807a264f76976d335a4",
+        "NativeSchoolInteriorReview.java": "9214db3a29b1169e79289b1c8c3de9c28448228910f766a7e71b2c3f54b1b56d",
+        "NorthwatchDoorRuntime.java": "239b059703dee77779be264684d09dc95daa54c706d807f75a8bc997077ad1d2"
+      },
+      "resources": [
+        {
+          "source_file": "development/levels/rebuild/mine-case-pass/mine-case.glb",
+          "archive_entry": "org/beckenburg/sites/mine-case.glb",
+          "sha256": "fef1de7f0fd426305b22a89c9d8a11c3583e635e2a32731dc05eac6a70aa6d8e"
+        },
+        {
+          "source_file": "development/levels/rebuild/mine-case-pass/mine-case.hcs2",
+          "archive_entry": "org/beckenburg/sites/mine-case.hcs2",
+          "sha256": "6b4407d2bb1807127044085c9b1caa0fa049149621a12b10cf37d375a96f2920"
+        },
+        {
+          "source_file": "development/levels/rebuild/mine-case-pass/mine-sump.water",
+          "archive_entry": "org/beckenburg/sites/mine-sump.water",
+          "sha256": "6001ddd6088a78541d85eff4dc38bb1d83ce5294f10b5e16c5b2a5eb83624dd1"
+        },
+        {
+          "source_file": "development/levels/rebuild/mine-case-pass/arrival.tsv",
+          "archive_entry": "org/beckenburg/sites/mine-arrival.tsv",
+          "sha256": "c1cfbb885ed0da3b50d3d6d06a13af65077e23227d694401feb1cbc97f8b6d2c"
+        },
+        {
+          "source_file": "development/levels/rebuild/mine-case-pass/door-survey.tsv",
+          "archive_entry": "org/beckenburg/sites/mine-door-survey.tsv",
+          "sha256": "6d02d3c0edbc949f4b0210e62aa23547f4dd9696d0c63c5f6ba0ba695d58f0b0"
+        },
+        {
+          "source_file": "development/levels/rebuild/mine-case-pass/mission.tsv",
+          "archive_entry": "org/beckenburg/sites/mine-mission.tsv",
+          "sha256": "2356f2d43e1b2323114a2a9d9ee20705fee6d72bb8394b49cc3f9e24f0df8462"
+        }
+      ],
+      "credits": 479,
+      "xp": 146
+    },
+    {
+      "site": "MONASTERY",
+      "entrypoint": "MonasteryInvestigationReview",
+      "exit": 0,
+      "elapsed_seconds": 260.01,
+      "outcome": "BANISHED",
+      "configured_rite_ticks": 900,
+      "result": "PASS Guarded the lower circle until all three peers received BANISHED. PAYOUT|9f885e41-eb4d-4233-b7a2-4bdc0585cfc1|BANISHED|645|174|1|1|5|3",
+      "revision": "129cde5587785856bf6c75f3c2706ebd46ad5ae4f3bca12374194cbc74ea1962-ee79bf4ace32ef4f",
+      "receipt": "monastery.tsv",
+      "raw_receipt_sha256": "32d18faa82f352c8db51e7cc0403138576f75772b7234b7a3dbe970a2841d3af",
+      "receipt_sha256": "d9e122d9109d6d8d8e9c6f419974a2e208cc2c0779ce45efefeceb4b8c8d884e",
+      "review_sources": {
+        "MonasteryInvestigationReview.java": "7352541822dcbdf593045cb905f4d23d47142440818687b0fbf1f9a341d02703",
+        "NativeSchoolInteriorReview.java": "9214db3a29b1169e79289b1c8c3de9c28448228910f766a7e71b2c3f54b1b56d",
+        "NorthwatchDoorRuntime.java": "239b059703dee77779be264684d09dc95daa54c706d807f75a8bc997077ad1d2"
+      },
+      "resources": [
+        {
+          "source_file": "development/levels/rebuild/monastery-perimeter-pass/wld-10/monastery-with-perimeter.glb",
+          "archive_entry": "org/beckenburg/sites/wld-10/monastery-with-perimeter.glb",
+          "sha256": "d6000d728798ab71b50b0f393673bd1684a7f9401eef2a0406afdbd00ccccab4"
+        },
+        {
+          "source_file": "development/levels/rebuild/monastery-perimeter-pass/wld-10/monastery-with-perimeter.hcs2",
+          "archive_entry": "org/beckenburg/sites/wld-10/monastery-with-perimeter.hcs2",
+          "sha256": "a996deca5936ec2072a2781038467c52f93230e8b5759f95c347e4fb77715237"
+        },
+        {
+          "source_file": "development/levels/rebuild/monastery-perimeter-pass/wld-10/runtime-input.tsv",
+          "archive_entry": "org/beckenburg/sites/wld-10/runtime-input.tsv",
+          "sha256": "854e6513c6036fb027ce96c525198301e70c32a72502346492ef28ef51b23e43"
+        },
+        {
+          "source_file": "development/levels/rebuild/monastery-perimeter-pass/wld-10/door-schedule.tsv",
+          "archive_entry": "org/beckenburg/sites/wld-10/door-schedule.tsv",
+          "sha256": "d926a95a190d13bb5eb7a1bac54a9fd4719e243f1f6f651e1a6cdedac973758e"
+        },
+        {
+          "source_file": "development/levels/rebuild/monastery-perimeter-pass/wld-10/electrical-schedule.tsv",
+          "archive_entry": "org/beckenburg/sites/wld-10/electrical-schedule.tsv",
+          "sha256": "79f425a9671b9555ad834d0c5e357e1cb3544b2ae3902f443e56fc762d650f98"
+        },
+        {
+          "source_file": "development/levels/rebuild/monastery-perimeter-pass/source-hashes.tsv",
+          "archive_entry": "org/beckenburg/sites/wld-10/source-hashes.tsv",
+          "sha256": "59a353fa4b2d669d8996a956e8c4f75461f60b94efcfb6cfd64b9a87d94cbb16"
+        }
+      ],
+      "credits": 645,
+      "xp": 174,
+      "failed_fixture_receipt": {
+        "path": "monastery-door-fixture-before.log",
+        "sha256": "7fa8388fe735e9a1ed8a45c06c5d7732890d4d66ea72f6f68066054d0133198e",
+        "finding": "The host accepted the door interaction. The assertion read door state from a separate named map instance. The corrected replay reads the open-door snapshot from both TCP clients."
+      }
+    },
+    {
+      "site": "NORTHWATCH",
+      "entrypoint": "NorthwatchInvestigationReview",
+      "exit": 0,
+      "elapsed_seconds": 200.07,
+      "outcome": "BANISHED",
+      "configured_rite_ticks": 900,
+      "result": "PASS BANISHED reported to all three peers; configured rite 900 ticks; 396 credits and 132 XP",
+      "revision": "5edd23c32b02ba47962370b0351ea0bdf0b7e7183fe011b312385ea7e0193abd-87926159fbf8115c",
+      "receipt": "northwatch-door-retest.tsv",
+      "raw_receipt_sha256": "07b06389335695eb3096e0fd5b1d2e1b42e6cd77ed4b3faaec6df11e12e64927",
+      "receipt_sha256": "7fd88caee0308861bfa233df55f68631a7635857b7ad62a93cec56932cb66c3d",
+      "review_sources": {
+        "NativeSchoolInteriorReview.java": "9214db3a29b1169e79289b1c8c3de9c28448228910f766a7e71b2c3f54b1b56d",
+        "NorthwatchDoorRuntime.java": "239b059703dee77779be264684d09dc95daa54c706d807f75a8bc997077ad1d2",
+        "NorthwatchInvestigationReview.java": "21b1f2c087b2a5c6071dcddd2b1d680e4212b7fd54585d29a2791938038b343f"
+      },
+      "resources": [
+        {
+          "source_file": "development/levels/rebuild/northwatch-furnishing-pass/wld-08/station-with-furnishings.glb",
+          "archive_entry": "org/beckenburg/sites/wld-08/station-with-furnishings.glb",
+          "sha256": "2a91ae44128c2b1f583863ff6d4640c237bf5117d041283e9f85367ab882c190"
+        },
+        {
+          "source_file": "development/levels/rebuild/northwatch-furnishing-pass/wld-08/station-with-furnishings.hcs2",
+          "archive_entry": "org/beckenburg/sites/wld-08/station-with-furnishings.hcs2",
+          "sha256": "13c838555e063dccbfb22f07431d864ef42e05a16e1d179939ca767a0427d909"
+        },
+        {
+          "source_file": "development/levels/rebuild/northwatch-furnishing-pass/wld-08/runtime-input.tsv",
+          "archive_entry": "org/beckenburg/sites/wld-08/runtime-input.tsv",
+          "sha256": "b690d597ca98f97c41344deba94f704267cb7961f5a3f94e6e789dc27f1dafef"
+        },
+        {
+          "source_file": "development/levels/rebuild/northwatch-furnishing-pass/wld-08/door-schedule.tsv",
+          "archive_entry": "org/beckenburg/sites/wld-08/door-schedule.tsv",
+          "sha256": "bae0309561e6cf98b90d741d13a8f7f91a9c9e7da4ce7a4e6f5e82f0d51ac11d"
+        },
+        {
+          "source_file": "development/levels/rebuild/northwatch-named-pass/source-hashes.tsv",
+          "archive_entry": "org/beckenburg/sites/wld-08/source-hashes.tsv",
+          "sha256": "a91ea06ed15a55c158b55666f5bb14f6ded4880ecb41f9bd036024327651d03e"
+        }
+      ],
+      "credits": 396,
+      "xp": 132
+    },
+    {
+      "site": "SCHOOL",
+      "entrypoint": "NativeSchoolInteriorReview",
+      "exit": 0,
+      "elapsed_seconds": 18.92,
+      "outcome": "DOOR_AND_POWER",
+      "configured_rite_ticks": null,
+      "result": "Four peers, physical cargo departure and new assembly door crossing",
+      "revision": "2e5d19fc5d9397a115eab5a3effff41925d8cbe53c936330293ca34b9a23ddcd",
+      "receipt": "school.tsv",
+      "raw_receipt_sha256": "d6e1f640cf3272b9452e5269b6070223bfd8d6e2b345d574fc75ad2745661c0b",
+      "receipt_sha256": "d9f4bb71d113c1ed72dca4fa43bafbfb9ab58f31c4e37198feb5a219efc23ab9",
+      "review_sources": {
+        "NativeSchoolInteriorReview.java": "9214db3a29b1169e79289b1c8c3de9c28448228910f766a7e71b2c3f54b1b56d",
+        "NorthwatchDoorRuntime.java": "12d69958c725c358af9a120de82de9049f0677003e2ab7ddb8eae438fc470beb"
+      },
+      "resources": [
+        {
+          "source_file": "development/levels/rebuild/school-electrical-pass/school-electrical.glb",
+          "archive_entry": "org/beckenburg/sites/school-electrical.glb",
+          "sha256": "f98180dff6296b89935a05cbbfa92778dfcf990c56dc80e817f875aa0e2989d9"
+        },
+        {
+          "source_file": "development/levels/rebuild/school-electrical-pass/school-electrical.hcs2",
+          "archive_entry": "org/beckenburg/sites/school-electrical.hcs2",
+          "sha256": "14543c43d51b0e58c78c6aae9c2edd57708ad7f3598f04a47471c668c4d75244"
+        },
+        {
+          "source_file": "development/levels/rebuild/school-electrical-pass/circulation.tsv",
+          "archive_entry": "org/beckenburg/sites/school-circulation.tsv",
+          "sha256": "0b86297607d6c0dca5b01590cdf0b84df90fcd3d1787083eb73147bb0ef34510"
+        },
+        {
+          "source_file": "development/levels/rebuild/school-electrical-pass/door-schedule.tsv",
+          "archive_entry": "org/beckenburg/sites/school-door-schedule.tsv",
+          "sha256": "a695d470203ecd2813daa61fb2f311d9aa7b00cdc12a2fba98bb20c953366328"
+        },
+        {
+          "source_file": "development/levels/rebuild/school-electrical-pass/mission.tsv",
+          "archive_entry": "org/beckenburg/sites/school-mission.tsv",
+          "sha256": "75503c9f8383246cf188d0518a36c5380297cccfa1a25e32460137dc3b715fd3"
+        }
+      ],
+      "tcp_power": "Host ghost trip and physically aimed breaker reset"
+    }
+  ]
+}

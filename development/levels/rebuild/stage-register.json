@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-11-14",
+  "date": "2026-11-29",
   "timezone": "America/Anchorage",
   "status": "EXECUTION_IN_PROGRESS",
   "source_baseline": "ad9bb45c20c3754931637bdfa50968a35defeaf9",
@@ -1763,7 +1763,7 @@
         },
         "S06": {
           "status": "IN_PROGRESS",
-          "source_sha": "60a239ddf6cd183cd4676cef241ae70a88d5107e",
+          "source_sha": "0172c89b1ead0134df0469f66800c9466e4daa73",
           "evidence": [
             "development/levels/rebuild/house/story-construction.md",
             "development/levels/rebuild/house/story-native-verification.json",
@@ -1774,7 +1774,8 @@
             "development/levels/rebuild/house/services-contacts.json",
             "development/levels/rebuild/house/asset-use.csv",
             "development/levels/rebuild/verification/house-heating-water-2026-11-07/verification.json",
-            "development/levels/rebuild/verification/house-native-migration-2026-11-07/verification.json"
+            "development/levels/rebuild/verification/house-native-migration-2026-11-07/verification.json",
+            "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-operating-stance.png"
           ],
           "defects": [
             "DEV-311",
@@ -1793,9 +1794,10 @@
             "DEV-338",
             "DEV-339",
             "DEV-341",
-            "DEV-342"
+            "DEV-342",
+            "DEV-677"
           ],
-          "next_action": "Verify exact365/full/native/GPU and deployed migration captures; finish fresh House default promotion, authored encounter, matched door/circuit/light/material/wear and complete location/client/mission/hardware acceptance, then continue all29packets and later unfinished maps."
+          "next_action": "Verify the integrated House encounter and current circuits in continuous solo and LAN cases. Complete native save/reopen and installed movement and visual acceptance."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -3097,11 +3099,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP ABSOLVED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -4318,11 +4324,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP BANISHED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -4553,11 +4563,15 @@
           "next_action": "Complete the wider Dam structural, optical and fixture fit inspection around the verified hall and spillway."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP CLEANSED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -4986,11 +5000,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP ABSOLVED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -5210,11 +5228,15 @@
           "next_action": "Complete the full roof, wall, trestle and interior optical and load-path checks."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP ABSOLVED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -5425,11 +5447,15 @@
           "next_action": "Complete the full roof, wall, trestle and interior optical and load-path checks."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP ABSOLVED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -7415,5 +7441,18 @@
       "tcp_peers": 4
     },
     "next_action": "Fit the School plant breaker and connected fixtures to the retained rooms, then install three supported hiding candidates and test ordinary review selection."
+  },
+  "roster_resume_checkpoint": {
+    "status": "SAVED_ROSTER_MERGED_SCOPED_CASES_LOCALLY_VERIFIED",
+    "baseline": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+    "merge": "b8dbc2e984335622cadafef05d6af7a997f1115e",
+    "case_evidence": "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json",
+    "performance_evidence": "development/performance/hardware/2026-11-29-map-roster/README.md",
+    "counts": {
+      "investigations": 28,
+      "headquarters": 1,
+      "replayed_collision_receipts": 6
+    },
+    "next_action": "Complete native editor/save parity and the remaining work in the 26 November map diagnostic. Verify installed and sustained performance before any final location acceptance."
   }
 }

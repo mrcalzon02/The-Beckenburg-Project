@@ -57,6 +57,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--jar", type=Path, default=ROOT / "build/beckenburg-game.jar")
+    parser.add_argument("--site", action="append", choices=[site for site, _, _ in CASES],
+                        help="Replay only this site. Repeat to select multiple sites.")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists():
@@ -66,7 +68,9 @@ def main():
     diagnostic = json.loads((ROOT / "development/levels/MAP_DEVELOPMENT_DIAGNOSTIC_2026-11-26.json").read_text(encoding="utf-8"))
     prior = {row["id"]: row for row in diagnostic["case_source_checks"]}
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    summary = {"source_commit": revision, "jar_sha256": sha(jar), "scope": "packaged TCP case replay only",
+    changes = subprocess.check_output(["git", "diff", "--name-only", "HEAD"], cwd=ROOT, text=True).splitlines()
+    summary = {"source_commit": revision, "tracked_worktree_changes": changes,
+               "jar_sha256": sha(jar), "scope": "packaged TCP case replay only",
                "cases": []}
     summary_path = output / "summary.json"
     write_summary(summary_path, summary)
@@ -83,6 +87,7 @@ def main():
         shutil.copyfile(src, package / src.name)
     shutil.copyfile(Path(__file__).with_name("GallowsInvestigationReview.java"),
                     package / "GallowsInvestigationReview.java")
+    preferences = ROOT / "src/test/java/org/beckenburg/VerificationPreferencesFactory.java"
     compile_cmd = ["javac", "--release", "17", "-encoding", "UTF-8",
                    "-cp", str(jar), "-sourcepath",
                    os.pathsep.join((str(work / "source"), str(ROOT / "src/test/java"))),
@@ -91,6 +96,8 @@ def main():
     # suppress the remaining cases or hide its own failure.
     with zipfile.ZipFile(jar) as archive:
         for site, entrypoint, outcome in CASES:
+            if args.site and site not in args.site:
+                continue
             folder = output / site
             folder.mkdir()
             row = {"site": site, "entrypoint": entrypoint, "expected_outcome": outcome,
@@ -111,14 +118,16 @@ def main():
                 case_classes.mkdir()
                 cmd = compile_cmd.copy()
                 cmd[cmd.index("-d")+1] = str(case_classes)
-                rc = run(cmd + [str(package / (entrypoint + ".java"))], folder / "compile.log", 180)
+                rc = run(cmd + [str(package / (entrypoint + ".java")), str(preferences)], folder / "compile.log", 180)
                 row["compile_exit"] = rc
                 if rc:
                     raise ValueError("review compilation failed; inspect compile.log")
                 receipt = folder / "case.tsv"
                 home = folder / "home"
                 home.mkdir()
-                rc = run(["java", "-ea", "-Djava.awt.headless=true", "-Duser.home=" + str(home),
+                rc = run(["java", "-ea", "-Xmx1024m", "-Djava.awt.headless=true",
+                          "-Djava.util.prefs.PreferencesFactory=org.beckenburg.VerificationPreferencesFactory",
+                          "-Duser.home=" + str(home),
                           "-cp", os.pathsep.join((str(jar), str(case_classes))),
                           "org.beckenburg." + entrypoint, str(receipt)],
                          folder / "case.log", 480)

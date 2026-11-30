@@ -229,7 +229,8 @@ public final class NativeSchoolInteriorReview {
             long until=System.nanoTime()+java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(timeoutMs);
             while(System.nanoTime()<until){
                 String row=input.poll(100,java.util.concurrent.TimeUnit.MILLISECONDS);
-                if(row!=null&&(match.test(row)||row.startsWith("REJECT|"))){
+                if(row!=null&&(match.test(row)||row.startsWith("REJECT|")
+                        ||row.equals("INFO|network connection ended")||row.equals("INFO|host simulation stopped"))){
                     require(match.test(row),"Expected "+expected+" but host sent "+row);
                     return row;
                 }
@@ -238,6 +239,19 @@ public final class NativeSchoolInteriorReview {
         }
 
         @Override public void close(){client.close();}
+    }
+
+    static int awaitRiteResult(LanHost host,Peer investigator,LanCase.Outcome outcome)throws Exception {
+        var mission=(LanCase)field(host,"mission");
+        int requiredTicks=mission.requiredRitualTicks();
+        String expected="RESULT|"+outcome;
+        // The host ticks every 100 ms. Allow extra time for pauses,
+        // ghost interference, and packet delivery.
+        String frame=investigator.awaitMatching(row->row.startsWith("RESULT|")
+            ||row.equals("RITUAL|BROKEN")||row.equals("RITUAL|DISPROVED"),
+            expected+" after the configured "+requiredTicks+" host ticks",requiredTicks*100L+30_000);
+        require(frame.equals(expected),"Expected "+expected+" after "+requiredTicks+" host ticks but received "+frame);
+        return requiredTicks;
     }
 
     static Vec body(String row){

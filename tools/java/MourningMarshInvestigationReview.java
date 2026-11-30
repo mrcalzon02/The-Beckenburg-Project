@@ -97,7 +97,7 @@ final class MourningMarshInvestigationReview {
             scout.client.absolve();
             scout.await("ACCEPT|ABSOLVE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|ABSOLUTION");
-            scout.await("RESULT|ABSOLVED",15000);
+            NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.ABSOLVED);
             witness.awaitExact("RESULT|ABSOLVED");
             ghost.awaitExact("RESULT|ABSOLVED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));

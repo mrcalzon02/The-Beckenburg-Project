@@ -104,7 +104,7 @@ final class MineInvestigationReview {
             scout.client.cleanse();
             scout.await("ACCEPT|CLEANSE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|CLEANSING");
-            scout.await("RESULT|CLEANSED",15000);
+            NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.CLEANSED);
             witness.awaitExact("RESULT|CLEANSED");
             ghost.awaitExact("RESULT|CLEANSED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));

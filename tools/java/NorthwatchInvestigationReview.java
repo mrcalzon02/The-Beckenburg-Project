@@ -97,11 +97,7 @@ final class NorthwatchInvestigationReview {
             scout.client.banish();
             scout.await("ACCEPT|BANISH|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|BANISHMENT");
-            var mission=(LanCase)NativeSchoolInteriorReview.field(host,"mission");
-            int ritualTicks=mission.requiredRitualTicks();
-            // The ordinary host retains its 100 ms simulation clock and the
-            // complete configured rite; the margin only covers delivery.
-            scout.await("RESULT|BANISHED",ritualTicks*100L+15_000);
+            int ritualTicks=NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.BANISHED);
             witness.awaitExact("RESULT|BANISHED");
             ghost.awaitExact("RESULT|BANISHED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));

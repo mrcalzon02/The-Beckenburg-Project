@@ -154,11 +154,16 @@ final class NorthwatchDoorRuntime {
         var target=InteractionFocus.pick(map,observer,List.of());
         require(target!=null&&target.kind()==InteractionFocus.Kind.DOOR&&target.id().equals(Integer.toString(id)),
                 "Live Northwatch aim missed leaf "+id+" / "+target);
+        require(!map.doorOpen(id),"Native door "+id+" was already open before the interaction");
         leader.client.turn(Math.floorMod((int)Math.round(Math.toDegrees(yaw)),360));
         leader.client.interact(target,yaw,-.10);
-        leader.awaitExact("ACCEPT|INTERACT|Open door");
-        var frameState=witness.await("DOORS|");
-        while(!List.of(frameState.substring(6).split(",")).contains(Integer.toString(id)))frameState=witness.await("DOORS|");
+        String accepted=leader.await("ACCEPT|INTERACT|");
+        require(accepted.equals("ACCEPT|INTERACT|"+target.name()),
+            "Native door "+id+" did not acknowledge "+target.name()+" / "+accepted);
+        java.util.function.Predicate<String> opened=row->row.startsWith("DOORS|")
+            &&List.of(row.substring(6).split(",")).contains(Integer.toString(id));
+        leader.awaitMatching(opened,"initiator door-open snapshot for "+id,5000);
+        var frameState=witness.awaitMatching(opened,"witness door-open snapshot for "+id,5000);
         replica.applyDoorSnapshot(frameState.substring(6));
         require(replica.doorOpen(id),"Witness did not apply operating leaf "+id);
         return walk(leader,at,crossed);
