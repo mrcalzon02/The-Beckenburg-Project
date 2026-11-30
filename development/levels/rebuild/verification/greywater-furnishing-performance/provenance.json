@@ -1,0 +1,85 @@
+{
+  "archive": "gpu-client/target/BeckenburgGPU.jar",
+  "archive_sha256": "f52b7a4f8a994c8a1e8b58e1f9574bbb5e339eafeb76cac5153447b9e7c784d0",
+  "camera_sha256": "d12a1816a3e5ddd2e770a6409fa750358c0d7143411871824d8cd81168cf400e",
+  "frames_per_process": 522,
+  "runtime": {
+    "gpu": "OpenGL NVIDIA GeForce RTX 5070/PCIe/SSE2 / 3.3.0 NVIDIA 616.64",
+    "java": "17.0.12+8-LTS-286",
+    "resolution": "768x480",
+    "os": "Windows 11"
+  },
+  "assets": {
+    "org/beckenburg/sites/wld-13/greywater-review.glb": {
+      "bytes": 7477728,
+      "sha256": "08aa018ec0e21a15cef390be8b6664902fafb4a44ba97d422d3c6f85d04d6a4e"
+    },
+    "org/beckenburg/sites/wld-13/greywater-review.hcs2": {
+      "bytes": 1492054,
+      "sha256": "13e8dcc3f44895f72f1461e76b6a4f16d8a28a836e153037b8ad64f101220a25"
+    },
+    "org/beckenburg/sites/wld-13/processing/greywater-review.glb": {
+      "bytes": 7600380,
+      "sha256": "79b602039a48ea94f1550eca020ca678d1ca08d788343e6cc5381a45dd173773"
+    },
+    "org/beckenburg/sites/wld-13/processing/greywater-review.hcs2": {
+      "bytes": 1526244,
+      "sha256": "efae3593f5503f9da3306cec072725f339b5080776feb8af9ecb09344fbb3bba"
+    },
+    "org/beckenburg/sites/wld-13/processing/runtime-input.tsv": {
+      "bytes": 6244,
+      "sha256": "bb1bddf23ffe41dcc07d2a74bb48d2a4c96dad633bfa21ce6871f6893197ad9f"
+    },
+    "org/beckenburg/sites/wld-13/runtime-input.tsv": {
+      "bytes": 6245,
+      "sha256": "70738a05915cf40a8492ea516648b9dee87725dfc2660b7898a5a4761a0a61f2"
+    }
+  },
+  "replays": {
+    "ab_ordinary": {
+      "comparison": "AB",
+      "waiter": "ordinary",
+      "pairs": 6,
+      "arms": {
+        "baseline": {
+          "revision": "e8279bdfa11468ac4dadde8604f7af3ff80be263f4da80256d50162409a3ac30-1105c6f4e0edc1c9",
+          "collision_sha256": "13e8dcc3f44895f72f1461e76b6a4f16d8a28a836e153037b8ad64f101220a25"
+        },
+        "fitted": {
+          "revision": "7f8594b002dd1c4c820f42047ca218ad792c1b238f169a307a41fef03b2dc90d-1105c6f4e0edc1c9",
+          "collision_sha256": "efae3593f5503f9da3306cec072725f339b5080776feb8af9ecb09344fbb3bba"
+        }
+      }
+    },
+    "ab_high_resolution": {
+      "comparison": "AB",
+      "waiter": "high-resolution",
+      "pairs": 4,
+      "arms": {
+        "baseline": {
+          "revision": "e8279bdfa11468ac4dadde8604f7af3ff80be263f4da80256d50162409a3ac30-1105c6f4e0edc1c9",
+          "collision_sha256": "13e8dcc3f44895f72f1461e76b6a4f16d8a28a836e153037b8ad64f101220a25"
+        },
+        "fitted": {
+          "revision": "7f8594b002dd1c4c820f42047ca218ad792c1b238f169a307a41fef03b2dc90d-1105c6f4e0edc1c9",
+          "collision_sha256": "efae3593f5503f9da3306cec072725f339b5080776feb8af9ecb09344fbb3bba"
+        }
+      }
+    },
+    "aa_high_resolution": {
+      "comparison": "AA",
+      "waiter": "high-resolution",
+      "pairs": 4,
+      "arms": {
+        "baseline": {
+          "revision": "e8279bdfa11468ac4dadde8604f7af3ff80be263f4da80256d50162409a3ac30-1105c6f4e0edc1c9",
+          "collision_sha256": "13e8dcc3f44895f72f1461e76b6a4f16d8a28a836e153037b8ad64f101220a25"
+        },
+        "baseline-repeat": {
+          "revision": "e8279bdfa11468ac4dadde8604f7af3ff80be263f4da80256d50162409a3ac30-1105c6f4e0edc1c9",
+          "collision_sha256": "13e8dcc3f44895f72f1461e76b6a4f16d8a28a836e153037b8ad64f101220a25"
+        }
+      }
+    }
+  }
+}

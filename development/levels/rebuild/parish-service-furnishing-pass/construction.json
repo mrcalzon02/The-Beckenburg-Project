@@ -1,0 +1,347 @@
+{
+  "source": {
+    "parish-chapel-vault.glb": "9aa16ac10f26e837e265fcd28aef4c1380221090af1fbb6d36a2b8f4a9155c47",
+    "parish-chapel-vault.hcs2": "e2e5e165fe0de3022173c9b4e33ae18297753b86690b71702d4b851c590f7b2a",
+    "runtime-input.tsv": "8f89087d51b001748ccf93b2845a132688b807bf56a8f67a700ad229ede85880",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-service-furnishings.glb": "ea7f3a4e916b2826284171f8be0d6c3c5cb3dd6eafa3e7fa6896083643d129e1",
+    "parish-service-furnishings.hcs2": "a46897c7e71dda5331e8878d80a33e3cbd6fe166ca866ea085bfb81e09c98e44",
+    "runtime-input.tsv": "8f89087d51b001748ccf93b2845a132688b807bf56a8f67a700ad229ede85880",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "7a3470ed941cc4a5ecffac9e018ae90eb1a75839281aaf16e99abc3b605b8f88",
+  "original_glb": {
+    "original_binary_bytes_preserved": 2927716,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  },
+  "retained_components": 542,
+  "added_components": 11,
+  "furnishings": [
+    {
+      "room": "office",
+      "label": "writing desk",
+      "coords": [
+        11.39,
+        0,
+        27.05
+      ],
+      "nodes": [
+        "Parish writing desk 01"
+      ],
+      "nearest_route": "L05",
+      "centreline_clearance_m": 0.55193,
+      "asset": "level_blockout_headmaster_desk",
+      "sha256": "0c5e6f6383716091ccd60c36337dc6bae4fa2b0d9b0320e7b46c55c04516a617",
+      "bounds": [
+        [
+          10.465,
+          0.0,
+          26.619999
+        ],
+        [
+          12.315001,
+          0.805,
+          27.48
+        ]
+      ],
+      "pivot": [
+        11.390000343322754,
+        -0.06499999761581421,
+        27.049999237060547
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "office",
+      "label": "operator chair",
+      "coords": [
+        11.39,
+        0,
+        27.99
+      ],
+      "nodes": [
+        "Parish operator chair 01"
+      ],
+      "nearest_route": "L05",
+      "centreline_clearance_m": 0.85273,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          11.132728,
+          0.0,
+          27.727295
+        ],
+        [
+          11.647273,
+          1.008264,
+          28.252703
+        ]
+      ],
+      "pivot": [
+        11.389894485473633,
+        -7.823108383320232e-09,
+        27.97235107421875
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "office",
+      "label": "filing cabinet",
+      "coords": [
+        14.22,
+        0,
+        26.56
+      ],
+      "nodes": [
+        "Parish filing cabinet 01"
+      ],
+      "nearest_route": "L05",
+      "centreline_clearance_m": 1.6663,
+      "asset": "level_blockout_archive_cabinet",
+      "sha256": "e4b5e2e6f085980a68b8d151aa4fdbec3ee359f5e7a8ccf02d6c3a0d4f6583ec",
+      "bounds": [
+        [
+          13.68,
+          0.0,
+          26.296499
+        ],
+        [
+          14.76,
+          2.0,
+          26.8235
+        ]
+      ],
+      "pivot": [
+        14.220000267028809,
+        0.0,
+        26.5314998626709
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "consultation",
+      "label": "north visitor chair",
+      "coords": [
+        11.32,
+        0,
+        23.08
+      ],
+      "nodes": [
+        "Parish north visitor chair 01"
+      ],
+      "nearest_route": "L10",
+      "centreline_clearance_m": 0.7815,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          11.062727,
+          0.0,
+          22.817297
+        ],
+        [
+          11.577272,
+          1.008264,
+          23.342705
+        ]
+      ],
+      "pivot": [
+        11.32010555267334,
+        -7.823108383320232e-09,
+        23.09764862060547
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "consultation",
+      "label": "south visitor chair",
+      "coords": [
+        11.32,
+        0,
+        24.92
+      ],
+      "nodes": [
+        "Parish south visitor chair 01"
+      ],
+      "nearest_route": "L10",
+      "centreline_clearance_m": 0.7815,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          11.062727,
+          0.0,
+          24.657295
+        ],
+        [
+          11.577272,
+          1.008264,
+          25.182703
+        ]
+      ],
+      "pivot": [
+        11.319893836975098,
+        -7.823108383320232e-09,
+        24.90235137939453
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "consultation",
+      "label": "side table",
+      "coords": [
+        10.55,
+        0,
+        24
+      ],
+      "nodes": [
+        "Parish side table 01"
+      ],
+      "nearest_route": "L10",
+      "centreline_clearance_m": 1.25,
+      "asset": "level_event_side_table_worn",
+      "sha256": "6a81b4430a905d8a261d63cba0b6c85cfe09a5d756222579b133d59a842a86f4",
+      "bounds": [
+        [
+          10.35,
+          0.0,
+          23.77
+        ],
+        [
+          10.75,
+          0.755,
+          24.23
+        ]
+      ],
+      "pivot": [
+        10.550000190734863,
+        0.0,
+        24.0
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "vestry-wash",
+      "label": "pedestal basin",
+      "coords": [
+        33.4,
+        0,
+        8
+      ],
+      "nodes": [
+        "Parish pedestal basin 01"
+      ],
+      "nearest_route": "L14",
+      "centreline_clearance_m": 0.65,
+      "asset": "level_bath_basin",
+      "sha256": "d73a6dbc5349adb329f8019ee153199b3dfc7c65e89423d9390068f865388aaf",
+      "bounds": [
+        [
+          33.150002,
+          0.0,
+          7.67
+        ],
+        [
+          33.650002,
+          1.136,
+          8.33
+        ]
+      ],
+      "pivot": [
+        33.400001525878906,
+        0.0,
+        8.0
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "vestments",
+      "label": "vestment wardrobe",
+      "coords": [
+        33.49,
+        0,
+        12.7
+      ],
+      "nodes": [
+        "Parish vestment wardrobe 01",
+        "Parish vestment wardrobe 02",
+        "Parish vestment wardrobe 03",
+        "Parish vestment wardrobe 04"
+      ],
+      "nearest_route": "L15",
+      "centreline_clearance_m": 0.67067,
+      "asset": "wardrobe_mp_1",
+      "sha256": "37af12c6fce0f2a5083a4a65fa51d5af69147d94a594a011f121a053d2cd5851",
+      "bounds": [
+        [
+          33.169998,
+          0.0,
+          12.029995
+        ],
+        [
+          33.810001,
+          2.100001,
+          13.370005
+        ]
+      ],
+      "pivot": [
+        33.48999786376953,
+        2.077027687619193e-07,
+        12.699999809265137
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    }
+  ],
+  "readback_work_sides": {
+    "operator chair back": [
+      28.1736,
+      28.2527
+    ],
+    "north visitor chair back": [
+      22.8173,
+      22.8964
+    ],
+    "south visitor chair back": [
+      25.1036,
+      25.1827
+    ],
+    "filing cabinet pull": [
+      26.8035,
+      26.8235
+    ],
+    "side table pull": [
+      10.723,
+      10.737
+    ],
+    "basin tap": [
+      33.41669,
+      33.616
+    ],
+    "wardrobe pulls": [
+      33.17171,
+      33.21
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "source": {
+    "parish-detail.glb": "6d3349754c0f9ce5f1cfdb0730d39cb57b523c81b20a7c918a0d63588b10d301",
+    "parish-detail.hcs2": "215555e2b80e4c5e95d8f60f28a38f4d18ffea5a991a2395fefc2fb8ff035bf4",
+    "runtime-input.tsv": "3c028a54df16343ee10fd708a223c022d9c2fd5b73cd1791ad9ee96af9eb7cfe",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-chapel-vault.glb": "9aa16ac10f26e837e265fcd28aef4c1380221090af1fbb6d36a2b8f4a9155c47",
+    "parish-chapel-vault.hcs2": "e2e5e165fe0de3022173c9b4e33ae18297753b86690b71702d4b851c590f7b2a",
+    "runtime-input.tsv": "8f89087d51b001748ccf93b2845a132688b807bf56a8f67a700ad229ede85880",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "c3ee25d7d6da2aec1ead21396d2a2629c65a969d636f53f7af4b0a04723995f6",
+  "removed": [
+    "Ceiling cap chapel"
+  ],
+  "retained_physics": 535,
+  "new_parts": [
+    "Parish side chapel pointed vault web",
+    "Parish side chapel transverse rib 01",
+    "Parish side chapel west corbel 01",
+    "Parish side chapel east corbel 01",
+    "Parish side chapel transverse rib 02",
+    "Parish side chapel west corbel 02",
+    "Parish side chapel east corbel 02"
+  ],
+  "original_glb": {
+    "original_binary_bytes_preserved": 2881636,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      91
+    ]
+  },
+  "roof_gap_m": 0.102625,
+  "roof_probes": 297,
+  "room_height_m": 6.05,
+  "ribs_aligned_to_existing_exterior_buttresses_z": [
+    18.42,
+    21.58
+  ],
+  "section_xy": [
+    [
+      26.065,
+      3.82
+    ],
+    [
+      26.3109375,
+      3.960078125
+    ],
+    [
+      26.556875,
+      4.0990625000000005
+    ],
+    [
+      26.8028125,
+      4.236953125
+    ],
+    [
+      27.048750000000002,
+      4.37375
+    ],
+    [
+      27.294687500000002,
+      4.509453125
+    ],
+    [
+      27.540625000000002,
+      4.6440625
+    ],
+    [
+      27.786562500000002,
+      4.777578125
+    ],
+    [
+      28.032500000000002,
+      4.91
+    ],
+    [
+      28.278437500000003,
+      5.041328125
+    ],
+    [
+      28.524375000000003,
+      5.1715625
+    ],
+    [
+      28.770312500000003,
+      5.300703125
+    ],
+    [
+      29.016250000000003,
+      5.42875
+    ],
+    [
+      29.262187500000003,
+      5.555703125
+    ],
+    [
+      29.508125,
+      5.6815625
+    ],
+    [
+      29.754062500000003,
+      5.806328124999999
+    ],
+    [
+      30.0,
+      5.93
+    ],
+    [
+      30.245937500000004,
+      5.806328124999999
+    ],
+    [
+      30.491875,
+      5.6815625
+    ],
+    [
+      30.737812500000004,
+      5.555703125
+    ],
+    [
+      30.98375,
+      5.42875
+    ],
+    [
+      31.2296875,
+      5.300703125
+    ],
+    [
+      31.475625,
+      5.1715625
+    ],
+    [
+      31.7215625,
+      5.041328125
+    ],
+    [
+      31.9675,
+      4.91
+    ],
+    [
+      32.213437500000005,
+      4.777578125
+    ],
+    [
+      32.459375,
+      4.6440625
+    ],
+    [
+      32.705312500000005,
+      4.509453125
+    ],
+    [
+      32.95125,
+      4.37375
+    ],
+    [
+      33.1971875,
+      4.236953125
+    ],
+    [
+      33.443125,
+      4.0990625000000005
+    ],
+    [
+      33.689062500000006,
+      3.960078125
+    ],
+    [
+      33.935,
+      3.82
+    ]
+  ]
+}

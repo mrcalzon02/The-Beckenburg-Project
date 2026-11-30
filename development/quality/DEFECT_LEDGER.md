@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-847 — Blackwater's office and workshop lacked seated records and maintenance furnishings
+
+**Status:** WRITING_AND_MAINTENANCE_STATIONS_IN_NAMED_REVIEW · **Affected:** Blackwater Hydroelectric Dam control office and lower workshop
+
+The office had standing work, while the lower workshop lacked stocked maintenance storage and a usable tool station.
+
+Cause / uncertainty: The signed structure and utilities preceded the use-specific furnishing review.
+
+Fix / next action: Fit six indexed pieces against measured supports. Keep the existing room and service schedules, audit the three nearby doorways and both ritual crossing widths, and play the named revision with independent LAN peers.
+
+Evidence and verification: development/levels/rebuild/blackwater-functional-furnishing-pass/README.md
+
+Older-map obligation: Compare baseline and furnished door and ritual-route widths, and check the real desk opening and tool faces from clear work positions.
+
+### DEV-846 — St. Brigid's side chapel had a flat cap and service rooms lacked functional fittings
+
+**Status:** POINTED_CHAPEL_VAULT_AND_FOUR_FURNISHED_SPACES_IN_NAMED_REVIEW · **Affected:** St. Brigid side chapel, office, consultation room, vestry washroom and vestment store
+
+The low flat side chapel ceiling hid the roof volume. Four photographed room functions lacked their writing desk, aligned seats, basin or garment storage.
+
+Cause / uncertainty: The flat closure and empty ancillary rooms were retained from the circulation packet.
+
+Fix / next action: Fit a closed pointed vault and ribs to real roof and pier bearings. Furnish the four rooms with usable fronts, then check the chapel windows, routes, fixtures, and close-range approaches in the cumulative archive.
+
+Evidence and verification: development/levels/rebuild/parish-service-furnishing-pass/README.md
+
+Older-map obligation: Preserve stair, door, room and mission ownership while fitting the architecture and the furniture around everyday use.
+
 ### DEV-845 — Parish candles had no flame geometry or independent light
 
 **Status:** TWO_PACKAGED_WARM_LIGHTS_AND_FOURTEEN_FLAMES_VERIFIED · **Affected:** St. Brigid Parish chancel candle stands and shared fixture renderer

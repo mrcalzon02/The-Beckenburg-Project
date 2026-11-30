@@ -18,6 +18,7 @@ final class ParishNativeLevel {
     private static final String NAVE_PROPERTY = "beckenburg.review.parishNaveFurnishings";
     private static final String ARCHITECTURE_PROPERTY = "beckenburg.review.parishArchitecture";
     private static final String DETAIL_PROPERTY = "beckenburg.review.parishDetail";
+    static final String SERVICE_FURNISHINGS_PROPERTY = "beckenburg.review.parishServiceFurnishings";
     private static final String BINDING = "parish-measured-scene";
     private static final Dock DOCK = new Dock(22, 0, 51, -Math.PI / 2);
     private static final Set<String> VAULTS = Set.of("vault-west-a", "vault-west-b", "vault-east", "vault-north");
@@ -27,7 +28,8 @@ final class ParishNativeLevel {
     static boolean reviewEnabled() {
         return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(VESTRY_PROPERTY)
             || Boolean.getBoolean(CHAPEL_PROPERTY) || Boolean.getBoolean(NAVE_PROPERTY)
-            || Boolean.getBoolean(ARCHITECTURE_PROPERTY) || Boolean.getBoolean(DETAIL_PROPERTY);
+            || Boolean.getBoolean(ARCHITECTURE_PROPERTY) || Boolean.getBoolean(DETAIL_PROPERTY)
+            || Boolean.getBoolean(SERVICE_FURNISHINGS_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -67,7 +69,12 @@ final class ParishNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("parish-detail", "detail/", true);
     }
 
+    private static final class ServiceFurnishings {
+        static final PackagedInvestigationLevel.Source SOURCE = load("parish-service-furnishings", "service-furnishings/", true);
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(SERVICE_FURNISHINGS_PROPERTY)) return ServiceFurnishings.SOURCE;
         if (Boolean.getBoolean(DETAIL_PROPERTY)) return Detail.SOURCE;
         if (Boolean.getBoolean(ARCHITECTURE_PROPERTY)) return Architecture.SOURCE;
         if (Boolean.getBoolean(NAVE_PROPERTY)) return Nave.SOURCE;

@@ -6,15 +6,21 @@ import org.beckenburg.LevelDefinition.Dock;
 final class BlackwaterNativeLevel {
     static final String TITLE = "Blackwater Hydroelectric Dam";
     static final String REVIEW_PROPERTY = "beckenburg.review.blackwaterNative";
+    static final String FURNISHINGS_PROPERTY = "beckenburg.review.blackwaterFurnishings";
 
     private BlackwaterNativeLevel() {}
 
     private static final class Loaded {
-        private static final PackagedInvestigationLevel.Source SOURCE = load();
+        private static final PackagedInvestigationLevel.Source SOURCE = load("dam-with-ventilation", "");
+    }
+
+    private static final class Furnishings {
+        private static final PackagedInvestigationLevel.Source SOURCE =
+            load("blackwater-functional-furnishings", "functional-furnishings/");
     }
 
     static PackagedInvestigationLevel.Source packaged() {
-        return Loaded.SOURCE;
+        return Boolean.getBoolean(FURNISHINGS_PROPERTY) ? Furnishings.SOURCE : Loaded.SOURCE;
     }
 
     static NativeInvestigationScene sceneFor(LevelDefinition level) {
@@ -25,10 +31,10 @@ final class BlackwaterNativeLevel {
         return source.scene();
     }
 
-    private static PackagedInvestigationLevel.Source load() {
+    private static PackagedInvestigationLevel.Source load(String stem, String directory) {
         var source = PackagedInvestigationLevel.load(new PackagedInvestigationLevel.Profile(
-            "wld-09", TITLE, "dam-with-ventilation", new Dock(36, 0, 82, 0), "dam-",
-            "metal", "concrete", "dam-closed-channel", "blackwater.water"));
+            "wld-09", TITLE, stem, new Dock(36, 0, 82, 0), "dam-",
+            "metal", "concrete", "dam-closed-channel", "blackwater.water"), directory);
         var level = source.level();
         if (source.scene().doors().size() != 14 || HidingBudget.candidates(level).size() != 3
             || level.socket("generator", 10) == null || level.socket("breaker", 10) == null

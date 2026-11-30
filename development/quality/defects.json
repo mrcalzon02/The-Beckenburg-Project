@@ -707,6 +707,28 @@
   },
   "issues": [
     {
+      "id": "DEV-847",
+      "title": "Blackwater's office and workshop lacked seated records and maintenance furnishings",
+      "status": "WRITING_AND_MAINTENANCE_STATIONS_IN_NAMED_REVIEW",
+      "affected": "Blackwater Hydroelectric Dam control office and lower workshop",
+      "symptom": "The office had standing work, while the lower workshop lacked stocked maintenance storage and a usable tool station.",
+      "cause": "The signed structure and utilities preceded the use-specific furnishing review.",
+      "action": "Fit six indexed pieces against measured supports. Keep the existing room and service schedules, audit the three nearby doorways and both ritual crossing widths, and play the named revision with independent LAN peers.",
+      "older_maps": "Compare baseline and furnished door and ritual-route widths, and check the real desk opening and tool faces from clear work positions.",
+      "evidence": "development/levels/rebuild/blackwater-functional-furnishing-pass/README.md"
+    },
+    {
+      "id": "DEV-846",
+      "title": "St. Brigid's side chapel had a flat cap and service rooms lacked functional fittings",
+      "status": "POINTED_CHAPEL_VAULT_AND_FOUR_FURNISHED_SPACES_IN_NAMED_REVIEW",
+      "affected": "St. Brigid side chapel, office, consultation room, vestry washroom and vestment store",
+      "symptom": "The low flat side chapel ceiling hid the roof volume. Four photographed room functions lacked their writing desk, aligned seats, basin or garment storage.",
+      "cause": "The flat closure and empty ancillary rooms were retained from the circulation packet.",
+      "action": "Fit a closed pointed vault and ribs to real roof and pier bearings. Furnish the four rooms with usable fronts, then check the chapel windows, routes, fixtures, and close-range approaches in the cumulative archive.",
+      "older_maps": "Preserve stair, door, room and mission ownership while fitting the architecture and the furniture around everyday use.",
+      "evidence": "development/levels/rebuild/parish-service-furnishing-pass/README.md"
+    },
+    {
       "id": "DEV-845",
       "title": "Parish candles had no flame geometry or independent light",
       "status": "TWO_PACKAGED_WARM_LIGHTS_AND_FOURTEEN_FLAMES_VERIFIED",

@@ -1,0 +1,251 @@
+{
+  "source": {
+    "dam-with-ventilation.glb": "e29f46f0d973f2edf99a0ca7e3f0a4dd9f93c4491a9e4dad813cd6ff2564e82e",
+    "dam-with-ventilation.hcs2": "2718d62de0cb6a17cbe62fbdd0fd097ca47cb6dbb50f379ccfcde3f576602cf7",
+    "runtime-input.tsv": "7bb13f826ea890e2e3cedfd5922adbd47b7e2132c1da54099cf112df637fe867",
+    "door-schedule.tsv": "e211d1d2fb065c054c658b88feeb34f031f5a8aba8aeebabc9a8a1feff2c6047",
+    "electrical-schedule.tsv": "bd5eaa1091b867ea9133601247d88f54922466dd1d9678cebe0cd017239940ff",
+    "blackwater.water": "aff5c7744467cc5ce880756607be1738d075f1d72389f1b93ef8e89d48f3b61c"
+  },
+  "source_editable_sha256": "da96b19f4f123380839edab6d5022519e028cc185bd404adcffc8213e56cff71",
+  "fitted": {
+    "blackwater-functional-furnishings.glb": "828d2b47a15b1b828376657481557aa51f71ac78b2a00a52f435c6d3d4dfa8c2",
+    "blackwater-functional-furnishings.hcs2": "b0422bec8755f2a7fcfbe797ce5e296b764be3735b164ba00153ad4ce0777e4d",
+    "runtime-input.tsv": "7bb13f826ea890e2e3cedfd5922adbd47b7e2132c1da54099cf112df637fe867",
+    "door-schedule.tsv": "e211d1d2fb065c054c658b88feeb34f031f5a8aba8aeebabc9a8a1feff2c6047",
+    "electrical-schedule.tsv": "bd5eaa1091b867ea9133601247d88f54922466dd1d9678cebe0cd017239940ff",
+    "blackwater.water": "aff5c7744467cc5ce880756607be1738d075f1d72389f1b93ef8e89d48f3b61c"
+  },
+  "editable_sha256": "1cfac410fba1f3e56ad247cfa9c042884a9d98d7dde9809a80bf221c70852790",
+  "original_glb": {
+    "original_binary_bytes_preserved": 13490576,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  },
+  "retained_physics": 822,
+  "added_physics": 6,
+  "model_bytes": 15149428,
+  "omitted_degenerate_collision_faces": 16,
+  "placements": [
+    {
+      "label": "office writing desk",
+      "source": "assets/runtime/models/level_student_desk.glb",
+      "source_sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "parts": [
+        "Blackwater office writing desk 01"
+      ],
+      "room": "office",
+      "source_pivot_world_xyz": [
+        21.3,
+        0,
+        24.4
+      ],
+      "yaw_radians": 0,
+      "working_front_xz": [
+        0,
+        1
+      ],
+      "support": "Floor office",
+      "bearing_vertices": 32,
+      "bounds": [
+        [
+          20.75,
+          0.0,
+          24.074999
+        ],
+        [
+          21.849998,
+          0.74,
+          24.725
+        ]
+      ]
+    },
+    {
+      "label": "office worker chair",
+      "source": "assets/runtime/models/chair_mp_5.glb",
+      "source_sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "parts": [
+        "Blackwater office worker chair 01"
+      ],
+      "room": "office",
+      "source_pivot_world_xyz": [
+        21.3,
+        0,
+        25.12
+      ],
+      "yaw_radians": 3.141592653589793,
+      "working_front_xz": [
+        0,
+        -1
+      ],
+      "support": "Floor office",
+      "bearing_vertices": 32,
+      "bounds": [
+        [
+          21.042831,
+          0.0,
+          24.874945
+        ],
+        [
+          21.557379,
+          1.008264,
+          25.400352
+        ]
+      ]
+    },
+    {
+      "label": "workshop spare shelving",
+      "source": "development/levels/primitive-props-v1/models/level_blockout_storage_shelf.glb",
+      "source_sha256": "9e7baa1f1c128734b572d4e83de878db8ed2643eba544287eeb3034e74d88df1",
+      "parts": [
+        "Blackwater workshop spare shelving 01"
+      ],
+      "room": "workshop",
+      "source_pivot_world_xyz": [
+        37,
+        -6,
+        57.6
+      ],
+      "yaw_radians": 1.5707963267948966,
+      "working_front_xz": [
+        1,
+        0
+      ],
+      "support": "WLD-09 restored workshop full floor region0",
+      "bearing_vertices": 16,
+      "bounds": [
+        [
+          36.625,
+          -6.0,
+          56.774998
+        ],
+        [
+          37.375,
+          -4.2,
+          58.424999
+        ]
+      ]
+    },
+    {
+      "label": "workshop repair toolbox",
+      "source": "development/levels/primitive-props-v1/models/level_blockout_rail_trackside_toolbox.glb",
+      "source_sha256": "5bcefd30fef8cea1d74d4bdbc2f8fde1a2ccacbf2c95494baf36e51d1e31a1e0",
+      "parts": [
+        "Blackwater workshop repair toolbox 01"
+      ],
+      "room": "workshop",
+      "source_pivot_world_xyz": [
+        37.15,
+        -6.045,
+        59.5
+      ],
+      "yaw_radians": -1.5707963267948966,
+      "working_front_xz": [
+        1,
+        0
+      ],
+      "support": "WLD-09 restored workshop full floor region0",
+      "bearing_vertices": 12,
+      "bounds": [
+        [
+          36.825001,
+          -6.0,
+          58.834999
+        ],
+        [
+          37.510002,
+          -5.1575,
+          60.165001
+        ]
+      ]
+    },
+    {
+      "label": "office shift ledger and papers",
+      "source": "assets/runtime/models/level_lived_desk_clutter_worn.glb",
+      "source_sha256": "747cca078d2ecfeb3d44646798994ea6aca93294285693c6fd8708d169f58e76",
+      "parts": [
+        "Blackwater office shift ledger and papers 01"
+      ],
+      "room": "office",
+      "source_pivot_world_xyz": [
+        21.3,
+        0.7407,
+        24.44
+      ],
+      "yaw_radians": 0,
+      "working_front_xz": [
+        0,
+        1
+      ],
+      "support": "Blackwater office writing desk 01",
+      "bearing_vertices": 16,
+      "bounds": [
+        [
+          20.994999,
+          0.7407,
+          24.255001
+        ],
+        [
+          21.594999,
+          0.8657,
+          24.593958
+        ]
+      ]
+    },
+    {
+      "label": "workshop spare stock crate",
+      "source": "assets/runtime/models/wooden_crate_1.glb",
+      "source_sha256": "29532c345664c083f7db82e8410b9115111ac6a16a55b0b239381fac17bc9b9c",
+      "parts": [
+        "Blackwater workshop spare stock crate 01"
+      ],
+      "room": "workshop",
+      "source_pivot_world_xyz": [
+        37.0,
+        -5.8218,
+        57.21
+      ],
+      "yaw_radians": 1.5707963267948966,
+      "working_front_xz": null,
+      "support": "Blackwater workshop spare shelving 01",
+      "bearing_vertices": 12,
+      "bounds": [
+        [
+          36.748001,
+          -5.8218,
+          56.849998
+        ],
+        [
+          37.251999,
+          -5.4618,
+          57.57
+        ]
+      ]
+    }
+  ],
+  "working_faces": {
+    "chair_back_min_z_m": 25.325897,
+    "chair_nose_z_m": 24.874945,
+    "desk_rear_apron": [
+      21.299999,
+      0.62,
+      24.157499
+    ],
+    "desk_near_work_edge": [
+      21.299999,
+      0.72,
+      24.723
+    ],
+    "seated_horizontal_ledger_reach_m": 0.68,
+    "workshop_open_shelf_heights_m": [
+      -5.8225,
+      -5.1125,
+      -4.4025
+    ],
+    "workshop_toolbox_latch": [
+      37.510002,
+      -5.53,
+      59.5
+    ]
+  }
+}

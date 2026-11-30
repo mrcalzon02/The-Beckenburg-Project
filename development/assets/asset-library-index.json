@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2164,
-  "unique_local_file_hashes": 1983,
+  "local_files": 2166,
+  "unique_local_file_hashes": 1985,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 581,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 202,
+    "additional_custom_model_sources": 204,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -26667,6 +26667,18 @@
       "bytes": 4733388
     },
     {
+      "id": "blackwater-functional-furnishings",
+      "label": "blackwater-functional-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-functional-furnishing-pass/blackwater-functional-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "828d2b47a15b1b828376657481557aa51f71ac78b2a00a52f435c6d3d4dfa8c2",
+      "bytes": 15149428
+    },
+    {
       "id": "canyon-marsh",
       "label": "canyon-marsh",
       "maps": [],
@@ -30061,6 +30073,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "5a73a62056487e60688e6ec25389123aa4fa98fb1f9224ec962c31adfdc360f8",
       "bytes": 2426160
+    },
+    {
+      "id": "parish-service-furnishings",
+      "label": "parish-service-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-service-furnishing-pass/parish-service-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ea7f3a4e916b2826284171f8be0d6c3c5cb3dd6eafa3e7fa6896083643d129e1",
+      "bytes": 4053832
     },
     {
       "id": "parish-vestry-fit",

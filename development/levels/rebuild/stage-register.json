@@ -7602,5 +7602,13 @@
     "parish_evidence": "development/levels/rebuild/parish-detail-pass/README.md",
     "greywater_evidence": "development/levels/rebuild/greywater-processing-furnishing-pass/README.md",
     "next_action": "Continue the Parish side chapel vault, the remaining service rooms, and light through stained glass. Apply the measured fitting and working-face reviews to remaining roster rooms. Complete runtime and publication acceptance at S11 using current packaged sources."
+  },
+  "parish_service_and_blackwater_checkpoint": {
+    "status": "THIRD_CHURCH_ARCHITECTURE_AND_FOUR_SERVICE_ROOMS_AND_DAM_FITTINGS_IN_REVIEW",
+    "baseline": "2abccadedeed201a2bd46c8f7eb319c332d9ae98",
+    "parish_evidence": "development/levels/rebuild/parish-service-furnishing-pass/README.md",
+    "blackwater_evidence": "development/levels/rebuild/blackwater-functional-furnishing-pass/README.md",
+    "performance": "development/levels/rebuild/verification/greywater-furnishing-performance/README.md",
+    "next_action": "Continue the remaining roster furniture and room-function reviews. Follow accepted layouts with surface refinement and complete the representative live performance and S11 acceptance results."
   }
 }

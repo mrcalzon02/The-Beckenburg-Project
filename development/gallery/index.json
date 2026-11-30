@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15917,
+  "count": 15935,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -138510,6 +138510,50 @@
       "git_blob_sha": "da7ced2f6e6bf8a0c976a616c56807a02a197a4b"
     },
     {
+      "path": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/office-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/office-fitted.png",
+      "title": "Office fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 671998,
+      "sha256": "354dda8be11960dd4ebfe12bca8648d81c03329ae520000ac06bfad92fb7ec57",
+      "git_blob_sha": "063b1e2f1b4a4b07273b29c32a31f4e581eba01b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/office-original.png",
+      "url": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/office-original.png",
+      "title": "Office original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 667861,
+      "sha256": "f98c6622aa4af6c2623512e6e2a6857ba9e2ae6e735a66b4018bf6f915c9f944",
+      "git_blob_sha": "3fd8eba564904e59529cebc160612c4fc0f1e590"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/workshop-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/workshop-fitted.png",
+      "title": "Workshop fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 502842,
+      "sha256": "dd6cd21ab74a757173fa0dea93da6739e8135b6ef603706f0d6c48add05f2056",
+      "git_blob_sha": "42f902f452304b83de0180d649c16bbab3b558ea"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/workshop-original.png",
+      "url": "development/levels/rebuild/captures/blackwater-functional-furnishing-pass/workshop-original.png",
+      "title": "Workshop original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 508798,
+      "sha256": "761df41e304d07f65e2b6d92a5dae87311891dde4b608a84e44c53587bbe47fc",
+      "git_blob_sha": "b486c08b699b1ee1cd094cbc72422e44b88accc5"
+    },
+    {
       "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "url": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "title": "Kitchen switch after",
@@ -150696,6 +150740,160 @@
       "bytes": 19810,
       "sha256": "31ddd89cc8afe3275a6f53ee330842281f24818d3630a038fc9963e24e0cb6bb",
       "git_blob_sha": "b701a03c189c594b60ec8c3afa096e005e0532ed"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-entry-before.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-entry-before.png",
+      "title": "Chapel entry before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 474488,
+      "sha256": "fc08084b78117bb15c1273c53c1b3662a745ae083a2426734a87a1356be222d0",
+      "git_blob_sha": "c9ea46cca606bbe5390467e4a9efb582b56aef32"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-entry-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-entry-fitted.png",
+      "title": "Chapel entry fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 264828,
+      "sha256": "6aeecfa2230ae369018e0c99c75563237a3f9278342807b53a8dae9c0cfcba18",
+      "git_blob_sha": "f7f3adbe0ee6caba436982f3602439fb9ba45eb1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-north-before.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-north-before.png",
+      "title": "Chapel north before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 620724,
+      "sha256": "1c75ee6d7ddf80c748892e0d0e7fde69e76e9a6324acd480a685dc40c0bee2bd",
+      "git_blob_sha": "ae7580a205a77061477b6ae4fd6f436a786a0c02"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-north-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-north-fitted.png",
+      "title": "Chapel north fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 439970,
+      "sha256": "363a0bed5c7e7ed71b7293d862598b73ccb62f68de17ab940e5cc2a1d247e4ab",
+      "git_blob_sha": "feff5b04fcf2a8e41dfc8c3a0951af02a771b34c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-south-before.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-south-before.png",
+      "title": "Chapel south before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 603446,
+      "sha256": "1b632de167e7c9a178cc4f9073881322ed085fe45bf5f91a89fdebcf0fbec38a",
+      "git_blob_sha": "2ad9a4d6b98f5a51540b0ccab6a26bf5c812efdd"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-south-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/chapel-south-fitted.png",
+      "title": "Chapel south fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 396851,
+      "sha256": "5475233999ee9fa7c8fd99ca64eea1273f6a92b691a79939133b9a64fb2d8baf",
+      "git_blob_sha": "4183008cac8b3d4735f2d88396915244a3ee9fe3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/consultation-before.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/consultation-before.png",
+      "title": "Consultation before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 484164,
+      "sha256": "6645c24f1b66e92801206b6cbffbbc19531d448d3a5ec2ca68228eb00a7c718e",
+      "git_blob_sha": "39f89fe43a113ebe78ab7a43faf1b389824cd9eb"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/consultation-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/consultation-fitted.png",
+      "title": "Consultation fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 494705,
+      "sha256": "f13b490fabbc497d1f98698394143bf71287066c9973b4b8a9ec4c065461c4ea",
+      "git_blob_sha": "ba0d2e29e860e1eb2017b97c761efc0dd655b9c8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/office-before.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/office-before.png",
+      "title": "Office before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 540945,
+      "sha256": "3c8f4b6a51e5c34ed9955aad19f2c56c552101c5b180ec72869bffaa969a6a4f",
+      "git_blob_sha": "38da750baf80e30b2d2f184494f172e948abed1b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/office-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/office-fitted.png",
+      "title": "Office fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 502620,
+      "sha256": "d506c9c634dca2267f15bbfb66e34db5d9e841bec952c4a72b8119ce61e062ea",
+      "git_blob_sha": "31193523cdd8b786c1aab5dbb6e432de92958c74"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/vestments-before.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/vestments-before.png",
+      "title": "Vestments before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 483674,
+      "sha256": "6ee7fb6650990b3a070ffec744a9548971b32f5a1c25ecb6ed424dcd1cf902fc",
+      "git_blob_sha": "329a848298e79646fcac8850e8e8ddf27224248d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/vestments-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/vestments-fitted.png",
+      "title": "Vestments fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 486574,
+      "sha256": "7484c75f4e6a555543aade3691eba7090ab1f224d850a8b769e122bb8b8585d7",
+      "git_blob_sha": "15b0dab31727f8c6aa3f5eafd0cf4471a4612aaf"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/wash-before.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/wash-before.png",
+      "title": "Wash before",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 425162,
+      "sha256": "2cd96cb72a258e5e4fca28980fec1369253f6b12fa5cf564d8ee203c0fbea816",
+      "git_blob_sha": "e99ef17f488a65947fc25ff092477ad78ad4659a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-service-furnishing-pass/wash-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-service-furnishing-pass/wash-fitted.png",
+      "title": "Wash fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 430989,
+      "sha256": "ad199c8f1800496e18f432c81cbccd45721b151b70e5fcb76280fd3e4cb09bf0",
+      "git_blob_sha": "b2ea9ea7043ec7835003e140b7e3adfd305cc65e"
     },
     {
       "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/linen-press-fitted.png",
