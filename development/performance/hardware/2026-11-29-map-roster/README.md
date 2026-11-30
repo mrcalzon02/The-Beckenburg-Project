@@ -20,3 +20,7 @@ The local GPU package used checkout base `cad0f82176d732062fd0095c98c8c9e0b3eb45
 ```powershell
 pwsh -File tools/profile_world_performance.ps1 -AllPlayable -Runs 1 -Samples 3 -Warmup 1 -Width 320 -Output build/map-roster-profile
 ```
+
+## GPU package and atmosphere capture
+
+The standard Maven package now compiles its shared diagnostic helper alongside the two GPU test sources. Two independent real OpenGL runs passed the far-surface fog/depth control. The whole-roster run captured 58 completed frames at 640 × 400 with the post-repair kitchen and the same RTX 5070. Package SHA-256 `015ea067147214bf0a03929240c63515439fe749f9927700c0764ff14d6de71f`. [Per-view coverage](../../../levels/rebuild/captures/atmosphere-all-levels/roster-2026-11-29/runtime-coverage.csv)

@@ -707,6 +707,50 @@
   },
   "issues": [
     {
+      "id": "DEV-811",
+      "title": "Campaign regression expected thirteen available destinations to remain locked",
+      "status": "FULL_22_CHAPTER_SEQUENCE_VERIFIED",
+      "affected": "CampaignStoryProgressionTest after roster integration",
+      "symptom": "The restored regression suite failed when the first WLD campaign chapter was available.",
+      "cause": "The test still used the original nine playable chapters as the complete campaign.",
+      "action": "Verify each of the 22 fixed ordinals against its distinct live map, saved result, reward and sequential gate.",
+      "older_maps": "Preserve saved chapter order. Free-play locations remain independent of the campaign sequence.",
+      "evidence": "CampaignStoryProgressionTest passes four isolated seed runs and the restored Windows regression manifest entry."
+    },
+    {
+      "id": "DEV-810",
+      "title": "Development Pages stopped publishing as the repository exceeded the artifact size limit",
+      "status": "BOUNDED_STAGING_VERIFIED_DEPLOYMENT_PENDING",
+      "affected": "Public development gallery and linked review pages",
+      "symptom": "The CAD0F821 Pages build uploaded an 8,510,433,893-byte artifact and failed deployment. The public site serves the earlier gallery.",
+      "cause": "Legacy Pages publishes the whole repository. The current gallery PNGs alone exceed 5 GB.",
+      "action": "Stage the linked public pages and small dependencies in a bounded artifact. Keep gallery originals and large development downloads available through immutable GitHub paths. Verify the staged routes and deploy after switching the Pages publishing source.",
+      "older_maps": "Verify each archived map review and its original capture links on the deployed site.",
+      "evidence": "Pages run 45942290186 failed. The branch checkpoint 0172c89b1 stages a 796,161,024-byte tar with 33 verified HTML routes and 15,771 pinned gallery media links."
+    },
+    {
+      "id": "DEV-809",
+      "title": "Duplicate House test entry aborted the advisory regression suite",
+      "status": "MANIFEST_PREFLIGHT_VERIFIED",
+      "affected": "Windows advisory regression manifest",
+      "symptom": "Full multiplayer run 45942290812 reached the advisory suite, which then stopped before its first test.",
+      "cause": "HouseDefaultPromotionTest appeared twice after the map merge. The runner correctly rejects duplicate registrations.",
+      "action": "Retain the original registration and remove the duplicate. Keep the strict validation in the runner.",
+      "older_maps": "Read the complete advisory results when using them as evidence for a map.",
+      "evidence": "BeckenburgRegressionManifestTest validates 426 distinct executable entries and retains duplicate, missing, and malformed input controls."
+    },
+    {
+      "id": "DEV-808",
+      "title": "Browsing map choices synchronously loaded the entire investigation roster",
+      "status": "CATALOG_BROWSING_AND_DISPATCH_VERIFIED",
+      "affected": "Solo and LAN map pickers and the county map",
+      "symptom": "Opening map controls blocked Swing while it loaded authored scene packages to decide which labels to display.",
+      "cause": "Choice filtering, label rendering, and county pin painting invoked the runtime geometry check.",
+      "action": "Browse the shipped catalog and current custom selection using metadata. Validate and load the selected scene at deployment.",
+      "older_maps": "Include newly listed sites in the packaged dispatch and render checks.",
+      "evidence": "SiteSelectionTest renders all 28 built-ins and verifies custom slot visibility. County panel and navigation tests pass. Three fresh JVM trials per version measure median combined picker construction from 9,034 ms to 115 ms. See development/performance/hardware/2026-11-29-map-roster/README.md."
+    },
+    {
       "id": "DEV-807",
       "title": "Duplicate build inputs made the GPU installer invisible to existing updaters",
       "status": "FIXED_INSTALLED_PAYLOAD_AND_EXISTING_CLIENT_SELECTION_VERIFIED",
@@ -742,13 +786,13 @@
     {
       "id": "DEV-804",
       "title": "Optional GPU capture test compilation removed the GPU runtime from the demo installer",
-      "status": "RELEASE_GPU_PACKAGING_VERIFIED; independent capture-test source wiring remains separate",
+      "status": "RELEASE_GPU_PACKAGING_AND_LOCAL_DIAGNOSTIC_VERIFIED",
       "affected": "Ship Beckenburg Windows Installer GPU bundling step",
       "symptom": "Map integration installer 45892939610 fell back to a software-only recovery package even though the production GPU sources compiled.",
       "cause": "Maven -DskipTests suppresses test execution but still compiles test sources. LevelAtmosphereGpuCapture references AllLevelAtmosphereCapture outside the gpu-client test source roots, causing optional packaging to fail.",
-      "action": "Release-only Maven packaging skips optional capture-test compilation using a quoted literal property. Required packaged multiplayer, actual desktop, installed Windows EXE and updater gates remain. The final GPU fat JAR is staged alone and its SHA-256 is verified again after installation. Independent GPU diagnostic test-source wiring is outside this release repair.",
+      "action": "The release workflow skips optional capture-test compilation with the quoted Maven property. The diagnostic build adds the shared capture helper to Maven test sources and compiles it with the GPU-side tests. The capture enumerates shipped sites once each.",
       "evidence": "Fix f9d674800cbc276bfc0d0042611a820e3de767a5; static YAML comparison confirms only the GPU packaging invocation changed and all required gates were retained; corrected run 45894998855 queued before the beta metadata checkpoint. Existing updater test passed on OpenJDK21 with source/target17. Full corrected Windows run still required. Final 0.1.410 source 23af4977e780f442e666c858277ceae1e30f837e, installer run 45899303884/job 140180863774 SUCCESS: Maven BUILD SUCCESS; GPU-first package; staged and installed BeckenburgGPU.jar SHA256 4dd87bb637871378a2414bd276fd8f592362736ae5e20df6692aa382d7dcb630; required installed Castle/updater checks PASS. Receipt: development/quality/evidence/demo-release-2026-11-26/receipt.json.",
-      "older_maps": "No map or rendering source changed; this packaging repair does not establish physical GPU performance or individual map acceptance."
+      "older_maps": "The local Windows Maven package now succeeds with test compilation enabled. The RTX 5070 diagnostic verifies the fog depth control and 58 completed arrival frames across 29 sites. This verifies the diagnostic and its views. Continue physical route, sustained performance and individual map acceptance separately."
     },
     {
       "id": "DEV-803",
@@ -828,13 +872,13 @@
     {
       "id": "DEV-801",
       "title": "Historical map review harnesses expect retired photo, identification and ritual-duration contracts",
-      "status": "PARTIALLY FIXED verification harnesses: House photo negatives and eight identification responses corrected; Northwatch current packaged case passes; seven sibling duration and replay follow-ups remain open. No production gameplay defect established.",
-      "affected": "HouseEncounterSessionTest and the Northwatch, Greywater, Mine, Blackwater, Monastery, Red Mesa, Mourning Marsh and Asylum continuous investigation review tools.",
-      "symptom": "The merged House encounter test rejected a successful ordinary toy-photo exposure. Northwatch first timed out after 39.12 seconds waiting for the retired ENTITY IDENTIFIED WRAITH response despite reaching the archive and receiving witnessed EMF. After correcting that expectation, its complete route reached and started the laboratory rite but the harness timed out after only 15 seconds, at 129.43 seconds total. The current ordinary banishment requires 900 host ticks / 90 seconds. All seven sibling review tools also retain 15-second result waits.",
-      "cause": "Saved candidate verification code predates newer main semantics: successful shutter operation is separate from a manual notebook claim and an optically qualified photo reward; identification acknowledges an investigator hypothesis without confirming correctness; identity-mode rites require 750/900/1050 ordinary 100 ms ticks rather than finishing within the historical short waits. These failures do not establish broken map geometry, incorrect photo rewards or failed host rites.",
-      "action": "Preserve production behavior. HouseEncounterSessionTest now checks successful film use, no automatic evidence, and zero photo reward even after a mistaken manual toy-photo claim. Update the eight historical case tools to require the exact ENTITY HYPOTHESIS RECORDED response while retaining witness, route, wrong-location, rite, result and payout checks. Northwatch derives its result deadline from the live mission requiredRitualTicks() at the unchanged ordinary 100 ms clock plus a 15-second delivery margin; the real 900-tick rite and outer 660-second cap remain. Leave the other seven duration repairs and current-source replays explicitly open.",
-      "evidence": "Exact Temurin 17 compilation and assertions-enabled isolated-home checks: HouseEncounterSessionTest PASS (2.44 s), SoloEquipmentUseTest PASS (2.31 s). Final Northwatch ordinary packaged-JAR case PASS (202.70 s), five archive resources byte-identical to current source. JAR SHA256 f83b71c540f1c195be03ea396f8f2d7349920dd93951cb4ba9755452a69c5237; current HCS2 13c838555e063dccbfb22f07431d864ef42e05a16e1d179939ca767a0427d909; GLB 2a91ae44128c2b1f583863ff6d4640c237bf5117d041283e9f85367ab882c190. Report northwatch-current-case.tsv proves continuous cargo/archive route, three refuges standing and crouched, both tunnel stairs to -2.5 m and back, BANISHED on three peers with configured 900-tick rite, 506 credits and 148 XP. Logs, source/JAR binding, original failures and repaired results are under development/levels/rebuild/verification/map-integration-2026-11-26/checks/; see NorthwatchCurrentCase-before-protocol-fix.log, NorthwatchCurrentCase-before-duration-fix.log, NorthwatchCurrentCase.log, northwatch-current-case-binding.json, HouseEncounterSessionTest.log, HouseEncounterSessionTest-retest.log and SoloEquipmentUseTest-retest.log.",
-      "older_maps": "Open: GreywaterInvestigationReview.java:136 (ABSOLVED, 1050 ticks); MineInvestigationReview.java:107 (CLEANSED, 750 ticks); BlackwaterInvestigationReview.java:106 (CLEANSED, 750 ticks); MonasteryInvestigationReview.java:124 (BANISHED, 900 ticks); RedMesaInvestigationReview.java:96 (ABSOLVED, 1050 ticks); MourningMarshInvestigationReview.java:100 (ABSOLVED, 1050 ticks); AsylumContinuousReview.java:110 (ABSOLVED, 1050 ticks). Each still waits 15000 ms. Their response literals are corrected but none of those seven full cases was rerun here. Northwatch proves one current-source ordinary packaged case, not acceptance of the other maps, every rite, installed Windows, GPU rendering or physical hardware."
+      "status": "LOCAL_PACKAGED_REPLAYS_VERIFIED",
+      "affected": "HouseEncounterSessionTest and the Northwatch, Greywater, Mine, Blackwater, Red Mesa, Mourning Marsh, Gallows Pass, Monastery and Asylum continuous investigation reviews.",
+      "symptom": "The merged House encounter test rejected a successful ordinary toy-photo exposure. Northwatch first timed out after 39.12 seconds waiting for the retired ENTITY IDENTIFIED WRAITH response despite reaching the archive and receiving witnessed EMF. After correcting that expectation, its complete route reached and started the laboratory rite but the harness timed out after only 15 seconds, at 129.43 seconds total. The current ordinary banishment requires 900 host ticks / 90 seconds. The seven historical siblings and the new Gallows replay also waited only 15 seconds. Workflow 45942290712 found four rite timeouts, an earlier Northwatch door acknowledgement timeout and a Greywater generator restart without observed supply.",
+      "cause": "Saved candidate verification code predates newer main semantics: successful shutter operation is separate from a manual notebook claim and an optically qualified photo reward; identification acknowledges an investigator hypothesis without confirming correctness; identity-mode rites require 750/900/1050 ordinary 100 ms ticks rather than finishing within the historical short waits. These failures do not establish broken map geometry, incorrect photo rewards or failed host rites. Ghost electrical interference can independently trip Greywater's breaker. The original Northwatch acknowledgement timeout did not reproduce locally.",
+      "action": "Retain the successful House shutter and no-reward checks and the exact identification, witness, route, wrong-location, rite, outcome and payout assertions. All nine reviews use the live mission's configured duration at the 100 ms host clock with a bounded allowance for interruption and delivery. Northwatch requires an opened door confirmed by the scout and witness and reports transport failures. Greywater can reconnect a tripped breaker at the physical panel while the source is stopped before verifying powered restart.",
+      "evidence": "Exact Temurin 17 compilation and assertions-enabled isolated-home checks: HouseEncounterSessionTest PASS (2.44 s), SoloEquipmentUseTest PASS (2.31 s). Final Northwatch ordinary packaged-JAR case PASS (202.70 s), five archive resources byte-identical to current source. JAR SHA256 f83b71c540f1c195be03ea396f8f2d7349920dd93951cb4ba9755452a69c5237; current HCS2 13c838555e063dccbfb22f07431d864ef42e05a16e1d179939ca767a0427d909; GLB 2a91ae44128c2b1f583863ff6d4640c237bf5117d041283e9f85367ab882c190. Report northwatch-current-case.tsv proves continuous cargo/archive route, three refuges standing and crouched, both tunnel stairs to -2.5 m and back, BANISHED on three peers with configured 900-tick rite, 506 credits and 148 XP. Logs, source/JAR binding, original failures and repaired results are under development/levels/rebuild/verification/map-integration-2026-11-26/checks/; see NorthwatchCurrentCase-before-protocol-fix.log, NorthwatchCurrentCase-before-duration-fix.log, NorthwatchCurrentCase.log, northwatch-current-case-binding.json, HouseEncounterSessionTest.log, HouseEncounterSessionTest-retest.log and SoloEquipmentUseTest-retest.log. On 29 November, Java 17 compiled all nine review entry points. Six isolated exact-collision local Windows software-archive replays passed, including Greywater's physical controls and the Northwatch first doorway. Red Mesa, Mourning Marsh, Gallows Pass and Greywater settled ABSOLVED, Northwatch settled BANISHED and Blackwater settled CLEANSED. Every expected result reached three peers and the host awarded credits and XP. Archive SHA256 f50cbcc91abb8f58e2d0e693dc094901f9f00b2d0999ab73d52b9fae2d357935. See development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json and the six case transcripts. Initial workflow evidence is indexed in that receipt.",
+      "older_maps": "The corrected shared door and rite check also passes Mine CLEANSED, Monastery BANISHED, Asylum ABSOLVED and a fresh Northwatch BANISHED replay. School passes its four-peer door and breaker review. See development/levels/rebuild/verification/native-case-replay-2026-11-29/sibling-receipt.json. Exact-head CI and installed whole-map acceptance remain open."
     },
     {
       "id": "DEV-802",
@@ -850,7 +894,7 @@
     {
       "id": "DEV-746",
       "title": "Map completion tracking and defect identities diverge across main and the held roster candidate",
-      "status": "Open documentation/integration diagnostic; existing implementation and historical evidence preserved; no map acceptance state changed",
+      "status": "CANONICAL_IDENTITIES_RECONCILED_AND_SCOPED_STAGE_EVIDENCE_UPDATED",
       "affected": "All 29 map packets; main stage register dated 2026-11-07, candidate stage register dated 2026-11-14; cross-branch defect references",
       "symptom": "The registers record no accepted map stages while later committed sources contain native missions and completed case transcripts. Thirty-eight shared DEV identifiers have different title sets across main and candidate. Main contains 10 duplicated IDs and the candidate 13; eight conflicting title pairs are already identically duplicated in both (46 shared IDs have conflicting associations overall). Reading only main or an older checkpoint hides substantial saved work and can incorrectly resurrect completed tasks.",
       "cause": "The held map candidate and main developed independently; stage status, PR body and workflow prose do not consistently track later source changes. Reused IDs and duplicated issue records make unqualified DEV references ambiguous. This is an audit finding, not an assertion that the maps fail at runtime.",
@@ -861,7 +905,7 @@
     {
       "id": "DEV-747",
       "title": "Six saved map case receipts refer to superseded collision resources",
-      "status": "Open verification gap only; actual final resources match their current manifests; no current gameplay failure reproduced",
+      "status": "LOCAL_CURRENT_COLLISION_CASES_REPLAYED_EXACT_HEAD_PENDING",
       "affected": "WLD-03 Red Mesa; WLD-08 Northwatch; WLD-09 Blackwater Dam; WLD-11 Mourning Marsh; WLD-12 Gallows Pass; WLD-13 Greywater Cannery on the held map candidate",
       "symptom": "Each retained case.tsv collision_sha256 differs from the actual final committed HCS2 SHA-256. Each final manifest matches its current binary. The retained successful cases therefore do not certify the later resource bytes.",
       "cause": "Geometry and fittings changed after the preserved case reviews. AuthoredSitePhysics hashes the literal HCS2 input, and the case review tools record that accessor. Hash comparison verifies evidence provenance; it does not demonstrate a new movement, interaction or gameplay regression.",
@@ -8770,13 +8814,13 @@
     {
       "id": "DEV-677",
       "title": "House room 2 mounted switch has no clear operating stance in the utility regression",
-      "status": "OPEN_BASELINE_REPRODUCED",
-      "affected": "The Briar House room 2, switch at (17.915, 1.2, 12.7)",
+      "status": "FITTED_HOUSE_SWITCH_REACH_VERIFIED",
+      "affected": "The Briar House room 2 kitchen rocker",
       "symptom": "AuthoredUtilitiesTest finds zero clear operation positions among nine candidate stances.",
-      "cause": "Source of the obstruction is unconfirmed. The same result occurs with the pre-Wharf selection and level classes.",
-      "action": "Inspect the physical mount and room furnishing, then verify an actual aimed switch stance without widening interaction or crossing a wall.",
+      "cause": "The east-wall graybox mount at (17.915, 1.2, 12.7) was behind the measured kitchen counter.",
+      "action": "Mount the same socket at (15.60, 1.2, 14.615) on the kitchen side of the sitting-room wall. The fitted electrical conduit follows the socket.",
       "older_maps": "Recheck mounted controls after furnishing changes, including player feet and a real sight line.",
-      "evidence": "development/levels/rebuild/wharf-case-pass/checkpoint.json"
+      "evidence": "Earlier reproduction is in development/levels/rebuild/wharf-case-pass/checkpoint.json. AuthoredUtilitiesTest verifies the new standing reach, backing, circuit isolation and 36 total switches. HouseRebuildFittingsTest sweeps 60,964 positions. Runtime captures are in development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/."
     },
     {
       "id": "DEV-678",

@@ -27,11 +27,21 @@
       <source>${project.basedir}/../water-module/src/main/java</source>
       <source>${project.basedir}/../lighting-module/src/main/java</source>
      </sources></configuration>
+    </execution>
+    <execution><id>shared-atmosphere-capture</id><phase>generate-test-sources</phase>
+     <goals><goal>add-test-source</goal></goals>
+     <configuration><sources><source>${project.basedir}/../src/test/java</source></sources></configuration>
     </execution></executions>
    </plugin>
    <plugin>
     <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.0</version>
-    <configuration><release>17</release></configuration>
+    <configuration>
+     <release>17</release>
+     <testIncludes>
+      <testInclude>org/beckenburg/gpu/**/*.java</testInclude>
+      <testInclude>org/beckenburg/AllLevelAtmosphereCapture.java</testInclude>
+     </testIncludes>
+    </configuration>
    </plugin>
    <plugin>
     <groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.6.1</version>

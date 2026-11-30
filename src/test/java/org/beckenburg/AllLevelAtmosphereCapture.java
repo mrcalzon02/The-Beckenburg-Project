@@ -4,10 +4,7 @@ import java.nio.file.*;
 import java.util.*;
 import javax.imageio.ImageIO;
 
-/** Actual runtime frame coverage for every currently loadable built-in source.
- * Source-only rebuild packets inherit the common renderer, remain locked, and
- * are never misreported as loaded/playable by this diagnostic.
- */
+/** Captures the actual runtime frame at two arrival viewpoints for each shipped site. */
 public final class AllLevelAtmosphereCapture {
     private static boolean courtyardOnly;
     private static void render(SceneRenderer scene,HouseMap map,CastleHubMap castle)throws Exception{
@@ -46,8 +43,14 @@ public final class AllLevelAtmosphereCapture {
         Path out=Path.of(args.length==0?"build/all-level-atmosphere":args[0]);Files.createDirectories(out);StringBuilder csv=new StringBuilder("site,view,renderer,fogged_pixels,sky_pixels,opaque_metres,camera_x,camera_y,camera_z\n");
         courtyardOnly=args.length>1&&args[1].equals("--courtyard-only");
         if(courtyardOnly){capture("CASTLE-COURTYARD",null,new CastleHubMap(),out,csv);Files.writeString(out.resolve("courtyard-coverage.csv"),csv);System.out.println("PASS2actual supported exterior Castle courtyard frames");return;}
-        for(HouseMap.Site site:HouseMap.Site.values())if(site!=HouseMap.Site.USER)capture(site.name(),new HouseMap(site),null,out,csv);
-        capture("WLD-01",BlackpineLevel.map(),null,out,csv);capture("CASTLE",null,new CastleHubMap(),out,csv);
-        Files.writeString(out.resolve("runtime-coverage.csv"),csv);System.out.println("PASS12runtime sources /24actual frames; unintegrated packets inherit shared policy, not claimed as runtime maps");
+        int sites=1;
+        for(HouseMap.Site site:HouseMap.Site.values()){
+            if(site==HouseMap.Site.USER||!SiteCatalog.playable(site))continue;
+            capture(site.name(),new HouseMap(site),null,out,csv);
+            sites++;
+        }
+        capture("CASTLE",null,new CastleHubMap(),out,csv);
+        Files.writeString(out.resolve("runtime-coverage.csv"),csv);
+        System.out.printf("PASS %d shipped runtime sources / %d actual frames%n",sites,sites*2);
     }
 }
