@@ -108,6 +108,17 @@ done
 for table in runtime-input door-schedule electrical-schedule source-hashes; do
     cp "$farmhouse_runtime/$table.tsv" "$farmhouse_resource/"
 done
+mansion_source=development/levels/rebuild/interior-stair-landing-pass/mansion
+mansion_runtime=development/levels/rebuild/mansion-runtime-review
+mansion_resource=build/classes/org/beckenburg/sites/mansion
+mkdir -p "$mansion_resource"
+for extension in glb hcs2; do
+    cp "$mansion_source/interior-stair-landings.$extension" "$mansion_resource/"
+done
+cp development/levels/rebuild/blackthorn-fitted-door-pass/door-schedule.tsv "$mansion_resource/"
+for table in runtime-input electrical-schedule source-hashes; do
+    cp "$mansion_runtime/$table.tsv" "$mansion_resource/"
+done
 parish_source=development/levels/rebuild/native-foyer-door-pass/church
 parish_runtime=development/levels/rebuild/parish-runtime-review
 parish_resource=build/classes/org/beckenburg/sites/church
@@ -117,6 +128,16 @@ for extension in glb hcs2; do
 done
 for table in runtime-input door-schedule electrical-schedule source-hashes; do
     cp "$parish_runtime/$table.tsv" "$parish_resource/"
+done
+academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
+academy_runtime=development/levels/rebuild/academy-runtime-review
+academy_resource=build/classes/org/beckenburg/sites/academy
+mkdir -p "$academy_resource"
+for extension in glb hcs2; do
+    cp "$academy_source/surveyed-thresholds.$extension" "$academy_resource/"
+done
+for table in runtime-input door-schedule electrical-schedule source-hashes; do
+    cp "$academy_runtime/$table.tsv" "$academy_resource/"
 done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do
@@ -277,6 +298,8 @@ while IFS= read -r name || [ -n "$name" ]; do
     cp "assets/runtime/models/${name}.glb" "build/classes/org/beckenburg/models/${name}.glb"
 done < assets/runtime/level-clutter-models.txt
 cp assets/runtime/level-textures/*.png build/classes/org/beckenburg/level-textures/
+cp development/levels/rebuild/blackthorn-kitchen-floor-pass/kitchen-floor-albedo.png build/classes/org/beckenburg/level-textures/blackthorn_kitchen_albedo.png
+cp development/levels/rebuild/blackthorn-kitchen-floor-pass/kitchen-floor-normal.png build/classes/org/beckenburg/level-textures/blackthorn_kitchen_normal.png
 # Manufacture missing tier housings and PSX texture atlases as actual GLBs.
 # Deterministic Java 17 authoring; no Python/Blender dependency on Windows.
 java -Djava.awt.headless=true -cp build/classes org.beckenburg.TierModelForge build/classes/org/beckenburg/models

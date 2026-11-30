@@ -1,0 +1,9 @@
+check	result
+legacy_dispatch	PASS Default and saved legacy Manor keep their coordinate systems
+named_revision	291dd2eb5917dc3456c15abc532176c4493381125d128c293dd9dcd380c7d25b-a42468dba3c55931
+collision_sha256	667917ce7806310b8d44c63418bf4066a5e6ea68771c4e42f53d57650e173dee
+fixtures	PASS 15 supported owner spawns, three rites and all 11 fitted thresholds passed
+context_physical_seals	PASS 0 of 10 planned thresholds permit body, sight or object transit in the exact measured export
+routes	PASS Cargo to foyer, great stair and three service flights pass in both directions and postures
+solo_dispatch	PASS Ordinary Solo selection starts on the measured Manor
+lan_arrival	PASS Three TCP peers shared the revision, crossed the rotated ramp and two doors, and observed EMF

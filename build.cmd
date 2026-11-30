@@ -118,9 +118,16 @@ copy /Y development\levels\rebuild\college-residence-pass\verification\runtime.t
 if not exist build\classes\org\beckenburg\sites\farmhouse mkdir build\classes\org\beckenburg\sites\farmhouse || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\measured-arrival-and-approach-pass\farmhouse\measured-architecture.%%S build\classes\org\beckenburg\sites\farmhouse\measured-architecture.%%S >nul || exit /b 1
 for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\farmhouse-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\farmhouse\%%S.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\mansion mkdir build\classes\org\beckenburg\sites\mansion || exit /b 1
+for %%S in (glb hcs2) do copy /Y development\levels\rebuild\interior-stair-landing-pass\mansion\interior-stair-landings.%%S build\classes\org\beckenburg\sites\mansion\interior-stair-landings.%%S >nul || exit /b 1
+copy /Y development\levels\rebuild\blackthorn-fitted-door-pass\door-schedule.tsv build\classes\org\beckenburg\sites\mansion\door-schedule.tsv >nul || exit /b 1
+for %%S in (runtime-input electrical-schedule source-hashes) do copy /Y development\levels\rebuild\mansion-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\mansion\%%S.tsv >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\church mkdir build\classes\org\beckenburg\sites\church || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\native-foyer-door-pass\church\fitted-approaches.%%S build\classes\org\beckenburg\sites\church\fitted-approaches.%%S >nul || exit /b 1
 for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\parish-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\church\%%S.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\academy mkdir build\classes\org\beckenburg\sites\academy || exit /b 1
+for %%S in (glb hcs2) do copy /Y development\levels\rebuild\flush-porch-and-threshold-pass\academy\surveyed-thresholds.%%S build\classes\org\beckenburg\sites\academy\surveyed-thresholds.%%S >nul || exit /b 1
+for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\academy-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\academy\%%S.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\school-electrical-pass\school-electrical.%%S build\classes\org\beckenburg\sites\school-electrical.%%S >nul || exit /b 1
 for %%S in (circulation door-schedule mission) do copy /Y development\levels\rebuild\school-electrical-pass\%%S.tsv build\classes\org\beckenburg\sites\school-%%S.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\prison-vehicle-sally-pass\prison-vehicle-sally.%%S build\classes\org\beckenburg\sites\prison-vehicle-sally.%%S >nul || exit /b 1
@@ -186,6 +193,8 @@ for %%M in (assets\runtime\models\level_*.glb) do copy /Y "%%M" "build\classes\o
 for /f "usebackq delims=" %%M in ("assets\runtime\level-clutter-models.txt") do copy /Y "assets\runtime\models\%%M.glb" "build\classes\org\beckenburg\models\%%M.glb" >nul || exit /b 1
 if not exist build\classes\org\beckenburg\level-textures mkdir build\classes\org\beckenburg\level-textures
 copy /Y assets\runtime\level-textures\*.png build\classes\org\beckenburg\level-textures\ >nul || exit /b 1
+copy /Y development\levels\rebuild\blackthorn-kitchen-floor-pass\kitchen-floor-albedo.png build\classes\org\beckenburg\level-textures\blackthorn_kitchen_albedo.png >nul || exit /b 1
+copy /Y development\levels\rebuild\blackthorn-kitchen-floor-pass\kitchen-floor-normal.png build\classes\org\beckenburg\level-textures\blackthorn_kitchen_normal.png >nul || exit /b 1
 rem Author all 126 tiered PSX GLBs and embedded low-resolution texture atlases.
 java -Djava.awt.headless=true -cp build\classes org.beckenburg.TierModelForge build\classes\org\beckenburg\models || exit /b 1
 rem Extract only the curated CC0 castle GLBs with embedded original texture PNGs.

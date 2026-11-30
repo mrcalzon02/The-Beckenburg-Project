@@ -16,7 +16,10 @@ public final class RuntimeTextureMipPolicy {
             &&width>=32&&height>=32&&!dynamic&&!readableLabel;
     }
     public static boolean bakedFloor(int material){
-        return BakedMorrowFloor.ownsMaterial(material);
+        return BakedLevelFloor.ownsMaterial(material);
+    }
+    public static boolean morrowFloor(int material){
+        return BakedLevelFloor.ownsMorrowMaterial(material);
     }
 
     /** Count the complete 2D mip chain, including the full-resolution base level. */

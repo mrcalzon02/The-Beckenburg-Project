@@ -19,6 +19,7 @@ import org.beckenburg.CastleShelfLabels;
 import org.beckenburg.LevelMaterials;
 import org.beckenburg.RuntimeTextureMipPolicy;
 import org.beckenburg.MaterialAtlas;
+import org.beckenburg.MorrowFloorNormal;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
@@ -94,6 +95,12 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
  uniform int u_fogEnabled;
  uniform vec3 u_fogColour;
  uniform vec2 u_fogRangeSquared;
+ #ifdef MORROW_ENTRANCE_NORMAL
+ uniform sampler2D u_floorNormal;
+ uniform int u_floorNormalOn;
+ uniform vec3 u_cameraPosition;
+ uniform vec4 u_floorRect;
+ #endif
  out vec4 fragColor;
  void main(){
   vec4 surface=texture(u_texture,mix(v_uv,v_uvAffine,u_affineWarp));
@@ -108,6 +115,25 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
    float cone=u_flameLamp!=0?1.0:max(0.0,1.0-aim/u_lampWidth);
    beam=u_lampIntensity*depthFalloff*cone;
   }
+  #ifdef MORROW_ENTRANCE_NORMAL
+  if(u_floorNormalOn!=0){
+   // Derivatives stay in uniform control flow across the edge of the flashlight cone.
+   vec2 normalDx=dFdx(v_uv);
+   vec2 normalDy=dFdy(v_uv);
+   if(beam>0.0){
+    // U maps to +X, V maps to -Z, and the geometric up direction is +Y.
+    vec3 toEye=vec3(u_cameraPosition.x-(u_floorRect.x+v_uv.x*u_floorRect.z),
+     (u_floorRect.y-v_uv.y*u_floorRect.w)-u_cameraPosition.z,u_cameraPosition.y);
+    float lengthSquared=dot(toEye,toEye);
+    if(lengthSquared>0.0){
+     vec3 lightDirection=toEye*inversesqrt(lengthSquared);
+     vec3 surfaceNormal=normalize(textureGrad(u_floorNormal,v_uv,normalDx,normalDy).rgb*255.0-128.0);
+     // Apply the mapped Lambert delta while preserving the existing flat-surface beam.
+     beam*=1.0+max(0.0,dot(surfaceNormal,lightDirection))-max(0.0,lightDirection.z);
+    }
+   }
+  }
+  #endif
   vec3 lit=clamp(surface.rgb*(v_light+vec3(beam)),0.0,1.0);
   float fog=u_fogEnabled!=0?smoothstep(u_fogRangeSquared.x,u_fogRangeSquared.y,dot(v_cameraPoint,v_cameraPoint)):0.0;
   fragColor=vec4(mix(lit,u_fogColour,fog),surface.a);
@@ -126,6 +152,8 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
  private FloatBuffer depthFloats;
  private final Map<Integer,Texture> textures=new HashMap<>();
  private final Map<Integer,Long> textureRevisions=new HashMap<>();
+ private final boolean morrowFloorNormal=MorrowFloorNormal.enabled();
+ private Texture floorNormal;
  // Retain driver-side texture-unit 0 state only while consecutive batches
  // use the same immutable non-GLB material. All imported/dynamic displays
  // still take the original bind/update path; an opt-out supports driver A/B.
@@ -184,7 +212,9 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
  @Override public String rendererDescription(){return description;}
  @Override public void create(){
   try{
-   shader=new ShaderProgram(VERTEX,FRAGMENT);
+   String fragment=morrowFloorNormal?FRAGMENT.replace("#version 330 core\n",
+       "#version 330 core\n#define MORROW_ENTRANCE_NORMAL\n"):FRAGMENT;
+   shader=new ShaderProgram(VERTEX,fragment);
    if(!shader.isCompiled())throw new IllegalStateException("OpenGL shader compile: "+shader.getLog());
    description="OpenGL "+Gdx.gl.glGetString(GL20.GL_RENDERER)+" / "+
       Gdx.gl.glGetString(GL20.GL_VERSION);
@@ -283,6 +313,22 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   image.setWrap(wrap,wrap);
   textures.put(material,image);if(revision>=0)textureRevisions.put(material,revision);return image;
  }
+ private Texture floorNormalTexture(){
+  if(floorNormal!=null)return floorNormal;
+  int width=MorrowFloorNormal.WIDTH,height=MorrowFloorNormal.HEIGHT;
+  var bitmap=new Pixmap(width,height,Pixmap.Format.RGBA8888);
+  try{
+   var pixels=bitmap.getPixels().order(ByteOrder.BIG_ENDIAN).asIntBuffer();
+   for(int y=0;y<height;y++)for(int x=0;x<width;x++)
+    pixels.put(y*width+x,(MorrowFloorNormal.uploadRgb(x,y)<<8)|255);
+   floorNormal=new Texture(bitmap,true);
+   floorNormal.setFilter(Texture.TextureFilter.MipMapNearestNearest,Texture.TextureFilter.Nearest);
+   floorNormal.setWrap(Texture.TextureWrap.ClampToEdge,Texture.TextureWrap.ClampToEdge);
+   frameTextureUploads++;frameTextureBytes+=4L*width*height;
+   frameMipChains++;frameMipExtraBytesEstimate+=RuntimeTextureMipPolicy.extraRgbaBytes(width,height);
+   return floorNormal;
+  }finally{bitmap.dispose();}
+ }
  private Mesh mesh(MeshKey key,int vertices){
   Mesh existing=meshes.get(key);
   if(existing!=null&&capacity.get(key)>=vertices)return existing;
@@ -336,6 +382,11 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   shader.setUniformf("u_vertexSnap",frame.vertexSnap());
   shader.setUniformf("u_affineWarp",frame.affineWarp());
   shader.setUniformi("u_texture",0);
+  if(morrowFloorNormal){
+   shader.setUniformi("u_floorNormal",1);
+   shader.setUniformf("u_floorRect",MorrowFloorNormal.WEST,MorrowFloorNormal.SOUTH,
+       MorrowFloorNormal.SPAN_X,MorrowFloorNormal.SPAN_Z);
+  }
   shader.setUniformi("u_lampOn",frame.lampOn()?1:0);
   shader.setUniformi("u_flameLamp",frame.flameLamp()?1:0);
   shader.setUniformf("u_lampIntensity",frame.lampIntensity());
@@ -346,6 +397,8 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   shader.setUniformf("u_fogColour",((fogRgb>>>16)&255)/255f,((fogRgb>>>8)&255)/255f,(fogRgb&255)/255f);
   shader.setUniformf("u_fogRangeSquared",fog==null?36:fog.clearMetres()*fog.clearMetres(),fog==null?576:fog.opaqueMetres()*fog.opaqueMetres());
   int lastSurfaceMode=-1,lastBoundMaterial=Integer.MIN_VALUE;
+  int lastNormalMode=-1;
+  boolean normalBound=false;
   for(Surface surface:frame.surfaces()){
    int vertexCount=surface.vertexCount();
    if(vertexCount==0)continue;
@@ -356,6 +409,18 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
     shader.setUniformf("u_vertexSnap",surfaceMode==2?0f:frame.vertexSnap());
     shader.setUniformf("u_affineWarp",surfaceMode==0?frame.affineWarp():0f);
     lastSurfaceMode=surfaceMode;
+   }
+   if(morrowFloorNormal){
+    int normalMode=frame.lampOn()&&RuntimeTextureMipPolicy.morrowFloor(surface.material())?1:0;
+    if(normalMode!=lastNormalMode){
+     shader.setUniformi("u_floorNormalOn",normalMode);
+     lastNormalMode=normalMode;
+     if(normalMode!=0&&!normalBound){
+      floorNormalTexture().bind(1);
+      Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
+      normalBound=true;
+     }
+    }
    }
    MeshKey key=new MeshKey(surface.material(),surface.resourceId());
    boolean resident=surface.resourceId()>0;
@@ -484,6 +549,7 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   uploadedVertices.clear();uploadedRevisions.clear();uploadedCounts.clear();
   for(Mesh mesh:meshes.values())mesh.dispose();
   for(Texture texture:textures.values())texture.dispose();
+  if(floorNormal!=null)floorNormal.dispose();
   textureRevisions.clear();
   if(target!=null)target.dispose();
   if(shader!=null)shader.dispose();

@@ -16,6 +16,62 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-831 — Blackthorn kitchen checker floor lacked a measured runtime atlas binding
+
+**Status:** PACKAGED_KITCHEN_MATERIAL_AND_OPENGL_MIPS_VERIFIED · **Affected:** Blackthorn Manor kitchen top face, wear and grime presentation
+
+The concept-backed floor bake was visible only as a detached image while the measured kitchen used its shared floor texture.
+
+Cause / uncertainty: The native material loader had no room-specific binding for the existing 8 m square slab.
+
+Fix / next action: Bind the kitchen atlas to the original two walking faces and verify the actual supported camera, matching depth and scoped mip chain through the standard GPU archive.
+
+Evidence and verification: development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md
+
+Older-map obligation: Use the actual mesh identity and dimensions before applying a room-mapped atlas or inspecting its worn variants.
+
+### DEV-830 — Baked Keeper entrance normals had no local light response
+
+**Status:** MORROW_TANGENT_NORMALS_VERIFIED_IN_REVIEW · **Affected:** Morrow Point Keeper entrance with the material and normal review flags enabled
+
+The authored normal atlas existed as a source image, while the floor's direct lighting followed its flat geometry.
+
+Cause / uncertainty: The material path supplied albedo and geometric normals to the stock renderer without a tangent-space response for the measured floor.
+
+Fix / next action: Sample the exact Morrow atlas in both renderers and vary local flashlight response with its world tangent directions. Compare opposite lights, lamp-off output, depth and collision, and measure the upload and frame cost.
+
+Evidence and verification: development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md
+
+Older-map obligation: Bind normals to the intended world basis and verify grazing light and mip behavior before sharing the material across rooms.
+
+### DEV-829 — St. Alban Academy lower archive and upper study lacked native case dispatch
+
+**Status:** NAMED_ACADEMY_SOLO_AND_TCP_REVIEW_VERIFIED · **Affected:** St. Alban Academy open search envelope, rotated van, archive and study
+
+The measured Academy layout, doors and stairs could not be checked through the ordinary investigation path.
+
+Cause / uncertainty: The retained geometry had a surveyed 38-space search envelope and sealed context, while the normal runtime selected the earlier legacy definition.
+
+Fix / next action: Bind the measured review with four fitted door sets and validate ownership, context seals, both vertical paths and actual shared evidence from the lower archive and upper study.
+
+Evidence and verification: development/levels/rebuild/academy-runtime-review/verification.json
+
+Older-map obligation: Count open spaces separately from barrier links and traverse the exact scheduled doors at each elevation.
+
+### DEV-828 — Blackthorn Manor native route and fitted doors were unavailable in ordinary case launch
+
+**Status:** NAMED_MANOR_SOLO_AND_TCP_REVIEW_VERIFIED · **Affected:** Blackthorn Manor rotated arrival, foyer, great stair, and context room closures
+
+The verified fits and stair partitions had no named ordinary runtime path and the garden rite inherited a planned nominal floor height.
+
+Cause / uncertainty: The measured estate packet had no dispatch adapter connecting the stable gameplay owners and original rites to the actual collision export.
+
+Fix / next action: Bind the measured estate, anchor the garden rite to its native surface, and verify the normal Solo and TCP path through the physical foyer and great stair.
+
+Evidence and verification: development/levels/rebuild/mansion-runtime-review/receipt.json
+
+Older-map obligation: Sample actual support at exterior objectives and separately verify context-side ownership and physical barrier behavior.
+
 ### DEV-827 — Blackpine terrain bake measured distant paths for every texel
 
 **Status:** BOUNDED_WEAR_BAKE_AND_PHYSICAL_FIRST_DRAW_VERIFIED · **Affected:** Blackpine native terrain texture and cold van arrival draw

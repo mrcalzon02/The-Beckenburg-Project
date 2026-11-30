@@ -54,8 +54,12 @@ public final class LevelPlans {
             return LevelAuthoringSession.apply(site,source,CollegeNativeLevel::definition);
         if(site==HouseMap.Site.FARMHOUSE&&FarmhouseNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,FarmhouseNativeLevel::definition);
+        if(site==HouseMap.Site.MANSION&&MansionNativeLevel.reviewEnabled())
+            return LevelAuthoringSession.apply(site,source,MansionNativeLevel::definition);
         if(site==HouseMap.Site.CHURCH&&ParishNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,ParishNativeLevel::definition);
+        if(site==HouseMap.Site.ACADEMY&&AcademyNativeLevel.reviewEnabled())
+            return LevelAuthoringSession.apply(site,source,AcademyNativeLevel::definition);
         return LevelAuthoringSession.apply(site,source);
     }
     static boolean editableTemplate(HouseMap.Site site) {

@@ -595,14 +595,15 @@ public final class GlbProps {
             materialNames.add(material.name());diffuseFactors.add(material.color());if("monitoring_screen_mp_1".equals(resourceName)&&"crt_screen_mp_2".equals(material.name()))vanCrtMaterial=materialIds[i];
         }
         var finishes=new java.util.IdentityHashMap<org.beckenburg.editor.EditorGlbReader.Primitive,LevelSurfaceFinish.Selection>();
-        java.util.Set<org.beckenburg.editor.EditorGlbReader.Primitive> entranceFloors=null;
+        var floorBake=resourceName==null?BakedLevelFloor.active(source):null;
+        java.util.Set<org.beckenburg.editor.EditorGlbReader.Primitive> bakedFloors=null;
         if(resourceName==null){
             boolean ship=source.materials().stream().anyMatch(material->material.name().equals("Saint Elara painted bulkheads"));
-            if(BakedMorrowFloor.enabled(source))entranceFloors=java.util.Collections.newSetFromMap(
+            if(floorBake!=null)bakedFloors=java.util.Collections.newSetFromMap(
                 new java.util.IdentityHashMap<org.beckenburg.editor.EditorGlbReader.Primitive,Boolean>());
             for(var primitive:source.primitives()){
                 String name=source.nodeName(primitive.node());
-                if(entranceFloors!=null&&name.equals("Floor foyer"))entranceFloors.add(primitive);
+                if(floorBake!=null&&floorBake.usesNode(name))bakedFloors.add(primitive);
                 var finish=LevelSurfaceFinish.finish(name,source.materials().get(primitive.material()),ship);
                 if(finish!=null)finishes.put(primitive,finish);
             }
@@ -616,8 +617,8 @@ public final class GlbProps {
             var c=primitive.world().get(primitive.indices().get(i+2));
             int material=primitive.material();
             var triangle=new Triangle(runtimeCorner(a),runtimeCorner(b),runtimeCorner(c),materialIds[material]);
-            if(entranceFloors!=null&&entranceFloors.contains(primitive)){
-                var baked=BakedMorrowFloor.apply(triangle);
+            if(bakedFloors!=null&&bakedFloors.contains(primitive)){
+                var baked=floorBake.apply(triangle);
                 if(baked!=triangle){result.add(baked);continue;}
             }
             var finish=finishes.get(primitive);

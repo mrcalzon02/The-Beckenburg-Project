@@ -14,6 +14,7 @@ import dev.mrcalzon.lighting.LightingFrameProfiler;
 public final class SceneRenderer {
     public static final int W=320,H=200;
     private static final double NEAR=.065;
+    private final boolean morrowFloorNormal=MorrowFloorNormal.enabled();
     private final boolean worldResidentEnabled=!Boolean.getBoolean("beckenburg.world.resident.disabled");
     private LightingModule.Settings lightingSettings=LightingModule.current();
     private final LightingFrameProfiler lightingProfiler=new LightingFrameProfiler(120);
@@ -4413,7 +4414,9 @@ public final class SceneRenderer {
         int color=tint;
         // Information screens should not inherit PSX vertex jitter or affine UV skew.
         boolean readableSurface=material>=GlbProps.TEXTURE_BASE&&GlbProps.isVanDisplayMaterial(material);
-        boolean registeredUv=readableSurface||RuntimeTextureMipPolicy.bakedFloor(material);
+        boolean bakedFloor=RuntimeTextureMipPolicy.bakedFloor(material);
+        boolean registeredUv=readableSurface||bakedFloor;
+        boolean normalFloor=morrowFloorNormal&&RuntimeTextureMipPolicy.morrowFloor(material);
         double x0=renderWidth*.5+a.x/a.z*focal,y0=renderHeight*.5-a.y/a.z*focal;
         double x1=renderWidth*.5+b.x/b.z*focal,y1=renderHeight*.5-b.y/b.z*focal;
         double x2=renderWidth*.5+c.x/c.z*focal,y2=renderHeight*.5-c.y/c.z*focal;
@@ -4442,14 +4445,15 @@ public final class SceneRenderer {
             double inv=u/a.z+v/b.z+w/c.z,d=1/inv;int k=py*renderWidth+px;
             if(d>=depths[k])continue;
             int sampledAlpha=255;
+            double uu=0,vv=0;
             if(material>=0) {
                 // Perspective-correct material lookup. Screen-space UV interpolation
                 // distorts strongly at PS-era FOV and is unsuitable for room walls.
                 double perspU=(u*va.u/a.z + v*vb.u/b.z + w*vc.u/c.z)/inv;
                 double perspV=(u*va.v/a.z + v*vb.v/b.z + w*vc.v/c.z)/inv;
-                double uu=registeredUv?perspU:PsxPipeline.uv(
+                uu=registeredUv?perspU:PsxPipeline.uv(
                     perspU,u*va.u+v*vb.u+w*vc.u,psxPreset);
-                double vv=registeredUv?perspV:PsxPipeline.uv(
+                vv=registeredUv?perspV:PsxPipeline.uv(
                     perspV,u*va.v+v*vb.v+w*vc.v,psxPreset);
                 if(material==UV_RESIDUE&&GlbProps.sampleAlpha(material,uu,vv)<.5)continue;
                 int texel;
@@ -4493,6 +4497,7 @@ public final class SceneRenderer {
                 double aim=flameLamp?0:Math.hypot((px+.5-renderWidth*.5)/focal,
                     (py+.5-renderHeight*.5)/focal);
                 beam=lampBeam(d,aim);
+                if(normalFloor&&beam>0)beam*=MorrowFloorNormal.lampFactor(uu,vv,x,eyeHeight,z);
             }
             double light=(.075+.98*roomLevel+beam)*environmentLight*weatherLightScale*Math.max(.22,1-d/26.0);
             double lr=light,lg=light,lb=light;

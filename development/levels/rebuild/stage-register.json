@@ -7506,6 +7506,16 @@
       "morrow_keeper_entrance": "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md",
       "blackthorn_kitchen": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
     },
-    "next_action": "Extend measured baked floor work to adjacent rooms, wall and object surfaces. Verify runtime normal shading and moving mip behavior. Complete the remaining services, editor and acceptance work across the native roster."
+    "next_action": "Extend measured baked floor work to adjacent rooms, wall and object surfaces. Verify moving mip behavior. Complete the remaining services, editor and acceptance work across the native roster."
+  },
+  "four_native_review_adapters_checkpoint": {
+    "status": "NAMED_REVIEW_ROUTES_AND_FIRST_MATERIALS_PACKAGED",
+    "baseline": "aca1b09278e727ca648aef88d8b84f37e2afe445",
+    "verification": "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md",
+    "manor": "development/levels/rebuild/mansion-runtime-review/receipt.json",
+    "academy": "development/levels/rebuild/academy-runtime-review/verification.json",
+    "blackthorn_floor": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md",
+    "morrow_normals": "development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md",
+    "next_action": "Verify existing map saves and named services, complete broader material and encounter passes, and evaluate installed hardware and hosted publication before default promotion."
   }
 }

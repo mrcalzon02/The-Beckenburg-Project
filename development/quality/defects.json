@@ -707,6 +707,50 @@
   },
   "issues": [
     {
+      "id": "DEV-831",
+      "title": "Blackthorn kitchen checker floor lacked a measured runtime atlas binding",
+      "status": "PACKAGED_KITCHEN_MATERIAL_AND_OPENGL_MIPS_VERIFIED",
+      "affected": "Blackthorn Manor kitchen top face, wear and grime presentation",
+      "symptom": "The concept-backed floor bake was visible only as a detached image while the measured kitchen used its shared floor texture.",
+      "cause": "The native material loader had no room-specific binding for the existing 8 m square slab.",
+      "action": "Bind the kitchen atlas to the original two walking faces and verify the actual supported camera, matching depth and scoped mip chain through the standard GPU archive.",
+      "older_maps": "Use the actual mesh identity and dimensions before applying a room-mapped atlas or inspecting its worn variants.",
+      "evidence": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
+    },
+    {
+      "id": "DEV-830",
+      "title": "Baked Keeper entrance normals had no local light response",
+      "status": "MORROW_TANGENT_NORMALS_VERIFIED_IN_REVIEW",
+      "affected": "Morrow Point Keeper entrance with the material and normal review flags enabled",
+      "symptom": "The authored normal atlas existed as a source image, while the floor's direct lighting followed its flat geometry.",
+      "cause": "The material path supplied albedo and geometric normals to the stock renderer without a tangent-space response for the measured floor.",
+      "action": "Sample the exact Morrow atlas in both renderers and vary local flashlight response with its world tangent directions. Compare opposite lights, lamp-off output, depth and collision, and measure the upload and frame cost.",
+      "older_maps": "Bind normals to the intended world basis and verify grazing light and mip behavior before sharing the material across rooms.",
+      "evidence": "development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md"
+    },
+    {
+      "id": "DEV-829",
+      "title": "St. Alban Academy lower archive and upper study lacked native case dispatch",
+      "status": "NAMED_ACADEMY_SOLO_AND_TCP_REVIEW_VERIFIED",
+      "affected": "St. Alban Academy open search envelope, rotated van, archive and study",
+      "symptom": "The measured Academy layout, doors and stairs could not be checked through the ordinary investigation path.",
+      "cause": "The retained geometry had a surveyed 38-space search envelope and sealed context, while the normal runtime selected the earlier legacy definition.",
+      "action": "Bind the measured review with four fitted door sets and validate ownership, context seals, both vertical paths and actual shared evidence from the lower archive and upper study.",
+      "older_maps": "Count open spaces separately from barrier links and traverse the exact scheduled doors at each elevation.",
+      "evidence": "development/levels/rebuild/academy-runtime-review/verification.json"
+    },
+    {
+      "id": "DEV-828",
+      "title": "Blackthorn Manor native route and fitted doors were unavailable in ordinary case launch",
+      "status": "NAMED_MANOR_SOLO_AND_TCP_REVIEW_VERIFIED",
+      "affected": "Blackthorn Manor rotated arrival, foyer, great stair, and context room closures",
+      "symptom": "The verified fits and stair partitions had no named ordinary runtime path and the garden rite inherited a planned nominal floor height.",
+      "cause": "The measured estate packet had no dispatch adapter connecting the stable gameplay owners and original rites to the actual collision export.",
+      "action": "Bind the measured estate, anchor the garden rite to its native surface, and verify the normal Solo and TCP path through the physical foyer and great stair.",
+      "older_maps": "Sample actual support at exterior objectives and separately verify context-side ownership and physical barrier behavior.",
+      "evidence": "development/levels/rebuild/mansion-runtime-review/receipt.json"
+    },
+    {
       "id": "DEV-827",
       "title": "Blackpine terrain bake measured distant paths for every texel",
       "status": "BOUNDED_WEAR_BAKE_AND_PHYSICAL_FIRST_DRAW_VERIFIED",

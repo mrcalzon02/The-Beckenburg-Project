@@ -2,7 +2,7 @@
 
 The first location-specific floor bake fits the existing 8 × 12 m foyer at X24–32, Z42–54, and Y0. The 768 × 1152 atlas uses 96 texels per metre. The planks follow the foyer's length with staggered ends, grain and knots. Polish follows the measured route between the sitting room and kitchen at Z48 and the approach to the porch door at X30/Z54. Damp tread marks start near that door and fade into the room. Grit collects at the edges and between boards.
 
-The albedo is visible through `-Dbeckenburg.review.morrowEntranceFinish=true`. The tangent-space normal bake uses the same coordinates and a metre-based relief field. It is a source asset for the runtime normal-shading pass. The review uses the exact existing walking-face triangles and their geometry normals. Perspective-correct UVs keep long planks continuous across the two triangles in both renderers.
+The albedo is visible through `-Dbeckenburg.review.morrowEntranceFinish=true`. The tangent-space normal bake uses the same coordinates and a metre-based relief field. Its separate [runtime normal-shading review](../morrow-floor-normal-2026-11-30/README.md) verifies direct flashlight response. The review uses the exact existing walking-face triangles and their geometry normals. Perspective-correct UVs keep long planks continuous across the two triangles in both renderers.
 
 | Asset | SHA-256 |
 | --- | --- |

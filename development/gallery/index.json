@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15812,
+  "count": 15823,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -123880,6 +123880,28 @@
       "git_blob_sha": "79dca37c5cb0b00c0a41511342e7e8b842b9a768"
     },
     {
+      "path": "development/levels/rebuild/captures/academy-runtime-review/academy-lower-archive.png",
+      "url": "development/levels/rebuild/captures/academy-runtime-review/academy-lower-archive.png",
+      "title": "Academy lower archive",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 379459,
+      "sha256": "e88a949ad039baf14adb8ff66a2f1a0bda27930677a1b2ca9f0c0e77eac3fdf9",
+      "git_blob_sha": "ace36603506d05e0f54914488b32f90739e9b092"
+    },
+    {
+      "path": "development/levels/rebuild/captures/academy-runtime-review/academy-upper-study.png",
+      "url": "development/levels/rebuild/captures/academy-runtime-review/academy-upper-study.png",
+      "title": "Academy upper study",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 392685,
+      "sha256": "205e8eb7989258a85b01c84cc615138a2909d6660bfbae8a21989d7d9a96e597",
+      "git_blob_sha": "ee0c2b1757e9ea08204fbe5ba05c463f4849b78d"
+    },
+    {
       "path": "development/levels/rebuild/captures/access-route-batch/20261108T154407878568Z/asylum-floor-plan-after.png",
       "url": "development/levels/rebuild/captures/access-route-batch/20261108T154407878568Z/asylum-floor-plan-after.png",
       "title": "Asylum floor plan after",
@@ -138213,6 +138235,50 @@
       "git_blob_sha": "0729b814e77d5bb5632c8217d4fd3e8482913322"
     },
     {
+      "path": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-baked-opengl.png",
+      "url": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-baked-opengl.png",
+      "title": "Kitchen baked opengl",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 140328,
+      "sha256": "63a0d5eaa1c43337ab1ac6fb8dc6def589824f0ae628a57e28478e89fd3d6c31",
+      "git_blob_sha": "6de889556d73bffbd4a073d6536bcea0f58d1196"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-baked-software.png",
+      "url": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-baked-software.png",
+      "title": "Kitchen baked software",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 157275,
+      "sha256": "40f6adea4fb3abfb34aacbfd8810f691f1e10c88ce41ae4727593c2e6fb7a8b1",
+      "git_blob_sha": "0d1b833d7b54e22ab0b5ea51431856ac5017d530"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-stock-opengl.png",
+      "url": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-stock-opengl.png",
+      "title": "Kitchen stock opengl",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 157056,
+      "sha256": "c105a59ae9bffaee3baf5598e65fa9855fa76ffe764c22e23e49cd5b39ecd4cb",
+      "git_blob_sha": "d3cb5135ddc7a37a5a4d228d840c30f591368904"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-stock-software.png",
+      "url": "development/levels/rebuild/captures/blackthorn-kitchen-runtime/kitchen-stock-software.png",
+      "title": "Kitchen stock software",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 165549,
+      "sha256": "536dab23c708cc7d93ccf39a4ee0665f4660ac708c38c1e6f554013a98574145",
+      "git_blob_sha": "96de125a71c11d92298689fc3fde1f728168d683"
+    },
+    {
       "path": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "url": "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-after.png",
       "title": "Kitchen switch after",
@@ -149136,6 +149202,17 @@
       "git_blob_sha": "b1e4f7bfbb16434b52834b684148e203fbcd62af"
     },
     {
+      "path": "development/levels/rebuild/captures/mansion-runtime-review/blackthorn-native-arrival.png",
+      "url": "development/levels/rebuild/captures/mansion-runtime-review/blackthorn-native-arrival.png",
+      "title": "Blackthorn native arrival",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 147116,
+      "sha256": "22d00054c097757d3102bbe16914819686c049114f77592ebb4d2fd2e172356a",
+      "git_blob_sha": "e0b234041a87908c7f7117eef7845f1f27139bd7"
+    },
+    {
       "path": "development/levels/rebuild/captures/measured-arrival-and-approach-batch/farmhouse-barn-loft-threshold.png",
       "url": "development/levels/rebuild/captures/measured-arrival-and-approach-batch/farmhouse-barn-loft-threshold.png",
       "title": "Farmhouse barn loft threshold",
@@ -149497,6 +149574,50 @@
       "bytes": 191843,
       "sha256": "d5332f7637e0f91f3abe8218b0919a7553816a0b5ef131192dd12462ed528ab1",
       "git_blob_sha": "f724ff3a918693ef45c8ebc803d82fb2c6e9e47a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-east-diffuse.png",
+      "url": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-east-diffuse.png",
+      "title": "Morrow entrance east diffuse",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 136504,
+      "sha256": "94b38fab8b7df04c5e18cd13c7c49baf754c9d7c3efc76d71b1a9762b3142a02",
+      "git_blob_sha": "34fa6b790e3ef814770503a993b91bb69c8a8474"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-east-normal.png",
+      "url": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-east-normal.png",
+      "title": "Morrow entrance east normal",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 136306,
+      "sha256": "22de02bd9b90fcf072804ce9386b43b0d1b8dfbf4b26068a4b2946c7e2601d6c",
+      "git_blob_sha": "462c95456d689c4dd5a7925faad8b8b2dee29170"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-west-diffuse.png",
+      "url": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-west-diffuse.png",
+      "title": "Morrow entrance west diffuse",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 146409,
+      "sha256": "e3ede2c663f0da695a110eb32811679ec08fe30da5ffba72223bb2ee4ee07d57",
+      "git_blob_sha": "b65d3919bcceaae68334c46a78e2d9d50166e0a4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-west-normal.png",
+      "url": "development/levels/rebuild/captures/morrow-floor-normal-review/morrow-entrance-west-normal.png",
+      "title": "Morrow entrance west normal",
+      "kind": "Runtime capture",
+      "width": 640,
+      "height": 400,
+      "bytes": 146662,
+      "sha256": "2b94f29052e4990837ac3fb9630342fc2437646389bf2fef6ecae93689213eff",
+      "git_blob_sha": "867e4b506f2ed942739d98f8c0a4cf01cdede0c7"
     },
     {
       "path": "development/levels/rebuild/captures/morrow-native-editor-2026-11-30/runtime-edited.png",
