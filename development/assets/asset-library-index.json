@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2172,
-  "unique_local_file_hashes": 1991,
+  "local_files": 2177,
+  "unique_local_file_hashes": 1996,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 581,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 210,
+    "additional_custom_model_sources": 215,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -26727,6 +26727,30 @@
       "bytes": 15149428
     },
     {
+      "id": "blackwater-prop-polish",
+      "label": "blackwater-prop-polish",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-prop-polish-pass/blackwater-prop-polish.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "030d749dff61cbb0ee993e8bbf4b9624317f1093192ea0c0bdd7a7c6c9ea1368",
+      "bytes": 13286388
+    },
+    {
+      "id": "blackwater-site-finishes",
+      "label": "blackwater-site-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-site-finish-pass/blackwater-site-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "63a4e42bc691cb283dc32b8bca9db73cf5ee7e0cd7ba329f18cd04e25a0a5fe8",
+      "bytes": 12396840
+    },
+    {
       "id": "canyon-marsh",
       "label": "canyon-marsh",
       "maps": [],
@@ -29211,6 +29235,18 @@
       "bytes": 7600380
     },
     {
+      "id": "greywater-review",
+      "label": "greywater-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/greywater-site-finish-pass/greywater-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "06af5387d20bc81992f6404ffea5a2d5300afb3342c8005617c422aa80bd087d",
+      "bytes": 11676324
+    },
+    {
       "id": "enclosed-roofs",
       "label": "enclosed-roofs",
       "maps": [],
@@ -30135,6 +30171,18 @@
       "bytes": 3565880
     },
     {
+      "id": "parish-devotional-furnishings",
+      "label": "parish-devotional-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-devotional-pass/parish-devotional-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "161422917f2ce4486c7801348ef7c05195962178b0526c020529d5833390815c",
+      "bytes": 8034336
+    },
+    {
       "id": "parish-nave-fit",
       "label": "parish-nave-fit",
       "maps": [],
@@ -30157,6 +30205,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "ea7f3a4e916b2826284171f8be0d6c3c5cb3dd6eafa3e7fa6896083643d129e1",
       "bytes": 4053832
+    },
+    {
+      "id": "parish-site-finishes",
+      "label": "parish-site-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-site-finish-pass/parish-site-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9fc4e3ac82e9bf832ac19989a38a0938694d63dfbeab9b30e5d7b7259fee4d1a",
+      "bytes": 7428464
     },
     {
       "id": "parish-vestry-fit",

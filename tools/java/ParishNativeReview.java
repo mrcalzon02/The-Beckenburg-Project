@@ -15,9 +15,13 @@ final class ParishNativeReview {
     private static final int FRONT_DOOR = 1507;
 
     public static void main(String[] args) throws Exception {
+        if(args.length!=1&&(args.length!=2||!args[1].equals("--devotional")))
+            throw new IllegalArgumentException("ParishNativeReview <output> [--devotional]");
+        boolean devotional=args.length==2;
         Path output = Files.createDirectories(Path.of(args[0]));
         var report = new ArrayList<>(List.of("check\tresult"));
         System.clearProperty(ParishNativeLevel.REVIEW_PROPERTY);
+        System.clearProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY);
         var legacy = new HouseMap(SITE);
         require(legacy.valid() && !legacy.nativeSite(), "Ordinary Parish must retain its legacy source");
         System.setProperty(ParishNativeLevel.REVIEW_PROPERTY, "true");
@@ -33,6 +37,7 @@ final class ParishNativeReview {
         }
         pass(report, "legacy_dispatch", "Default and saved Parish retain the legacy source");
 
+        if(devotional)System.setProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY,"true");
         var map = new HouseMap(SITE);
         require(map.nativeSite() && map.valid() && RitualSites.valid(map), "Invalid measured Parish revision");
         report.add("named_revision\t" + map.level().revision());
@@ -165,8 +170,62 @@ final class ParishNativeReview {
                 "Parish witness's actual EMF observation", 5000);
             require(LanEvidenceJournal.Entry.decode(reading).finding() == LanEvidenceJournal.Finding.OBSERVED,
                 "Witness missed the host's nave observation");
+            var cover=map.level().socket("hide",3);
+            if(LevelClosets.confessional(cover)){
+                var walker=new LiveWalker(scout);
+                feet=walker.walk(feet,List.of(new Vec(22,0,19),new Vec(19.2,0,22),new Vec(18,0,22)));
+                var approach=ParishDevotionalReview.APPROACH;
+                feet=walker.walk(feet,approach.subList(0,approach.size()-1));
+                scout.client.hide();
+                scout.awaitExact("REJECT|no hiding place within reach");
+                var entrance=approach.get(approach.size()-1);
+                var tucked=LevelClosets.world(cover,0,0,0);
+                for(boolean crouched:List.of(false,true)){
+                    if(crouched){
+                        scout.client.crouch(true);
+                        scout.await("POSTURE|0|1|");
+                    }
+                    feet=walker.walk(feet,List.of(entrance,tucked));
+                    require(LanGhostSpatial.hidingPocketAt(map,3,feet.x(),feet.y(),feet.z()),
+                        "TCP hunter missed the concealed pocket "+feet);
+                    scout.client.hide();
+                    scout.awaitExact("HIDING|1");
+                    scout.client.hide();
+                    scout.awaitExact("HIDING|0");
+                    feet=walker.walk(feet,List.of(entrance,approach.get(approach.size()-2)));
+                }
+                pass(report,"lan_confessional","Host rejected cover in the aisle and accepted hiding and emergence in the booth in both postures");
+            }
         }
         pass(report, "lan_arrival", "Three TCP peers shared the revision, operated the vestibule door and observed nave EMF");
+    }
+
+    private static final class LiveWalker {
+        private final Peer scout;
+        private int heading=180;
+        private LiveWalker(Peer scout){this.scout=scout;}
+
+        private Vec walk(Vec at,List<Vec> points)throws Exception{
+            for(var target:points){
+                for(int i=0;i<100;i++){
+                    double dx=target.x()-at.x(),dz=target.z()-at.z(),distance=Math.hypot(dx,dz);
+                    if(distance<.05)break;
+                    double gain=100/distance;
+                    Thread.sleep(21);
+                    scout.client.moveInput((int)Math.round(dx*gain),(int)Math.round(dz*gain),false);
+                    // The new heading identifies the body broadcast after this input was consumed.
+                    int marker=heading=(heading+1)%360;
+                    scout.client.turn(marker);
+                    var response=scout.awaitMatching(row->row.startsWith("BODY|0|")
+                        &&Integer.parseInt(LanProtocol.parts(row).get(5))==marker,"body after input",1000);
+                    at=NativeSchoolInteriorReview.body(response);
+                }
+                require(Math.hypot(target.x()-at.x(),target.z()-at.z())<.05,
+                    "TCP confessional approach stopped at "+at+" toward "+target);
+            }
+            scout.client.moveInput(0,0,false);
+            return at;
+        }
     }
 
     private record VaultFace(Vec aisle, Vec vault) {}

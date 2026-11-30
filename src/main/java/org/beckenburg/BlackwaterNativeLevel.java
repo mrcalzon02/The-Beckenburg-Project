@@ -8,6 +8,7 @@ final class BlackwaterNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.blackwaterNative";
     static final String FURNISHINGS_PROPERTY = "beckenburg.review.blackwaterFurnishings";
     static final String FINISH_PROPERTY = "beckenburg.review.blackwaterSiteFinishes";
+    static final String PROP_POLISH_PROPERTY = "beckenburg.review.blackwaterPropPolish";
 
     private BlackwaterNativeLevel() {}
 
@@ -25,7 +26,13 @@ final class BlackwaterNativeLevel {
             load("blackwater-site-finishes", "site-finishes/");
     }
 
+    private static final class PropPolish {
+        private static final PackagedInvestigationLevel.Source SOURCE =
+            load("blackwater-prop-polish", "prop-polish/");
+    }
+
     static PackagedInvestigationLevel.Source packaged() {
+        if (Boolean.getBoolean(PROP_POLISH_PROPERTY)) return PropPolish.SOURCE;
         if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
         return Boolean.getBoolean(FURNISHINGS_PROPERTY) ? Furnishings.SOURCE : Loaded.SOURCE;
     }

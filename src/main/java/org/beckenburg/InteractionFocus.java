@@ -77,7 +77,7 @@ public final class InteractionFocus {
             if(socket.type().equals("switch"))candidate(targets,Kind.SWITCH,""+socket.room(),map.roomName(socket.room())+" light switch",hit("light_switch_1",r,socket.x(),socket.y(),socket.z(),-socket.yaw(),1));
             if(socket.type().equals("breaker")){double[] q=local(r,socket.x(),socket.y(),socket.z(),-socket.yaw(),1,1,1,0,0);candidate(targets,Kind.BREAKER,socket.id(),"Electrical breaker",box(q,new VanInteriorLayout.Bounds(-.24,-.38,map.nativeSite()?-.19:0,.24,.38,map.nativeSite()?.01:.19)));}
             if(socket.type().equals("generator"))candidate(targets,Kind.GENERATOR,socket.id(),"Start / stop diesel generator",hit("button_12",r,socket.x(),socket.y(),socket.z(),socket.yaw(),.30));
-            if(socket.type().equals("hide")&&LevelClosets.available(map.level(),socket.room(),map.hidingDensity()))blocker=Math.min(blocker,hit("level_hiding_cupboard_worn",r,socket.x(),socket.y(),socket.z(),socket.yaw(),1));
+            if(LevelClosets.cupboard(socket)&&LevelClosets.available(map.level(),socket.room(),map.hidingDensity()))blocker=Math.min(blocker,hit("level_hiding_cupboard_worn",r,socket.x(),socket.y(),socket.z(),socket.yaw(),1));
         }
         var nativeScene=map.nativeInvestigation();
         if (nativeScene!=null) {

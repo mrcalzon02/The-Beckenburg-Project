@@ -156,11 +156,20 @@ public final class InvestigationSession {
         if(outcome==Outcome.ACTIVE&&crouched&&OutdoorHiding.containing(map.level(),x,y,z,map.hidingDensity())!=null){
             hidden=true;shrubHidden=true;hidingAt=new LevelDefinition.Vec(x,y,z);log("HIDDEN IN SHRUB / moving, standing or a nearby searching ghost exposes you.");return true;
         }
-        if(outcome!=Outcome.ACTIVE||!LevelClosets.available(map.level(),room,map.hidingDensity())
-                ||!LevelClosets.inside(map.level().socket("hide",room),x,y,z)||!map.traversable(x,y,z)){
-            log("Enter an available cupboard, or crouch inside a dense shrub first.");return false;
+        var cover=map.level().socket("hide",room);
+        boolean available=LevelClosets.available(map.level(),room,map.hidingDensity());
+        if(outcome!=Outcome.ACTIVE||!available
+                ||!LevelClosets.inside(cover,x,y,z)||!map.traversable(x,y,z)){
+            if(LevelClosets.confessional(cover))log(available?"Step behind the confessional screen first."
+                :"This contract disables the confessional hiding spot.");
+            else log("Enter an available cupboard, or crouch inside a dense shrub first.");
+            return false;
         }
-        hidden=true;hidingAt=new LevelDefinition.Vec(x,y,z);log("HIDDEN IN CUPBOARD / L to emerge. Moving exposes you.");return true;
+        hidden=true;
+        hidingAt=new LevelDefinition.Vec(x,y,z);
+        String place=LevelClosets.confessional(cover)?"CONFESSIONAL":"CUPBOARD";
+        log("HIDDEN IN "+place+" / L to emerge. Moving exposes you.");
+        return true;
     }
     // HUD messages are short-lived responses to genuine player actions or danger.
     // Ambient ghost effects are represented by sounds, lighting and world geometry.

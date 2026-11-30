@@ -754,6 +754,8 @@ def classify_capture(path):
     elif '/rebuild/captures/house-graybox/' in path:kind='Runtime graybox capture'
     elif '/rebuild/captures/baseline/' in path:kind='Runtime baseline capture'
     elif '/rebuild/captures/site-finish-relief/' in path:kind='Runtime OpenGL flashlight relief comparison'
+    elif '/rebuild/captures/parish-devotional-pass/' in path:kind='Runtime Parish devotional fit and candle shadow comparison'
+    elif '/rebuild/captures/blackwater-prop-polish-pass/' in path:kind='Runtime Blackwater workshop and valve fixture comparison'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'
     elif '/lighting-camera-audit/' in path or '/van-castle-repair/' in path or '/metal-refinement/' in path or '/van-unification/' in path or '/safe-area-barrier/' in path:kind='Runtime capture'

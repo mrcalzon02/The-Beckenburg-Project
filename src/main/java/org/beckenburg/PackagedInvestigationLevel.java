@@ -102,6 +102,7 @@ final class PackagedInvestigationLevel {
         var looseSupports = new LinkedHashMap<Socket,String>();
         var looseIds = new HashSet<String>();
         var candleGroups = new HashSet<String>();
+        int chancelCandles=0;
         for (var row : layout) {
             switch (row[0]) {
                 case "ROOM", "SPACE" -> {
@@ -120,8 +121,16 @@ final class PackagedInvestigationLevel {
                 case "GRATE" -> check(row.length == 2 && grates.add(row[1]), "Invalid native walking grate");
                 case "RITUAL" -> sockets.add(new Socket(profile.ritualPrefix() + row[1], "ritual", integer(row, 2),
                     number(row, 3), number(row, 4), number(row, 5), 0, row[1]));
-                case "COVER" -> sockets.add(new Socket(row[1], "hide", integer(row, 2),
-                    number(row, 3), number(row, 4), number(row, 5), number(row, 6), "walk-in-cupboard"));
+                case "COVER" -> {
+                    check(row.length==7||row.length==8,"Invalid native cover placement");
+                    int owner=integer(row,2);
+                    String style=row.length==7?"walk-in-cupboard":row[7];
+                    check(style.equals("walk-in-cupboard")
+                        ||style.equals("confessional")&&profile.id().equals("church")&&owner==3,
+                        "Unknown native cover type");
+                    sockets.add(new Socket(row[1],"hide",owner,number(row,3),number(row,4),
+                        number(row,5),number(row,6),style));
+                }
                 case "STORY" -> {
                     check(row.length == 12, "Invalid native story placement");
                     SiteStories.document(profile.id(), row[2]);
@@ -136,12 +145,15 @@ final class PackagedInvestigationLevel {
                 }
                 case "CANDLE" -> {
                     check(profile.id().equals("church") && row.length == 6 && row[1].matches("parish-[a-z0-9-]{1,64}")
-                        && candleGroups.add(row[1]) && candleGroups.size() <= 2, "Invalid native candle group");
+                        && candleGroups.add(row[1]) && candleGroups.size() <= 10, "Invalid native candle group");
                     int owner = integer(row, 2);
                     var position = point(row, 3);
-                    check(owner == 4 && Double.isFinite(position.x()) && Double.isFinite(position.y())
-                        && Double.isFinite(position.z()), "Invalid chancel candle position");
-                    sockets.add(new Socket(row[1], "light", owner, position.x(), position.y(), position.z(), 0, "candle-group"));
+                    if(owner==4)chancelCandles++;
+                    check((owner==0||owner==4||owner==5)&&chancelCandles<=2
+                        &&Double.isFinite(position.x())&&Double.isFinite(position.y())
+                        &&Double.isFinite(position.z()),"Invalid Parish candle position");
+                    sockets.add(new Socket(row[1],"light",owner,position.x(),position.y(),position.z(),0,
+                        FixtureLighting.CANDLE_GROUP_STYLE));
                 }
                 case "LOOSE" -> {
                     check(row.length==9 && looseIds.add(row[1]) && looseIds.size()<=120,"Invalid native belonging");
@@ -180,8 +192,16 @@ final class PackagedInvestigationLevel {
             new Vec(dock.x(), van.floorY(), dock.z()));
         for (int i = 0; i < rooms.length; i++) check(rooms[i] != null, "Missing native room owner " + i);
         for (var socket : sockets) if (candleGroups.contains(socket.id()))
-            check(rooms[socket.room()].contains(socket.x(), socket.y(), socket.z()), "Candle group outside its chancel");
+            check(spaces.stream().anyMatch(space->space.owner()==socket.room()&&space.accessible()
+                &&space.contains(socket.x(),socket.y(),socket.z())),"Candle group outside its authored room");
         var scene = NativeInvestigationScene.read(model, modelHash, collision, collisionHash, treads, spaces, doors, grates);
+        for(var socket:sockets)if(LevelClosets.confessional(socket)){
+            var feet=new Vec(socket.x(),socket.y(),socket.z());
+            check(spaces.stream().anyMatch(space->space.id().equals("confessional")&&space.contains(feet.x(),feet.y(),feet.z()))
+                &&scene.ownerAt(feet.x(),feet.y(),feet.z())==socket.room()
+                &&scene.physics().traversable(feet,HunterPosture.STANDING_HEIGHT),
+                "Confessional cover has no supported standing position");
+        }
         var nativeComponents = new HashSet<String>();
         for (int i = 0; i < scene.physics().componentCount(); i++) nativeComponents.add(scene.physics().componentName(i));
         for (var socket : sockets) if (socket.type().equals("native_story")||socket.type().equals(HauntedFixtures.NATIVE_DEVICE_SOCKET))

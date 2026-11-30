@@ -11,10 +11,9 @@ public final class HidingBudget {
         return MAXIMUM*density/100;
     }
     public static List<Socket> candidates(LevelDefinition level){
-        // Keep existing authored outdoor refuges meaningful, then use measured
-        // cupboards. Do not manufacture hiding places from decorative foliage.
+        // Keep authored outdoor refuges and measured indoor cover under the same allowance.
         return level.sockets().stream().filter(s->s.type().equals("outdoor-hide")
-            ||s.type().equals("hide")&&s.style().equals("walk-in-cupboard")&&s.room()>=0&&s.room()<12)
+            ||LevelClosets.bounds(s)!=null&&s.room()>=0&&s.room()<12)
             .sorted(Comparator.comparingInt((Socket s)->s.type().equals("outdoor-hide")?-2:s.room()==1?-1:s.room())
                 .thenComparing(Socket::id)).limit(MAXIMUM).toList();
     }

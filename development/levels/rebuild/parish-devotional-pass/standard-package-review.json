@@ -1,0 +1,46 @@
+{
+  "archive": "beckenburg-game.jar",
+  "archive_sha256": "610ec5d71d3e430c401af7086fbcb235d85b50ac330373a47c82b9b5c8170faa",
+  "named_property": "beckenburg.review.parishDevotionalFurnishings",
+  "named_and_network_revision": "12966e3e8f1f75d941eb0da6cffb5a49b27d3fad7d3be4d68e78333fbd2397b6-0174b45490207b1a",
+  "packaged_resources": {
+    "org/beckenburg/sites/church/devotional-furnishings/parish-devotional-furnishings.glb": "161422917f2ce4486c7801348ef7c05195962178b0526c020529d5833390815c",
+    "org/beckenburg/sites/church/devotional-furnishings/parish-devotional-furnishings.hcs2": "d9c54e96188ff9f05d3939e505f73833a78c605dc98b7fc5f82482d9be84c550",
+    "org/beckenburg/sites/church/devotional-furnishings/runtime-input.tsv": "43454300259133b72ef4c55a7cea74f22b654bd922e288da06b974ad59954e09",
+    "org/beckenburg/sites/church/devotional-furnishings/source-hashes.tsv": "e0852f1ce9ac168c36d215649085d21d7ccd94cb2bc14d57ccd00c46f0bca296"
+  },
+  "physical": {
+    "swept_l09_confessional_and_prayer_paths_across_standing_crouching": 14,
+    "standing_pocket_positions": 9,
+    "blocked_optical_and_equipment_pairs": 3,
+    "clear_offset_access_ray": 1
+  },
+  "retained_chapel_audit": {
+    "overhead_optical_equipment_blocks": 117,
+    "ridge_volume_rays": 35,
+    "eave_and_gable_rays": 150,
+    "transparent_physical_glazing_rays": 116,
+    "altar_sightlines": 12,
+    "buttresses": 4,
+    "bearing_probes": 100,
+    "two_way_posture_routes": 12,
+    "three_portal_closed_open_sweeps": 3
+  },
+  "matching_exact_png_sha256": {
+    "chapel-north-prayer-before.png": "89e59815019bf2eecf89aaba80b8199c4a51823ad7a6b00c61cf29123b212209",
+    "chapel-south-prayer-before.png": "3bc8498c156106d5936ae7190d6be953a3eda5ece1402a9298dedb34657a3346",
+    "chapel-wall-candle-before.png": "411169f7bc5347092e398b1ddd9afb6b12bf910dc1d5da537b6f1506ae1bb1ce",
+    "confessional-opening-before.png": "503f2dd41d63799d7cb2e15258ed9d407330811b4c062fc56ff12895433094ac",
+    "confessional-before.png": "1cb95b904cf9fd7a5a692beabc4c3e0f99e6f3d787e263bdb759c2be4791cbe8",
+    "nave-wall-candles-before.png": "862051bc62204f758f973f30b846af9346789b723375d8dafc815f40c18c5113",
+    "chapel-north-prayer-fitted.png": "a02b673e46fc2bc02584924d07185317897e0ff20ad1231c949364332a23bc9e",
+    "chapel-south-prayer-fitted.png": "10ef7ad75b016d22c26f2747dcb74825e7ca47411898333b9a74fbfeebd37e7d",
+    "chapel-wall-candle-fitted.png": "6b08c01bea30fab994b4627df75006353c2ab112ee0ed8d157eca6daee2f18df",
+    "confessional-opening-fitted.png": "f869a3a2969405d6d9b2f9b0efb9df85c52d76e5d5068bc2bcd731f2cd09ef29",
+    "confessional-fitted.png": "8c625a1f9d938dda14e048cb81f5bd40253d0f1a9cc0f33134ad669a9552f97f",
+    "nave-wall-candles-fitted.png": "ece8e9ac1182e40e125afa7f1a0dede85c1332f45b4b4a2ec7cf02c4d1a14a88"
+  },
+  "all_six_fitted_depths_repeat_overlay_exactly": true,
+  "mounted_render_triangles": 45705,
+  "mounted_native_components": 586
+}

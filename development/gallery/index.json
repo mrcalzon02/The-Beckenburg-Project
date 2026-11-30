@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16060,
+  "count": 16086,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -139192,6 +139192,138 @@
       "git_blob_sha": "b486c08b699b1ee1cd094cbc72422e44b88accc5"
     },
     {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/chest-latch-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/chest-latch-fitted.png",
+      "title": "Chest latch fitted",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 437555,
+      "sha256": "ee657e5091e1bf9637d138aa49e63fd9237e944bef760157e9679fa0678740b2",
+      "git_blob_sha": "89098ba86c60ef934b1945d4fff045ce86a62e83"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/chest-latch-source.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/chest-latch-source.png",
+      "title": "Chest latch source",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 317385,
+      "sha256": "cf3b61b25004343d2dd378938d1d6cbcb17320fe33a17c3a67113bc8e15fb052",
+      "git_blob_sha": "d8ff200d7dd3de4ff1fef17eb5844c72a37aefd4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/rack-side-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/rack-side-fitted.png",
+      "title": "Rack side fitted",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 446138,
+      "sha256": "41b0537a057e2c14ead773a34b8a90e98cfae6f97a545d9050b6212f892feebc",
+      "git_blob_sha": "12f72a54838ab791c5d24e2416ef316c4a20e5e2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/rack-side-source.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/rack-side-source.png",
+      "title": "Rack side source",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 314227,
+      "sha256": "7274d1f52f3cebd9c8985447b055d8c943df3311262c181ed0a9370b80c227f9",
+      "git_blob_sha": "c73725aada4f28d6bd285a516deb681c18d84f50"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-controls-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-controls-fitted.png",
+      "title": "Valve controls fitted",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 394691,
+      "sha256": "1a936fd57a2a8e40fdbefbe301110d5306a1d88149dcfaf5441be503c5a7e4db",
+      "git_blob_sha": "fa8a8ac77360869c07a112e4f8959841b7d9f3f1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-controls-source.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-controls-source.png",
+      "title": "Valve controls source",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 294789,
+      "sha256": "b2bdd941a3f23457e9effaf82519f645c342190b9b7264c80669c709032f61eb",
+      "git_blob_sha": "2245a80af04d31c1cd7f194d7ef2848bf15a6d37"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-deck-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-deck-fitted.png",
+      "title": "Valve deck fitted",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 412108,
+      "sha256": "8af7cf0c12842e7de63735a5c090b2214f037bae584c18999dce42deca2dca53",
+      "git_blob_sha": "150ab561e6068453a2325320491ee51228037c76"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-deck-source.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-deck-source.png",
+      "title": "Valve deck source",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 406427,
+      "sha256": "c594f37f496e9e3fdeadd2e208628b0bb377675a6b4658facc2700e2adb756c4",
+      "git_blob_sha": "a3adabfd0f2aee3e81c56f2193552f36b4515916"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-oblique-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-oblique-fitted.png",
+      "title": "Valve oblique fitted",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 349027,
+      "sha256": "156ca1f691b8c22981fa40290a955856fbc2d71fbe3b94cb838019a9c9ca848c",
+      "git_blob_sha": "8651f72fe91d108d4009aa2a033033980b303ea8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-oblique-source.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/valve-oblique-source.png",
+      "title": "Valve oblique source",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 285239,
+      "sha256": "0add374ed6da32941e562f21fad8df5288dbd30ecb08e2656351cd960f256242",
+      "git_blob_sha": "ab118ab82e49b2a311819a4672612daa7e89a7d2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/workshop-fitted.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/workshop-fitted.png",
+      "title": "Workshop fitted",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 411236,
+      "sha256": "7f06362fe8066ebdcd85954cd5251625cbaf6c1955ba9c778bb09e7af0faccdb",
+      "git_blob_sha": "b95981a07942ea462378d4cb080c57f4baf2f626"
+    },
+    {
+      "path": "development/levels/rebuild/captures/blackwater-prop-polish-pass/workshop-source.png",
+      "url": "development/levels/rebuild/captures/blackwater-prop-polish-pass/workshop-source.png",
+      "title": "Workshop source",
+      "kind": "Runtime Blackwater workshop and valve fixture comparison",
+      "width": 880,
+      "height": 580,
+      "bytes": 379182,
+      "sha256": "d99cd0524abadf7acde047085fbe8c27b752c54edadd5fa69894e69dcfe49900",
+      "git_blob_sha": "4fdc3130786ff41d3b98fc65854b653bfa82a8ea"
+    },
+    {
       "path": "development/levels/rebuild/captures/blackwater-site-finish-pass/control-fitted.png",
       "url": "development/levels/rebuild/captures/blackwater-site-finish-pass/control-fitted.png",
       "title": "Control fitted",
@@ -151796,6 +151928,160 @@
       "bytes": 283567,
       "sha256": "3d5fc5160989db4b2cb1240c0ce691046c8354480dab8e966113d87f7d6b9b72",
       "git_blob_sha": "b330fdbd0f672dc6ff3d4184603c2a3cd9400a5a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/chapel-north-prayer-before.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/chapel-north-prayer-before.png",
+      "title": "Chapel north prayer before",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 403491,
+      "sha256": "89e59815019bf2eecf89aaba80b8199c4a51823ad7a6b00c61cf29123b212209",
+      "git_blob_sha": "ddaa7a857b5b05af568f03c326c1a9614ad48926"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/chapel-north-prayer-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/chapel-north-prayer-fitted.png",
+      "title": "Chapel north prayer fitted",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 411192,
+      "sha256": "a02b673e46fc2bc02584924d07185317897e0ff20ad1231c949364332a23bc9e",
+      "git_blob_sha": "0b580b38c63149ebaad85c44c73bfa8b337527a3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/chapel-south-prayer-before.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/chapel-south-prayer-before.png",
+      "title": "Chapel south prayer before",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 401407,
+      "sha256": "3bc8498c156106d5936ae7190d6be953a3eda5ece1402a9298dedb34657a3346",
+      "git_blob_sha": "1f7023cb48913eb9fa719ae17315847504e58bb7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/chapel-south-prayer-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/chapel-south-prayer-fitted.png",
+      "title": "Chapel south prayer fitted",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 421022,
+      "sha256": "10ef7ad75b016d22c26f2747dcb74825e7ca47411898333b9a74fbfeebd37e7d",
+      "git_blob_sha": "ca53320074c4068e86ad1dc61fe9f37056c0499a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/chapel-wall-candle-before-trim.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/chapel-wall-candle-before-trim.png",
+      "title": "Chapel wall candle before trim",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 559208,
+      "sha256": "88b4dab726efbb4f6d642a94c200012f39ac37963e2eecddad2c12459baab0e8",
+      "git_blob_sha": "2e2483e128f2731288f9248fd65df297ca0a7a2d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/chapel-wall-candle-before.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/chapel-wall-candle-before.png",
+      "title": "Chapel wall candle before",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 393590,
+      "sha256": "411169f7bc5347092e398b1ddd9afb6b12bf910dc1d5da537b6f1506ae1bb1ce",
+      "git_blob_sha": "0b6de177b69228778e5dce2586dff42cd228aede"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/chapel-wall-candle-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/chapel-wall-candle-fitted.png",
+      "title": "Chapel wall candle fitted",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 444320,
+      "sha256": "6b08c01bea30fab994b4627df75006353c2ab112ee0ed8d157eca6daee2f18df",
+      "git_blob_sha": "7a0f7e37b6dbd51abaa8678cc7c944eb8c5524ab"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/confessional-before.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/confessional-before.png",
+      "title": "Confessional before",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 394300,
+      "sha256": "1cb95b904cf9fd7a5a692beabc4c3e0f99e6f3d787e263bdb759c2be4791cbe8",
+      "git_blob_sha": "b48c33480e1dee96dfc7a3ffd72b9ae34d0f4deb"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/confessional-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/confessional-fitted.png",
+      "title": "Confessional fitted",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 376683,
+      "sha256": "8c625a1f9d938dda14e048cb81f5bd40253d0f1a9cc0f33134ad669a9552f97f",
+      "git_blob_sha": "a5173f1997f67a301cee5e27935bbd0fd31c1c0e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/confessional-opening-before.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/confessional-opening-before.png",
+      "title": "Confessional opening before",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 410419,
+      "sha256": "503f2dd41d63799d7cb2e15258ed9d407330811b4c062fc56ff12895433094ac",
+      "git_blob_sha": "c2e28d3238a1421a13fbc48437c1af47839f688f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/confessional-opening-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/confessional-opening-fitted.png",
+      "title": "Confessional opening fitted",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 352403,
+      "sha256": "f869a3a2969405d6d9b2f9b0efb9df85c52d76e5d5068bc2bcd731f2cd09ef29",
+      "git_blob_sha": "33953c0cb4fbc251e4ab189883a59f5c997a11f1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/nave-wall-candles-before-trim.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/nave-wall-candles-before-trim.png",
+      "title": "Nave wall candles before trim",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 368513,
+      "sha256": "0152e6ed34da9d6da1088410e05e8693eb5fc6507e5a444bcf616a7cab37a053",
+      "git_blob_sha": "3bbdea58fcbadb371eab0c234ef75d34da79a5db"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/nave-wall-candles-before.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/nave-wall-candles-before.png",
+      "title": "Nave wall candles before",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 288790,
+      "sha256": "862051bc62204f758f973f30b846af9346789b723375d8dafc815f40c18c5113",
+      "git_blob_sha": "d16aa56571c5e63ad6ed7d07c91010da66c68640"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-devotional-pass/nave-wall-candles-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-devotional-pass/nave-wall-candles-fitted.png",
+      "title": "Nave wall candles fitted",
+      "kind": "Runtime Parish devotional fit and candle shadow comparison",
+      "width": 880,
+      "height": 620,
+      "bytes": 349374,
+      "sha256": "ece8e9ac1182e40e125afa7f1a0dede85c1332f45b4b4a2ec7cf02c4d1a14a88",
+      "git_blob_sha": "0e97047e23decec894a482585451512893653ef9"
     },
     {
       "path": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-fitted.png",

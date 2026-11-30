@@ -2690,7 +2690,7 @@ public final class SceneRenderer {
         shellChunkStats=new ShellChunkStats(preparedShellChunks.size(),rejected,
             candidateFaces,skippedFaces,preparedShellFaces.size(),shellPreparedRoomCount);
         appendSceneryInstances(out,map);
-        for(var s:map.level().sockets())if(s.type().equals("hide")
+        for(var s:map.level().sockets())if(LevelClosets.cupboard(s)
             &&objectInView(s.x(),s.z(),3,26)
             &&LevelClosets.available(map.level(),s.room(),map.hidingDensity())){
             var closet=authoredFixtureGeometry.computeIfAbsent(s,k->{

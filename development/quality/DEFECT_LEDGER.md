@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-858 — Parish wall-candle pools expose duplicate lit wall faces
+
+**Status:** DUPLICATE_RENDER_WALL_RECEIVERS_REMOVED_VERIFIED_IN_NAMED_REVIEW · **Affected:** St. Brigid nave side walls and chapel west wall behind the new devotional candles
+
+The first mounted-candle pass showed dense speckling through warm light and hard dark patches around brackets, including with the portable lamp and PSX lighting dither off.
+
+Cause / uncertainty: Independent exported-model rays hit both faces of duplicate receiver surfaces. Wall nave E and Wall chapel W coincide at X 26.08 m, and their other segments coincide on the south section. The corresponding nave faces coincide at X 25.92 m. Wall conversation-entry E overlaps Wall nave W at X 18.08 m in two west-bay receiver regions.
+
+Fix / next action: Remove 40 duplicate render triangles across ten inherited pieces. The retained faces keep the visible wall planes, materials and UVs. Six matched views preserve every depth mask, with a maximum raw depth delta of 5.33e-15 m at changed receivers. The lane, booth and chapel physics and the runtime layout remain byte-identical to the devotional candidate.
+
+Evidence and verification: [Measured face coverage](../levels/rebuild/parish-devotional-pass/construction.json) · [Parish devotional verification](../levels/rebuild/parish-devotional-pass/README.md)
+
+Older-map obligation: Use lit player-eye views and independent signed-face intersections to distinguish fixture shadows from duplicate walls, especially along shared nave, chapel and service-room boundaries.
+
 ### DEV-857 — Parish processional aisle exposed a coplanar vault wall cap
 
 **Status:** AISLE_COATING_MATCH_VERIFIED_IN_ISOLATED_SOFTWARE_GEOMETRY_AUDIT_OPEN · **Affected:** St. Brigid Parish nave center aisle over the east cap of the west burial vault

@@ -7645,5 +7645,13 @@
     "renderer": "development/performance/hardware/2026-11-30-site-finish-relief/README.md",
     "defects": ["DEV-855", "DEV-856", "DEV-857"],
     "next_action": "Refine the remaining blockout props and revisit real working faces and furniture density. Add side prayer alcoves, physical wall sconces and the concealed Parish confessional pocket. Continue palettes and per-site acceptance across the roster."
+  },
+  "parish_devotional_and_dam_prop_checkpoint": {
+    "status": "DEVOTIONAL_FIT_AND_INDUSTRIAL_PROP_REFINEMENT_IN_NAMED_REVIEW",
+    "baseline": "d8354a44ccb9591ef495fbaf5f065db05245601d",
+    "parish": "development/levels/rebuild/parish-devotional-pass/README.md",
+    "blackwater": "development/levels/rebuild/blackwater-prop-polish-pass/README.md",
+    "defects": ["DEV-858"],
+    "next_action": "Continue industrial work stations and small use-driven set dressing at Greywater. Return to the remaining site-level prop and palette checks, including Blackpine and Hollow Creek. Complete default promotion and release acceptance only against the corresponding exact packaged sources."
   }
 }

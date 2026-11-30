@@ -189,6 +189,10 @@ mkdir -p "$parish_resource/site-finishes"
 for member in parish-site-finishes.glb parish-site-finishes.hcs2 runtime-input.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/parish-site-finish-pass/$member" "$parish_resource/site-finishes/"
 done
+mkdir -p "$parish_resource/devotional-furnishings"
+for member in parish-devotional-furnishings.glb parish-devotional-furnishings.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-devotional-pass/$member" "$parish_resource/devotional-furnishings/"
+done
 academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
 academy_runtime=development/levels/rebuild/academy-runtime-review
 academy_resource=build/classes/org/beckenburg/sites/academy
@@ -359,6 +363,10 @@ done
 mkdir -p "$blackwater_resource/site-finishes"
 for payload in blackwater-site-finishes.glb blackwater-site-finishes.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/blackwater-site-finish-pass/$payload" "$blackwater_resource/site-finishes/"
+done
+mkdir -p "$blackwater_resource/prop-polish"
+for payload in blackwater-prop-polish.glb blackwater-prop-polish.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackwater-prop-polish-pass/$payload" "$blackwater_resource/prop-polish/"
 done
 monastery_packet=development/levels/rebuild/monastery-perimeter-pass/wld-10
 monastery_resource=build/classes/org/beckenburg/sites/wld-10

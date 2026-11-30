@@ -1,0 +1,12 @@
+check	result
+legacy_dispatch	PASS Default and saved Parish retain the legacy source
+named_revision	12966e3e8f1f75d941eb0da6cffb5a49b27d3fad7d3be4d68e78333fbd2397b6-0174b45490207b1a
+collision_sha256	d9c54e96188ff9f05d3939e505f73833a78c605dc98b7fc5f82482d9be84c550
+rite_installations	PASS Banishment, cleansing and absolution have supported, distinct room anchors
+fitted_thresholds	PASS All ten door assemblies and 15 spawns passed physical, optical and acoustic tests
+vaults	PASS Four retained burial vaults are physically sealed and excluded from investigation ownership
+native_routes	PASS Rotated van approach, choir, tower and crypt routes passed both directions and postures
+arrival_capture	PASS Software viewport rendered the measured arrival with inspection lighting
+solo_dispatch	PASS Normal Solo starts on the measured Parish revision
+lan_confessional	PASS Host rejected cover in the aisle and accepted hiding and emergence in the booth in both postures
+lan_arrival	PASS Three TCP peers shared the revision, operated the vestibule door and observed nave EMF
