@@ -7626,5 +7626,14 @@
     "academy": "development/levels/rebuild/academy-residential-furnishing-pass/README.md",
     "performance": "development/performance/hardware/2026-11-30-resident-first-discovery/README.md",
     "next_action": "Continue usable furniture and service checks across the roster, including institutional sites. Refine the surfaces of accepted layouts, repair the inherited Hollowmere seam, and gather final live and publication acceptance at the scope of each location."
+  },
+  "site_material_identity_checkpoint": {
+    "status": "THREE_LOCATION_PALETTES_IN_PACKAGED_REVIEW_ROSTER_SURFACES_IN_PROGRESS",
+    "baseline": "8ade78551ef585b596b498ffb5dca272284a0d4b",
+    "manor": "development/levels/rebuild/blackthorn-site-finish-pass/README.md",
+    "farm": "development/levels/rebuild/farmhouse-site-finish-pass/README.md",
+    "academy": "development/levels/rebuild/academy-site-finish-pass/README.md",
+    "normal_and_mip_pilot": "development/performance/hardware/2026-11-30-dense-site-materials/README.md",
+    "next_action": "Continue bespoke wall, floor and roof palettes across the roster. Integrate bounded runtime normal lighting and use measured, verified furnishing footprints for room-specific wear and debris. Audit both renderers and final game acceptance at each published revision."
   }
 }

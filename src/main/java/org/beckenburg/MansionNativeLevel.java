@@ -17,6 +17,7 @@ final class MansionNativeLevel {
     private static final String DINING_PROPERTY = "beckenburg.review.mansionDiningFurnishings";
     private static final String DRAWING_PROPERTY = "beckenburg.review.mansionDrawingFurnishings";
     static final String DOMESTIC_PROPERTY = "beckenburg.review.mansionDomesticFurnishings";
+    static final String FINISH_PROPERTY = "beckenburg.review.mansionSiteFinishes";
     private static final String BINDING = "blackthorn-measured-scene";
     private static final Dock DOCK = new Dock(28, 0, 71, -Math.PI / 2);
     private static final Set<String> CONTEXT = Set.of("visitor-wc", "coats", "pantry", "cold-store", "refuse",
@@ -27,7 +28,7 @@ final class MansionNativeLevel {
     static boolean reviewEnabled() {
         return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(SERVANTS_PROPERTY)
             || Boolean.getBoolean(DINING_PROPERTY) || Boolean.getBoolean(DRAWING_PROPERTY)
-            || Boolean.getBoolean(DOMESTIC_PROPERTY);
+            || Boolean.getBoolean(DOMESTIC_PROPERTY) || Boolean.getBoolean(FINISH_PROPERTY);
     }
 
     static LevelDefinition definition() { return selected().level(); }
@@ -61,7 +62,12 @@ final class MansionNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("blackthorn-domestic-furnishings", "domestic/");
     }
 
+    private static final class SiteFinish {
+        static final PackagedInvestigationLevel.Source SOURCE = load("blackthorn-domestic-furnishings", "site-finishes/");
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinish.SOURCE;
         if (Boolean.getBoolean(DOMESTIC_PROPERTY)) return Domestic.SOURCE;
         if (Boolean.getBoolean(DRAWING_PROPERTY)) return Drawing.SOURCE;
         if (Boolean.getBoolean(DINING_PROPERTY)) return Dining.SOURCE;

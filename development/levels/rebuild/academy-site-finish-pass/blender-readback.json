@@ -1,0 +1,279 @@
+{
+  "refined_glb_sha256": "04dd832acf9df3b74bff938dc69256e992827f8351d678fe256cf920f073d432",
+  "editable_sha256": "fbfeb976103c8f2aa2f84f0ccde8f06bb1d255e771ca5cf70df9c62f15ff0380",
+  "reimported_faces": 5907,
+  "materials": {
+    "Beckenburg site finish / Academy / ashlar": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 1780,
+      "texture_sizes": [
+        [
+          512,
+          384
+        ],
+        [
+          512,
+          384
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / ceiling limewash": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 450,
+      "texture_sizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / stone flags": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 60,
+      "texture_sizes": [
+        [
+          384,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / sage wainscot": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 543,
+      "texture_sizes": [
+        [
+          384,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / wash glazed tile": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 206,
+      "texture_sizes": [
+        [
+          384,
+          512
+        ],
+        [
+          384,
+          512
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / lime plaster": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 2723,
+      "texture_sizes": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / worn oak": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 66,
+      "texture_sizes": [
+        [
+          384,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / visitor-wc": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 2,
+      "texture_sizes": [
+        [
+          224,
+          224
+        ],
+        [
+          224,
+          224
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / visitor-cloister wall datum": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 17,
+      "texture_sizes": [
+        [
+          1280,
+          320
+        ],
+        [
+          1280,
+          320
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / residential ceramic": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 10,
+      "texture_sizes": [
+        [
+          384,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / student-change": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 2,
+      "texture_sizes": [
+        [
+          640,
+          288
+        ],
+        [
+          640,
+          288
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / student-wc": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 2,
+      "texture_sizes": [
+        [
+          352,
+          288
+        ],
+        [
+          352,
+          288
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / student-shower": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 2,
+      "texture_sizes": [
+        [
+          352,
+          288
+        ],
+        [
+          352,
+          288
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / study": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 2,
+      "texture_sizes": [
+        [
+          640,
+          640
+        ],
+        [
+          640,
+          640
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / dorm-3": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 2,
+      "texture_sizes": [
+        [
+          352,
+          640
+        ],
+        [
+          352,
+          640
+        ]
+      ]
+    },
+    "Beckenburg site finish / Academy / slate": {
+      "colorspaces": [
+        "Non-Color",
+        "sRGB"
+      ],
+      "faces": 40,
+      "texture_sizes": [
+        [
+          384,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ]
+    }
+  }
+}

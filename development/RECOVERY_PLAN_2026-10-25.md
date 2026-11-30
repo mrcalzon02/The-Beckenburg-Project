@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — first location-specific surface palettes
+
+Blackthorn, Hollowmere and St. Alban now have independently authored architectural palettes in their named reviews. The local Windows archive `4307c6e10f1ef0d21586733d3c8f0293dc20c086e093a942cd3f0021ac90753b` passed the independent TCP round, all three named material reviews, and the full textured Blackthorn LAN case. The complete OpenGL archive `128586100e256990dbde35f1afd0c6df3b7f29de4649267f999fee614aee604e` passed the matched depth, visible diffuse response, mip builds, warm reuse and map transition checks on an RTX 5070. The prior published `8ade7855` furnished checkpoint has verified GitHub blob readback, hosted gallery and staged Pages. [Manor surfaces](levels/rebuild/blackthorn-site-finish-pass/README.md) · [Farm surfaces](levels/rebuild/farmhouse-site-finish-pass/README.md) · [Academy surfaces](levels/rebuild/academy-site-finish-pass/README.md) · [Physical measurements](performance/hardware/2026-11-30-dense-site-materials/README.md)
+
+Continue with a separate palette for each remaining location. Use verified furniture and traffic to place wear. Bring the tested Greywater tangent-normal path into the shared renderer with per-site texture residency, and continue the remaining room, release and production publication gates.
+
 ## 2026-11-30 — continued room fits and resident renderer preparation
 
 Main still points to `cad0f82176d732062fd0095c98c8c9e0b3eb458d`. Furnishing and chapel checkpoint `7a37102d23f7f9572c99e3741cf34fc82204ed95` passed the required Windows packaged round, development gallery, and Pages staging. Advisory regression and Mesa run results are tracked separately. The preceding `2abccaded` GPU workflow passed Windows packaging and Mesa. Production Pages and main-native promotion remain open. [Windows checkpoint](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46513088111) · [Gallery checkpoint](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46513088073) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46513088096) · [Preceding GPU run](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46510253659)

@@ -10,6 +10,7 @@ final class FarmhouseNativeLevel {
     static final String REVIEW_PROPERTY = "beckenburg.review.farmhouseNative";
     private static final String DOMESTIC_PROPERTY = "beckenburg.review.farmhouseDomesticFurnishings";
     static final String SERVICE_PROPERTY = "beckenburg.review.farmhouseServiceFurnishings";
+    static final String FINISH_PROPERTY = "beckenburg.review.farmhouseSiteFinishes";
     private static final String BINDING = "farmhouse-measured-scene";
     private static final Dock DOCK = new Dock(26, 0, 44, -Math.PI / 2);
 
@@ -17,7 +18,7 @@ final class FarmhouseNativeLevel {
 
     static boolean reviewEnabled() {
         return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(DOMESTIC_PROPERTY)
-            || Boolean.getBoolean(SERVICE_PROPERTY);
+            || Boolean.getBoolean(SERVICE_PROPERTY) || Boolean.getBoolean(FINISH_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -45,7 +46,12 @@ final class FarmhouseNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("service-furnishings/");
     }
 
+    private static final class SiteFinish {
+        static final PackagedInvestigationLevel.Source SOURCE = load("site-finishes/");
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinish.SOURCE;
         if (Boolean.getBoolean(SERVICE_PROPERTY)) return Service.SOURCE;
         return Boolean.getBoolean(DOMESTIC_PROPERTY) ? Domestic.SOURCE : Packaged.SOURCE;
     }

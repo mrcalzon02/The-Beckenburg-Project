@@ -1,0 +1,76 @@
+{
+  "archive_sha256": "4307c6e10f1ef0d21586733d3c8f0293dc20c086e093a942cd3f0021ac90753b",
+  "network_revision": "2e87eaa61ac3aa87609f81b5daf066ba76088aaccd753dc8054c53658b4dda5b-07ed6f523261e35d",
+  "collision_sha256": "e40251ef006a4ed3dfbd64e3e5c1951ecf73793e931cc082fba29b0b4a57d142",
+  "glb_sha256": "8102848778a0d45801defa2ae5371e7b908a2d5e9f8c8cb3883bf61c4792e396",
+  "packaged_manifest_sha256": "6b44ff942f4a8eb7f9a8f718b1855f3cec8663d969a4f2b517191ceb061494f3",
+  "authored_materials": 16,
+  "textured_triangles": 2933,
+  "expected_extra_diffuse_mip_bytes": 6484880,
+  "checks": [
+    "Exact archive resources reproduce the staged signature",
+    "Named network dispatch and prior furnished and legacy modes resolve",
+    "World triangle multiset, windings, collision, room spaces and fitted doors are identical",
+    "Sixteen glTF normal channels and valid editor vertex attributes on the finish primitives",
+    "Static mip eligibility classifies all sixteen materials and rejects dynamic and readable overrides",
+    "Seven matched software-rendered pairs"
+  ],
+  "images": {
+    "parlour-original.png": {
+      "sha256": "0fd30e471c553ab6910bcd4ba8881909da4608f2527d1893d8d1c77f5141db13",
+      "matches_pre_policy_overlay": true
+    },
+    "parlour-fitted.png": {
+      "sha256": "1e84e61c932b8d1b6814edc33337928ab6bf6c811e09fa05e3c398f195dce21d",
+      "matches_pre_policy_overlay": true
+    },
+    "children-original.png": {
+      "sha256": "3e91a57d919ad728b6a18d21b252a6a1ca48c86d34fa411f263ad02ac4c2a9e8",
+      "matches_pre_policy_overlay": true
+    },
+    "children-fitted.png": {
+      "sha256": "80ce1d020d0f886bbecbe5ac4f71ddcbd9d7b73468a5afcc9233dae555b12d20",
+      "matches_pre_policy_overlay": true
+    },
+    "prep-original.png": {
+      "sha256": "d004c79b39cd03e3d3ac6e0960d24349ad3506d274c95504a627e9482b4e34fa",
+      "matches_pre_policy_overlay": true
+    },
+    "prep-fitted.png": {
+      "sha256": "a06722a24205f91dae02ad6f27201f8e60496d34fe194fbf0701163549efec18",
+      "matches_pre_policy_overlay": true
+    },
+    "laundry-original.png": {
+      "sha256": "f01b1ab0dec8b581c33825d474677c34c04d17cabbc4beeae4896027232ca8c2",
+      "matches_pre_policy_overlay": true
+    },
+    "laundry-fitted.png": {
+      "sha256": "40fb2234c4e67a9f62eaa4aa281c853fcf1a42d0111b3f46edc8f3c691489d6f",
+      "matches_pre_policy_overlay": true
+    },
+    "barn-original.png": {
+      "sha256": "765fe5928710c210b0956651792ea55fe2c0a871e5e4cdcd858bc698cf3bc418",
+      "matches_pre_policy_overlay": true
+    },
+    "barn-fitted.png": {
+      "sha256": "ee12768c6af605bd4d5227e926e7610d3aaf124d7714d84ee5e109ee16a6ba3d",
+      "matches_pre_policy_overlay": true
+    },
+    "roof-and-siding-original.png": {
+      "sha256": "73d3d7855acb16c1c44cdb13aded8e835355d641afc102c586eabc4465a27dbd",
+      "matches_pre_policy_overlay": true
+    },
+    "roof-and-siding-fitted.png": {
+      "sha256": "8a8b9a19f264c8d3c6d55e15277f0fc8a4a805608a19ef74e24b4a884974c4e3",
+      "matches_pre_policy_overlay": true
+    },
+    "elevated-roof-detail-original.png": {
+      "sha256": "573cc50e1aad372544b001cbb2038d20f73e6aea061fc914ff0c5b6f7a9e7937",
+      "matches_pre_policy_overlay": true
+    },
+    "elevated-roof-detail-fitted.png": {
+      "sha256": "7ed17346508598e96c9bdb0e06d7eb293eeda11d32b34427e7a2a8f11d40b60d",
+      "matches_pre_policy_overlay": true
+    }
+  }
+}

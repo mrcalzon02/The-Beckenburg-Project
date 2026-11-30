@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-854 — Different finishes exposed an inherited coincident ballroom wall face
+
+**Status:** CONSISTENT_ROOM_SIDE_UVS_AND_MATERIAL_VERIFIED · **Affected:** Blackthorn ballroom north and west faces along the adjacent service partitions
+
+The textured review showed coarse flicker at the edge of a lower ballroom wall panel.
+
+Cause / uncertainty: Retained service partitions occupy the same rendered plane. The first color selection relied on the source object name, assigning different materials to the same room-facing plane.
+
+Fix / next action: Use the measured face and room side to bind identical paint and UV origins to the coincident retained triangles. Recheck actual player frames and exact geometry.
+
+Evidence and verification: development/levels/rebuild/blackthorn-site-finish-pass/README.md
+
+Older-map obligation: Inspect the full painted wall after binding a new palette and compare both adjacent zones at inherited coincident surfaces.
+
+### DEV-853 — Native architecture across locations reused the same small surface tiles
+
+**Status:** THREE_SITE_SPECIFIC_PALETTES_IN_REVIEW_ROSTER_REMAINS_OPEN · **Affected:** Native opaque wall, floor, ceiling and roof materials across the roster
+
+The major rooms still looked alike even after functional furnishings were added. Stock floor, wall and roof textures repeat the same grain across locations.
+
+Cause / uncertainty: The native importer remaps plain architectural surfaces through seven shared textures. Its cached tile key records the finish and color and omits the map identity.
+
+Fix / next action: Bind authored materials with measured world UVs, keep site-specific fingerprints, and build mip chains for the new opaque entries. Verify matched geometry, depth and live texture reuse.
+
+Evidence and verification: development/levels/rebuild/blackthorn-site-finish-pass/README.md
+
+Older-map obligation: Use the location's approved concept and fitted room uses. Verify actual visible wall, floor and roof material coverage in every map before promotion.
+
 ### DEV-852 — Resident chunk preparation allocates temporary receivers before packing
 
 **Status:** DIRECT_PREPARED_VERTEX_WRITE_AND_PHYSICAL_PARITY_VERIFIED · **Affected:** Initial resident OpenGL world chunks and occluder-triggered chunk rebuilds

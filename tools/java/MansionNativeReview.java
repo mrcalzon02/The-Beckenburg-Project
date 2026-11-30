@@ -15,14 +15,16 @@ final class MansionNativeReview {
     private static final int FOYER = 1606, GREAT_STAIR = 1600;
 
     public static void main(String[] args) throws Exception {
-        boolean domestic = args.length == 2 && args[1].equals("--domestic");
+        boolean finishes = args.length == 2 && args[1].equals("--finishes");
+        boolean domestic = finishes || args.length == 2 && args[1].equals("--domestic");
         if (args.length != 1 && !domestic) {
-            throw new IllegalArgumentException("MansionNativeReview <output> [--domestic]");
+            throw new IllegalArgumentException("MansionNativeReview <output> [--domestic|--finishes]");
         }
         Path output = Path.of(args[0]);
         var report = new ArrayList<>(List.of("check\tresult"));
         legacy(output, report);
         if (domestic) System.setProperty(MansionNativeLevel.DOMESTIC_PROPERTY, "true");
+        if (finishes) System.setProperty(MansionNativeLevel.FINISH_PROPERTY, "true");
         var map = new HouseMap(SITE);
         require(map.nativeSite() && map.valid() && RitualSites.valid(map), "Invalid measured Blackthorn mission");
         var scene = map.nativeInvestigation();
@@ -58,6 +60,7 @@ final class MansionNativeReview {
     private static void legacy(Path output, List<String> report) throws Exception {
         System.clearProperty(MansionNativeLevel.REVIEW_PROPERTY);
         System.clearProperty(MansionNativeLevel.DOMESTIC_PROPERTY);
+        System.clearProperty(MansionNativeLevel.FINISH_PROPERTY);
         var stock = new HouseMap(SITE);
         require(stock.valid() && !stock.nativeSite(), "The ordinary default Manor did not use legacy geometry");
         System.setProperty(MansionNativeLevel.REVIEW_PROPERTY, "true");

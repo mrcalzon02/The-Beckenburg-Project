@@ -67,6 +67,7 @@ public final class GlbProps {
     public record Triangle(Vertex a,Vertex b,Vertex c,int material) { }
     public record Model(List<Triangle> triangles) { }
     private static final Map<String,Model> cache=new HashMap<>();
+    private static final String SITE_FINISH_PREFIX="Beckenburg site finish / ";
     private static final List<String> materialNames=new ArrayList<>();
     public static synchronized String materialName(int material){int i=material-TEXTURE_BASE;return i>=0&&i<materialNames.size()?materialNames.get(i):"";}
     private static final List<BufferedImage> textures=new ArrayList<>();
@@ -266,7 +267,7 @@ public final class GlbProps {
         var packed=packedPicture(image);
         int id=surfaceMaterial(name,packed),index=id-TEXTURE_BASE;
         samplerWrapS.set(index,33071);samplerWrapT.set(index,33071);
-        staticSamplers.set(index,new StaticSampler(packed,false,33071,33071,new double[]{1,1,1,1},false,-1));
+        staticSamplers.set(index,new StaticSampler(packed,false,33071,33071,new double[]{1,1,1,1},false,-1,false));
         return id;
     }
     /** Sixteen bounded texel variants per leaf material. Source UVs and shared source pixels remain intact. */
@@ -388,11 +389,13 @@ public final class GlbProps {
         private final int[] tint;
         final boolean blended;
         final double maskCutoff;
+        public final boolean authoredSiteFinish;
 
         private StaticSampler(BufferedImage image,boolean topLeft,int wrapS,int wrapT,double[] factor,
-                boolean blended,double maskCutoff) {
+                boolean blended,double maskCutoff,boolean authoredSiteFinish) {
             this.blended=blended;
             this.maskCutoff=maskCutoff;
+            this.authoredSiteFinish=authoredSiteFinish;
             this.image=image;
             pixels=((java.awt.image.DataBufferInt)image.getRaster().getDataBuffer()).getData();
             width=image.getWidth();
@@ -411,6 +414,9 @@ public final class GlbProps {
                 }
             }
         }
+
+        public int wrapS(){return wrapS;}
+        public int wrapT(){return wrapT;}
         public int argb(double u,double v) {
             if(!Double.isFinite(u)||!Double.isFinite(v))throw new IllegalArgumentException("Invalid imported UV");
             int pixel=pixels[imageRow(v,height,topLeft,wrapT)*width+imageColumn(u,width,wrapS)];
@@ -591,7 +597,9 @@ public final class GlbProps {
             if(material.explicitOrigin()!=null)vehicleUvMaterials.set(vehicleUvMaterials.size()-1,material.explicitOrigin().equals("TOP_LEFT"));
             staticSamplers.add(new StaticSampler(picture,vehicleUvMaterials.get(textures.size()-1),
                 material.wrapS(),material.wrapT(),material.color(),material.alpha().equals("BLEND"),
-                material.alpha().equals("MASK")?material.cutoff():-1));
+                material.alpha().equals("MASK")?material.cutoff():-1,
+                resourceName==null&&material.hasTexture()&&material.alpha().equals("OPAQUE")
+                    &&material.name().startsWith(SITE_FINISH_PREFIX)));
             materialNames.add(material.name());diffuseFactors.add(material.color());if("monitoring_screen_mp_1".equals(resourceName)&&"crt_screen_mp_2".equals(material.name()))vanCrtMaterial=materialIds[i];
         }
         var finishes=new java.util.IdentityHashMap<org.beckenburg.editor.EditorGlbReader.Primitive,LevelSurfaceFinish.Selection>();

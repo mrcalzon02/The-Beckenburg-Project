@@ -4424,7 +4424,6 @@ public final class SceneRenderer {
         // Information screens should not inherit PSX vertex jitter or affine UV skew.
         boolean readableSurface=material>=GlbProps.TEXTURE_BASE&&GlbProps.isVanDisplayMaterial(material);
         boolean bakedFloor=RuntimeTextureMipPolicy.bakedFloor(material);
-        boolean registeredUv=readableSurface||bakedFloor;
         boolean normalFloor=morrowFloorNormal&&RuntimeTextureMipPolicy.morrowFloor(material);
         double x0=renderWidth*.5+a.x/a.z*focal,y0=renderHeight*.5-a.y/a.z*focal;
         double x1=renderWidth*.5+b.x/b.z*focal,y1=renderHeight*.5-b.y/b.z*focal;
@@ -4440,6 +4439,7 @@ public final class SceneRenderer {
         // Ordinary opaque meshes retain their original fast depth-tested path.
         boolean imported=material>=GlbProps.TEXTURE_BASE;
         var sampler=imported?GlbProps.staticSampler(material):null;
+        boolean registeredUv=readableSurface||bakedFloor||sampler!=null&&sampler.authoredSiteFinish;
         boolean gltfBlend=sampler!=null?sampler.blended:imported&&GlbProps.gltfBlended(material);
         double gltfCutoff=sampler!=null?sampler.maskCutoff:imported?GlbProps.gltfMaskCutoff(material):-1;
         int lowX=Math.max(0,(int)Math.floor(Math.min(x0,Math.min(x1,x2))));

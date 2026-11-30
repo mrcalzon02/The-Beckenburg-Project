@@ -19,6 +19,7 @@ final class AcademyNativeLevel {
     private static final String LECTURE_PROPERTY = "beckenburg.review.academyLectureFurnishings";
     private static final String DINING_PROPERTY = "beckenburg.review.academyDiningFurnishings";
     static final String RESIDENTIAL_PROPERTY = "beckenburg.review.academyResidentialFurnishings";
+    static final String FINISH_PROPERTY = "beckenburg.review.academySiteFinishes";
     private static final String BINDING = "academy-measured-scene";
     private static final String PACKET = "/org/beckenburg/sites/academy/";
     private static final Dock DOCK = new Dock(32, 0, 74, -Math.PI / 2);
@@ -27,7 +28,8 @@ final class AcademyNativeLevel {
 
     static boolean reviewEnabled() {
         return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(LECTURE_PROPERTY)
-            || Boolean.getBoolean(DINING_PROPERTY) || Boolean.getBoolean(RESIDENTIAL_PROPERTY);
+            || Boolean.getBoolean(DINING_PROPERTY) || Boolean.getBoolean(RESIDENTIAL_PROPERTY)
+            || Boolean.getBoolean(FINISH_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -59,7 +61,12 @@ final class AcademyNativeLevel {
         static final PackagedInvestigationLevel.Source SOURCE = load("residential/");
     }
 
+    private static final class SiteFinish {
+        static final PackagedInvestigationLevel.Source SOURCE = load("site-finishes/");
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinish.SOURCE;
         if (Boolean.getBoolean(RESIDENTIAL_PROPERTY)) return Residential.SOURCE;
         if (Boolean.getBoolean(DINING_PROPERTY)) return Dining.SOURCE;
         return Boolean.getBoolean(LECTURE_PROPERTY) ? Lecture.SOURCE : Packaged.SOURCE;

@@ -294,7 +294,9 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   boolean display=GlbProps.isVanDisplayMaterial(material);
   boolean label=CastleShelfLabels.isLabelMaterial(material);
   boolean bakedFloor=RuntimeTextureMipPolicy.bakedFloor(material);
-  boolean mip=(bakedFloor||staticWorldMipmaps)&&RuntimeTextureMipPolicy.eligible(material,
+  var sampler=GlbProps.staticSampler(material);
+  boolean siteFinish=sampler!=null&&sampler.authoredSiteFinish;
+  boolean mip=(bakedFloor||siteFinish||staticWorldMipmaps)&&RuntimeTextureMipPolicy.eligible(material,
       bitmap.getWidth(),bitmap.getHeight(),revision>=0,display||label);
   Texture image=new Texture(bitmap,mip);
   frameTextureUploads++;frameTextureBytes+=4L*bitmap.getWidth()*bitmap.getHeight();
@@ -308,10 +310,18 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
   // Far mip selection is nearest-level/nearest-texel (PSX-compatible baseline).
   Texture.TextureFilter filter=display||label
       ?Texture.TextureFilter.Linear:Texture.TextureFilter.Nearest;
-  image.setFilter(mip?Texture.TextureFilter.MipMapNearestNearest:filter,filter);
+  var minification=siteFinish?Texture.TextureFilter.MipMapLinearLinear:Texture.TextureFilter.MipMapNearestNearest;
+  image.setFilter(mip?minification:filter,filter);
   var wrap=display||bakedFloor?Texture.TextureWrap.ClampToEdge:Texture.TextureWrap.Repeat;
-  image.setWrap(wrap,wrap);
+  image.setWrap(siteFinish?worldTextureWrap(sampler.wrapS()):wrap,siteFinish?worldTextureWrap(sampler.wrapT()):wrap);
   textures.put(material,image);if(revision>=0)textureRevisions.put(material,revision);return image;
+ }
+ private static Texture.TextureWrap worldTextureWrap(int mode){
+  return switch(mode){
+   case 33071 -> Texture.TextureWrap.ClampToEdge;
+   case 33648 -> Texture.TextureWrap.MirroredRepeat;
+   default -> Texture.TextureWrap.Repeat;
+  };
  }
  private Texture floorNormalTexture(){
   if(floorNormal!=null)return floorNormal;
@@ -353,6 +363,16 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
    for(Mesh resident:meshes.values())resident.dispose();
    meshes.clear();capacity.clear();uploadedVertices.clear();
    uploadedRevisions.clear();uploadedCounts.clear();
+   var activeMaterials=new java.util.HashSet<Integer>();
+   for(var surface:frame.surfaces()) activeMaterials.add(surface.material());
+   var residentTextures=textures.entrySet().iterator();
+   while(residentTextures.hasNext()){
+    var entry=residentTextures.next();
+    if(!activeMaterials.contains(entry.getKey())&&RuntimeTextureMipPolicy.authoredSiteFinish(entry.getKey())){
+     entry.getValue().dispose();
+     residentTextures.remove();
+    }
+   }
   }
   long frameUploadBytes=0,frameReusedBytes=0;
   frameTextureUploads=0;frameTextureBytes=0;
@@ -404,7 +424,9 @@ public final class OpenGlWorldRenderer extends ApplicationAdapter implements Gpu
    if(vertexCount==0)continue;
    // Keep metre-aligned floor marks continuous across the original triangles.
    boolean display=surface.material()>=GlbProps.TEXTURE_BASE&&GlbProps.isVanDisplayMaterial(surface.material());
-   int surfaceMode=display?2:RuntimeTextureMipPolicy.bakedFloor(surface.material())?1:0;
+   boolean registeredUv=RuntimeTextureMipPolicy.bakedFloor(surface.material())
+       ||RuntimeTextureMipPolicy.authoredSiteFinish(surface.material());
+   int surfaceMode=display?2:registeredUv?1:0;
    if(surfaceMode!=lastSurfaceMode){
     shader.setUniformf("u_vertexSnap",surfaceMode==2?0f:frame.vertexSnap());
     shader.setUniformf("u_affineWarp",surfaceMode==0?frame.affineWarp():0f);

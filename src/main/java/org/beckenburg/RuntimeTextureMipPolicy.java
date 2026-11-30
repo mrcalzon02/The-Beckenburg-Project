@@ -1,9 +1,8 @@
 package org.beckenburg;
 
 /**
- * Conservative, opt-in GPU mipmapping for immutable architectural diffuse surfaces.
- * Imported GLB atlases (especially transparent foliage, labels, cameras and HUDs)
- * are intentionally excluded until their sampling parity has hardware proof.
+ * GPU mipmapping for immutable architectural diffuse surfaces. Measured native
+ * finishes supply their own texture and UVs. The legacy fallback is opt-in.
  * This class is pure policy: it never changes world geometry or gameplay clocks.
  */
 public final class RuntimeTextureMipPolicy {
@@ -12,8 +11,13 @@ public final class RuntimeTextureMipPolicy {
 
     public static boolean eligible(int material,int width,int height,
                                    boolean dynamic,boolean readableLabel){
-        return (bakedFloor(material)||material>=LevelMaterials.BASE&&material<=LevelMaterials.ROOF)
+        return (bakedFloor(material)||authoredSiteFinish(material)||material>=LevelMaterials.BASE&&material<=LevelMaterials.ROOF)
             &&width>=32&&height>=32&&!dynamic&&!readableLabel;
+    }
+
+    public static boolean authoredSiteFinish(int material){
+        var sampler=GlbProps.staticSampler(material);
+        return sampler!=null&&sampler.authoredSiteFinish;
     }
     public static boolean bakedFloor(int material){
         return BakedLevelFloor.ownsMaterial(material);

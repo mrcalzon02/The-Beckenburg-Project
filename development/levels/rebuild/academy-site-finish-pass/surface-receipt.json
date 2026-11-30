@@ -1,0 +1,3624 @@
+{
+  "source": {
+    "surveyed-thresholds.glb": "ea7ac1987ade50c89f69433ad2be986973b948e30246b7457379caf9a5945bd1",
+    "surveyed-thresholds.hcs2": "e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7",
+    "runtime-input.tsv": "f2c53ff7ee5e3e293d669b159a70ff0e346a6daaeb0a7deda90e16097459a443",
+    "door-schedule.tsv": "2c2c85c2599fcde98e5b3f4b4065df89ce2a874862c43ee10e2f9fb409be31c8",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "base_glb_bytes": 7392628,
+  "fitted_glb_sha256": "04dd832acf9df3b74bff938dc69256e992827f8351d678fe256cf920f073d432",
+  "fitted_glb_bytes": 10640416,
+  "unchanged_original_binary_bytes": 6056916,
+  "base_blend_sha256": "8ed6a3d9e97679395f43b94ff853c036a2e4eb0ac3ef35cf4c25ba1a35bec9ee",
+  "unchanged_hcs2_sha256": "e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7",
+  "painted_nodes": 447,
+  "faces": {
+    "ashlar": 1780,
+    "ceiling limewash": 450,
+    "stone flags": 60,
+    "sage wainscot": 543,
+    "wash glazed tile": 206,
+    "lime plaster": 2723,
+    "worn oak": 66,
+    "visitor-wc": 2,
+    "visitor-cloister wall datum": 17,
+    "residential ceramic": 10,
+    "student-change": 2,
+    "student-wc": 2,
+    "student-shower": 2,
+    "study": 2,
+    "dorm-3": 2,
+    "slate": 40
+  },
+  "materials": {
+    "ashlar": {
+      "name": "ashlar",
+      "width": 512,
+      "height": 384,
+      "metres": [
+        3.6,
+        2.4
+      ],
+      "color_sha256": "1183df69b89442e0bc791f5352ba3452c6799f955443f691751b7ff6226a6303",
+      "normal_sha256": "4844083564df6a14e5d333b48e8ee8c885625f04ae4b21058bf7eaf36f70388b",
+      "texture_period": [
+        true,
+        true
+      ],
+      "peak_slope": 0.2967226148790082
+    },
+    "slate": {
+      "name": "slate",
+      "width": 384,
+      "height": 384,
+      "metres": [
+        2.5,
+        2.0
+      ],
+      "color_sha256": "288149d2784ce95f5fd2d991fbcb86f2c3edbaa1950157efb7050252ab340f6d",
+      "normal_sha256": "fd9779345cba75ca1e3363a2277b60d12b5847e3d4f18f5a19221205aa4971d5",
+      "texture_period": [
+        true,
+        true
+      ],
+      "peak_slope": 0.42249128747623316
+    },
+    "lime plaster": {
+      "name": "lime plaster",
+      "width": 256,
+      "height": 256,
+      "metres": [
+        3.0,
+        2.7
+      ],
+      "color_sha256": "a5e6f03cbb7b91d96fcb5964794cedca6291fac99fdcddd404159d0e4e3efd45",
+      "normal_sha256": "b1decf614c35d4ec00e191a0298557c3bd12d4612b39ce000841a60a52f7fc48",
+      "texture_period": [
+        true,
+        true
+      ],
+      "peak_slope": 0.018990598360359476
+    },
+    "sage wainscot": {
+      "name": "sage wainscot",
+      "width": 384,
+      "height": 384,
+      "metres": [
+        2.4,
+        3.6
+      ],
+      "color_sha256": "fd9d070a105416fdfe256e93220352ee79f5d23624537efa6baa566ad10c0c5c",
+      "normal_sha256": "c8f1c8706dffc3ef9e55ff6dde41e59dcbcd08129022bb327e59d09cc92baae2",
+      "texture_period": [
+        true,
+        false
+      ],
+      "peak_slope": 0.1454188042644314
+    },
+    "wash glazed tile": {
+      "name": "wash glazed tile",
+      "width": 384,
+      "height": 512,
+      "metres": [
+        2.4,
+        3.6
+      ],
+      "color_sha256": "fc202a1726db27d52865a58cd7791ec89aa821837e40e55a6a3ce3461f32419f",
+      "normal_sha256": "07446fbe785f64ef1a6e8ff75b749b2d1638199d275ad6990a669e8d4f3f7368",
+      "texture_period": [
+        true,
+        false
+      ],
+      "peak_slope": 0.1908593800092397
+    },
+    "ceiling limewash": {
+      "name": "ceiling limewash",
+      "width": 256,
+      "height": 256,
+      "metres": [
+        3.0,
+        3.0
+      ],
+      "color_sha256": "3dca6040672fef64e3bb2b776287f704011848bb48774764993ea0dfbbcee344",
+      "normal_sha256": "2c2bb1ed35bc4a40725314b76ad65e865ba5299b141e4484be614950217a5076",
+      "texture_period": [
+        true,
+        true
+      ],
+      "peak_slope": 0.019233103732936945
+    },
+    "worn oak": {
+      "name": "worn oak",
+      "width": 384,
+      "height": 384,
+      "metres": [
+        2.4,
+        4.0
+      ],
+      "color_sha256": "c48758ee9129c8f02ec62acb8e3fa0e0695e7498e9af95a19ca9a7cac9e10b27",
+      "normal_sha256": "ed60f80fc6c771b7610e5916bf1eb3472ffb6a0ec54d997f8ab63e5362bd819c",
+      "texture_period": [
+        true,
+        true
+      ],
+      "peak_slope": 0.27949613322567357
+    },
+    "stone flags": {
+      "name": "stone flags",
+      "width": 384,
+      "height": 384,
+      "metres": [
+        3.0,
+        3.0
+      ],
+      "color_sha256": "90c71a4598bf0c86e36325eb55b3c14ad934c1c9ccb0b25d71bf1accefdb00a6",
+      "normal_sha256": "15e4c157f8ec3da92815c02ba67cc5745a9f06caf798df53eb54494f7c20a690",
+      "texture_period": [
+        true,
+        true
+      ],
+      "peak_slope": 0.236302026075681
+    },
+    "residential ceramic": {
+      "name": "residential ceramic",
+      "width": 384,
+      "height": 384,
+      "metres": [
+        2.4,
+        2.4
+      ],
+      "color_sha256": "76c386847d7a050c9597e5b7f122446cfdf6e25189a476c55ca1ec68102c78f0",
+      "normal_sha256": "3066db13fc7946cfa77877a8c1d15ef13ddce5b516f3126dbd47db945aed8f00",
+      "texture_period": [
+        true,
+        true
+      ],
+      "peak_slope": 0.21299691987751498
+    },
+    "visitor-cloister wall datum": {
+      "name": "visitor-cloister wall datum",
+      "width": 1280,
+      "height": 320,
+      "metres": [
+        20,
+        3.6
+      ],
+      "color_sha256": "10403f6c3bb2e09652d89a97050b4b712de988f4558f97235f948f1039e2aa70",
+      "normal_sha256": "baf3f5b8f26e883f580b0f2de60fc890ff6822894ef09680e4d58808122c8981",
+      "texture_period": [
+        false,
+        false
+      ],
+      "peak_slope": 0.21947116833932825
+    },
+    "visitor-wc": {
+      "name": "visitor-wc",
+      "width": 224,
+      "height": 224,
+      "metres": [
+        4,
+        4
+      ],
+      "color_sha256": "f83540b482596f5a8e7a02a23a6cd8aac67fbb9ad7f49defc3d4425345f66331",
+      "normal_sha256": "65090f71f0ad579bcf91f8e5e8ed69c3c015bb6f91103433dc93b1b63eee9712",
+      "texture_period": [
+        false,
+        false
+      ],
+      "peak_slope": 0.08695141185048721
+    },
+    "student-wc": {
+      "name": "student-wc",
+      "width": 352,
+      "height": 288,
+      "metres": [
+        6,
+        5
+      ],
+      "color_sha256": "625b84758afe237bb26adc402fa1a1cef797c85a995c7479bde0c701dfa0bae4",
+      "normal_sha256": "36e2cca75de5022ac9bfb04c7b663919bfaee1a57bbb8c7c291f024ac6e53a71",
+      "texture_period": [
+        false,
+        false
+      ],
+      "peak_slope": 0.09034591215858759
+    },
+    "student-change": {
+      "name": "student-change",
+      "width": 640,
+      "height": 288,
+      "metres": [
+        12,
+        5
+      ],
+      "color_sha256": "6864b97ab13f72b62f67d63cd8446ebb57aeda4b53c430a8326ce404d2030d2d",
+      "normal_sha256": "5c7d84b82d4dc3b6a1fe3f328d219cb24644389a9621c97f87d1694af6fb8560",
+      "texture_period": [
+        false,
+        false
+      ],
+      "peak_slope": 0.12489589433144184
+    },
+    "student-shower": {
+      "name": "student-shower",
+      "width": 352,
+      "height": 288,
+      "metres": [
+        6,
+        5
+      ],
+      "color_sha256": "e27d33588f7211942738886f3b65abef2fb88326f8f661b5fe5022812d00c898",
+      "normal_sha256": "031be2e48f6a219bad439e6d0ab517b92f2737a16dea63b9b9b422369cd4f18d",
+      "texture_period": [
+        false,
+        false
+      ],
+      "peak_slope": 0.09030166186203814
+    },
+    "study": {
+      "name": "study",
+      "width": 640,
+      "height": 640,
+      "metres": [
+        12,
+        13
+      ],
+      "color_sha256": "2c15dc7e4108435bb5406caa244f93f42c479511bd33e2d84b04847911c96abd",
+      "normal_sha256": "68fd90018b47a4e40cbd5cf114f53b813d5fb579695a3912dc24f13040496076",
+      "texture_period": [
+        false,
+        false
+      ],
+      "peak_slope": 0.10838742374717036
+    },
+    "dorm-3": {
+      "name": "dorm-3",
+      "width": 352,
+      "height": 640,
+      "metres": [
+        6,
+        12
+      ],
+      "color_sha256": "ce83312121192cc461771e2d3ac8abfe5e27be4e0c6e44be0572369c61e37d60",
+      "normal_sha256": "2a15c716534db6dcb22a10c8c2662f39718897efe8e6f14ff61de508259e2756",
+      "texture_period": [
+        false,
+        false
+      ],
+      "peak_slope": 0.12509794469903263
+    }
+  },
+  "authorship": [
+    {
+      "node": "Floor west",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Wall west N",
+      "faces": {
+        "sage wainscot": 1,
+        "ashlar": 3,
+        "wash glazed tile": 1,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall west S",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 3,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Header west W",
+      "faces": {
+        "sage wainscot": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Header west W.002",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header west W.004",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header west W.006",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header west E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header west E.002",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor east",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Wall east N",
+      "faces": {
+        "lime plaster": 5,
+        "wash glazed tile": 3
+      }
+    },
+    {
+      "node": "Wall east S",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Header east W",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header east W.002",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header east E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header east E.002",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header east E.004",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor north",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Ceiling cap north",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Header north N",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header north S",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Floor south",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Ceiling cap south",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 2,
+        "wash glazed tile": 1,
+        "sage wainscot": 1,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Header south N",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Header south S",
+      "faces": {
+        "sage wainscot": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Floor reception",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap reception",
+      "faces": {
+        "lime plaster": 5,
+        "wash glazed tile": 1,
+        "ashlar": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Header reception N",
+      "faces": {
+        "sage wainscot": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Wall reception W",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 2,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Header reception E",
+      "faces": {
+        "sage wainscot": 4,
+        "wash glazed tile": 4
+      }
+    },
+    {
+      "node": "Floor visitor-wc",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "visitor-wc": 2
+      }
+    },
+    {
+      "node": "Ceiling cap visitor-wc",
+      "faces": {
+        "sage wainscot": 2,
+        "lime plaster": 4,
+        "ashlar": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall visitor-wc N",
+      "faces": {
+        "sage wainscot": 1,
+        "lime plaster": 4,
+        "ashlar": 1,
+        "visitor-cloister wall datum": 2
+      }
+    },
+    {
+      "node": "Wall visitor-wc S",
+      "faces": {
+        "sage wainscot": 2,
+        "wash glazed tile": 2,
+        "ashlar": 2,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Wall visitor-wc E",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 3,
+        "ashlar": 3
+      }
+    },
+    {
+      "node": "Floor reception-store",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap reception-store",
+      "faces": {
+        "sage wainscot": 2,
+        "wash glazed tile": 2,
+        "ashlar": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall reception-store S",
+      "faces": {
+        "ashlar": 5,
+        "sage wainscot": 1,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Wall reception-store W",
+      "faces": {
+        "sage wainscot": 3,
+        "wash glazed tile": 1,
+        "lime plaster": 2,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall reception-store E",
+      "faces": {
+        "lime plaster": 2,
+        "wash glazed tile": 1,
+        "ashlar": 5
+      }
+    },
+    {
+      "node": "Floor reading",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Header reading N",
+      "faces": {
+        "sage wainscot": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Wall reading S",
+      "faces": {
+        "ashlar": 2,
+        "sage wainscot": 2,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Wall reading W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 2,
+        "sage wainscot": 2
+      }
+    },
+    {
+      "node": "Floor library-issue",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall library-issue N",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall library-issue W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 3,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Floor stacks",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall stacks N",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall stacks W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Wall stacks E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor office",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall office N",
+      "faces": {
+        "wash glazed tile": 1,
+        "ashlar": 4,
+        "lime plaster": 1,
+        "sage wainscot": 2
+      }
+    },
+    {
+      "node": "Header office S",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 4
+      }
+    },
+    {
+      "node": "Wall office W",
+      "faces": {
+        "lime plaster": 3,
+        "wash glazed tile": 1,
+        "ashlar": 2,
+        "sage wainscot": 2
+      }
+    },
+    {
+      "node": "Wall office E",
+      "faces": {
+        "sage wainscot": 2,
+        "ashlar": 2,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Floor office-entry",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall office-entry W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Floor staff-ground-wc",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "residential ceramic": 2
+      }
+    },
+    {
+      "node": "Wall staff-ground-wc N",
+      "faces": {
+        "ashlar": 5,
+        "sage wainscot": 1,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall staff-ground-wc S",
+      "faces": {
+        "ashlar": 2,
+        "wash glazed tile": 2,
+        "sage wainscot": 2,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Wall staff-ground-wc W",
+      "faces": {
+        "ashlar": 5,
+        "wash glazed tile": 2,
+        "lime plaster": 1
+      }
+    },
+    {
+      "node": "Wall staff-ground-wc E",
+      "faces": {
+        "wash glazed tile": 2,
+        "ashlar": 2,
+        "sage wainscot": 3,
+        "lime plaster": 1
+      }
+    },
+    {
+      "node": "Floor office-records",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall office-records S",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 5,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Wall office-records W",
+      "faces": {
+        "ashlar": 4,
+        "wash glazed tile": 1,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall office-records E",
+      "faces": {
+        "lime plaster": 4,
+        "wash glazed tile": 1,
+        "sage wainscot": 3
+      }
+    },
+    {
+      "node": "Floor laundry",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "residential ceramic": 2
+      }
+    },
+    {
+      "node": "Wall laundry N",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 1,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall laundry S",
+      "faces": {
+        "lime plaster": 5,
+        "ashlar": 1,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall laundry W",
+      "faces": {
+        "ashlar": 4,
+        "wash glazed tile": 2,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Wall laundry E",
+      "faces": {
+        "wash glazed tile": 2,
+        "ashlar": 2,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Floor house-store",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall house-store N",
+      "faces": {
+        "wash glazed tile": 1,
+        "ashlar": 4,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall house-store S",
+      "faces": {
+        "lime plaster": 7,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Wall house-store E",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Floor staff-change",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall staff-change N",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Wall staff-change S",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall staff-change E",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Floor bulk-food",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall bulk-food N",
+      "faces": {
+        "lime plaster": 3,
+        "ashlar": 5
+      }
+    },
+    {
+      "node": "Wall bulk-food S",
+      "faces": {
+        "lime plaster": 7,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Wall bulk-food E",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Floor dining",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall dining N",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 1,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Wall dining W",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 1,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Header dining E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor kitchen",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Header kitchen S",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall kitchen W",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall kitchen E",
+      "faces": {
+        "lime plaster": 6,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Floor serving",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall serving S",
+      "faces": {
+        "lime plaster": 7,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Wall serving E",
+      "faces": {
+        "lime plaster": 5,
+        "wash glazed tile": 3
+      }
+    },
+    {
+      "node": "Floor pantry",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall pantry N",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall pantry S",
+      "faces": {
+        "lime plaster": 6,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall pantry W",
+      "faces": {
+        "lime plaster": 7,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Wall pantry E",
+      "faces": {
+        "lime plaster": 7,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Floor washup",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "residential ceramic": 2
+      }
+    },
+    {
+      "node": "Wall washup S",
+      "faces": {
+        "lime plaster": 6,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall washup W",
+      "faces": {
+        "lime plaster": 6,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall washup E",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Floor receiving",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap receiving",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall receiving N",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Wall receiving S",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 4,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall receiving W",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall receiving E",
+      "faces": {
+        "lime plaster": 3,
+        "ashlar": 5
+      }
+    },
+    {
+      "node": "Floor refuse",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap refuse",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 6,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Ceiling cap refuse.001",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Ceiling cap refuse.002",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall refuse S",
+      "faces": {
+        "lime plaster": 6,
+        "wash glazed tile": 1,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Wall refuse W",
+      "faces": {
+        "wash glazed tile": 3,
+        "lime plaster": 5
+      }
+    },
+    {
+      "node": "Wall refuse E",
+      "faces": {
+        "lime plaster": 5,
+        "ashlar": 3
+      }
+    },
+    {
+      "node": "Floor lecture",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall lecture N",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall lecture E",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Floor lab",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall lab N",
+      "faces": {
+        "lime plaster": 5,
+        "wash glazed tile": 1,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Header lab S",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header lab E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor lab-prep",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall lab-prep N",
+      "faces": {
+        "lime plaster": 3,
+        "ashlar": 5
+      }
+    },
+    {
+      "node": "Wall lab-prep S",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 2,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall lab-prep E",
+      "faces": {
+        "lime plaster": 2,
+        "ashlar": 5,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Floor lab-wash",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "residential ceramic": 2
+      }
+    },
+    {
+      "node": "Wall lab-wash S",
+      "faces": {
+        "lime plaster": 4,
+        "wash glazed tile": 2,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall lab-wash W",
+      "faces": {
+        "lime plaster": 6,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall lab-wash E",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 2,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Floor lab-entry",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap lab-entry",
+      "faces": {
+        "lime plaster": 5,
+        "ashlar": 3,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall lab-entry E",
+      "faces": {
+        "lime plaster": 3,
+        "wash glazed tile": 1,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Floor main-stair",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Floor main-stair.001",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Floor main-stair.002",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Floor main-stair.003",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Floor main-stair.004",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Floor main-stair.005",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Floor main-stair.006",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Floor main-stair.007",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Wall main-stair S",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall main-stair W",
+      "faces": {
+        "ashlar": 5,
+        "sage wainscot": 1,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Header east-stair N",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall east-stair S",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Floor upper-west",
+      "faces": {
+        "sage wainscot": 1,
+        "lime plaster": 1,
+        "ashlar": 6,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Ceiling cap upper-west",
+      "faces": {
+        "lime plaster": 2,
+        "ashlar": 6,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall upper-west N",
+      "faces": {
+        "wash glazed tile": 1,
+        "ashlar": 3,
+        "sage wainscot": 2,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Wall upper-west S",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Header upper-west W",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header upper-west W.002",
+      "faces": {
+        "sage wainscot": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Header upper-west E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor upper-north",
+      "faces": {
+        "lime plaster": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Ceiling cap upper-north",
+      "faces": {
+        "lime plaster": 2,
+        "sage wainscot": 2,
+        "ashlar": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Header upper-north N",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 4
+      }
+    },
+    {
+      "node": "Header upper-north N.002",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 4
+      }
+    },
+    {
+      "node": "Wall upper-north S",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall upper-north S.001",
+      "faces": {
+        "lime plaster": 7,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Header upper-north S",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall upper-north E",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 2,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Floor upper-east",
+      "faces": {
+        "lime plaster": 3,
+        "ashlar": 3,
+        "wash glazed tile": 2,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Ceiling cap upper-east",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 2,
+        "sage wainscot": 1,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall upper-east N",
+      "faces": {
+        "ashlar": 1,
+        "lime plaster": 7
+      }
+    },
+    {
+      "node": "Wall upper-east S",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall upper-east W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Header upper-east E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Header upper-east E.002",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 4
+      }
+    },
+    {
+      "node": "Ceiling cap upper-main-stair",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall upper-main-stair N",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall upper-main-stair S",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall upper-main-stair W",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Ceiling cap upper-east-stair",
+      "faces": {
+        "lime plaster": 2,
+        "sage wainscot": 2,
+        "ashlar": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall upper-east-stair N",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 2,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall upper-east-stair S",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall upper-east-stair E",
+      "faces": {
+        "lime plaster": 2,
+        "sage wainscot": 1,
+        "ashlar": 5
+      }
+    },
+    {
+      "node": "Floor student-change",
+      "faces": {
+        "ashlar": 3,
+        "sage wainscot": 1,
+        "lime plaster": 4,
+        "ceiling limewash": 2,
+        "student-change": 2
+      }
+    },
+    {
+      "node": "Ceiling cap student-change",
+      "faces": {
+        "ashlar": 2,
+        "wash glazed tile": 2,
+        "lime plaster": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall student-change N",
+      "faces": {
+        "ashlar": 2,
+        "wash glazed tile": 3,
+        "sage wainscot": 3
+      }
+    },
+    {
+      "node": "Header student-change N",
+      "faces": {
+        "sage wainscot": 4,
+        "wash glazed tile": 4
+      }
+    },
+    {
+      "node": "Header student-change N.002",
+      "faces": {
+        "sage wainscot": 4,
+        "wash glazed tile": 4
+      }
+    },
+    {
+      "node": "Wall student-change S",
+      "faces": {
+        "ashlar": 2,
+        "sage wainscot": 2,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Wall student-change W",
+      "faces": {
+        "ashlar": 4,
+        "wash glazed tile": 1,
+        "sage wainscot": 2,
+        "lime plaster": 1
+      }
+    },
+    {
+      "node": "Floor student-wc",
+      "faces": {
+        "ashlar": 5,
+        "sage wainscot": 2,
+        "lime plaster": 1,
+        "ceiling limewash": 2,
+        "student-wc": 2
+      }
+    },
+    {
+      "node": "Ceiling cap student-wc",
+      "faces": {
+        "ashlar": 4,
+        "wash glazed tile": 2,
+        "sage wainscot": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall student-wc N",
+      "faces": {
+        "ashlar": 5,
+        "wash glazed tile": 3
+      }
+    },
+    {
+      "node": "Wall student-wc S.001",
+      "faces": {
+        "sage wainscot": 4,
+        "wash glazed tile": 4
+      }
+    },
+    {
+      "node": "Wall student-wc W",
+      "faces": {
+        "ashlar": 5,
+        "wash glazed tile": 2,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Wall student-wc E",
+      "faces": {
+        "wash glazed tile": 4,
+        "ashlar": 2,
+        "sage wainscot": 2
+      }
+    },
+    {
+      "node": "Floor student-shower",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 2,
+        "lime plaster": 2,
+        "ceiling limewash": 2,
+        "student-shower": 2
+      }
+    },
+    {
+      "node": "Ceiling cap student-shower",
+      "faces": {
+        "wash glazed tile": 2,
+        "ashlar": 2,
+        "lime plaster": 2,
+        "sage wainscot": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall student-shower N",
+      "faces": {
+        "wash glazed tile": 3,
+        "ashlar": 4,
+        "lime plaster": 1
+      }
+    },
+    {
+      "node": "Wall student-shower E",
+      "faces": {
+        "wash glazed tile": 2,
+        "ashlar": 2,
+        "lime plaster": 3,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Floor linen",
+      "faces": {
+        "ashlar": 3,
+        "sage wainscot": 1,
+        "lime plaster": 4,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap linen",
+      "faces": {
+        "ashlar": 2,
+        "sage wainscot": 2,
+        "lime plaster": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall linen S",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall linen W",
+      "faces": {
+        "ashlar": 4,
+        "sage wainscot": 1,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall linen E",
+      "faces": {
+        "lime plaster": 7,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Floor staff-a",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap staff-a",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall staff-a N",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall staff-a S",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall staff-a W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Wall staff-a E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor staff-b",
+      "faces": {
+        "lime plaster": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap staff-b",
+      "faces": {
+        "lime plaster": 8,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall staff-b N",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall staff-b S",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Wall staff-b E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor staff-hall",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 4,
+        "sage wainscot": 2,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap staff-hall",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 5,
+        "wash glazed tile": 1,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall staff-hall N",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Wall staff-hall S",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 5,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Wall staff-hall W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 3,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Wall staff-hall E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor staff-wash",
+      "faces": {
+        "ashlar": 2,
+        "sage wainscot": 6,
+        "ceiling limewash": 2,
+        "residential ceramic": 2
+      }
+    },
+    {
+      "node": "Ceiling cap staff-wash",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 6,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall staff-wash N",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 4,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall staff-wash S",
+      "faces": {
+        "ashlar": 2,
+        "wash glazed tile": 2,
+        "lime plaster": 4
+      }
+    },
+    {
+      "node": "Wall staff-wash W",
+      "faces": {
+        "ashlar": 4,
+        "lime plaster": 2,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Wall staff-wash E",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 6
+      }
+    },
+    {
+      "node": "Floor staff-work",
+      "faces": {
+        "sage wainscot": 6,
+        "lime plaster": 2,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap staff-work",
+      "faces": {
+        "wash glazed tile": 2,
+        "lime plaster": 6,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall staff-work N",
+      "faces": {
+        "wash glazed tile": 1,
+        "lime plaster": 7
+      }
+    },
+    {
+      "node": "Wall staff-work S",
+      "faces": {
+        "lime plaster": 7,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Wall staff-work E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor staff-common",
+      "faces": {
+        "ashlar": 2,
+        "sage wainscot": 2,
+        "lime plaster": 4,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap staff-common",
+      "faces": {
+        "ashlar": 2,
+        "wash glazed tile": 1,
+        "lime plaster": 5,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall staff-common N",
+      "faces": {
+        "ashlar": 2,
+        "wash glazed tile": 1,
+        "lime plaster": 5
+      }
+    },
+    {
+      "node": "Wall staff-common W",
+      "faces": {
+        "ashlar": 4,
+        "wash glazed tile": 1,
+        "lime plaster": 3
+      }
+    },
+    {
+      "node": "Wall staff-common E",
+      "faces": {
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Floor restricted",
+      "faces": {
+        "lime plaster": 5,
+        "ashlar": 3,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap restricted",
+      "faces": {
+        "lime plaster": 2,
+        "ashlar": 6,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall restricted N",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Wall restricted S",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Wall restricted W",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall restricted E",
+      "faces": {
+        "lime plaster": 2,
+        "ashlar": 6
+      }
+    },
+    {
+      "node": "Floor study",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2,
+        "ceiling limewash": 2,
+        "study": 2
+      }
+    },
+    {
+      "node": "Ceiling cap study",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall study N",
+      "faces": {
+        "lime plaster": 2,
+        "ashlar": 4,
+        "sage wainscot": 2
+      }
+    },
+    {
+      "node": "Wall study E",
+      "faces": {
+        "sage wainscot": 2,
+        "ashlar": 5,
+        "lime plaster": 1
+      }
+    },
+    {
+      "node": "Floor dorm-1",
+      "faces": {
+        "lime plaster": 5,
+        "ashlar": 3,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap dorm-1",
+      "faces": {
+        "lime plaster": 3,
+        "ashlar": 3,
+        "sage wainscot": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall dorm-1 N",
+      "faces": {
+        "ashlar": 5,
+        "sage wainscot": 3
+      }
+    },
+    {
+      "node": "Wall dorm-1 W",
+      "faces": {
+        "lime plaster": 3,
+        "ashlar": 3,
+        "sage wainscot": 2
+      }
+    },
+    {
+      "node": "Wall dorm-1 E",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 2,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Floor dorm-2",
+      "faces": {
+        "lime plaster": 5,
+        "wash glazed tile": 1,
+        "ashlar": 2,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap dorm-2",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 2,
+        "lime plaster": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall dorm-2 N",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Wall dorm-2 S",
+      "faces": {
+        "lime plaster": 4,
+        "sage wainscot": 4
+      }
+    },
+    {
+      "node": "Wall dorm-2 E",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 2,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Floor dorm-3",
+      "faces": {
+        "lime plaster": 5,
+        "ashlar": 3,
+        "ceiling limewash": 2,
+        "dorm-3": 2
+      }
+    },
+    {
+      "node": "Ceiling cap dorm-3",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 2,
+        "lime plaster": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall dorm-3 N",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "Wall dorm-3 E",
+      "faces": {
+        "sage wainscot": 4,
+        "ashlar": 2,
+        "lime plaster": 2
+      }
+    },
+    {
+      "node": "Floor dorm-4",
+      "faces": {
+        "lime plaster": 3,
+        "ashlar": 3,
+        "wash glazed tile": 2,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Ceiling cap dorm-4",
+      "faces": {
+        "sage wainscot": 2,
+        "ashlar": 4,
+        "lime plaster": 2,
+        "ceiling limewash": 2
+      }
+    },
+    {
+      "node": "Wall dorm-4 N",
+      "faces": {
+        "sage wainscot": 3,
+        "ashlar": 5
+      }
+    },
+    {
+      "node": "Wall dorm-4 S",
+      "faces": {
+        "lime plaster": 3,
+        "sage wainscot": 3,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Wall dorm-4 E",
+      "faces": {
+        "sage wainscot": 2,
+        "ashlar": 6
+      }
+    },
+    {
+      "node": "Floor archive",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall archive N",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Header archive S",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Wall archive W",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Wall archive E",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Floor plant",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "worn oak": 2
+      }
+    },
+    {
+      "node": "Wall plant N",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Header plant S",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Wall plant E",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Floor cellar-hall",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Header cellar-hall S",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Wall cellar-hall W",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Wall cellar-hall E",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Floor cellar-stair",
+      "faces": {
+        "ashlar": 8,
+        "ceiling limewash": 2,
+        "stone flags": 2
+      }
+    },
+    {
+      "node": "Wall cellar-stair S",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Wall cellar-stair W",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Wall cellar-stair E",
+      "faces": {
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "Flat route shell Wall west W",
+      "faces": {
+        "sage wainscot": 5,
+        "ashlar": 2,
+        "lime plaster": 19
+      }
+    },
+    {
+      "node": "Flat route shell Wall west W.001",
+      "faces": {
+        "lime plaster": 36
+      }
+    },
+    {
+      "node": "Flat route shell Wall west W.002",
+      "faces": {
+        "sage wainscot": 12,
+        "lime plaster": 24,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall west W.003",
+      "faces": {
+        "sage wainscot": 12,
+        "lime plaster": 26,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall west W.004",
+      "faces": {
+        "lime plaster": 20,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall west E",
+      "faces": {
+        "lime plaster": 20,
+        "ashlar": 1,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall west E.001",
+      "faces": {
+        "lime plaster": 29,
+        "ashlar": 7
+      }
+    },
+    {
+      "node": "Flat route shell Wall west E.002",
+      "faces": {
+        "lime plaster": 15,
+        "sage wainscot": 5,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall east W",
+      "faces": {
+        "lime plaster": 20,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall east W.001",
+      "faces": {
+        "ashlar": 25,
+        "lime plaster": 47
+      }
+    },
+    {
+      "node": "Flat route shell Wall east W.002",
+      "faces": {
+        "ashlar": 6,
+        "lime plaster": 16
+      }
+    },
+    {
+      "node": "Flat route shell Wall east E",
+      "faces": {
+        "lime plaster": 39,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall east E.001",
+      "faces": {
+        "lime plaster": 34
+      }
+    },
+    {
+      "node": "Flat route shell Wall east E.002",
+      "faces": {
+        "lime plaster": 36
+      }
+    },
+    {
+      "node": "Flat route shell Wall east E.003",
+      "faces": {
+        "lime plaster": 20,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall north N",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall north N.001",
+      "faces": {
+        "lime plaster": 21,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall north S",
+      "faces": {
+        "lime plaster": 8,
+        "ashlar": 14
+      }
+    },
+    {
+      "node": "Flat route shell Wall north S.001",
+      "faces": {
+        "lime plaster": 16,
+        "ashlar": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall north W",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall north W.001",
+      "faces": {
+        "lime plaster": 21,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall north E.001",
+      "faces": {
+        "lime plaster": 21,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall south N",
+      "faces": {
+        "lime plaster": 22,
+        "ashlar": 18
+      }
+    },
+    {
+      "node": "Flat route shell Wall south N.001",
+      "faces": {
+        "ashlar": 10,
+        "lime plaster": 12
+      }
+    },
+    {
+      "node": "Flat route shell Wall south S",
+      "faces": {
+        "lime plaster": 10,
+        "sage wainscot": 6,
+        "visitor-cloister wall datum": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall south S.001",
+      "faces": {
+        "lime plaster": 24,
+        "visitor-cloister wall datum": 9,
+        "sage wainscot": 5,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall south W",
+      "faces": {
+        "lime plaster": 21,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall south W.001",
+      "faces": {
+        "lime plaster": 21,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall south E",
+      "faces": {
+        "lime plaster": 21,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall south E.001",
+      "faces": {
+        "lime plaster": 21,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall reception N.001",
+      "faces": {
+        "lime plaster": 13,
+        "sage wainscot": 18,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall reception N.002",
+      "faces": {
+        "lime plaster": 11,
+        "wash glazed tile": 1,
+        "sage wainscot": 5,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall reception E",
+      "faces": {
+        "sage wainscot": 10,
+        "lime plaster": 2,
+        "wash glazed tile": 10
+      }
+    },
+    {
+      "node": "Flat route shell Wall reception E.001",
+      "faces": {
+        "sage wainscot": 7,
+        "wash glazed tile": 5,
+        "lime plaster": 4,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall visitor-wc W.001",
+      "faces": {
+        "sage wainscot": 8,
+        "wash glazed tile": 9,
+        "lime plaster": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall reading N",
+      "faces": {
+        "ashlar": 5,
+        "lime plaster": 6,
+        "sage wainscot": 11
+      }
+    },
+    {
+      "node": "Flat route shell Wall reading N.001",
+      "faces": {
+        "lime plaster": 16,
+        "sage wainscot": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall reading E",
+      "faces": {
+        "sage wainscot": 11,
+        "ashlar": 2,
+        "lime plaster": 13
+      }
+    },
+    {
+      "node": "Flat route shell Wall reading E.001",
+      "faces": {
+        "sage wainscot": 10,
+        "lime plaster": 11,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall library-issue E",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall library-issue E.001",
+      "faces": {
+        "lime plaster": 19,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall office S",
+      "faces": {
+        "lime plaster": 14,
+        "sage wainscot": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall office S.001",
+      "faces": {
+        "sage wainscot": 10,
+        "lime plaster": 8
+      }
+    },
+    {
+      "node": "Flat route shell Wall office-entry N",
+      "faces": {
+        "ashlar": 2,
+        "lime plaster": 13,
+        "sage wainscot": 5
+      }
+    },
+    {
+      "node": "Flat route shell Wall office-entry E",
+      "faces": {
+        "lime plaster": 25,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall office-entry E.001",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall dining S.001",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall dining E",
+      "faces": {
+        "lime plaster": 20
+      }
+    },
+    {
+      "node": "Flat route shell Wall dining E.001",
+      "faces": {
+        "lime plaster": 24
+      }
+    },
+    {
+      "node": "Flat route shell Wall kitchen S",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall kitchen S.001",
+      "faces": {
+        "lime plaster": 20,
+        "wash glazed tile": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall serving W",
+      "faces": {
+        "lime plaster": 20
+      }
+    },
+    {
+      "node": "Flat route shell Wall lecture S",
+      "faces": {
+        "lime plaster": 27,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall lecture W",
+      "faces": {
+        "lime plaster": 20
+      }
+    },
+    {
+      "node": "Flat route shell Wall lecture W.001",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab S",
+      "faces": {
+        "lime plaster": 18
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab S.001",
+      "faces": {
+        "lime plaster": 19,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab W",
+      "faces": {
+        "lime plaster": 25,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab E",
+      "faces": {
+        "lime plaster": 22,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab E.001",
+      "faces": {
+        "lime plaster": 19,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab-prep W.001",
+      "faces": {
+        "lime plaster": 19,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab-entry N.001",
+      "faces": {
+        "lime plaster": 17,
+        "ashlar": 2,
+        "wash glazed tile": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab-entry W",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall lab-entry W.001",
+      "faces": {
+        "lime plaster": 26
+      }
+    },
+    {
+      "node": "Flat route shell Wall main-stair E",
+      "faces": {
+        "lime plaster": 25,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall east-stair N",
+      "faces": {
+        "lime plaster": 18
+      }
+    },
+    {
+      "node": "Flat route shell Wall east-stair N.001",
+      "faces": {
+        "lime plaster": 16,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall east-stair W",
+      "faces": {
+        "lime plaster": 22
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-west W",
+      "faces": {
+        "wash glazed tile": 5,
+        "ashlar": 2,
+        "lime plaster": 11,
+        "sage wainscot": 8
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-west W.001",
+      "faces": {
+        "lime plaster": 36,
+        "sage wainscot": 4
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-west W.002",
+      "faces": {
+        "lime plaster": 20,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-west E",
+      "faces": {
+        "lime plaster": 16,
+        "ashlar": 1,
+        "sage wainscot": 5
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-west E.001",
+      "faces": {
+        "lime plaster": 19,
+        "ashlar": 7
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-north N",
+      "faces": {
+        "lime plaster": 12,
+        "sage wainscot": 10
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-north N.001",
+      "faces": {
+        "sage wainscot": 13,
+        "lime plaster": 19
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-north N.002",
+      "faces": {
+        "sage wainscot": 9,
+        "lime plaster": 8,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-north W",
+      "faces": {
+        "lime plaster": 21,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-north W.001",
+      "faces": {
+        "lime plaster": 25,
+        "ashlar": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-east E",
+      "faces": {
+        "lime plaster": 13,
+        "ashlar": 1,
+        "sage wainscot": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-east E.001",
+      "faces": {
+        "lime plaster": 24,
+        "sage wainscot": 12
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-east E.002",
+      "faces": {
+        "lime plaster": 14,
+        "sage wainscot": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-main-stair E",
+      "faces": {
+        "lime plaster": 26
+      }
+    },
+    {
+      "node": "Flat route shell Wall upper-east-stair W",
+      "faces": {
+        "lime plaster": 21,
+        "sage wainscot": 1
+      }
+    },
+    {
+      "node": "Flat route shell Wall student-change N.001",
+      "faces": {
+        "sage wainscot": 13,
+        "wash glazed tile": 7
+      }
+    },
+    {
+      "node": "Flat route shell Wall student-change N.002",
+      "faces": {
+        "wash glazed tile": 10,
+        "lime plaster": 2,
+        "sage wainscot": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall student-change E",
+      "faces": {
+        "sage wainscot": 13,
+        "wash glazed tile": 1,
+        "lime plaster": 12
+      }
+    },
+    {
+      "node": "Flat route shell Wall student-change E.001",
+      "faces": {
+        "sage wainscot": 11,
+        "lime plaster": 11
+      }
+    },
+    {
+      "node": "Flat route shell Wall student-shower S",
+      "faces": {
+        "sage wainscot": 13,
+        "wash glazed tile": 7
+      }
+    },
+    {
+      "node": "Flat route shell Wall study W",
+      "faces": {
+        "lime plaster": 13,
+        "ashlar": 1,
+        "sage wainscot": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall study W.001",
+      "faces": {
+        "lime plaster": 13,
+        "sage wainscot": 9
+      }
+    },
+    {
+      "node": "Flat route shell Wall dorm-1 S.001",
+      "faces": {
+        "sage wainscot": 11,
+        "lime plaster": 11
+      }
+    },
+    {
+      "node": "Flat route shell Wall dorm-3 S",
+      "faces": {
+        "lime plaster": 12,
+        "sage wainscot": 6
+      }
+    },
+    {
+      "node": "Flat route shell Wall dorm-3 S.001",
+      "faces": {
+        "sage wainscot": 9,
+        "lime plaster": 9
+      }
+    },
+    {
+      "node": "Flat route shell Wall archive S",
+      "faces": {
+        "ashlar": 18
+      }
+    },
+    {
+      "node": "Flat route shell Wall archive S.001",
+      "faces": {
+        "ashlar": 23
+      }
+    },
+    {
+      "node": "Flat route shell Wall plant S",
+      "faces": {
+        "ashlar": 20
+      }
+    },
+    {
+      "node": "Flat route shell Wall plant S.001",
+      "faces": {
+        "ashlar": 18
+      }
+    },
+    {
+      "node": "Flat route shell Wall cellar-hall N.001",
+      "faces": {
+        "ashlar": 32
+      }
+    },
+    {
+      "node": "Flat route shell Wall cellar-hall S",
+      "faces": {
+        "ashlar": 20
+      }
+    },
+    {
+      "node": "Flat route shell Wall cellar-hall S.001",
+      "faces": {
+        "ashlar": 17
+      }
+    },
+    {
+      "node": "west-residential-library roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "west-residential-library roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "west-residential-library gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "west-residential-library gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "west-residential-library eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "west-residential-library eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-dormitory roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-dormitory roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-dormitory gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "north-dormitory gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "north-dormitory eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-dormitory eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-cloister-spine roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-cloister-spine roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-cloister-spine gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "east-cloister-spine gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "east-cloister-spine eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-cloister-spine eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-upper roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-upper roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-upper gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "science-upper gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "science-upper eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-upper eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-teaching-stair roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-teaching-stair roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-teaching-stair gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "east-teaching-stair gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "east-teaching-stair eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "east-teaching-stair eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-vestibule roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-vestibule roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-vestibule gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "science-vestibule gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "science-vestibule eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "science-vestibule eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-cloister roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-cloister roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-cloister gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "north-cloister gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "north-cloister eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "north-cloister eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "south-cloister roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "south-cloister roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "south-cloister gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "south-cloister gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "south-cloister eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "south-cloister eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "reception roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "reception roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "reception gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "reception gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "reception eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "reception eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "service-intake roof west",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "service-intake roof east",
+      "faces": {
+        "ceiling limewash": 2,
+        "slate": 2,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "service-intake gable north",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "service-intake gable south",
+      "faces": {
+        "ashlar": 10,
+        "ceiling limewash": 6
+      }
+    },
+    {
+      "node": "service-intake eave closure west",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "service-intake eave closure east",
+      "faces": {
+        "ceiling limewash": 4,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "ACADEMY reception south west pier region0",
+      "faces": {
+        "lime plaster": 2,
+        "sage wainscot": 4,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "ACADEMY reception south east pier region0",
+      "faces": {
+        "sage wainscot": 4,
+        "lime plaster": 2,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "ACADEMY reception south lintel region0",
+      "faces": {
+        "sage wainscot": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "ACADEMY main upper complete landing region0",
+      "faces": {
+        "ceiling limewash": 12,
+        "stone flags": 12,
+        "ashlar": 10,
+        "lime plaster": 12,
+        "sage wainscot": 2
+      }
+    },
+    {
+      "node": "ACADEMY east upper complete landing region0",
+      "faces": {
+        "ceiling limewash": 12,
+        "stone flags": 12,
+        "lime plaster": 16,
+        "ashlar": 8
+      }
+    },
+    {
+      "node": "ACADEMY east stair doorway north pier region0",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "ACADEMY east stair doorway south pier region0",
+      "faces": {
+        "lime plaster": 4,
+        "ashlar": 4
+      }
+    },
+    {
+      "node": "ACADEMY east stair doorway lintel region0",
+      "faces": {
+        "lime plaster": 6,
+        "ashlar": 2
+      }
+    },
+    {
+      "node": "ACADEMY east stair external exit porch region0",
+      "faces": {
+        "ceiling limewash": 2,
+        "stone flags": 2,
+        "ashlar": 8
+      }
+    }
+  ],
+  "tangent_bases_verified": 5907,
+  "estimated_albedo_rgba_bytes": 10973184,
+  "estimated_albedo_mip_rgba_bytes": 3657728.0000000005
+}

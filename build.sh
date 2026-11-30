@@ -116,6 +116,10 @@ mkdir -p "$farmhouse_resource/service-furnishings"
 for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/farmhouse-service-furnishing-pass/$member" "$farmhouse_resource/service-furnishings/"
 done
+mkdir -p "$farmhouse_resource/site-finishes"
+for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/farmhouse-site-finish-pass/$member" "$farmhouse_resource/site-finishes/"
+done
 mansion_source=development/levels/rebuild/interior-stair-landing-pass/mansion
 mansion_runtime=development/levels/rebuild/mansion-runtime-review
 mansion_resource=build/classes/org/beckenburg/sites/mansion
@@ -142,6 +146,10 @@ done
 mkdir -p "$mansion_resource/domestic"
 for member in blackthorn-domestic-furnishings.glb blackthorn-domestic-furnishings.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/blackthorn-domestic-furnishing-pass/$member" "$mansion_resource/domestic/"
+done
+mkdir -p "$mansion_resource/site-finishes"
+for member in blackthorn-domestic-furnishings.glb blackthorn-domestic-furnishings.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-site-finish-pass/$member" "$mansion_resource/site-finishes/"
 done
 parish_source=development/levels/rebuild/native-foyer-door-pass/church
 parish_runtime=development/levels/rebuild/parish-runtime-review
@@ -198,6 +206,10 @@ done
 mkdir -p "$academy_resource/residential"
 for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
     cp "development/levels/rebuild/academy-residential-furnishing-pass/$member" "$academy_resource/residential/"
+done
+mkdir -p "$academy_resource/site-finishes"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-site-finish-pass/$member" "$academy_resource/site-finishes/"
 done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do
