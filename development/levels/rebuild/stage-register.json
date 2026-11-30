@@ -253,11 +253,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/academy-runtime-review/verification.json"
+          ],
+          "defects": [
+            "DEV-829"
+          ],
+          "next_action": "Fit the Academy power, lighting and refuge to its physically sealed search envelope."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -299,11 +303,16 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/academy-runtime-review/verification.json",
+            "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-829"
+          ],
+          "next_action": "Verify editor saves, installed services and final cross-floor case, encounter and performance checks."
         }
       },
       "arrival_bearing_pass": {
@@ -2166,11 +2175,15 @@
           "next_action": "Complete permanent context barriers, surviving structure and native dispatch measurements."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/mansion-runtime-review/receipt.json"
+          ],
+          "defects": [
+            "DEV-828"
+          ],
+          "next_action": "Fit and verify estate power, controls, lighting and refuge against the measured spaces."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -2194,12 +2207,14 @@
         },
         "S08": {
           "status": "IN_PROGRESS",
-          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
           "evidence": [
             "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
           ],
-          "defects": [],
-          "next_action": "Bind checker tile to the measured kitchen surface and review near and distant render behavior."
+          "defects": [
+            "DEV-831"
+          ],
+          "next_action": "Review moving mip behavior and fit the adjacent wall and object materials in the same measured kitchen."
         },
         "S09": {
           "status": "IN_PROGRESS",
@@ -2218,11 +2233,16 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/mansion-runtime-review/receipt.json",
+            "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-828"
+          ],
+          "next_action": "Finish installed services, native editor and saved-state authority, and remaining final case and presentation gates."
         }
       },
       "arrival_bearing_pass": {
@@ -2819,11 +2839,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "aca1b09278e727ca648aef88d8b84f37e2afe445",
+          "evidence": [
+            "development/performance/hardware/2026-11-30-blackpine-terrain/README.md"
+          ],
+          "defects": [
+            "DEV-827"
+          ],
+          "next_action": "Verify installed sustained route and investigation behavior across camp, mill and service zones."
         }
       },
       "arrival_bearing_pass": {
@@ -5753,14 +5777,16 @@
         },
         "S08": {
           "status": "IN_PROGRESS",
-          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
           "evidence": [
-            "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md"
+            "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md",
+            "development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md"
           ],
           "defects": [
-            "DEV-826"
+            "DEV-826",
+            "DEV-830"
           ],
-          "next_action": "Extend building-specific atlases and verify active tangent normals, moving mip behavior and wall and object finishes."
+          "next_action": "Extend the measured UV, wear and normal response method to other floors, walls and fitted objects."
         },
         "S09": {
           "status": "IN_PROGRESS",
@@ -5781,11 +5807,17 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/verification/morrow-native-editor-2026-11-30/physical-overlay.md",
+            "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-821",
+            "DEV-830"
+          ],
+          "next_action": "Verify installed full case and sustained motion across all lightstation elevations."
         }
       },
       "arrival_bearing_pass": {
@@ -7511,6 +7543,7 @@
   "four_native_review_adapters_checkpoint": {
     "status": "NAMED_REVIEW_ROUTES_AND_FIRST_MATERIALS_PACKAGED",
     "baseline": "aca1b09278e727ca648aef88d8b84f37e2afe445",
+    "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
     "verification": "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md",
     "manor": "development/levels/rebuild/mansion-runtime-review/receipt.json",
     "academy": "development/levels/rebuild/academy-runtime-review/verification.json",
