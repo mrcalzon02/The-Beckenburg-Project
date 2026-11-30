@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 15893,
+  "count": 15917,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -147112,6 +147112,72 @@
       "git_blob_sha": "287dc9ba46d48aa1a4256247c8f0ccb5dc2b6668"
     },
     {
+      "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/cold-store-before.png",
+      "url": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/cold-store-before.png",
+      "title": "Cold store before",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 226662,
+      "sha256": "58e368992033df5d8bbde30d3d2579c40b6938751110b63ca52c62c6fff41eea",
+      "git_blob_sha": "b55dcb39642e46ee75cc92c4c9013ec221f2cf72"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/cold-store-fitted.png",
+      "url": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/cold-store-fitted.png",
+      "title": "Cold store fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 225330,
+      "sha256": "f80a7defd6ef3951cfc476278af6de4405e0057d778ad2ea0ad2c053afddaca4",
+      "git_blob_sha": "ebed33b3f8749b1cecc9e408f7cbc1e86ae0c0cc"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/processing-before.png",
+      "url": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/processing-before.png",
+      "title": "Processing before",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 213193,
+      "sha256": "4bfd5c11119baba26fd65f26bf70788932e943b2ea2153c2de03671aa1f0aa8b",
+      "git_blob_sha": "04acf1b2537743148fd0855408623410350cce0f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/processing-fitted.png",
+      "url": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/processing-fitted.png",
+      "title": "Processing fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 208470,
+      "sha256": "ed0c8b53bd284c68d01f215d5b34d394b6bffa00cd479dea691cefa758fa580f",
+      "git_blob_sha": "27ac8f940fe5489b0410902863d4ef5832f1aed8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/rinse-bench-before.png",
+      "url": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/rinse-bench-before.png",
+      "title": "Rinse bench before",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 247710,
+      "sha256": "f631971b937a54967a889f1f4f6f2f509f4610399f6ffa9b168e148517afe3a5",
+      "git_blob_sha": "f9b5f4cb0a1bfac09a630000144d3c6a824e08e8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/rinse-bench-fitted.png",
+      "url": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/rinse-bench-fitted.png",
+      "title": "Rinse bench fitted",
+      "kind": "Runtime capture",
+      "width": 768,
+      "height": 480,
+      "bytes": 247599,
+      "sha256": "65b789541668ffa05c3359b910cb222d85f9224c46fa57c706ce33daea384171",
+      "git_blob_sha": "c06c30c002a6271631b90c480a0c54899fe9dd02"
+    },
+    {
       "path": "development/levels/rebuild/captures/hollow-creek-dispatch-batch/hollow-creek-review-van-arrival.png",
       "url": "development/levels/rebuild/captures/hollow-creek-dispatch-batch/hollow-creek-review-van-arrival.png",
       "title": "Hollow creek review van arrival",
@@ -150355,6 +150421,204 @@
       "bytes": 511425,
       "sha256": "bc40263577970cd1aae6de46d6ebd5084270c3d3acecbd040aca646f251d3400",
       "git_blob_sha": "ebcc90932fec71c3be84a91f35ccbb0a45ea1016"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-arch-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-arch-fitted.png",
+      "title": "Chancel arch fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 507867,
+      "sha256": "d6c4aa957a4e1368e6d4f151a7e68ebb9bf8e2cd68ce640edfc44ea84d3fbdd0",
+      "git_blob_sha": "930ff471316c5f3b975cb6d622b6b79b64d85d99"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-arch-original.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-arch-original.png",
+      "title": "Chancel arch original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 577408,
+      "sha256": "c3ae37ef2383458becbe737790ab237c2629506d690a61363a06d07abee9fc86",
+      "git_blob_sha": "3dda6e39cc65f0800d4761b8bf2e309256612cd4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-candles-blackout.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-candles-blackout.png",
+      "title": "Chancel candles blackout",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 354620,
+      "sha256": "a18227cc7e02563c00947af47bd2f66c0403d89d733532d062de76b3ba9be226",
+      "git_blob_sha": "8222759b6e6b3a8f6f40f7210d5a98d4108cceb8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-candles-powered.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-candles-powered.png",
+      "title": "Chancel candles powered",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 354620,
+      "sha256": "a18227cc7e02563c00947af47bd2f66c0403d89d733532d062de76b3ba9be226",
+      "git_blob_sha": "8222759b6e6b3a8f6f40f7210d5a98d4108cceb8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-candles-source-off.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-candles-source-off.png",
+      "title": "Chancel candles source off",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 266167,
+      "sha256": "d0c0329e19eca626065d262d0ff7d9541b4d80fe578636d989cd128dcdbf04aa",
+      "git_blob_sha": "c9e38ea6768011ccd8f93d4f13751f255b95de1d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-north-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-north-fitted.png",
+      "title": "Chancel north fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 379965,
+      "sha256": "9bb2d914d368e1675387a500dac9143c8d5e88ce6bd8ed304f815481725acdeb",
+      "git_blob_sha": "6f94a15f5943efc55a28262ab35738e125f5a7a6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-north-original.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-north-original.png",
+      "title": "Chancel north original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 461875,
+      "sha256": "b9381032a0aa2c390a6778ff5dcf5b2843de2a98a4014d607bbf3fdd878bc4be",
+      "git_blob_sha": "d69494013a600cd6e7c9a1c27cdc6bb8039eb2c7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-ribs-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-ribs-fitted.png",
+      "title": "Chancel ribs fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 367962,
+      "sha256": "cf54c80d9d08923758c26b7a7ab123552ab0bc3b4cd15165937d9b62e191c130",
+      "git_blob_sha": "610e7157a94f5aa64464207dfe3195e23fc31c86"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chancel-ribs-original.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chancel-ribs-original.png",
+      "title": "Chancel ribs original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 558357,
+      "sha256": "f565ff9d22031469640f6b70428860df681c9eceeb45b82e0d307c6c679376ca",
+      "git_blob_sha": "b5f488092ca96ff00eba70b991b64d7640c31d42"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chapel-interior-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chapel-interior-fitted.png",
+      "title": "Chapel interior fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 418313,
+      "sha256": "ea3d78cdf769d8f253f393e2b0e0c5c26433b52f3091b0abad6d54782a9889e3",
+      "git_blob_sha": "de60dbd6531b0a635361484f4f1bfb9a3b1c4e7f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/chapel-interior-original.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/chapel-interior-original.png",
+      "title": "Chapel interior original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 430432,
+      "sha256": "0cdeac8316d608239971f067db7ca6cdf945531785621c9a21268c4508164d78",
+      "git_blob_sha": "9d8538d24fec23e50323728c19a3438e1ded5a08"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/east-north-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/east-north-fitted.png",
+      "title": "East north fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 377622,
+      "sha256": "c091bf8f5844d29b00511603887d454e0a26c0f66c81721bf54d43e24289fa82",
+      "git_blob_sha": "670c06be0cd9c6a1fad3607512564d69ad0d78d2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/east-north-original.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/east-north-original.png",
+      "title": "East north original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 374711,
+      "sha256": "a8ad4a438db6f7d10cf490428c04afdee2a7d3a0036a651e0f9be5e9652bd914",
+      "git_blob_sha": "ed63361f42534f83930a0f792c23117075414671"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/east-south-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/east-south-fitted.png",
+      "title": "East south fitted",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 395965,
+      "sha256": "9d72f77532e7de9a88f688d99310ca7e2f4280edcec64cf3f4eb60e4edf28df8",
+      "git_blob_sha": "6f8debaa9ab6c9b2f68a36105eda2daa1b964824"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/east-south-original.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/east-south-original.png",
+      "title": "East south original",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 397045,
+      "sha256": "ab9e542f9ebebc19ab97c46809fc53341eebe0de4f6f2012154a9261d52e449e",
+      "git_blob_sha": "b9e391260dae75cc6ad73620c2458f08350981b2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/opengl-chancel-candles-blackout.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/opengl-chancel-candles-blackout.png",
+      "title": "Opengl chancel candles blackout",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 356391,
+      "sha256": "3253030a21c0a811f00e70f4f0d19b820ccbe16b13d0533dbc75f2f775e65912",
+      "git_blob_sha": "5e28b6bf8fe215811e54b465b211d435bf894c62"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/opengl-chancel-candles-powered.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/opengl-chancel-candles-powered.png",
+      "title": "Opengl chancel candles powered",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 356391,
+      "sha256": "3253030a21c0a811f00e70f4f0d19b820ccbe16b13d0533dbc75f2f775e65912",
+      "git_blob_sha": "5e28b6bf8fe215811e54b465b211d435bf894c62"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-detail-pass/opengl-chancel-candles-source-off.png",
+      "url": "development/levels/rebuild/captures/parish-detail-pass/opengl-chancel-candles-source-off.png",
+      "title": "Opengl chancel candles source off",
+      "kind": "Runtime capture",
+      "width": 880,
+      "height": 580,
+      "bytes": 283567,
+      "sha256": "3d5fc5160989db4b2cb1240c0ce691046c8354480dab8e966113d87f7d6b9b72",
+      "git_blob_sha": "b330fdbd0f672dc6ff3d4184603c2a3cd9400a5a"
     },
     {
       "path": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-fitted.png",

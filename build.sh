@@ -161,6 +161,10 @@ mkdir -p "$parish_resource/architecture"
 for member in parish-architecture.glb parish-architecture.hcs2 runtime-input.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/parish-architecture-pass/$member" "$parish_resource/architecture/"
 done
+mkdir -p "$parish_resource/detail"
+for member in parish-detail.glb parish-detail.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-detail-pass/$member" "$parish_resource/detail/"
+done
 academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
 academy_runtime=development/levels/rebuild/academy-runtime-review
 academy_resource=build/classes/org/beckenburg/sites/academy
@@ -292,6 +296,10 @@ greywater_resource=build/classes/org/beckenburg/sites/wld-13
 mkdir -p "$greywater_resource"
 for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$greywater_packet/$payload" "$greywater_resource/$payload"
+done
+mkdir -p "$greywater_resource/processing"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv; do
+    cp "development/levels/rebuild/greywater-processing-furnishing-pass/$payload" "$greywater_resource/processing/$payload"
 done
 
 northwatch_packet=development/levels/rebuild/northwatch-furnishing-pass/wld-08

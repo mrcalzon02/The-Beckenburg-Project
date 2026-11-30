@@ -1,0 +1,102 @@
+{
+  "source": {
+    "parish-chancel-vault.glb": "379efc0aaecb77b5c367b6994947ed17c75b4413492d717d66a18cff2933a2a1",
+    "parish-chancel-vault.hcs2": "f781e96cf9154acf6779a70cb0e072fe57879f9dc2a47dc99f6cbc6b9b5c1f2c",
+    "runtime-input.tsv": "71072de76be203520bcac18083e6634c6805a465c4599c4ea3ae81784002fbd4",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-chapel-east.glb": "bdf485100ce666a46357b62f30ff6f3242179bc4d27a3cccf224fec7be66cbeb",
+    "parish-chapel-east.hcs2": "215555e2b80e4c5e95d8f60f28a38f4d18ffea5a991a2395fefc2fb8ff035bf4",
+    "runtime-input.tsv": "71072de76be203520bcac18083e6634c6805a465c4599c4ea3ae81784002fbd4",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "2685189408e0ce9ff6a5e6c34190be9344bcbf15cd405f24d6c7dedd02977cb1",
+  "removed_panels": [
+    "St. Brigid Parish chapel E facade chapel e exterior doorway preceding pier region0",
+    "St. Brigid Parish chapel E facade end pier region0"
+  ],
+  "retained_physics": 510,
+  "new_parts": [
+    "Entrance rebuild Chapel east north base slab",
+    "Entrance rebuild Chapel east north near jamb",
+    "Entrance rebuild Chapel east north far jamb",
+    "Chapel east north pointed head",
+    "Entrance rebuild Chapel east south base slab",
+    "Entrance rebuild Chapel east south near jamb",
+    "Entrance rebuild Chapel east south far jamb",
+    "Chapel east south pointed head",
+    "Chapel east bonded pier 01",
+    "Chapel east bonded pier 02",
+    "Chapel east bonded pier 03",
+    "Chapel east bonded pier 04",
+    "Chapel east north stone aperture reveal",
+    "Chapel east north raised lead lattice",
+    "Chapel east north stained blue panes",
+    "Chapel east north stained teal panes",
+    "Chapel east north stained amber panes",
+    "Chapel east north stained ruby panes",
+    "Chapel east north stained cream panes",
+    "Chapel east south stone aperture reveal",
+    "Chapel east south raised lead lattice",
+    "Chapel east south stained blue panes",
+    "Chapel east south stained teal panes",
+    "Chapel east south stained amber panes",
+    "Chapel east south stained ruby panes",
+    "Chapel east south stained cream panes"
+  ],
+  "original_glb": {
+    "original_binary_bytes_preserved": 2303404,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      711,
+      714
+    ]
+  },
+  "wall_x": [
+    33.88,
+    34.12
+  ],
+  "wall_to_apex_y": [
+    1.46,
+    2.0109505703422057,
+    3.56
+  ],
+  "bays": [
+    {
+      "side": "north",
+      "centre": 16.65,
+      "clear_z": [
+        15.649999999999999,
+        17.65
+      ],
+      "cells": 64,
+      "leads": 171
+    },
+    {
+      "side": "south",
+      "centre": 23.35,
+      "clear_z": [
+        22.35,
+        24.35
+      ],
+      "cells": 64,
+      "leads": 171
+    }
+  ],
+  "buttress_centres": [
+    14.29,
+    18.42,
+    21.58,
+    25.71
+  ],
+  "buttress_width": 0.58,
+  "buttress_x": [
+    34.065,
+    34.84
+  ],
+  "buttress_foot_y": -0.16,
+  "pane_probes_sha256": "5cab262acd5c14ea41f67719b25ec4665b28d095805292ddd1e389aaa612cd28"
+}

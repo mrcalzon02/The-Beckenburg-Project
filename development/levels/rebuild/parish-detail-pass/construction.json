@@ -1,0 +1,112 @@
+{
+  "source": {
+    "parish-chapel-east.glb": "bdf485100ce666a46357b62f30ff6f3242179bc4d27a3cccf224fec7be66cbeb",
+    "parish-chapel-east.hcs2": "215555e2b80e4c5e95d8f60f28a38f4d18ffea5a991a2395fefc2fb8ff035bf4",
+    "runtime-input.tsv": "71072de76be203520bcac18083e6634c6805a465c4599c4ea3ae81784002fbd4",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-detail.glb": "6d3349754c0f9ce5f1cfdb0730d39cb57b523c81b20a7c918a0d63588b10d301",
+    "parish-detail.hcs2": "215555e2b80e4c5e95d8f60f28a38f4d18ffea5a991a2395fefc2fb8ff035bf4",
+    "runtime-input.tsv": "3c028a54df16343ee10fd708a223c022d9c2fd5b73cd1791ad9ee96af9eb7cfe",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "73ca6162c3161abc48a1d7a9e2206bc37f0bd3fcecc4edefdfeb8e044ee6462d",
+  "wax_contacts": [
+    [
+      18.700001,
+      2.01,
+      8.25
+    ],
+    [
+      18.92,
+      2.01,
+      8.25
+    ],
+    [
+      19.139999,
+      2.01,
+      8.25
+    ],
+    [
+      19.35,
+      2.01,
+      8.25
+    ],
+    [
+      19.559999,
+      2.01,
+      8.25
+    ],
+    [
+      19.780001,
+      2.01,
+      8.25
+    ],
+    [
+      20.0,
+      2.01,
+      8.25
+    ],
+    [
+      24.0,
+      2.01,
+      8.25
+    ],
+    [
+      24.219999,
+      2.01,
+      8.25
+    ],
+    [
+      24.440001,
+      2.01,
+      8.25
+    ],
+    [
+      24.65,
+      2.01,
+      8.25
+    ],
+    [
+      24.860001,
+      2.01,
+      8.25
+    ],
+    [
+      25.08,
+      2.01,
+      8.25
+    ],
+    [
+      25.299999,
+      2.01,
+      8.25
+    ]
+  ],
+  "candle_groups": [
+    [
+      "CANDLE",
+      "parish-west-chancel-candles",
+      4,
+      19.35,
+      2.07,
+      8.25
+    ],
+    [
+      "CANDLE",
+      "parish-east-chancel-candles",
+      4,
+      24.65,
+      2.07,
+      8.25
+    ]
+  ],
+  "original_glb": {
+    "original_binary_bytes_preserved": 2811412,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  }
+}

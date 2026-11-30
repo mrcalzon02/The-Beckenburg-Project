@@ -707,6 +707,28 @@
   },
   "issues": [
     {
+      "id": "DEV-845",
+      "title": "Parish candles had no flame geometry or independent light",
+      "status": "TWO_PACKAGED_WARM_LIGHTS_AND_FOURTEEN_FLAMES_VERIFIED",
+      "affected": "St. Brigid Parish chancel candle stands and shared fixture renderer",
+      "symptom": "The physical candle stand silhouettes were present, but their wax tops remained dark during the architectural review.",
+      "cause": "The native placement had no bounded flame or light source. The existing chandelier style also tied six probes to one fixture definition.",
+      "action": "Fit measured visible flames and sign two compact, circuit-independent fixture sources. Verify software and OpenGL warmth, blackout continuity, wall occlusion and stationary lighting reuse.",
+      "older_maps": "Check physical wick positions, separate flame and electric behaviour, and measure lighting cache reuse before replicating the placement.",
+      "evidence": "development/levels/rebuild/parish-detail-pass/README.md"
+    },
+    {
+      "id": "DEV-844",
+      "title": "Greywater's processing hall lacked its actual work stations",
+      "status": "FIVE_PRODUCTION_AND_COLD_STORE_FITTINGS_IN_NAMED_REVIEW",
+      "affected": "Greywater Cannery processing floor and cold room",
+      "symptom": "The large processing floor had a sorting bench and lights, with no rinse, conveyor, packing or receiving equipment.",
+      "cause": "The runtime review retained the usable shell and mission routes before the full functional furnishing pass.",
+      "action": "Fit the rinse bench, conveyor, seamer, dolly and fish bins. Check actual reachable working faces and retain door, stair, switch, refuge and case access.",
+      "older_maps": "Inspect active packaged furniture and protect each work sequence and original approach during the fit.",
+      "evidence": "development/levels/rebuild/greywater-processing-furnishing-pass/placements.json"
+    },
+    {
       "id": "DEV-843",
       "title": "Native equipment could pass through structurally sealed clear glazing",
       "status": "SHARED_NATIVE_OBJECT_SWEEP_OBEYS_GLASS_BODY_SURFACE",

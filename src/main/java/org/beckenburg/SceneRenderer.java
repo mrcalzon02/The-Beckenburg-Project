@@ -2797,7 +2797,7 @@ public final class SceneRenderer {
             }
             if(s.type().equals("device")&&s.style().equals("LIGHT_SWITCH"))imported(part,"light_switch_1",s.x(),s.y(),s.z(),1,s.yaw());
             if(s.type().equals("switch"))imported(part,"light_switch_1",s.x(),s.y(),s.z(),1,-s.yaw());
-            if(s.type().equals("light")){
+            if(s.type().equals("light")&&!s.style().equals(FixtureLighting.CANDLE_GROUP_STYLE)){
                 String mesh=s.style().equals("bare-bulb")?"level_light_bare_bulb_worn":s.style().equals("candle-chandelier")?"level_light_candle_chandelier_worn":s.style().contains("utility")||s.style().contains("industrial")?"level_utility_light":s.style().contains("sconce")||s.style().contains("porch")?"level_wall_sconce":"level_domestic_light";
                 imported(part,mesh,s.x(),s.y(),s.z(),1,-s.yaw());
             }

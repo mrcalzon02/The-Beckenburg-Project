@@ -7595,5 +7595,12 @@
     "baseline": "0f698541d80a0c0eeaf8b446ec3bc932bc444ec3",
     "evidence": "development/levels/rebuild/parish-architecture-pass/README.md",
     "next_action": "Continue the side chapel volume, other window bays, candle and coloured glass lighting, and the remaining functional parish rooms. Keep the measured forty-seat nave and clear processional routes through each pass."
+  },
+  "parish_detail_and_greywater_checkpoint": {
+    "status": "SECOND_CHURCH_ARCHITECTURE_AND_GREYWATER_PROCESSING_IN_REVIEW",
+    "baseline": "074279522ad98bc9292bb4b8f7ec3ac3181507da",
+    "parish_evidence": "development/levels/rebuild/parish-detail-pass/README.md",
+    "greywater_evidence": "development/levels/rebuild/greywater-processing-furnishing-pass/README.md",
+    "next_action": "Continue the Parish side chapel vault, the remaining service rooms, and light through stained glass. Apply the measured fitting and working-face reviews to remaining roster rooms. Complete runtime and publication acceptance at S11 using current packaged sources."
   }
 }

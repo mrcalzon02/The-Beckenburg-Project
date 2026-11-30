@@ -1,0 +1,278 @@
+{
+  "placements": [
+    {
+      "work_area": "processing",
+      "label": "rinse bench",
+      "centre": [
+        39.2,
+        0,
+        31.2
+      ],
+      "nearest_route": "rinse",
+      "clearance_m": 0.9225,
+      "nodes": [
+        "Greywater rinse bench 01"
+      ],
+      "work_stance": [
+        39.2,
+        32.58
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "ray_height": 0.92,
+      "expected_front_material": "metal",
+      "asset": "level_blockout_cannery_rinse_bench",
+      "sha256": "5cbfa2e615d7a87ba930ee787af58a3497f3fa2e7190ea13cf1e0f353513b31e",
+      "bounds": [
+        [
+          38.235001,
+          0.0,
+          30.742502
+        ],
+        [
+          40.165001,
+          1.405,
+          31.657501
+        ]
+      ],
+      "pivot": [
+        39.20000076293945,
+        0.009999999776482582,
+        31.20250129699707
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab",
+      "visible_front": [
+        39.200001,
+        0.92,
+        31.657501
+      ],
+      "front_material": "blockout_metal.006",
+      "reach_m": 0.9225
+    },
+    {
+      "work_area": "processing",
+      "label": "conveyor",
+      "centre": [
+        42.2,
+        0,
+        42.4
+      ],
+      "nearest_route": "loading conveyor end",
+      "clearance_m": 0.7,
+      "nodes": [
+        "Greywater conveyor 01"
+      ],
+      "work_stance": [
+        40.72,
+        42.4
+      ],
+      "direction": [
+        -1,
+        0
+      ],
+      "ray_height": 0.92,
+      "expected_front_material": "metal",
+      "asset": "level_blockout_cannery_conveyor",
+      "sha256": "3186feafa3cf85bfe54003e1998ff41fc265e8ea079e3204232a32820e80d093",
+      "bounds": [
+        [
+          41.670002,
+          0.0,
+          40.800003
+        ],
+        [
+          42.73,
+          0.985,
+          44.0
+        ]
+      ],
+      "pivot": [
+        42.20000076293945,
+        0.0,
+        42.400001525878906
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "visible_front": [
+        41.735001,
+        0.92,
+        42.400002
+      ],
+      "front_material": "blockout_metal.007",
+      "reach_m": 1.015
+    },
+    {
+      "work_area": "processing",
+      "label": "can seamer",
+      "centre": [
+        42.2,
+        0,
+        45.8
+      ],
+      "nearest_route": "seamer operator",
+      "clearance_m": 1.2025,
+      "nodes": [
+        "Greywater can seamer 01"
+      ],
+      "work_stance": [
+        40.3,
+        45.8
+      ],
+      "direction": [
+        -1,
+        0
+      ],
+      "ray_height": 1.5,
+      "expected_front_material": "accent",
+      "asset": "level_blockout_cannery_can_seamer",
+      "sha256": "b838df597d474067aed3c74f4f082e76943ba0e15a00774f3ddc51530f47cf14",
+      "bounds": [
+        [
+          41.502499,
+          0.0,
+          44.855
+        ],
+        [
+          42.897499,
+          2.135,
+          46.744999
+        ]
+      ],
+      "pivot": [
+        42.057498931884766,
+        -0.004999999888241291,
+        45.79999923706055
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "visible_front": [
+        41.627499,
+        1.5,
+        45.799999
+      ],
+      "front_material": "blockout_accent",
+      "reach_m": 1.3275
+    },
+    {
+      "work_area": "processing",
+      "label": "pallet dolly",
+      "centre": [
+        44.55,
+        0,
+        48.2
+      ],
+      "nearest_route": "pallet dolly",
+      "clearance_m": 1.045,
+      "nodes": [
+        "Greywater pallet dolly 01"
+      ],
+      "work_stance": [
+        43.05,
+        48.2
+      ],
+      "direction": [
+        -1,
+        0
+      ],
+      "ray_height": 0.28,
+      "expected_front_material": "wood",
+      "asset": "level_blockout_cannery_cart_dolly",
+      "sha256": "b39c9238a6c56f620471bed99b6da0d159ba079eaefd8e58a25920a55d839258",
+      "bounds": [
+        [
+          44.094997,
+          0.0,
+          47.560001
+        ],
+        [
+          45.005001,
+          0.885,
+          48.84
+        ]
+      ],
+      "pivot": [
+        44.54999923706055,
+        0.009999999776482582,
+        48.20000076293945
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "visible_front": [
+        44.095001,
+        0.28,
+        48.200001
+      ],
+      "front_material": "blockout_wood.005",
+      "reach_m": 1.045
+    },
+    {
+      "work_area": "cold",
+      "label": "fish bins",
+      "centre": [
+        57.8,
+        0,
+        29.2
+      ],
+      "nearest_route": "cold intake",
+      "clearance_m": 1.09,
+      "nodes": [
+        "Greywater fish bins 01"
+      ],
+      "work_stance": [
+        57.2,
+        30.65
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "ray_height": 0.54,
+      "expected_front_material": "wood",
+      "asset": "level_blockout_wharf_open_fish_crates",
+      "sha256": "460d3c0c3465387fc59f03ffe60a83ee4913274fbb1ac3501c008d03039c0f86",
+      "bounds": [
+        [
+          56.709999,
+          0.0,
+          28.84
+        ],
+        [
+          58.889999,
+          0.8,
+          29.560001
+        ]
+      ],
+      "pivot": [
+        57.79999923706055,
+        -0.02500000037252903,
+        29.200000762939453
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab",
+      "visible_front": [
+        57.200001,
+        0.54,
+        29.557501
+      ],
+      "front_material": "blockout_wood.006",
+      "reach_m": 1.0925
+    }
+  ],
+  "retained_components": 519,
+  "added_components": 5,
+  "fitted": {
+    "greywater-review.blend": "952421ab43476afca09d1c6b26acda0ddd37191f5be51deb5b7775e9c0b16370",
+    "greywater-review.glb": "79b602039a48ea94f1550eca020ca678d1ca08d788343e6cc5381a45dd173773",
+    "greywater-review.hcs2": "efae3593f5503f9da3306cec072725f339b5080776feb8af9ecb09344fbb3bba",
+    "runtime-input.tsv": "bb1bddf23ffe41dcc07d2a74bb48d2a4c96dad633bfa21ce6871f6893197ad9f",
+    "door-schedule.tsv": "7cceb30e164fcd17aff107104576f6bbe904bff13410053f9606d8224cf58926"
+  }
+}

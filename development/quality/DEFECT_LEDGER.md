@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-845 — Parish candles had no flame geometry or independent light
+
+**Status:** TWO_PACKAGED_WARM_LIGHTS_AND_FOURTEEN_FLAMES_VERIFIED · **Affected:** St. Brigid Parish chancel candle stands and shared fixture renderer
+
+The physical candle stand silhouettes were present, but their wax tops remained dark during the architectural review.
+
+Cause / uncertainty: The native placement had no bounded flame or light source. The existing chandelier style also tied six probes to one fixture definition.
+
+Fix / next action: Fit measured visible flames and sign two compact, circuit-independent fixture sources. Verify software and OpenGL warmth, blackout continuity, wall occlusion and stationary lighting reuse.
+
+Evidence and verification: development/levels/rebuild/parish-detail-pass/README.md
+
+Older-map obligation: Check physical wick positions, separate flame and electric behaviour, and measure lighting cache reuse before replicating the placement.
+
+### DEV-844 — Greywater's processing hall lacked its actual work stations
+
+**Status:** FIVE_PRODUCTION_AND_COLD_STORE_FITTINGS_IN_NAMED_REVIEW · **Affected:** Greywater Cannery processing floor and cold room
+
+The large processing floor had a sorting bench and lights, with no rinse, conveyor, packing or receiving equipment.
+
+Cause / uncertainty: The runtime review retained the usable shell and mission routes before the full functional furnishing pass.
+
+Fix / next action: Fit the rinse bench, conveyor, seamer, dolly and fish bins. Check actual reachable working faces and retain door, stair, switch, refuge and case access.
+
+Evidence and verification: development/levels/rebuild/greywater-processing-furnishing-pass/placements.json
+
+Older-map obligation: Inspect active packaged furniture and protect each work sequence and original approach during the fit.
+
 ### DEV-843 — Native equipment could pass through structurally sealed clear glazing
 
 **Status:** SHARED_NATIVE_OBJECT_SWEEP_OBEYS_GLASS_BODY_SURFACE · **Affected:** St. Brigid chancel stained glass and other native body-only panes

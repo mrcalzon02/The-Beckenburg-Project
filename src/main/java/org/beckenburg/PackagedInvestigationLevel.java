@@ -101,6 +101,7 @@ final class PackagedInvestigationLevel {
         var sockets = new ArrayList<Socket>();
         var looseSupports = new LinkedHashMap<Socket,String>();
         var looseIds = new HashSet<String>();
+        var candleGroups = new HashSet<String>();
         for (var row : layout) {
             switch (row[0]) {
                 case "ROOM", "SPACE" -> {
@@ -132,6 +133,15 @@ final class PackagedInvestigationLevel {
                     var kind=HauntedFixtures.Kind.valueOf(row[2]);
                     sockets.add(new Socket(row[1],HauntedFixtures.NATIVE_DEVICE_SOCKET,integer(row,3),
                         number(row,4),number(row,5),number(row,6),number(row,7),kind.name()));
+                }
+                case "CANDLE" -> {
+                    check(profile.id().equals("church") && row.length == 6 && row[1].matches("parish-[a-z0-9-]{1,64}")
+                        && candleGroups.add(row[1]) && candleGroups.size() <= 2, "Invalid native candle group");
+                    int owner = integer(row, 2);
+                    var position = point(row, 3);
+                    check(owner == 4 && Double.isFinite(position.x()) && Double.isFinite(position.y())
+                        && Double.isFinite(position.z()), "Invalid chancel candle position");
+                    sockets.add(new Socket(row[1], "light", owner, position.x(), position.y(), position.z(), 0, "candle-group"));
                 }
                 case "LOOSE" -> {
                     check(row.length==9 && looseIds.add(row[1]) && looseIds.size()<=120,"Invalid native belonging");
@@ -169,6 +179,8 @@ final class PackagedInvestigationLevel {
             dock.z() + 2.4, van.floorY(), VanStaging.INTERIOR_HEIGHT, "van", "metal",
             new Vec(dock.x(), van.floorY(), dock.z()));
         for (int i = 0; i < rooms.length; i++) check(rooms[i] != null, "Missing native room owner " + i);
+        for (var socket : sockets) if (candleGroups.contains(socket.id()))
+            check(rooms[socket.room()].contains(socket.x(), socket.y(), socket.z()), "Candle group outside its chancel");
         var scene = NativeInvestigationScene.read(model, modelHash, collision, collisionHash, treads, spaces, doors, grates);
         var nativeComponents = new HashSet<String>();
         for (int i = 0; i < scene.physics().componentCount(); i++) nativeComponents.add(scene.physics().componentName(i));
