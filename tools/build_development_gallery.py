@@ -764,6 +764,8 @@ def classify_capture(path):
     elif '/rebuild/captures/blackpine-site-finish-pass/' in path:kind='Runtime Blackpine fitted room floors, walls and flashlight relief'
     elif '/rebuild/captures/hollow-creek-furnishing-pass/' in path:kind='Runtime Hollow Creek service access and furnishing review'
     elif '/rebuild/captures/hollow-creek-picnic-seating-pass/' in path:kind='Runtime Hollow Creek supported picnic chairs and camp table belongings'
+    elif '/rebuild/captures/hollow-creek-wash-point-pass/' in path:kind='Runtime Hollow Creek wash point and clearing access'
+    elif '/rebuild/captures/gallows-track-stores-pass/' in path:kind='Runtime Gallows Pass track stores, service bench and working faces'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'
     elif '/lighting-camera-audit/' in path or '/van-castle-repair/' in path or '/metal-refinement/' in path or '/van-unification/' in path or '/safe-area-barrier/' in path:kind='Runtime capture'

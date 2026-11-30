@@ -2957,13 +2957,15 @@
           "source_sha": "e47037a56a6847d96f16a4a30d8dbd10d94a485f",
           "evidence": [
             "development/levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json",
-            "development/levels/rebuild/hollow-creek-picnic-seating-pass/README.md"
+            "development/levels/rebuild/hollow-creek-picnic-seating-pass/README.md",
+            "development/levels/rebuild/hollow-creek-wash-point-pass/README.md"
           ],
           "defects": [
             "DEV-863",
-            "DEV-864"
+            "DEV-864",
+            "DEV-869"
           ],
-          "next_action": "Audit the remaining occupied zones, including tent pitches and the washhouse approach, for supported furnishings and distinct camp belongings."
+          "next_action": "Retain the fitted wash point and audit other camp zones for supported belongings, including the remaining tent-pitch and sanitary clearing details."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -2987,11 +2989,14 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "6286ca5267ba46242e9f36ae71b74eed8644543c",
+          "evidence": [
+            "development/levels/rebuild/hollow-creek-wash-point-pass/standard-package-review.json",
+            "development/performance/hardware/2026-11-30-hollow-creek-wash-point/README.md"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Complete remaining room and encounter coverage, then qualify default dispatch and exact installed gameplay."
         }
       },
       "arrival_bearing_pass": {
@@ -5319,6 +5324,7 @@
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-12/placements.json",
+            "development/levels/rebuild/gallows-track-stores-pass/README.md",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -5328,16 +5334,17 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-868"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Use the measured Track Stores bays and verify the other railway room fits before baking distinctive floor and wall materials."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "6286ca5267ba46242e9f36ae71b74eed8644543c",
+          "evidence": ["development/levels/rebuild/gallows-track-stores-pass/README.md"],
+          "defects": ["DEV-868"],
+          "next_action": "Match the remaining railway furnishings, then refine occupied-room surfaces and standalone materials."
         },
         "S09": {
           "status": "NOT_AUDITED",
@@ -5354,11 +5361,14 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "6286ca5267ba46242e9f36ae71b74eed8644543c",
+          "evidence": [
+            "development/levels/rebuild/gallows-track-stores-pass/standard-package-receipt.json",
+            "development/levels/rebuild/gallows-track-stores-pass/case.tsv"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Complete remaining room and encounter coverage, then qualify default dispatch and exact installed gameplay."
         }
       },
       "arrival_bearing_pass": {
@@ -7709,6 +7719,14 @@
     "baseline": "0b5e5ef2e71511b8c14109f05051770875a71b46",
     "blackwater": "development/levels/rebuild/blackwater-shift-register-pass/README.md",
     "defects": ["DEV-867"],
-    "next_action": "Continue fitted railway and camp work furniture, examine the dam's remaining occupied rooms, and qualify the eventual production map and installed play."
+    "next_action": "Examine the dam's remaining occupied rooms and qualify the eventual production map and installed play."
+  },
+  "gallows_stores_and_hollow_creek_wash_checkpoint": {
+    "status": "NAMED_FURNISHING_REFINEMENTS_IN_PACKAGED_REVIEW",
+    "baseline": "6286ca5267ba46242e9f36ae71b74eed8644543c",
+    "gallows": "development/levels/rebuild/gallows-track-stores-pass/README.md",
+    "hollow_creek": "development/levels/rebuild/hollow-creek-wash-point-pass/README.md",
+    "defects": ["DEV-868", "DEV-869"],
+    "next_action": "Continue room-specific wear and clutter after the physical fit checks, and complete the production and installed gameplay gates."
   }
 }

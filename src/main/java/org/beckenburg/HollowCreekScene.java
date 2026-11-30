@@ -24,11 +24,21 @@ public final class HollowCreekScene {
  private static final String REVIEW_DIRECTORY="/org/beckenburg/sites/hollow-creek/";
  private static final Set<String> FURNISHING_MODELS=Set.of("level_hc_native_384_0","level_hc_native_385_0","level_hc_native_386_0");
  private static final Set<String> PICNIC_MODELS=Set.of("level_hc_native_387_0","level_hc_native_388_0","level_hc_native_389_0");
+ private static final String WASH_POINT_MODEL="level_hc_native_390_0";
  private static final class Holder{static final Data DATA=load("/org/beckenburg/sites/hollow-creek-scene.tsv");}
  private static final class Furnished{static final ReviewSource SOURCE=loadReview("furnishings",FURNISHING_MODELS);}
  private static final class Picnic{static final ReviewSource SOURCE=loadReview("picnic-seating",PICNIC_MODELS);}
+ private static final class WashPoint{
+  static final ReviewSource SOURCE=load();
+  private static ReviewSource load(){
+   var required=new HashSet<>(PICNIC_MODELS);
+   required.add(WASH_POINT_MODEL);
+   return loadReview("wash-point",required);
+  }
+ }
  private static final class FurnishedPhysics{static final AuthoredSitePhysics PHYSICS=readPhysics(Furnished.SOURCE);}
  private static final class PicnicPhysics{static final AuthoredSitePhysics PHYSICS=readPhysics(Picnic.SOURCE);}
+ private static final class WashPointPhysics{static final AuthoredSitePhysics PHYSICS=readPhysics(WashPoint.SOURCE);}
 
  private static ReviewSource loadReview(String directory,Set<String> addedModels){
   String path=REVIEW_DIRECTORY+directory+"/";
@@ -79,12 +89,14 @@ public final class HollowCreekScene {
    case LEGACY -> instances();
    case FURNISHINGS -> Furnished.SOURCE.scene().instances();
    case PICNIC -> Picnic.SOURCE.scene().instances();
+   case WASH_POINT -> WashPoint.SOURCE.scene().instances();
   };
  }
  public static boolean approved(String id){
   return id.startsWith("level_hc_native_")&&(Holder.DATA.ids.contains(id)
       ||FURNISHING_MODELS.contains(id)&&Furnished.SOURCE.scene().ids().contains(id)
-      ||PICNIC_MODELS.contains(id)&&Picnic.SOURCE.scene().ids().contains(id));
+      ||PICNIC_MODELS.contains(id)&&Picnic.SOURCE.scene().ids().contains(id)
+      ||WASH_POINT_MODEL.equals(id)&&WashPoint.SOURCE.scene().ids().contains(id));
  }
  public static String revision(){return Holder.DATA.hash;}
  static String revision(Review review){
@@ -92,6 +104,7 @@ public final class HollowCreekScene {
    case LEGACY -> revision()+"|"+HollowCreekContract.SHA256;
    case FURNISHINGS -> Furnished.SOURCE.revision();
    case PICNIC -> Picnic.SOURCE.revision();
+   case WASH_POINT -> WashPoint.SOURCE.revision();
   };
  }
  static AuthoredSitePhysics physics(Review review){
@@ -99,6 +112,7 @@ public final class HollowCreekScene {
    case LEGACY -> HollowCreekLevel.physics();
    case FURNISHINGS -> FurnishedPhysics.PHYSICS;
    case PICNIC -> PicnicPhysics.PHYSICS;
+   case WASH_POINT -> WashPointPhysics.PHYSICS;
   };
  }
  public static String sourceSha(){return Holder.DATA.source;}

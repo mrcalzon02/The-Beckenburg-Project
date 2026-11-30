@@ -115,6 +115,8 @@ if not exist build\classes\org\beckenburg\sites\hollow-creek\furnishings mkdir b
 for %%S in (hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv) do copy /Y development\levels\rebuild\hollow-creek-furnishing-pass\%%S build\classes\org\beckenburg\sites\hollow-creek\furnishings\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\hollow-creek\picnic-seating mkdir build\classes\org\beckenburg\sites\hollow-creek\picnic-seating || exit /b 1
 for %%S in (hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv) do copy /Y development\levels\rebuild\hollow-creek-picnic-seating-pass\%%S build\classes\org\beckenburg\sites\hollow-creek\picnic-seating\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\hollow-creek\wash-point mkdir build\classes\org\beckenburg\sites\hollow-creek\wash-point || exit /b 1
+for %%S in (hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv) do copy /Y development\levels\rebuild\hollow-creek-wash-point-pass\%%S build\classes\org\beckenburg\sites\hollow-creek\wash-point\%%S >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\seacliff-room-services\battery.%%S build\classes\org\beckenburg\sites\seacliff-native.%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\seacliff-room-services\runtime.tsv build\classes\org\beckenburg\sites\seacliff-runtime.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\college-residence-pass\college\college-residence.%%S build\classes\org\beckenburg\sites\college-native.%%S >nul || exit /b 1
@@ -198,6 +200,8 @@ if not exist build\classes\org\beckenburg\sites\wld-11\rooms mkdir build\classes
 for %%S in (marsh-review.glb marsh-review.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\mourning-marsh-room-furnishing-pass\%%S build\classes\org\beckenburg\sites\wld-11\rooms\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-12 mkdir build\classes\org\beckenburg\sites\wld-12 || exit /b 1
 for %%S in (railway.glb railway.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\gallows-pass\%%S build\classes\org\beckenburg\sites\wld-12\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-12\track-stores mkdir build\classes\org\beckenburg\sites\wld-12\track-stores || exit /b 1
+for %%S in (railway-stores.glb railway-stores.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\gallows-track-stores-pass\%%S build\classes\org\beckenburg\sites\wld-12\track-stores\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-18 mkdir build\classes\org\beckenburg\sites\wld-18 || exit /b 1
 for %%S in (facility.glb facility.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\cinder-6\%%S build\classes\org\beckenburg\sites\wld-18\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-16 mkdir build\classes\org\beckenburg\sites\wld-16 || exit /b 1
@@ -258,6 +262,7 @@ for %%M in (bed_4 bed_5 bed_1 bed_2 bedside_table_1 toilet_mp_1 carpet_mp_1 phot
 for %%M in (assets\runtime\models\level_*.glb) do copy /Y "%%M" "build\classes\org\beckenburg\models\%%~nxM" >nul || exit /b 1
 for %%M in (level_hc_native_384_0 level_hc_native_385_0 level_hc_native_386_0) do copy /Y development\levels\rebuild\hollow-creek-furnishing-pass\models\%%M.glb build\classes\org\beckenburg\models\%%M.glb >nul || exit /b 1
 for %%M in (level_hc_native_387_0 level_hc_native_388_0 level_hc_native_389_0) do copy /Y development\levels\rebuild\hollow-creek-picnic-seating-pass\models\%%M.glb build\classes\org\beckenburg\models\%%M.glb >nul || exit /b 1
+copy /Y development\levels\rebuild\hollow-creek-wash-point-pass\models\level_hc_native_390_0.glb build\classes\org\beckenburg\models\level_hc_native_390_0.glb >nul || exit /b 1
 copy /Y development\levels\rebuild\blackpine-functional-furnishing-pass\level_work_timber_offcuts.glb build\classes\org\beckenburg\models\level_work_timber_offcuts.glb >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-01\site-finishes mkdir build\classes\org\beckenburg\sites\wld-01\site-finishes || exit /b 1
 for %%M in (blackpine-room-finishes.glb source-hashes.tsv) do copy /Y development\levels\rebuild\blackpine-site-finish-pass\%%M build\classes\org\beckenburg\sites\wld-01\site-finishes\%%M >nul || exit /b 1

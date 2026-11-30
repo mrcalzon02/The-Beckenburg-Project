@@ -98,6 +98,11 @@ mkdir -p build/classes/org/beckenburg/sites/hollow-creek/picnic-seating
 for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
     cp "$hollow_creek_picnic/$payload" "build/classes/org/beckenburg/sites/hollow-creek/picnic-seating/$payload"
 done
+hollow_creek_wash=development/levels/rebuild/hollow-creek-wash-point-pass
+mkdir -p build/classes/org/beckenburg/sites/hollow-creek/wash-point
+for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
+    cp "$hollow_creek_wash/$payload" "build/classes/org/beckenburg/sites/hollow-creek/wash-point/$payload"
+done
 seacliff_packet=development/levels/rebuild/seacliff-room-services
 for extension in glb hcs2; do
     cp "$seacliff_packet/battery.$extension" "build/classes/org/beckenburg/sites/seacliff-native.$extension"
@@ -300,6 +305,10 @@ mkdir -p "$gallows_resource"
 for member in railway.glb railway.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$gallows_packet/$member" "$gallows_resource/$member"
 done
+mkdir -p "$gallows_resource/track-stores"
+for member in railway-stores.glb railway-stores.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/gallows-track-stores-pass/$member" "$gallows_resource/track-stores/$member"
+done
 
 cinder_packet=development/levels/rebuild/cinder-6
 cinder_resource=build/classes/org/beckenburg/sites/wld-18
@@ -431,6 +440,7 @@ done
 for model in level_hc_native_387_0 level_hc_native_388_0 level_hc_native_389_0; do
     cp "$hollow_creek_picnic/models/$model.glb" "build/classes/org/beckenburg/models/$model.glb"
 done
+cp "$hollow_creek_wash/models/level_hc_native_390_0.glb" build/classes/org/beckenburg/models/
 cp development/levels/rebuild/blackpine-functional-furnishing-pass/level_work_timber_offcuts.glb build/classes/org/beckenburg/models/
 blackpine_finishes=build/classes/org/beckenburg/sites/wld-01/site-finishes
 mkdir -p "$blackpine_finishes"

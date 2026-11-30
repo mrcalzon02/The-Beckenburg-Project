@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16160,
+  "count": 16176,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148729,6 +148729,94 @@
       "git_blob_sha": "287dc9ba46d48aa1a4256247c8f0ccb5dc2b6668"
     },
     {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/rail-tool-chest-fitted.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/rail-tool-chest-fitted.png",
+      "title": "Rail tool chest fitted",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 483537,
+      "sha256": "b46b0427eb2a4bd9dd725094b8a4d7822a2cb2c257727e4c1a57678365dfab2c",
+      "git_blob_sha": "36b6b42d5c711e29a5ab851bb8e14ae181446453"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/rail-tool-chest-source.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/rail-tool-chest-source.png",
+      "title": "Rail tool chest source",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 436135,
+      "sha256": "114465396b31dba4cd6634c4b7052ca176407b5ca8e0a1c74b793a62c1977307",
+      "git_blob_sha": "5a485ceb0ddbbda07f3ce8bedc7112bed9afd4e6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/repair-card-fitted.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/repair-card-fitted.png",
+      "title": "Repair card fitted",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 371747,
+      "sha256": "a376397ac226e606085446ce96926b663a5626c80954873f5dde22461f47e349",
+      "git_blob_sha": "10b418ec82f6871f424c31736bfd9a22b041d80f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/repair-card-source.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/repair-card-source.png",
+      "title": "Repair card source",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 353920,
+      "sha256": "0a25325c36f39da3bd414f174d95ffc104176b8493ad29197318d80399636721",
+      "git_blob_sha": "ffbb760a374ed0ed6198c8e1008ac9bb94811423"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/spare-points-relay-fitted.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/spare-points-relay-fitted.png",
+      "title": "Spare points relay fitted",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 410945,
+      "sha256": "e72ffbb9e568b8b0b6fc094c65af7f41d4fce7578fd22c1975c8711c1d839312",
+      "git_blob_sha": "4dd3a4007217302f23497adee7f6b3ab090e4148"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/spare-points-relay-source.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/spare-points-relay-source.png",
+      "title": "Spare points relay source",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 463171,
+      "sha256": "4df6eee829f84914c32e4e0df0cd82e65e39e88a8042cb896b2e34c5db548560",
+      "git_blob_sha": "a9a4c2d0fe4eeefd94b86c8a88026878b97c04db"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/stores-work-bay-fitted.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/stores-work-bay-fitted.png",
+      "title": "Stores work bay fitted",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 585102,
+      "sha256": "9d18b743238ccd6d8d3f808727a42aaee09490612d014a2539374207b5f00036",
+      "git_blob_sha": "050cb9af32aaa60f7e45e81f3b1cec0f9d19e027"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-track-stores-pass/stores-work-bay-source.png",
+      "url": "development/levels/rebuild/captures/gallows-track-stores-pass/stores-work-bay-source.png",
+      "title": "Stores work bay source",
+      "kind": "Runtime Gallows Pass track stores, service bench and working faces",
+      "width": 880,
+      "height": 580,
+      "bytes": 580661,
+      "sha256": "437e8dacca70f1e0e8cc423b5db7b44d46fdf3aa8f646d708af2d35cb84f9664",
+      "git_blob_sha": "456b27055adf1e7cf5b9e0663aab5bef5ce02a89"
+    },
+    {
       "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/cold-store-before.png",
       "url": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/cold-store-before.png",
       "title": "Cold store before",
@@ -149310,6 +149398,94 @@
       "bytes": 802092,
       "sha256": "06a2f8044b7179ff40844da2353a76df2b1182e62ba64fc8538fbbeb815f4408",
       "git_blob_sha": "02110ac958ed51adfe01478b13166a6569b10639"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/pail-bearing-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/pail-bearing-before.png",
+      "title": "Pail bearing before",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 620,
+      "bytes": 1082435,
+      "sha256": "492008e3e36fa47d71a0ab6abf1ff53e99ce2cecc89a7022a424f8b3a76b4da3",
+      "git_blob_sha": "541a8b752d24897f05998ff268d0595eee2f917e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/pail-bearing-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/pail-bearing-fitted.png",
+      "title": "Pail bearing fitted",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 620,
+      "bytes": 826469,
+      "sha256": "e6deac71004bc508b88f0a24b959989215fa953290c6e77abc2b9f3dba12a00a",
+      "git_blob_sha": "eb150ffdb7bf495663bebd0cfb0031e4c43aa1cc"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-approach-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-approach-before.png",
+      "title": "Wash approach before",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 620,
+      "bytes": 945937,
+      "sha256": "fc3034a19bf60a8122a748f1a27c22b364829aa817206dcb9056117ed74db81f",
+      "git_blob_sha": "c4d45e875b69ebc5a5d0c69cff52913e3fd57c83"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-approach-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-approach-fitted.png",
+      "title": "Wash approach fitted",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 620,
+      "bytes": 914482,
+      "sha256": "5d5d425a31e26ba15305ba442a5cde3afcdbf719f2b9a22e61d8f6da5b29d3b3",
+      "git_blob_sha": "f89251d0a43385024f7fa168d903a3a3875224aa"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-spout-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-spout-before.png",
+      "title": "Wash spout before",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 620,
+      "bytes": 1161494,
+      "sha256": "742785f946bec2c5e89e151fb7314440ce6ed8a56cc5e3ff992cab7e78062f06",
+      "git_blob_sha": "ea8a0873e2177fec92a2a203ca9f2bc9cb52bd43"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-spout-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-spout-fitted.png",
+      "title": "Wash spout fitted",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 620,
+      "bytes": 1054969,
+      "sha256": "0e6b443db9269ee38991f23826a0b21e3c586aa9264bd3613642d65e5b1731a6",
+      "git_blob_sha": "85233ecb915d2445279d67cc3817a360fa598462"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-trail-rtx-before.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-trail-rtx-before.png",
+      "title": "Wash trail rtx before",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 552,
+      "bytes": 1035836,
+      "sha256": "45b9f1ffd19a2dd94047da1a4e732cd62536bf471e98464f8585a146580de5dd",
+      "git_blob_sha": "257a27dfe66d3c654de4b0359e8985d06dc95683"
+    },
+    {
+      "path": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-trail-rtx-fitted.png",
+      "url": "development/levels/rebuild/captures/hollow-creek-wash-point-pass/wash-trail-rtx-fitted.png",
+      "title": "Wash trail rtx fitted",
+      "kind": "Runtime Hollow Creek wash point and clearing access",
+      "width": 880,
+      "height": 552,
+      "bytes": 965142,
+      "sha256": "88a6dda753455a7f38fc2fe7b96b19b1b0ee1b59ca7f74ca0645bb2792c133ac",
+      "git_blob_sha": "a51414cbee286654643ea568ed5c29051af159be"
     },
     {
       "path": "development/levels/rebuild/captures/house-fence-clearance-2026-11-30/house-south-fence-after.png",

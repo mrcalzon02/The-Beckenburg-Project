@@ -707,6 +707,28 @@
   },
   "issues": [
     {
+      "id": "DEV-869",
+      "title": "Hollow Creek's proposed hand pump has a capped outlet and incomplete pivot",
+      "status": "NAMED_SUPPORTED_WASH_POINT_VERIFIED",
+      "affected": "Hollow Creek washhouse clearing and reused iron hand pump",
+      "symptom": "The washhouse approach has no service fitting. The indexed pump's solid disc closes the visible outlet, and the handle pivot is incomplete.",
+      "cause": "The proposed period pump reused a rough outlet and lever connection without measured views of the working face.",
+      "action": "Use a west-facing pump and its galvanized pail at the surveyed clearing. Recess the nozzle, seat the pivot hardware, and retain both approaching trails and the cleansing circle.",
+      "older_maps": "For reused service props, check that spouts, supports and working sides read correctly from the actual approach.",
+      "evidence": "[Hollow Creek wash point and original routes](../levels/rebuild/hollow-creek-wash-point-pass/README.md)"
+    },
+    {
+      "id": "DEV-868",
+      "title": "Gallows Pass track-store chest intersects its wall and has floating hardware",
+      "status": "NAMED_TRACK_STORES_REFIT_VERIFIED",
+      "affected": "Gallows Pass Railway north Track Stores wall",
+      "symptom": "The original rail chest intersects the wall by 80 mm and its upper hardware floats 67.5 mm above the lid.",
+      "cause": "The railway chest retained rough placement and detached fittings through the work-bay blockout.",
+      "action": "Refit the chest with 69 mm clear to the wall and a working pull facing the aisle. Seat the railway spare and work card at the measured bearing surfaces and keep the ritual and refuge approaches clear.",
+      "older_maps": "Recheck the full chest depth against the finished wall and validate hardware contact at actual rendered closeups.",
+      "evidence": "[Track Stores construction and matched runtime views](../levels/rebuild/gallows-track-stores-pass/README.md)"
+    },
+    {
       "id": "DEV-867",
       "title": "Blackwater shift records room has no records at its working surface",
       "status": "NAMED_WORKTABLE_FURNISHING_VERIFIED",

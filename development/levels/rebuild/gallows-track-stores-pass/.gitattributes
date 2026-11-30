@@ -1,0 +1,6 @@
+*.glb -text
+*.hcs2 -text
+*.blend -text
+*.tsv text eol=lf
+runtime-input.tsv -text whitespace=cr-at-eol
+door-schedule.tsv -text whitespace=cr-at-eol

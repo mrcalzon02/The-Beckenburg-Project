@@ -6,8 +6,10 @@ public final class HollowCreekLevel {
  public static final String ID="hollow-creek";
  static final String FURNISHING_PROPERTY="beckenburg.review.hollowCreekFurnishings";
  static final String PICNIC_PROPERTY="beckenburg.review.hollowCreekPicnicSeating";
+ static final String WASH_POINT_PROPERTY="beckenburg.review.hollowCreekWashPoint";
  enum Review {
-  LEGACY("hc-native-scene"), FURNISHINGS("hc-native-scene-furnishings"), PICNIC("hc-native-scene-picnic-seating");
+  LEGACY("hc-native-scene"), FURNISHINGS("hc-native-scene-furnishings"), PICNIC("hc-native-scene-picnic-seating"),
+  WASH_POINT("hc-native-scene-wash-point");
   final String binding;
   Review(String binding){this.binding=binding;}
  }
@@ -16,7 +18,8 @@ public final class HollowCreekLevel {
  static Review review(LevelDefinition level){
   var binding=level.socket("native_scene",13);
   if(binding==null)return Review.LEGACY;
-  var review=binding.id().equals(Review.PICNIC.binding)?Review.PICNIC:
+  var review=binding.id().equals(Review.WASH_POINT.binding)?Review.WASH_POINT:
+      binding.id().equals(Review.PICNIC.binding)?Review.PICNIC:
       binding.id().equals(Review.FURNISHINGS.binding)?Review.FURNISHINGS:Review.LEGACY;
   if(review!=Review.LEGACY&&!binding.style().equals(HollowCreekScene.revision(review)))
    throw new IllegalArgumentException("Hollow Creek review requires its signed scene and collision");
@@ -32,7 +35,8 @@ public final class HollowCreekLevel {
  }
  private static Vec floor(AuthoredSitePhysics physics,double x,double z,double hint){var hit=physics.support(x,z,hint,4);if(hit==null)throw new IllegalStateException("No authored support at "+x+","+z);return new Vec(x,hit.y(),z);}
  public static LevelDefinition build(){
-  var review=Boolean.getBoolean(PICNIC_PROPERTY)?Review.PICNIC:
+  var review=Boolean.getBoolean(WASH_POINT_PROPERTY)?Review.WASH_POINT:
+      Boolean.getBoolean(PICNIC_PROPERTY)?Review.PICNIC:
       Boolean.getBoolean(FURNISHING_PROPERTY)?Review.FURNISHINGS:Review.LEGACY;
   var physics=HollowCreekScene.physics(review);
   var rooms=new ArrayList<Room>();var portals=new ArrayList<Portal>();var sockets=new ArrayList<Socket>();

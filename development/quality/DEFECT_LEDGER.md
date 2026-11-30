@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-869 — Hollow Creek's proposed hand pump has a capped outlet and incomplete pivot
+
+**Status:** NAMED_SUPPORTED_WASH_POINT_VERIFIED · **Affected:** Hollow Creek washhouse clearing and reused iron hand pump
+
+The washhouse approach has no service fitting. The indexed pump's solid disc closes the visible outlet, and the handle pivot is incomplete.
+
+Cause / uncertainty: The proposed period pump reused a rough outlet and lever connection without measured views of the working face.
+
+Fix / next action: Use a west-facing pump and its galvanized pail at the surveyed clearing. Recess the nozzle, seat the pivot hardware, and retain both approaching trails and the cleansing circle.
+
+Evidence and verification: [Hollow Creek wash point and original routes](../levels/rebuild/hollow-creek-wash-point-pass/README.md)
+
+Older-map obligation: For reused service props, check that spouts, supports and working sides read correctly from the actual approach.
+
+### DEV-868 — Gallows Pass track-store chest intersects its wall and has floating hardware
+
+**Status:** NAMED_TRACK_STORES_REFIT_VERIFIED · **Affected:** Gallows Pass Railway north Track Stores wall
+
+The original rail chest intersects the wall by 80 mm and its upper hardware floats 67.5 mm above the lid.
+
+Cause / uncertainty: The railway chest retained rough placement and detached fittings through the work-bay blockout.
+
+Fix / next action: Refit the chest with 69 mm clear to the wall and a working pull facing the aisle. Seat the railway spare and work card at the measured bearing surfaces and keep the ritual and refuge approaches clear.
+
+Evidence and verification: [Track Stores construction and matched runtime views](../levels/rebuild/gallows-track-stores-pass/README.md)
+
+Older-map obligation: Recheck the full chest depth against the finished wall and validate hardware contact at actual rendered closeups.
+
 ### DEV-867 — Blackwater shift records room has no records at its working surface
 
 **Status:** NAMED_WORKTABLE_FURNISHING_VERIFIED · **Affected:** Blackwater Hydroelectric Dam shift records office
