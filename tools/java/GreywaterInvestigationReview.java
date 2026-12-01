@@ -74,8 +74,9 @@ final class GreywaterInvestigationReview {
             require(mark.room()==4&&Math.abs(mark.y()-map.groundHeight(mark.x(),mark.z(),4))<.03,
                 "UV mark is not on the processing floor "+mark);
             pass(report,"ghost_and_uv","The Spirit spawned on the processing floor and the equipped UV light revealed its live footprint");
-            ghost.client.ghost(GhostDomain.Action.WHISPER,4);
-            ghost.await("ACCEPT|GHOST|WHISPER|");
+            // The live cadence may already have spent energy or started a cooldown.
+            // Request an actual legal whisper from the ghost's own current action menu.
+            whisperWhenReady(ghost,4);
             scout.client.scan(LanCase.Tool.EMF);
             scout.await("ACCEPT|SCAN|READING EMF in 4");
             var observation=witness.awaitMatching(frame->frame.startsWith("CASEFILE|")&&frame.contains("|EMF|"),
@@ -137,6 +138,36 @@ final class GreywaterInvestigationReview {
                 "The host did not settle the mess hall investigation");
             pass(report,"mess_rite","ABSOLVED reported to all three peers; "+result.credits()+" credits and "+result.xp()+" XP");
         }
+    }
+
+    private static void whisperWhenReady(Peer ghost,int owner)throws Exception{
+        long deadline=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(45);
+        int lastTick=-1;
+        for(int attempt=0;attempt<8&&System.nanoTime()<deadline;attempt++){
+            final int afterTick=lastTick;
+            long remaining=Math.max(1,java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(deadline-System.nanoTime()));
+            String prompt=ghost.awaitMatching(frame->{
+                if(!frame.startsWith("GPROMPT|"))return false;
+                var fields=LanProtocol.parts(frame);
+                return fields.size()>4&&Integer.parseInt(fields.get(1))>afterTick
+                    &&Integer.parseInt(fields.get(3))==owner
+                    &&fields.subList(4,fields.size()).contains("WHISPER");
+            },"fresh legal WHISPER prompt in owner "+owner,remaining);
+            lastTick=Integer.parseInt(LanProtocol.parts(prompt).get(1));
+            ghost.client.ghost(GhostDomain.Action.WHISPER,owner);
+            String result=ghost.awaitMatching(frame->frame.startsWith("ACCEPT|GHOST|WHISPER|")
+                    ||frame.equals("REJECT|insufficient energy cooldown or invalid targetstate")
+                    ||frame.equals("REJECT|use frenzy abilities while the major state is active"),
+                "accepted whisper or transient host action-state rejection",5000);
+            if(result.startsWith("ACCEPT|GHOST|WHISPER|")){
+                System.out.println("Actual legal whisper accepted after prompt tick "+lastTick+" in owner "+owner);
+                return;
+            }
+            // A deadline action can race the prompt. Consume that rejection and
+            // wait for a newer prompt; never mutate the ghost, clock or evidence.
+            System.out.println("Ghost action state changed after prompt tick "+lastTick+": "+result);
+        }
+        throw new AssertionError("No accepted legal whisper in owner "+owner+" within bounded live review");
     }
 
     private static Vec refuge(HouseMap map,Peer scout,Vec at,int owner,List<String> report)throws Exception{

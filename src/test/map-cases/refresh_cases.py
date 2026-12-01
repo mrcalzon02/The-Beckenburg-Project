@@ -57,7 +57,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--jar", type=Path, default=ROOT / "build/beckenburg-game.jar")
+    parser.add_argument("--site", choices=[case[0] for case in CASES], action="append",
+                        help="Replay selected site(s); omit to run all six.")
     args = parser.parse_args()
+    selected = tuple(case for case in CASES if not args.site or case[0] in args.site)
     output = args.output.resolve()
     if output.exists():
         raise SystemExit("Use a fresh output directory; never overwrite a prior receipt.")
@@ -67,7 +70,7 @@ def main():
     prior = {row["id"]: row for row in diagnostic["case_source_checks"]}
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     summary = {"source_commit": revision, "jar_sha256": sha(jar), "scope": "packaged TCP case replay only",
-               "cases": []}
+               "selected_sites": [case[0] for case in selected], "cases": []}
     summary_path = output / "summary.json"
     write_summary(summary_path, summary)
 
@@ -90,7 +93,7 @@ def main():
     # Each case is compiled independently. One obsolete harness must not
     # suppress the remaining cases or hide its own failure.
     with zipfile.ZipFile(jar) as archive:
-        for site, entrypoint, outcome in CASES:
+        for site, entrypoint, outcome in selected:
             folder = output / site
             folder.mkdir()
             row = {"site": site, "entrypoint": entrypoint, "expected_outcome": outcome,
