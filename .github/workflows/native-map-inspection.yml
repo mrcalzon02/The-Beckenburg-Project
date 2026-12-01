@@ -1,0 +1,65 @@
+name: Native investigation inspection acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main/java/org/beckenburg/NativeMapReview.java'
+      - 'src/main/java/org/beckenburg/NativeMapInspector.java'
+      - 'src/test/java/org/beckenburg/NativeMapInspectorTest.java'
+      - '.github/workflows/native-map-inspection.yml'
+permissions:
+  contents: read
+concurrency:
+  group: native-map-inspection
+  cancel-in-progress: false
+jobs:
+  native-inspection:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Package actual game
+        shell: cmd
+        run: call build.cmd package
+      - name: Verify exact native inspection source and supported viewpoints
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force build/native-inspection,build/native-inspection-classes | Out-Null
+          & javac --release 17 -encoding UTF-8 -cp build/beckenburg-game.jar -d build/native-inspection-classes src/test/java/org/beckenburg/NativeMapInspectorTest.java
+          if ($LASTEXITCODE -ne 0) { throw 'Native inspector test compilation failed' }
+          $sites = 'ASYLUM','PRISON','SCHOOL','COLLEGE','SEACLIFF','LOOKOUT','MINE','WHARF','CEMETERY','MORTUARY','NORTHWATCH','BLACKWATER','MONASTERY','RED_MESA','MOURNING_MARSH','GREYWATER','GALLOWS','MORROW','ELARA','PINES','CINDER'
+          $failed = @()
+          foreach ($site in $sites) {
+            $homeDir = Join-Path $PWD "build/native-inspection-home-$site"
+            New-Item -ItemType Directory -Force $homeDir | Out-Null
+            & java -ea '-Xmx2g' '-Djava.awt.headless=true' "-Duser.home=$homeDir" -cp 'build/beckenburg-game.jar;build/native-inspection-classes' org.beckenburg.NativeMapInspectorTest $site 2>&1 | Tee-Object "build/native-inspection/$site.txt"
+            if ($LASTEXITCODE -ne 0) { $failed += $site }
+          }
+          if ($failed.Count -gt 0) { throw "Native source inspection failed for $($failed -join ', ')" }
+      - name: Capture actual visible inspector on Windows desktop
+        if: always()
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'build/native-inspection-classes/org/beckenburg/NativeMapInspectorTest.class')) { throw 'Inspector test class missing' }
+          $failed = @()
+          foreach ($site in @('ASYLUM','PRISON','SCHOOL','COLLEGE','GALLOWS')) {
+            & java -ea '-Xmx2g' '-Djava.awt.headless=false' -cp 'build/beckenburg-game.jar;build/native-inspection-classes' org.beckenburg.NativeMapInspectorTest $site "build/native-inspection/$site.png" 2>&1 | Tee-Object "build/native-inspection/$site-desktop.txt"
+            if ($LASTEXITCODE -ne 0) { $failed += $site }
+          }
+          if ($failed.Count -gt 0) { throw "Desktop capture failed for $($failed -join ', ')" }
+      - name: Preserve source receipts and actual desktop captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-map-inspection
+          path: build/native-inspection/
+          if-no-files-found: warn
+          retention-days: 21
