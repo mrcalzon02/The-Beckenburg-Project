@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Boundary review across the authored roster
+
+Reviewed the active collision revisions and landscape evidence for Castle and all 28 built-in investigations in Windows archive `290c0f43cd6d351743e17c9e71db89c4e470629ca6c5d4e865c914f3c73d0cd6`. The coverage record identifies exact proved sectors, earlier named scenes, geometry gaps and unverified plans. The Eight Pines van and service verges allow actual walking beyond gameplay ownership. Gallows, Greywater and Morrow Point expose hard arrival lips in their active native collision. Start with fitted Eight Pines and Gallows roadside returns, retain the canonical arrival, and preserve standing, crouched and airborne grounding along the real edge. Use terrain, hedges, built walls or road barriers as appropriate to the location. Keep road continuation and town views beyond supported physical closure where the site's outlook calls for them. [Boundary evidence and measured routes](levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+
+The approved public `d95b34de147670d2b492bcc29ec136c9445a4172` checkpoint passed the required hosted Windows packaged multiplayer and launcher job. The advisory manifest was still running. [Hosted Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46548600477/job/142305773685)
+
 ## 2026-11-30 — St. Brigid music archive and published map checkpoint
 
 The local Windows archive `290c0f43cd6d351743e17c9e71db89c4e470629ca6c5d4e865c914f3c73d0cd6` carries the fitted music archive. A chair faces the writing desk, and cabinet pulls face the aisle. Supported folios and an open evensong score fill the working surface. The named selector passed both working approaches and the choir stair in both postures, reproduced all six software captures and retained the confessional checks. Three peers verified arrival, nave EMF and confessional hiding and emergence. The archive passed the independent packaged round. [Music archive evidence](levels/rebuild/parish-music-archive-pass/README.md)

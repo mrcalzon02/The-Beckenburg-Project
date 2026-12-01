@@ -1,0 +1,5 @@
+variant	station	posture	distance_m	last_owner	native_capsule_contact	clear_native_sight
+baseline	roadhead-east	standing	6.000	-1	false	true
+baseline	roadhead-east	crouched	6.000	-1	false	true
+baseline	service-verge	standing	6.100	-1	false	true
+baseline	service-verge	crouched	6.100	-1	false	true

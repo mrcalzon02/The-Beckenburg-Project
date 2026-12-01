@@ -16,6 +16,62 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-879 — Morrow Point arrival terrain ends at a straight lip
+
+**Status:** NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED · **Affected:** Morrow Point lightstation arrival and coastal return
+
+Six supported approach stations through X26–36 encounter the end of the authored landform at Z94.
+
+Cause / uncertainty: The packaged exterior stops at the old terrain extent in this sector.
+
+Fix / next action: Fit the coastal returns and arrival shoulder to the measured terrain, preserve the local van and tower access, and check standing, crouched and high-camera views.
+
+Evidence and verification: [Exact roster boundary review](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+
+Older-map obligation: Audit actual coast and arrival terrain at the authored bounds, including support and visible return geometry.
+
+### DEV-878 — Greywater arrival support ends beyond an open yard sightline
+
+**Status:** NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED · **Affected:** Ordinary Greywater Cannery exterior behind arrival
+
+Seven lanes retain support to Z95.9, lose it before Z96.5, and remain clear at player-eye height across the lip.
+
+Cause / uncertainty: The fitted cannery rooms and apron kept the preceding yard exterior extent.
+
+Fix / next action: Fit a site-specific grounded yard return and coast continuation behind the staging area. Verify real body stops and preserve the cannery's apron and van approaches.
+
+Evidence and verification: [Exact roster boundary review](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+
+Older-map obligation: Check the actual collision beyond production-yard and coast routes when signed interior variants become ordinary defaults.
+
+### DEV-877 — Gallows arrival has an exposed terrain lip behind staging
+
+**Status:** NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED · **Affected:** Ordinary Gallows Pass Railway roadhead and railway returns
+
+Seven native lanes through X30–42 remain supported at Z107.9, lose support before Z108.5, and show no eye-level interception across the lip.
+
+Cause / uncertainty: The signed rail and Track Stores updates kept the earlier exterior terrain extent.
+
+Fix / next action: Join an irregular landform and grounded returns to the working railway approach. Retain the parked van, rail and road circulation, and check actual jumps and ghost positions as well as eye rays.
+
+Evidence and verification: [Exact roster boundary review](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+
+Older-map obligation: Use exact default collisions when checking whether a previously fitted route ends at authored terrain or a numeric limit.
+
+### DEV-876 — Eight Pines roadhead and service verge run beyond owned play space
+
+**Status:** RUNTIME_GAP_MEASURED · **Affected:** Eight Pines Motor Lodge ordinary exterior and named laundry exterior
+
+At X29, both postures move six metres beyond the southern staging edge into unowned terrain. The east service run reaches 6.1 metres past its surveyed start. Both ends have clear native sightlines and unsupported outer rims.
+
+Cause / uncertainty: The signed exterior terrain retains a rectangular edge with no fitted physical return at these two sectors.
+
+Fix / next action: Shape the signed terrain and fit grounded returns near the usable road and service area. Preserve the van and cargo approach. Verify movement, jumping, supported recovery and real player-height views.
+
+Evidence and verification: [Measured Eight Pines movement and sightlines](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+
+Older-map obligation: Check that model visibility and the real native capsule agree at each authored perimeter, including corners and landings.
+
 ### DEV-875 — St. Brigid music archive has an empty working room above the choir
 
 **Status:** NAMED_ARCHIVE_AND_TCP_VERIFIED · **Affected:** St. Brigid Parish music archive and its west approach from the choir
