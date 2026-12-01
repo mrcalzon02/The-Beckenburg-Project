@@ -10,7 +10,7 @@ import javax.imageio.ImageIO;
 import org.beckenburg.LevelDefinition.Vec;
 import org.beckenburg.editor.DefaultPlayerMotion;
 
-/** Reads the named Gallows roadhead directly from the selected packaged scene. */
+/** Reads the Gallows roadhead directly from the selected packaged scene. */
 final class GallowsRoadheadReview {
     private static final String REVISION="ec9db9368e0433ff5702ea68c026c76a5f1d0c51c2379dde6a3915f4adefd53a-38616998adde8fae";
     private static final String SOURCE_COLLISION="fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79";
@@ -36,10 +36,23 @@ final class GallowsRoadheadReview {
         for(var property:List.of(GallowsNativeLevel.ROADHEAD_PROPERTY,GallowsNativeLevel.BASELINE_PROPERTY,
                 GallowsNativeLevel.TRACK_STORES_PROPERTY,GallowsNativeLevel.FINISH_PROPERTY))
             System.clearProperty(property);
+        var ordinary=new HouseMap(SITE);
+        check(ordinary.level().revision().equals(FITTED)&&ordinary.nativeInvestigation().physics().sha256().equals(FITTED_COLLISION),
+            "Wrong ordinary Gallows");
+        check(HouseMap.forNetworkRevision(SITE,FITTED).nativeInvestigation()==ordinary.nativeInvestigation(),
+            "Correct ordinary network revision missed fitted roadhead");
+        rejectRevision(REVISION);
+        rejectRevision(RAILWAY);
+        rejectRevision(TRACK_STORES);
+        System.setProperty(GallowsNativeLevel.FINISH_PROPERTY,"true");
         var old=new HouseMap(SITE);
+        check(HouseMap.forNetworkRevision(SITE,REVISION).nativeInvestigation()==old.nativeInvestigation(),
+            "Explicit Site Finishes changed its matching LAN revision");
+        rejectRevision(FITTED);
+        System.clearProperty(GallowsNativeLevel.FINISH_PROPERTY);
         var s=old.nativeInvestigation();
         check(old.level().revision().equals(REVISION)&&s.physics().sha256().equals(SOURCE_COLLISION),
-            "Expected exact ordinary Gallows");
+            "Expected exact explicit Gallows Site Finishes");
         for(var choice:List.of(List.of(GallowsNativeLevel.BASELINE_PROPERTY,RAILWAY),
                 List.of(GallowsNativeLevel.TRACK_STORES_PROPERTY,TRACK_STORES),
                 List.of(GallowsNativeLevel.FINISH_PROPERTY,REVISION))){
@@ -47,7 +60,6 @@ final class GallowsRoadheadReview {
             check(new HouseMap(SITE).level().revision().equals(choice.get(1)),"Earlier dispatch changed "+choice.get(0));
             System.clearProperty(choice.get(0));
         }
-        rejectRevision(FITTED);
         System.setProperty(GallowsNativeLevel.ROADHEAD_PROPERTY,"true");
         var fitted=new HouseMap(SITE);
         var replacement=fitted.nativeInvestigation();
@@ -62,7 +74,8 @@ final class GallowsRoadheadReview {
         for(var property:List.of(GallowsNativeLevel.ROADHEAD_PROPERTY,GallowsNativeLevel.BASELINE_PROPERTY,
                 GallowsNativeLevel.TRACK_STORES_PROPERTY,GallowsNativeLevel.FINISH_PROPERTY))
             System.clearProperty(property);
-        check(new HouseMap(SITE).nativeInvestigation()==s,"Ordinary signed scene changed after review");
+        check(new HouseMap(SITE).nativeInvestigation()==replacement&&ordinary.nativeInvestigation()==replacement,
+            "Ordinary and explicit roadhead scenes differ");
         check(fitted.level().rooms().equals(old.level().rooms())&&fitted.level().portals().equals(old.level().portals())
             &&fitted.level().sockets().equals(old.level().sockets())&&fitted.level().dock().equals(old.level().dock())
             &&fitted.level().water().equals(old.level().water())&&fitted.level().sounds().equals(old.level().sounds())
@@ -78,7 +91,7 @@ final class GallowsRoadheadReview {
         rows.add("components\t"+s.physics().componentCount()+"\t"+replacement.physics().componentCount());
         rows.add("map_bounds\t"+old.width()+"/"+old.height()+"\t"+fitted.width()+"/"+fitted.height());
         rows.add("true_native_revision\t"+s.revision()+"\t"+replacement.revision());
-        rows.add("packaged_dispatch_and_network\tPASS ordinary, track stores, baseline, site finishes and revision rejection\tPASS signed roadhead and precedence");
+        rows.add("packaged_dispatch_and_network\tPASS explicit track stores, baseline, site finishes and revision rejection\tPASS ordinary and named signed roadhead with precedence");
         int rays=0,openGaps=0,upperBars=0,sweeps=0,contacts=0;
         for(int i=0;i<=80;i++){
             double x=33+i*.075;

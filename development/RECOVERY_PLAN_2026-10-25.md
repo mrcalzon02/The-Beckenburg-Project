@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Gallows Pass ordinary roadhead
+
+The exact Windows archive `aea23f084662af6b85f79ed35734766f2b4598ee52cc426f05f7a5b6d52b84a8` opened the fitted roadhead from Castle's regular Solo picker. Standing, crouched, running jump and spectral boundary checks passed. Three peers completed the no-flag Gallows case with equal signed source, package and runtime collision. Both hunters received 534 credits and 154 XP. All eight map comparison captures and 295 site resources match the signed review. The independent packaged multiplayer round passed. [Gallows release-candidate proofs](levels/rebuild/verification/gallows-roadhead-default-2026-11-30/README.md)
+
+The southern boundary and earlier Track Stores working approaches are verified. The townward view and remaining perimeter, exact installed acceptance and publication are open. The approved draft PR remains at `d95b34de`. [Draft PR](https://github.com/mrcalzon02/The-Beckenburg-Project/pull/88)
+
 ## 2026-11-30 — Companion chat advisory
 
 The hosted `CampaignAllyChatTest` assertion reproduced locally at the November-to-December crossover in UTC and passed in Alaska. A valid cold-air reading emits the measured temperature and an unconfirmed activity warning. The updated test checks both messages when appropriate, and all three map cases passed in both time zones against the same Windows archive. Hosted confirmation remains open. [Calendar reproduction and results](quality/evidence/companion-chat-2026-11-30/README.md)

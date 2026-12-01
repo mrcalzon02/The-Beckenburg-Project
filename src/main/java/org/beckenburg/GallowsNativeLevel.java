@@ -37,7 +37,7 @@ final class GallowsNativeLevel {
         if (Boolean.getBoolean(ROADHEAD_PROPERTY)) return Roadhead.SOURCE;
         if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
         if (Boolean.getBoolean(TRACK_STORES_PROPERTY)) return TrackStores.SOURCE;
-        return Boolean.getBoolean(BASELINE_PROPERTY) ? Packaged.SOURCE : SiteFinishes.SOURCE;
+        return Boolean.getBoolean(BASELINE_PROPERTY) ? Packaged.SOURCE : Roadhead.SOURCE;
     }
 
     static LevelDefinition definition() {

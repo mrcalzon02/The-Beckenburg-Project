@@ -25,8 +25,8 @@ CASES = (
 
 # Keep the historical receipt's source identity when an ordinary scene is promoted.
 DEFAULT_COLLISION = {
-    "WLD-12": ("development/levels/rebuild/gallows-site-finish-pass/railway-site-finishes.hcs2",
-               "org/beckenburg/sites/wld-12/site-finishes/railway-site-finishes.hcs2"),
+    "WLD-12": ("development/levels/rebuild/gallows-roadhead-pass/railway-arrival-closure.hcs2",
+               "org/beckenburg/sites/wld-12/roadhead/railway-arrival-closure.hcs2"),
     "WLD-13": ("development/levels/rebuild/greywater-refuse-pass/greywater-review.hcs2",
                "org/beckenburg/sites/wld-13/refuse/greywater-review.hcs2"),
 }

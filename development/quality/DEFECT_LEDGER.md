@@ -74,7 +74,7 @@ Older-map obligation: Check the actual collision beyond production-yard and coas
 
 ### DEV-877 — Gallows arrival has an exposed terrain lip behind staging
 
-**Status:** NAMED_ROADHEAD_CONTAINMENT_VERIFIED · **Affected:** Ordinary Gallows Pass Railway roadhead and railway returns
+**Status:** ORDINARY_SOUTH_ROADHEAD_CONTAINMENT_VERIFIED · **Affected:** Ordinary Gallows Pass Railway roadhead and railway returns
 
 Seven native lanes through X30–42 remain supported at Z107.9, lose support before Z108.5, and show no eye-level interception across the lip.
 
@@ -82,7 +82,7 @@ Cause / uncertainty: The signed rail and Track Stores updates kept the earlier e
 
 Fix / next action: Join an irregular landform and grounded returns to the working railway approach. Retain the parked van, rail and road circulation, and check actual jumps and ghost positions as well as eye rays.
 
-Evidence and verification: [Fitted railway roadhead and actual runtime](../levels/rebuild/verification/roadheads-2026-11-30/README.md)
+Evidence and verification: [Ordinary Gallows roadhead and retained workroom](../levels/rebuild/verification/gallows-roadhead-default-2026-11-30/README.md)
 
 Older-map obligation: Use exact default collisions when checking whether a previously fitted route ends at authored terrain or a numeric limit.
 

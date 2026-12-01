@@ -753,13 +753,13 @@
     {
       "id": "DEV-877",
       "title": "Gallows arrival has an exposed terrain lip behind staging",
-      "status": "NAMED_ROADHEAD_CONTAINMENT_VERIFIED",
+      "status": "ORDINARY_SOUTH_ROADHEAD_CONTAINMENT_VERIFIED",
       "affected": "Ordinary Gallows Pass Railway roadhead and railway returns",
       "symptom": "Seven native lanes through X30–42 remain supported at Z107.9, lose support before Z108.5, and show no eye-level interception across the lip.",
       "cause": "The signed rail and Track Stores updates kept the earlier exterior terrain extent.",
       "action": "Join an irregular landform and grounded returns to the working railway approach. Retain the parked van, rail and road circulation, and check actual jumps and ghost positions as well as eye rays.",
       "older_maps": "Use exact default collisions when checking whether a previously fitted route ends at authored terrain or a numeric limit.",
-      "evidence": "[Fitted railway roadhead and actual runtime](../levels/rebuild/verification/roadheads-2026-11-30/README.md)"
+      "evidence": "[Ordinary Gallows roadhead and retained workroom](../levels/rebuild/verification/gallows-roadhead-default-2026-11-30/README.md)"
     },
     {
       "id": "DEV-876",

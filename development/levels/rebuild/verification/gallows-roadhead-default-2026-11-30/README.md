@@ -1,0 +1,9 @@
+# Ordinary Gallows Pass roadhead
+
+The exact Windows archive `aea23f084662af6b85f79ed35734766f2b4598ee52cc426f05f7a5b6d52b84a8` opened the southern roadhead from Castle's regular Solo picker and advanced real gameplay frames. It selects the same signed scene as the explicit roadhead option. The original railway, Track Stores and Site Finishes selectors retain their revisions, and LAN rejects inactive revisions. All 295 packaged site resources and eight roadhead comparison captures match their existing signed bytes. [Desktop receipt](desktop-load.txt) · [Archive and capture identity](archive-receipt.json) · [Roadhead comparison images](../../gallows-roadhead-pass/README.md)
+
+The grounded shale returns and maintenance grille blocked 324 physical sweeps and 648 low or jump-height capsule tests. The running jump stopped inside the approach and landed on existing road. The spectral query stopped at the south barrier. Standing eye rays found 50 actual gaps through the grille. Both van spawn coordinates and the earlier workroom approaches were verified. [Boundary runtime](runtime-boundary.tsv) · [Working fronts and inherited routes](workroom.txt)
+
+The no-flag WLD-12 case used the same collision digest from the signed source, JAR and runtime. Three TCP peers shared the van arrival, signal door, UV reading, generator and breaker, two cupboard refuge depths and a completed signal-floor absolution. Both hunters received 534 credits and 154 XP. The independent packaged game round also passed. [Map case](case.tsv) · [Fixture provenance](case-refresh.json) · [Independent round](combined-full-round.txt)
+
+The south roadhead is in ordinary play. Readability of the depot beyond the grille, the other perimeter sectors, room and encounter checks, and clean-machine installation remain open. [Boundary roster](../roster-boundaries-2026-11-30/README.md)
