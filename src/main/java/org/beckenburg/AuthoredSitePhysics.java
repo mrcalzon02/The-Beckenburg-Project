@@ -153,6 +153,14 @@ public final class AuthoredSitePhysics {
     public String sha256(){return sha256;}
     public int triangleCount(){return flags.length;}
     public int componentCount(){return parts.length;}
+    double minimumSupportY(){
+        double lowest=Double.POSITIVE_INFINITY;
+        for(int i=0;i<flags.length;i++)if((flags[i]&SUPPORT)!=0){
+            int y=i*9+1;
+            lowest=Math.min(lowest,Math.min(xyz[y],Math.min(xyz[y+3],xyz[y+6])));
+        }
+        return lowest;
+    }
     public int movementBlockerCount(){return blockers.size();}
     public Triangle triangle(int index){if(index<0||index>=flags.length)throw new IndexOutOfBoundsException();return new Triangle(v(index,0),v(index,1),v(index,2),flags[index],owner[index]);}
     public String componentName(int component){return parts[component].name();}

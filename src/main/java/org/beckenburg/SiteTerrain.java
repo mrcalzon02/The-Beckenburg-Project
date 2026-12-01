@@ -62,6 +62,11 @@ public final class SiteTerrain {
         }catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
     }
     public static double grade(double z){return RISE*Math.max(0,Math.min(1,(ROAD_Z-z)/(ROAD_Z-BACK_Z)));}
+    double minimumHeight(){
+        double lowest=Double.POSITIVE_INFINITY;
+        for(double height:heights)lowest=Math.min(lowest,height);
+        return lowest;
+    }
     private static double smooth(double a,double b,double value){double t=Math.max(0,Math.min(1,(value-a)/(b-a)));return t*t*(3-2*t);}
     private double sculpt(double x,double z){
         double road=1-smooth(64,69,z),distance=BlackpineDressing.distanceToPath(x,z);

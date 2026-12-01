@@ -35,6 +35,15 @@ public final class HouseMap {
     /** Electrical source capability follows authored controls, independent of terrain format. */
     public boolean hasGenerator(){return level.sockets().stream().anyMatch(s->s.type().equals("generator"));}
     public SiteTerrain terrain(){return terrain;}
+    double minimumSupportY(){
+        double lowest=van.floorY();
+        for(var room:level.rooms())lowest=Math.min(lowest,room.y());
+        if(nativeSite!=null)lowest=Math.min(lowest,nativeSite.minimumSupportY());
+        if(editorTerrainWalking)lowest=Math.min(lowest,worldSurface.minimumSupportY());
+        if(envelope!=null)lowest=Math.min(lowest,envelope.physics().minimumSupportY());
+        if(terrain!=null)lowest=Math.min(lowest,terrain.minimumHeight());
+        return lowest;
+    }
     private LooseClutter clutter;
     private HauntedFixtures fixtures;
     public synchronized HauntedFixtures fixtures(){if(fixtures==null)fixtures=new HauntedFixtures(this);return fixtures;}

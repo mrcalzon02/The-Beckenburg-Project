@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-880 — A hunter who falls through the world can return to a previous room
+
+**Status:** TRUCK_RESCUE_VERIFIED_IN_SOLO_AND_LAN · **Affected:** Authoritative hunter movement in Solo and LAN investigations
+
+Deep falls used the ground-repair or stale-jump recovery and could send the hunter back to a nearby floor or prior room.
+
+Cause / uncertainty: The host had no separate recovery level below the whole authored map.
+
+Fix / next action: Cache a threshold eight metres below the actual lowest support. Reset the hunter to the assigned physical truck pad and replicate the standing body through the regular host update. Keep the shallow penetration and non-hunter support paths.
+
+Evidence and verification: [Exact gravity, Solo and TCP proofs](evidence/truck-rescue-2026-11-30/README.md)
+
+Older-map obligation: Recheck the supported basement and actual van pad whenever the lowest authored surface or arrival height changes.
+
 ### DEV-879 — Morrow Point arrival terrain ends at a straight lip
 
 **Status:** NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED · **Affected:** Morrow Point lightstation arrival and coastal return

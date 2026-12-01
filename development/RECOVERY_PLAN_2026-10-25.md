@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Below-world truck rescue
+
+The local Windows archive `57301f2460585eab18e033362733e01b800844df8c697a302291fe4d84895388` returns a hunter to their truck pad once they fall more than eight metres below the lowest authored support of the loaded investigation. The exact archive passed a gravity-driven fall through a floor gap, supported basement and shallow recovery controls, correct standing replication to two TCP clients, and the same standing pose through normal Solo. All 28 built-in thresholds are within the existing client position range. The exact packaged multiplayer round also passed. [Rescue evidence](quality/evidence/truck-rescue-2026-11-30/README.md)
+
+The published `d95b34de` Windows advisory suite passed 426 of 427 tests. `LanGhostLegacyHearingIntegrationTest` and `WorldResidencyTest` passed. `CampaignAllyChatTest` failed while waiting for the AI evidence chat line. The focused test passed locally against the later truck rescue archive. Hosted reproduction remains open. [Exact advisory run](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46548600477/job/142305772888)
+
 ## 2026-11-30 — Eight Pines and Gallows roadhead fits
 
 Exact Windows archive `b6d89c53aeed1f8238d2588f72fcfff769571ed5879e8ffac8fe88336bf0f984` packages both scoped boundary reviews and retains all 285 prior site resources. At Eight Pines, the joined cutbank intercepts both player postures inside staging. All 444 landing trajectories and the actual three-peer route to the fitted washer passed. At Gallows, the steel grille and grounded shale returns stop physical and spectral movement. The road continues beyond the grille toward the depot, visible through 50 standing sightline samples. The named full Gallows and independent packaged multiplayer cases passed. [Exact boundary package and multiplayer](levels/rebuild/verification/roadheads-2026-11-30/README.md)
