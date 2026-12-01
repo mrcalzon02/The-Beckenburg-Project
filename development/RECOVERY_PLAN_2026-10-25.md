@@ -1,5 +1,13 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Eight Pines laundry working aisle
+
+The fitted washer points its drum and controls into the work aisle and carries the same electrical device identity. A supported folding table reuses the existing lodge model and holds the original towel stock. The final setback retained all 22 routes, 504 door checks and 2,502 cleansing posture checks, with two added usable stances. The package reproduced eight matched views. [Eight Pines fitting](levels/rebuild/eight-pines-laundry-pass/README.md)
+
+Exact Windows archive `6c5fcd715c99fc494a1a83158b735a7f120243b6fe5567ae5c2729b994aa5432` passed the independent full case. Three local TCP peers verified the physical van approach and laundry door, powered washer start and stop from both postures, and the walk to the clear side of the folding table. The local review uses `beckenburg.review.eightPinesLaundry`. The ordinary selector and full map acceptance remain open. [Eight Pines TCP case](levels/rebuild/eight-pines-laundry-pass/case.tsv) · [Independent round](levels/rebuild/eight-pines-laundry-pass/combined-full-round.txt)
+
+The serial Gallows RTX retest reproduced exact geometry and zero warm uploads. The Track Stores normals added 0.145–0.189 ms to warm worker medians, with no consistent p95 change at the Signal Hut. The published draft remains at `e47037a56`. [RTX timing and frame counters](levels/rebuild/verification/wharf-gallows-2026-11-30/README.md) · [Draft review](https://github.com/mrcalzon02/The-Beckenburg-Project/pull/88)
+
 ## 2026-11-30 — Wharf working aisle and Gallows railway hut finishes
 
 The fitted Wharf rotates the sorter toward the working aisle and puts the original Crossing Sheet on a braced ledge. Four TCP peers verified standing and crouched reads. The measured bay retains 19 routes and eight doors and carries labeled empties and line crates on the slab. [Wharf work bay](levels/rebuild/wharf-sorter-fit-pass/README.md)

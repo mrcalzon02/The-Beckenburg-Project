@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-873",
+      "title": "Eight Pines washer controls face across the intended working approach",
+      "status": "NAMED_LAUNDRY_FIT_VERIFIED",
+      "affected": "Eight Pines Motor Lodge laundry washer and folding aisle",
+      "symptom": "The washer drum and controls face across the room, perpendicular to the existing interaction point in the working aisle. The first rotated fit also occupied part of the cleansing approach.",
+      "cause": "The rough aperture check hit the cabinet side. Rotation around the existing bounds moved the new front into a required player stance.",
+      "action": "Point the actual drum and controls toward the aisle and shift the rotated cabinet 140 mm back. Verify the existing socket, actual powered use, cleanse envelope and supports for the reused folding counter and towel stock.",
+      "older_maps": "Verify visible controls and working faces independently from coarse cabinet rays. Sweep ritual and work stances in both postures after rotation.",
+      "evidence": "[Eight Pines laundry fitting and package checks](../levels/rebuild/eight-pines-laundry-pass/README.md)"
+    },
+    {
       "id": "DEV-872",
       "title": "Gallows Track Stores draft brick bake has a visible texture seam",
       "status": "NAMED_SURFACE_BAKE_VERIFIED",

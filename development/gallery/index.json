@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16200,
+  "count": 16208,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -144525,6 +144525,94 @@
       "bytes": 319657,
       "sha256": "c1cd9bb200f25f4070c6f8996a50778da9d0dd33b805bdb45d87becdab549769",
       "git_blob_sha": "b1d28e1e06ee0c39317210ad746867e0b9faf3c0"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/laundry-west-approach-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/laundry-west-approach-before.png",
+      "title": "Laundry west approach before",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 611189,
+      "sha256": "6e686e1cfc6dfc58219be478babb863fe98cfc9edb13ec705306f44139d76571",
+      "git_blob_sha": "4d8261d6fa51fa61acae452f28d4519cdfa09936"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/laundry-west-approach-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/laundry-west-approach-fitted.png",
+      "title": "Laundry west approach fitted",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 615757,
+      "sha256": "bcaf166b60737256a753fdec38be7b671059b8a08b81786f74311110df6c20fe",
+      "git_blob_sha": "2edb69cd89447c66cf0bf6903cf79d7c721908c2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/linen-folding-relationship-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/linen-folding-relationship-before.png",
+      "title": "Linen folding relationship before",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 478954,
+      "sha256": "0d78d12c725af83f76f3d349b9362c55f6c846f34261921ed12d2f3e399750da",
+      "git_blob_sha": "e53279acfa4b5168e536b4450417aa0d65abd522"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/linen-folding-relationship-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/linen-folding-relationship-fitted.png",
+      "title": "Linen folding relationship fitted",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 499106,
+      "sha256": "0fe8914ebf9759430cb92ed7411da6cf308ace76224723591a691c1d7489d52b",
+      "git_blob_sha": "f9d0ec179e1e54987e0f07e3d93b43717c6d0030"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-side-clearance-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-side-clearance-before.png",
+      "title": "Washer side clearance before",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 494245,
+      "sha256": "7b6fb2455f8577d569ca56c9693894378f9ddb0a25e587d7e7cb8a6aa725d6ca",
+      "git_blob_sha": "36f21e710a332fedd195c3629d11c05f0a6983b3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-side-clearance-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-side-clearance-fitted.png",
+      "title": "Washer side clearance fitted",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 491996,
+      "sha256": "c8b327a3066f2aadf3e3f444fa9260f7339e16f5967acc55feae9f5526deef40",
+      "git_blob_sha": "061d3edef952a5287f87155d03d781fd518e628d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-working-face-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-working-face-before.png",
+      "title": "Washer working face before",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 369268,
+      "sha256": "bc99ced12c607b741e16167f23aeda2e632a4baceafbb9a8d3f8bdeb7070a4b1",
+      "git_blob_sha": "0987f70d04aedee709cd432797dfd1fa8416fde8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-working-face-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-laundry-pass/washer-working-face-fitted.png",
+      "title": "Washer working face fitted",
+      "kind": "Runtime Eight Pines washer and folding aisle fit",
+      "width": 880,
+      "height": 580,
+      "bytes": 381497,
+      "sha256": "48af4ceb7618d7098c90ace5e72f7398f433b738aba91ab219b69baf0b5b594d",
+      "git_blob_sha": "2450dae7c6aab2bfeeb2e6a0d9a6dfc0953bd54a"
     },
     {
       "path": "development/levels/rebuild/captures/entrance-construction-batch/wld-06.png",

@@ -333,6 +333,10 @@ mkdir -p "$pines_resource"
 for member in motor-lodge.glb motor-lodge.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$pines_packet/$member" "$pines_resource/$member"
 done
+mkdir -p "$pines_resource/laundry"
+for member in motor-lodge-laundry.glb motor-lodge-laundry.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-laundry-pass/$member" "$pines_resource/laundry/$member"
+done
 
 elara_packet=development/levels/rebuild/saint-elara
 elara_resource=build/classes/org/beckenburg/sites/wld-15

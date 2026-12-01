@@ -20,13 +20,13 @@ mount hints and source stages. The 24-model furniture inspection is a sample.
 | Runtime model library | 582 |
 | Hollow Creek native map components | 384 |
 | Source-library masters | 120 |
-| Additional custom model sources | 230 |
+| Additional custom model sources | 231 |
 | Review/contact assemblies | 173 |
 | Reference/rejected studies | 102 |
 | Native map exports | 289 |
-| **Total local GLB files** | **2,193** |
+| **Total local GLB files** | **2,194** |
 
-2,012 distinct file hashes. Copies and review assemblies are indexed
+2,013 distinct file hashes. Copies and review assemblies are indexed
 without counting them as unique usable props. Source stage and intended use
 remain attached to every entry.
 

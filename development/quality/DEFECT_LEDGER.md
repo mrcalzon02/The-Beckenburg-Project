@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-873 — Eight Pines washer controls face across the intended working approach
+
+**Status:** NAMED_LAUNDRY_FIT_VERIFIED · **Affected:** Eight Pines Motor Lodge laundry washer and folding aisle
+
+The washer drum and controls face across the room, perpendicular to the existing interaction point in the working aisle. The first rotated fit also occupied part of the cleansing approach.
+
+Cause / uncertainty: The rough aperture check hit the cabinet side. Rotation around the existing bounds moved the new front into a required player stance.
+
+Fix / next action: Point the actual drum and controls toward the aisle and shift the rotated cabinet 140 mm back. Verify the existing socket, actual powered use, cleanse envelope and supports for the reused folding counter and towel stock.
+
+Evidence and verification: [Eight Pines laundry fitting and package checks](../levels/rebuild/eight-pines-laundry-pass/README.md)
+
+Older-map obligation: Verify visible controls and working faces independently from coarse cabinet rays. Sweep ritual and work stances in both postures after rotation.
+
 ### DEV-872 — Gallows Track Stores draft brick bake has a visible texture seam
 
 **Status:** NAMED_SURFACE_BAKE_VERIFIED · **Affected:** Track Stores workbench wall in the draft railway palette

@@ -6257,6 +6257,7 @@
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-16/placements.json",
+            "development/levels/rebuild/eight-pines-laundry-pass/README.md",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -6266,9 +6267,10 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-873"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "The washer drum and controls face the working aisle. The fitted laundry retains the cleansing approach and supports the folding counter and towels. Check the remaining guest and service rooms before expanding surface wear."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -6292,11 +6294,11 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e0222281b16e52fe582a4c93fa36cb325960db28",
+          "evidence": ["development/levels/rebuild/eight-pines-laundry-pass/README.md"],
+          "defects": ["DEV-873"],
+          "next_action": "Verify the remaining site rooms, ordinary default dispatch and clean-machine installed gameplay."
         }
       },
       "arrival_bearing_pass": {

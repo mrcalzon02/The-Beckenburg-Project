@@ -769,6 +769,7 @@ def classify_capture(path):
     elif '/rebuild/captures/gallows-track-stores-pass/' in path:kind='Runtime Gallows Pass track stores, service bench and working faces'
     elif '/rebuild/captures/gallows-site-finish-pass/' in path:kind='Runtime Gallows Track Stores and Signal Hut floor and wall finishes'
     elif '/rebuild/captures/wharf-sorter-fit-pass/' in path:kind='Runtime Wharf sorter, Crossing Sheet and labeled returns crates'
+    elif '/rebuild/captures/eight-pines-laundry-pass/' in path:kind='Runtime Eight Pines washer and folding aisle fit'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'
     elif '/lighting-camera-audit/' in path or '/van-castle-repair/' in path or '/metal-refinement/' in path or '/van-unification/' in path or '/safe-area-barrier/' in path:kind='Runtime capture'

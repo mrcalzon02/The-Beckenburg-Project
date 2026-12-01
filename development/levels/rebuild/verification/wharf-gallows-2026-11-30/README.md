@@ -12,6 +12,8 @@ An RTX 5070 with driver 616.64 rendered both Gallows working views at 640 × 400
 
 The first views built three and two diffuse mip chains respectively. Switching on the flashlight with normals enabled added three chains and 3,173,120 upload bytes at Track Stores, and two chains and 2,697,984 bytes at the Signal Hut. All 30 warm draws per view reused the uploads. Worker-time direction changed between run orders. A frame-time gain remains unverified. [Flat first](rtx-flat-first.tsv) · [Mapped first](rtx-mapped-first.tsv)
 
+A later serial replay used two fresh process pairs and 60 warm observations per view and mode in each pair. The Track Stores normals added 0.145–0.189 ms to the warm worker median and 0.210–0.307 ms to p95. Signal Hut p95 changed in both directions. All 480 sampled warm frames had zero geometry and texture uploads, and each geometry trace matched between modes. Times include framebuffer readback. Background Java work remained, with no packaging or residency tasks detected around the four captures. [Serial paired summary](rtx-serial-pairs.tsv) · [Per-frame counters](rtx-serial-frames.tsv)
+
 ## Advisory regressions
 
 The corrected hearing fixture passed privacy, audible-event and expiry checks against the combined archive. An older quiet packet could previously satisfy the tick filter ahead of the audible event. The fixture now waits for an audible state and measures expiry from the same hunter's movement. [Local TCP fixture](hearing.txt)
