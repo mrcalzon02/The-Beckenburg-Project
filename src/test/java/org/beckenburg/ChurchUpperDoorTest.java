@@ -20,7 +20,8 @@ public final class ChurchUpperDoorTest {
         return false;
     }
     public static void main(String[] args)throws Exception{
-        var map=new HouseMap(HouseMap.Site.CHURCH);var level=map.level();
+        var site=HouseMap.Site.CHURCH;
+        var map=new HouseMap(site,LevelPlans.buildSource(site));var level=map.level();
         var method=SceneRenderer.class.getDeclaredMethod("levelWall",List.class,LevelDefinition.class,LevelDefinition.Room.class,boolean.class,double.class,double.class,double.class);
         method.setAccessible(true);
         for(int target:new int[]{8,9}){

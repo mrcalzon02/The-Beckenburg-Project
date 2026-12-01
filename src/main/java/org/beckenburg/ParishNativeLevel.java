@@ -10,8 +10,9 @@ import org.beckenburg.LevelDefinition.Dock;
 import org.beckenburg.LevelDefinition.Room;
 import org.beckenburg.LevelDefinition.Socket;
 
-/** Measured St. Brigid Parish review. Ordinary dispatch and legacy saves keep their existing source. */
+/** Signed Parish dispatch. The editor retains the legacy authoring source. */
 final class ParishNativeLevel {
+    static final String LEGACY_PROPERTY = "beckenburg.review.parishLegacy";
     static final String REVIEW_PROPERTY = "beckenburg.review.parishNative";
     private static final String VESTRY_PROPERTY = "beckenburg.review.parishVestryFit";
     private static final String CHAPEL_PROPERTY = "beckenburg.review.parishChapelFit";
@@ -28,12 +29,8 @@ final class ParishNativeLevel {
 
     private ParishNativeLevel() {}
 
-    static boolean reviewEnabled() {
-        return Boolean.getBoolean(REVIEW_PROPERTY) || Boolean.getBoolean(VESTRY_PROPERTY)
-            || Boolean.getBoolean(CHAPEL_PROPERTY) || Boolean.getBoolean(NAVE_PROPERTY)
-            || Boolean.getBoolean(ARCHITECTURE_PROPERTY) || Boolean.getBoolean(DETAIL_PROPERTY)
-            || Boolean.getBoolean(SERVICE_FURNISHINGS_PROPERTY) || Boolean.getBoolean(FINISH_PROPERTY)
-            || Boolean.getBoolean(DEVOTIONAL_PROPERTY) || Boolean.getBoolean(MUSIC_ARCHIVE_PROPERTY);
+    static boolean legacyRequested() {
+        return Boolean.getBoolean(LEGACY_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -100,7 +97,9 @@ final class ParishNativeLevel {
         if (Boolean.getBoolean(ARCHITECTURE_PROPERTY)) return Architecture.SOURCE;
         if (Boolean.getBoolean(NAVE_PROPERTY)) return Nave.SOURCE;
         if (Boolean.getBoolean(CHAPEL_PROPERTY)) return Chapel.SOURCE;
-        return Boolean.getBoolean(VESTRY_PROPERTY) ? Vestry.SOURCE : Packaged.SOURCE;
+        if (Boolean.getBoolean(VESTRY_PROPERTY)) return Vestry.SOURCE;
+        if (Boolean.getBoolean(REVIEW_PROPERTY)) return Packaged.SOURCE;
+        return MusicArchive.SOURCE;
     }
 
     private static PackagedInvestigationLevel.Source load(String stem, String directory, boolean useLocalLayout) {

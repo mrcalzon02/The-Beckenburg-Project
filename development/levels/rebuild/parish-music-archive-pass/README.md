@@ -1,6 +1,6 @@
 # St. Brigid Parish music archive
 
-Launch with `-Dbeckenburg.review.parishMusicArchive=true` before `-jar` to review the cumulative Parish with its furnished music archive. Earlier named options and ordinary Parish dispatch retain their existing layout and revisions. The music archive option takes precedence when it is set alongside an earlier named review.
+St. Brigid Parish now loads the cumulative music archive revision from the ordinary location picker. The explicit `-Dbeckenburg.review.parishMusicArchive=true` option selects the same revision and takes precedence over earlier named reviews. Existing Parish editor saves still load on their original coordinate source. [Ordinary dispatch verification](../verification/parish-default-2026-11-30/README.md)
 
 The music room at Y3 was an empty shell beside the choir. It now has a writing desk with a clear knee opening, a chair facing the desk, and an archive cabinet with pulls facing the working aisle. The desk supports an open evensong score and a spare bound folio. The score's original book geometry and binding remain in use. The notation is applied to sixteen measured page faces and reads from the desk side.
 
@@ -25,7 +25,7 @@ Two RTX 5070 run orders used four fresh OpenGL processes and 30 warm draws per p
 - [Isolated package and six capture hashes](isolated-receipt.json)
 - [Standard archive and captured output](standard-package-receipt.json)
 
-The authoring tool checks the signed devotional parent, builds the fittings and independently reimports the exported model. The package witness `org.beckenburg.ParishMusicArchiveReview` takes `<output> <signed-packet>`. The existing live witness uses `org.beckenburg.ParishNativeReview <output> --music-archive` for the exact revision, normal Solo dispatch, legacy saves and live three-peer devotional replay.
+The authoring tool checks the signed devotional parent, builds the fittings and independently reimports the exported model. The package witness `org.beckenburg.ParishMusicArchiveReview` takes `<output> <signed-packet>`. The live witness `org.beckenburg.ParishNativeReview <output> --ordinary` checks the location picker, legacy saves and live three-peer confessional replay. `--music-archive` exercises the explicit selector.
 
 ```powershell
 blender --background --factory-startup --disable-autoexec --python-exit-code 6 --python tools/build_parish_music_archive.py

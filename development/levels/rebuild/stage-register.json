@@ -1107,7 +1107,7 @@
             "DEV-371",
             "DEV-875"
           ],
-          "next_action": "The fitted music archive has a working chair, supported score and storage. Complete the remaining room-by-room furnishing and ordinary dispatch checks."
+          "next_action": "Audit the remaining rooms for usable furniture orientation, supported items, appropriate clutter and clear working approaches."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -1132,16 +1132,17 @@
         },
         "S11": {
           "status": "IN_PROGRESS",
-          "source_sha": "d95b34de147670d2b492bcc29ec136c9445a4172",
+          "source_sha": "70d7bf18e809e487a37de28ee775703cb28a60a6",
           "evidence": [
             "development/levels/rebuild/parish-runtime-review/verification.json",
             "development/levels/rebuild/verification/native-material-integration-2026-11-30/README.md",
-            "development/levels/rebuild/parish-music-archive-pass/README.md"
+            "development/levels/rebuild/parish-music-archive-pass/README.md",
+            "development/levels/rebuild/verification/parish-default-2026-11-30/README.md"
           ],
           "defects": [
             "DEV-824"
           ],
-          "next_action": "The named archive passed Solo dispatch, legacy-save and live confessional checks. Verify a full Parish settlement, ordinary default compatibility and exact installed play."
+          "next_action": "Verify the ordinary Parish on an exact clean-machine installation and complete the remaining perimeter and room acceptance checks."
         }
       },
       "arrival_bearing_pass": {

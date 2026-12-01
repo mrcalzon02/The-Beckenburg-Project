@@ -56,7 +56,7 @@ public final class LevelPlans {
             return LevelAuthoringSession.apply(site,source,FarmhouseNativeLevel::definition);
         if(site==HouseMap.Site.MANSION&&MansionNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,MansionNativeLevel::definition);
-        if(site==HouseMap.Site.CHURCH&&ParishNativeLevel.reviewEnabled())
+        if(site==HouseMap.Site.CHURCH&&!ParishNativeLevel.legacyRequested())
             return LevelAuthoringSession.apply(site,source,ParishNativeLevel::definition);
         if(site==HouseMap.Site.ACADEMY&&AcademyNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,AcademyNativeLevel::definition);

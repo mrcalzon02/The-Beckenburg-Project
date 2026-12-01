@@ -30,8 +30,9 @@ final class ParishMusicArchiveReview {
         }
         System.clearProperty(PROPERTY);
         System.clearProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY);
-        var legacy=new HouseMap(SITE);
-        require(!legacy.nativeSite()&&legacy.valid(),"Prior ordinary Parish lost");
+        var ordinary=new HouseMap(SITE);
+        require(ordinary.nativeSite()&&ordinary.valid()&&ordinary.level().revision().equals(FIT),
+                "Ordinary Parish missed the signed music archive");
         System.setProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY,"true");
         var prior=new HouseMap(SITE);
         require(prior.level().revision().equals(PRIOR),"Wrong signed devotional source");
@@ -70,7 +71,8 @@ final class ParishMusicArchiveReview {
         require(HouseMap.forNetworkRevision(SITE,PRIOR).nativeInvestigation()==prior.nativeInvestigation(),
                 "Previous devotional named revision changed");
         System.clearProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY);
-        require(new HouseMap(SITE).level().revision().equals(legacy.level().revision()),"Prior ordinary Parish changed");
+        require(new HouseMap(SITE).nativeInvestigation()==fitted.nativeInvestigation(),
+                "Ordinary Parish disagrees with the named music archive geometry");
         System.out.println("PARISH "+prior.level().revision()+" -> "+fitted.level().revision()
                 +" physics "+fitted.nativeInvestigation().physics().sha256());
     }

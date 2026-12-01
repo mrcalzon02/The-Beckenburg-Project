@@ -802,15 +802,15 @@ Older-map obligation: Verify door states, both postures and both physical traver
 
 ### DEV-824 — St. Brigid Parish measured construction was unavailable through case dispatch
 
-**Status:** REVIEW_DISPATCH_SOLO_AND_TCP_VERIFIED · **Affected:** St. Brigid Parish native arrival, vestibule, vertical routes and protected vaults
+**Status:** ORDINARY_DISPATCH_SOLO_AND_TCP_VERIFIED · **Affected:** St. Brigid Parish native arrival, vestibule, vertical routes and protected vaults
 
 The retained construction had no named package path for Solo or LAN review.
 
 Cause / uncertainty: The exact collision, fitted doors, rite sockets, fifteen gameplay owners and rotated van were only represented in development evidence.
 
-Fix / next action: Bind the measured source to an opt-in runtime and verify the ordinary case entry, three TCP peers, fitted vestibule and supported choir, belfry and crypt.
+Fix / next action: Select the signed music archive in ordinary play. Verify the actual Solo picker, previous review and editor saves, fitted vestibule, working confessional and settled chapel rite.
 
-Evidence and verification: development/levels/rebuild/parish-runtime-review/verification.json
+Evidence and verification: development/levels/rebuild/verification/parish-default-2026-11-30/README.md
 
 Older-map obligation: Retain existing save authority and exercise the real investigation and physical barriers before selecting a native map as default.
 

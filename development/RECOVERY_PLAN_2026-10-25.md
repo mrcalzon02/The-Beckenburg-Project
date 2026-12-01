@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — St. Brigid Parish ordinary play
+
+The exact Windows archive `bb874eb7cb02dd6570ffeb7216d9e82a30b9ce648ec876222b7c74acd455112f` loaded the furnished Parish from the normal Solo location picker. Ten named variants and an edited legacy save retained their revisions and the save retained its bytes. Three peers verified the physical arrival, confessional hiding in two postures and a separate chancel-to-chapel banishment case. Both hunters received 534 credits and 154 XP. The independent packaged round, roster renderer residency and TCP truck rescue recheck passed. [Parish checkpoint](levels/rebuild/verification/parish-default-2026-11-30/README.md)
+
+The native content and six Parish comparison frames are byte-identical to their signed reviews. Clean-machine installation, exact current-package hardware, remaining room furnishings and continuous perimeter verification are open. The approved public draft remains at `d95b34de`. [Draft PR](https://github.com/mrcalzon02/The-Beckenburg-Project/pull/88)
+
 ## 2026-11-30 — Below-world truck rescue
 
 The local Windows archive `57301f2460585eab18e033362733e01b800844df8c697a302291fe4d84895388` returns a hunter to their truck pad once they fall more than eight metres below the lowest authored support of the loaded investigation. The exact archive passed a gravity-driven fall through a floor gap, supported basement and shallow recovery controls, correct standing replication to two TCP clients, and the same standing pose through normal Solo. All 28 built-in thresholds are within the existing client position range. The exact packaged multiplayer round also passed. [Rescue evidence](quality/evidence/truck-rescue-2026-11-30/README.md)

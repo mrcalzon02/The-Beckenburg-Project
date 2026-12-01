@@ -15,17 +15,18 @@ final class ParishNativeReview {
     private static final int FRONT_DOOR = 1507;
 
     public static void main(String[] args) throws Exception {
-        if(args.length!=1&&(args.length!=2||!List.of("--devotional","--music-archive").contains(args[1])))
-            throw new IllegalArgumentException("ParishNativeReview <output> [--devotional|--music-archive]");
+        if(args.length!=1&&(args.length!=2||!List.of("--devotional","--music-archive","--ordinary").contains(args[1])))
+            throw new IllegalArgumentException("ParishNativeReview <output> [--devotional|--music-archive|--ordinary]");
         String mode=args.length==2?args[1]:"";
         Path output = Files.createDirectories(Path.of(args[0]));
         var report = new ArrayList<>(List.of("check\tresult"));
         System.clearProperty(ParishNativeLevel.REVIEW_PROPERTY);
         System.clearProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY);
         System.clearProperty(ParishNativeLevel.MUSIC_ARCHIVE_PROPERTY);
+        System.setProperty(ParishNativeLevel.LEGACY_PROPERTY, "true");
         var legacy = new HouseMap(SITE);
-        require(legacy.valid() && !legacy.nativeSite(), "Ordinary Parish must retain its legacy source");
-        System.setProperty(ParishNativeLevel.REVIEW_PROPERTY, "true");
+        require(legacy.valid() && !legacy.nativeSite(), "Explicit legacy Parish source unavailable");
+        System.clearProperty(ParishNativeLevel.LEGACY_PROPERTY);
         String home = System.getProperty("user.home");
         try {
             System.setProperty("user.home", Files.createDirectories(output.resolve("saved-parish-home")).toString());
@@ -33,16 +34,21 @@ final class ParishNativeReview {
             var saved = new HouseMap(SITE);
             require(!saved.nativeSite() && saved.level().rooms().equals(legacy.level().rooms()),
                 "A saved legacy Parish must keep its original coordinate authority");
+            System.setProperty(ParishNativeLevel.REVIEW_PROPERTY, "true");
+            require(new HouseMap(SITE).level().equals(saved.level()),
+                "The named measured Parish must also preserve a saved legacy scene");
         } finally {
+            System.clearProperty(ParishNativeLevel.REVIEW_PROPERTY);
             System.setProperty("user.home", home);
         }
-        pass(report, "legacy_dispatch", "Default and saved Parish retain the legacy source");
+        pass(report, "legacy_dispatch", "Ordinary and named play preserve saved legacy Parish scenes. The explicit legacy selector remains usable.");
 
+        if(mode.isEmpty())System.setProperty(ParishNativeLevel.REVIEW_PROPERTY,"true");
         if(mode.equals("--devotional"))System.setProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY,"true");
         if(mode.equals("--music-archive"))System.setProperty(ParishNativeLevel.MUSIC_ARCHIVE_PROPERTY,"true");
         var map = new HouseMap(SITE);
         require(map.nativeSite() && map.valid() && RitualSites.valid(map), "Invalid measured Parish revision");
-        if(mode.equals("--music-archive")) {
+        if(mode.equals("--music-archive") || mode.equals("--ordinary")) {
             require(map.level().revision().equals("b334b7383204d24e097ab9d12d33153aeecd81c8a197a7cf232463bf5fbc60ac-83e48f50d0b9c1e9"),
                 "The normal Parish selector missed the signed music archive");
         }
