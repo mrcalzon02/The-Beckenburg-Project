@@ -1,5 +1,9 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Companion chat advisory
+
+The hosted `CampaignAllyChatTest` assertion reproduced locally at the November-to-December crossover in UTC and passed in Alaska. A valid cold-air reading emits the measured temperature and an unconfirmed activity warning. The updated test checks both messages when appropriate, and all three map cases passed in both time zones against the same Windows archive. Hosted confirmation remains open. [Calendar reproduction and results](quality/evidence/companion-chat-2026-11-30/README.md)
+
 ## 2026-11-30 — St. Brigid Parish ordinary play
 
 The exact Windows archive `bb874eb7cb02dd6570ffeb7216d9e82a30b9ce648ec876222b7c74acd455112f` loaded the furnished Parish from the normal Solo location picker. Ten named variants and an edited legacy save retained their revisions and the save retained its bytes. Three peers verified the physical arrival, confessional hiding in two postures and a separate chancel-to-chapel banishment case. Both hunters received 534 credits and 154 XP. The independent packaged round, roster renderer residency and TCP truck rescue recheck passed. [Parish checkpoint](levels/rebuild/verification/parish-default-2026-11-30/README.md)

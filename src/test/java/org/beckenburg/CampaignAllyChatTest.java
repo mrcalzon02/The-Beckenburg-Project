@@ -49,8 +49,12 @@ public final class CampaignAllyChatTest {
             String first=ally.readThermometer();
             check(first.contains("Air ")&&ally.totalScans()==1,"Real held thermometer reading");
             List<String> chat=ally.drainChat();
-            check(chat.size()==1&&chat.get(0).contains("Air "),
+            var observation=ally.observations().get(0);
+            check(chat.size()==(observation.unusual()?2:1)&&chat.get(0).contains(observation.reading()),
                 "The AI publishes its collected reading in the chat channel");
+            if(observation.unusual())check(chat.get(1).equals("Possible activity around "+
+                map.roomName(observation.room())+". Need another reading."),
+                "Unusual temperatures have one unconfirmed activity callout");
             check(ally.drainChat().isEmpty(),"No duplicated unsolicited transmission");
             for(int i=0;i<34;i++)session.tick(player.x(),player.y(),player.z(),false);
             String second=ally.readEmf();

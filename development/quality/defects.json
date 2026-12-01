@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-881",
+      "title": "Companion chat advisory fails when cold air legitimately adds a warning",
+      "status": "LOCAL_UTC_AND_ALASKA_REGRESSION_VERIFIED",
+      "affected": "CampaignAllyChatTest and the hosted Windows advisory suite",
+      "symptom": "The assertion at the first thermometer read can fail on the winter calendar when the reading also posts an unconfirmed activity warning.",
+      "cause": "The test expected exactly one message, but the real companion publishes both the actual instrument reading and an unconfirmed warning for an unusual temperature.",
+      "action": "Verify the exact reading, the conditional warning and the drained queue. Keep the live in-game temperature, local speech and radio checks.",
+      "older_maps": "Keep weather-aware companion checks on Briar House, the farmhouse and the school, including ordinary and unusual readings.",
+      "evidence": "[Calendar reproduction and recheck](evidence/companion-chat-2026-11-30/README.md)"
+    },
+    {
       "id": "DEV-880",
       "title": "A hunter who falls through the world can return to a previous room",
       "status": "TRUCK_RESCUE_VERIFIED_IN_SOLO_AND_LAN",

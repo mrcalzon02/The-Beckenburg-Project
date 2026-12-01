@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-881 — Companion chat advisory fails when cold air legitimately adds a warning
+
+**Status:** LOCAL_UTC_AND_ALASKA_REGRESSION_VERIFIED · **Affected:** CampaignAllyChatTest and the hosted Windows advisory suite
+
+The assertion at the first thermometer read can fail on the winter calendar when the reading also posts an unconfirmed activity warning.
+
+Cause / uncertainty: The test expected exactly one message, but the real companion publishes both the actual instrument reading and an unconfirmed warning for an unusual temperature.
+
+Fix / next action: Verify the exact reading, the conditional warning and the drained queue. Keep the live in-game temperature, local speech and radio checks.
+
+Evidence and verification: [Calendar reproduction and recheck](evidence/companion-chat-2026-11-30/README.md)
+
+Older-map obligation: Keep weather-aware companion checks on Briar House, the farmhouse and the school, including ordinary and unusual readings.
+
 ### DEV-880 — A hunter who falls through the world can return to a previous room
 
 **Status:** TRUCK_RESCUE_VERIFIED_IN_SOLO_AND_LAN · **Affected:** Authoritative hunter movement in Solo and LAN investigations

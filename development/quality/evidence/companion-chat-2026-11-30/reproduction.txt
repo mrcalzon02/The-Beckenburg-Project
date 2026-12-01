@@ -1,0 +1,22 @@
+before | UTC | 2026-12-01 | exit 1
+Exception in thread "main" java.lang.AssertionError: The AI publishes its collected reading in the chat channel
+	at org.beckenburg.CampaignAllyChatTest.check(CampaignAllyChatTest.java:7)
+	at org.beckenburg.CampaignAllyChatTest.main(CampaignAllyChatTest.java:52)
+
+before | America/Anchorage | 2026-11-30 | exit 0
+PASS HOUSE: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS FARMHOUSE: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS SCHOOL: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS team chat: bounded transcript and LAN-compatible frames
+
+after | UTC | 2026-12-01 | exit 0
+PASS HOUSE: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS FARMHOUSE: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS SCHOOL: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS team chat: bounded transcript and LAN-compatible frames
+
+after | America/Anchorage | 2026-11-30 | exit 0
+PASS HOUSE: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS FARMHOUSE: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS SCHOOL: physically audible emotes, local/radio chat, witnessed instruments and manual evidence
+PASS team chat: bounded transcript and LAN-compatible frames
