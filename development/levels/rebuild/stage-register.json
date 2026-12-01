@@ -4005,16 +4005,17 @@
         },
         "S11": {
           "status": "IN_PROGRESS",
-          "source_sha": "01c6e583ad13eb6a51c398dd8a1a38b5caeec883",
+          "source_sha": "9bd6419a4a1a3d16b6381e2a6884f0758b39c3ed",
           "evidence": [
             "development/levels/rebuild/wharf-case-pass/checkpoint.json",
-            "development/levels/rebuild/wharf-sorter-fit-pass/README.md"
+            "development/levels/rebuild/wharf-sorter-fit-pass/README.md",
+            "development/levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md"
           ],
           "defects": [
             "DEV-676",
             "DEV-871"
           ],
-          "next_action": "The named fish house work bay passed authoritative sheet reads from both working postures. Complete the remaining furnishing survey, ordinary Solo and LAN dispatch, and physical-hardware acceptance."
+          "next_action": "Ordinary Castle Solo and the live LAN work bay load the signed fitting. Continue the unfitted rooms, site-specific clutter and physical-hardware and installed acceptance."
         }
       },
       "arrival_bearing_pass": {
@@ -5368,14 +5369,15 @@
         },
         "S11": {
           "status": "IN_PROGRESS",
-          "source_sha": "6286ca5267ba46242e9f36ae71b74eed8644543c",
+          "source_sha": "9bd6419a4a1a3d16b6381e2a6884f0758b39c3ed",
           "evidence": [
             "development/levels/rebuild/gallows-track-stores-pass/standard-package-receipt.json",
             "development/levels/rebuild/gallows-track-stores-pass/case.tsv",
-            "development/levels/rebuild/gallows-site-finish-pass/README.md"
+            "development/levels/rebuild/gallows-site-finish-pass/README.md",
+            "development/levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md"
           ],
           "defects": [],
-          "next_action": "Complete remaining room and encounter coverage, then qualify default dispatch and exact installed gameplay."
+          "next_action": "Ordinary Castle Solo and LAN load the signed railway finishes. Fit the other railway rooms, close the encounter coverage and qualify exact installed gameplay."
         }
       },
       "arrival_bearing_pass": {

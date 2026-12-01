@@ -171,12 +171,42 @@ public final class BeckenburgDesktopE2ETest {
             method.setAccessible(true);method.invoke(castle,station);
         }catch(ReflectiveOperationException failed){throw new AssertionError("Station "+station+" failed",failed);}
     }
+    private record SoloExpectation(SiteCatalog.Location location, String revision, String collision,
+                                   boolean greywater) {}
+
+    private static String option(String[] args, String prefix) {
+        return java.util.Arrays.stream(args).filter(arg -> arg.startsWith(prefix))
+            .map(arg -> arg.substring(prefix.length())).findFirst().orElse(null);
+    }
+
+    private static SoloExpectation soloExpectation(String[] args) {
+        if (java.util.List.of(args).contains("--greywater")) {
+            return new SoloExpectation(SiteCatalog.Location.GREYWATER,
+                "0af61527caea10c7284effc7b402c9a61369caf5578dab8ee7be174ef0bc3108-71b299ecd25a6dee",
+                "481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df",true);
+        }
+        String id = option(args,"--solo-site=");
+        if (id == null) return null;
+        var mission = MissionSites.byId(id);
+        var location = mission.location();
+        String revision = option(args,"--solo-revision=");
+        String collision = option(args,"--solo-collision=");
+        if (location == null || revision == null || revision.isBlank()
+                || collision == null || !collision.matches("[0-9a-f]{64}"))
+            throw new IllegalArgumentException("Use --solo-site=<map-id> --solo-revision=<revision> --solo-collision=<sha256>");
+        if (!mission.title().equals(location.label)) throw new AssertionError("Unexpected Castle map label for "+id);
+        return new SoloExpectation(location,revision,collision,false);
+    }
+
     public static void main(String[] args)throws Exception{
         if(GraphicsEnvironment.isHeadless())throw new AssertionError("Actual desktop required");
-        boolean greywater=java.util.List.of(args).contains("--greywater");
-        var location=greywater?SiteCatalog.Location.GREYWATER:SiteCatalog.Location.HOUSE;
-        if(greywater&&System.getProperties().stringPropertyNames().stream().anyMatch(key->key.startsWith("beckenburg.review.greywater")))
-            throw new AssertionError("Greywater needs to launch without any review override");
+        var expected=soloExpectation(args);
+        var location=expected==null?SiteCatalog.Location.HOUSE:expected.location();
+        if(expected!=null){
+            String reviewPrefix=expected.greywater()?"beckenburg.review.greywater":"beckenburg.review.";
+            if(System.getProperties().stringPropertyNames().stream().anyMatch(key->key.startsWith(reviewPrefix)))
+                throw new AssertionError(location.label+" needs to launch without a review override");
+        }
         Files.createDirectories(OUTPUT);
         try{
             InvestigationGame.main(new String[0]);
@@ -244,8 +274,9 @@ public final class BeckenburgDesktopE2ETest {
                 JComboBox<?> site=sitePicker(dispatch);
                 if(site==null)throw new AssertionError("Solo location selector missing");
                 site.setSelectedItem(location);
-                if(site.getSelectedItem()!=location)
-                    throw new AssertionError("Could not dispatch authored "+location.label);
+                if(site.getSelectedItem()!=location || expected!=null
+                        && !site.getSelectedItem().toString().equals(location.label+" / PLAYABLE"))
+                    throw new AssertionError("Could not dispatch the playable Castle label "+location.label);
                 JButton approve=button(dispatch,"START ROUND");
                 if(approve==null)throw new AssertionError("Solo START ROUND button unavailable");
                 approve.doClick();
@@ -257,20 +288,29 @@ public final class BeckenburgDesktopE2ETest {
                 ()->soloInitialFrameReady(solo)?solo:null,65);
             if(rendered==null)throw new AssertionError(
                 "Solo case first actual sized scene never completed; inspect diagnostics");
-            if(greywater){
+            if(expected!=null){
                 var mapField=LanWorldPanel.class.getDeclaredField("map");
                 mapField.setAccessible(true);
                 var map=waitForResponsive(()->{
                     var current=(HouseMap)mapField.get(solo);
-                    return current.site()==HouseMap.Site.GREYWATER&&soloFrameCount(solo)>=3?current:null;
+                    return current.site()==SiteCatalog.mapFor(location)&&soloFrameCount(solo)>=3?current:null;
                 },20);
-                if(map==null||!map.nativeInvestigation().physics().sha256().equals("481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df")
-                        ||map.clutter().states().stream().filter(tin->tin.kind()==LooseClutter.Kind.FISH_TIN).count()!=2)
-                    throw new AssertionError("Ordinary Solo did not render the signed Greywater map and its two reject tins");
-                Files.writeString(OUTPUT.resolve("desktop-load.txt"),"PASS Greywater from the ordinary Solo picker\nrevision="+map.level().revision()
-                    +"\ncollision_sha256="+map.nativeInvestigation().physics().sha256()+"\nfish_tins=2\n");
+                if(map==null||map.nativeInvestigation()==null
+                        ||!map.level().revision().equals(expected.revision())
+                        ||!map.nativeInvestigation().physics().sha256().equals(expected.collision()))
+                    throw new AssertionError("Ordinary Solo did not render the expected signed "+location.label+" map");
+                String extra="";
+                String label=location.label;
+                if(expected.greywater()){
+                    if(map.clutter().states().stream().filter(tin->tin.kind()==LooseClutter.Kind.FISH_TIN).count()!=2)
+                        throw new AssertionError("Ordinary Greywater Solo lost its two signed reject tins");
+                    extra="fish_tins=2\n";
+                    label="Greywater";
+                }
+                Files.writeString(OUTPUT.resolve("desktop-load.txt"),"PASS "+label+" from the ordinary Solo picker\nrevision="
+                    +map.level().revision()+"\ncollision_sha256="+map.nativeInvestigation().physics().sha256()+"\n"+extra);
                 SwingUtilities.invokeAndWait(frame::dispose);
-                System.out.println("PASS signed Greywater loaded from the ordinary Solo location picker and advanced the live view");
+                System.out.println("PASS signed "+label+" loaded from the ordinary Solo location picker and advanced the live view");
                 System.exit(0);
             }
             Boolean opening=waitForResponsive(

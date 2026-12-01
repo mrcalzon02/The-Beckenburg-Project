@@ -1,6 +1,6 @@
 # Gallows Pass railway hut finishes
 
-Use `-Dbeckenburg.review.gallowsSiteFinishes=true` before `-jar` to launch the fitted and textured Track Stores and Signal Hut. This opt-in takes priority when both Gallows review options are enabled. The earlier `beckenburg.review.gallowsTrackStores` option and ordinary dispatch retain their original signed revisions.
+The ordinary Gallows picker selects the fitted and textured Track Stores and Signal Hut. `-Dbeckenburg.review.gallowsSiteFinishes=true` also selects these finishes and takes priority over earlier review options. `-Dbeckenburg.review.gallowsTrackStores=true` selects the prior furnishing pass. `-Dbeckenburg.review.gallowsBaseline=true` selects the original railway revision.
 
 Track Stores has red stock brick below the old lime skim and an aggregate service floor. The work aisle shows polishing at the chest, vice bench and spare relay. Grit collects at the siding door and grease darkens the floor by the rail-maintenance fittings. The Signal Hut uses 210 mm pitch-pine boards, blue-green matchboarding and cream distemper. The worn boards follow three doors, the operator desk, the generator and breaker approach and the refuge.
 
@@ -25,5 +25,6 @@ The four new opaque architectural material roles rebind 36 faces. Each has an em
 - [Reimported material channels](reimported-surface-materials.json)
 - [Eligible static mip budgets](mip-budgets.tsv)
 - [Combined archive, live signal-hut case and physical RTX measurements](../verification/wharf-gallows-2026-11-30/README.md)
+- [Ordinary Castle dispatch](../verification/wharf-gallows-default-2026-11-30/README.md)
 
 The authoring tool is `tools/bake_gallows_site_finishes.py`. Run it with a Python including NumPy and supply `--output` to choose the bake destination. Blender runs `tools/verify_gallows_site_finishes.py` against the promoted export. The package witness `org.beckenburg.GallowsSiteFinishReview` takes the review output path and this signed packet directory. `org.beckenburg.GallowsWearPaths` replays the standing and crouched floor-wear centre lines against the furnished Track Stores parent.

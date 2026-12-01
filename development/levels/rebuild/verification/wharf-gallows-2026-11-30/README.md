@@ -22,4 +22,4 @@ Castle and all 29 locations completed the unchanged residency check in 101.61 se
 
 The frozen `6a18638c` package completed all six default TCP investigations with source-identical collision. It used the former Greywater default. The promoted Greywater was separately verified through ordinary Solo and LAN dispatch. [Frozen six-site receipt](preceding-six-site-cases.json) · [Promoted Greywater](../../greywater-default-pass/README.md)
 
-The new Wharf and Gallows versions are available through their documented review flags. Ordinary promotion, clean-machine installation, hosted confirmation and public release remain open.
+This archive used the documented review flags. A subsequent Windows package also selects the fitted sites in ordinary play. [Ordinary selection and multiplayer evidence](../wharf-gallows-default-2026-11-30/README.md)

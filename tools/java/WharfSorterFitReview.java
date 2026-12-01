@@ -128,6 +128,9 @@ final class WharfSorterFitReview {
 
     private static HouseMap packagedFit(HouseMap before, WharfNativeLevel.Source source) {
         String established=before.level().revision();
+        var ordinary=new HouseMap(SITE);
+        require(ordinary.level().equals(source.level()),"Ordinary Wharf missed the fitted revision");
+        rejectsRevision(established);
         System.setProperty(WharfNativeLevel.REVIEW_PROPERTY,"true");
         var prior=new HouseMap(SITE);
         require(prior.level().equals(before.level())
@@ -147,9 +150,11 @@ final class WharfSorterFitReview {
         System.clearProperty(WharfNativeLevel.SORTER_FIT_PROPERTY);
         rejectsRevision(fit.level().revision());
         require(WharfNativeLevel.sceneFor(fit.level())==fit.nativeInvestigation(), "Open fitted map fell back to older scene");
-        require(new HouseMap(SITE).level().equals(before.level()), "Default network revision drifted");
+        require(new HouseMap(SITE).level().equals(before.level()), "Legacy network revision drifted");
         System.clearProperty(WharfNativeLevel.REVIEW_PROPERTY);
-        return fit;
+        require(new HouseMap(SITE).nativeInvestigation()==ordinary.nativeInvestigation(),
+            "Fitted ordinary scene changed after review selection");
+        return ordinary;
     }
 
     private static void rejectsRevision(String revision) {
@@ -166,7 +171,9 @@ final class WharfSorterFitReview {
         System.clearProperty(WharfNativeLevel.REVIEW_PROPERTY);
         var base = original();
         var fit = load(Path.of(args[0]), "wharf-sorter-fit");
+        System.setProperty(WharfNativeLevel.REVIEW_PROPERTY,"true");
         var before = new HouseMap(SITE);
+        System.clearProperty(WharfNativeLevel.REVIEW_PROPERTY);
         require(before.level().equals(base.level()) && before.nativeInvestigation().revision().equals(base.scene().revision()),
             "Portable parent differs from advanced normal dispatch");
         boolean packaged = List.of(args).contains("--packaged");

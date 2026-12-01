@@ -35,12 +35,16 @@ final class WharfNativeLevel {
 
     private WharfNativeLevel() {}
 
+    private static boolean fittedSelected() {
+        return Boolean.getBoolean(SORTER_FIT_PROPERTY) || !Boolean.getBoolean(REVIEW_PROPERTY);
+    }
+
     static LevelDefinition definition() {
-        return source(Boolean.getBoolean(SORTER_FIT_PROPERTY)).level();
+        return source(fittedSelected()).level();
     }
 
     static NativeInvestigationScene sceneFor(LevelDefinition level) {
-        boolean fitted = Boolean.getBoolean(SORTER_FIT_PROPERTY);
+        boolean fitted = fittedSelected();
         var selected = source(fitted);
         if (selected.level().equals(level)) return selected.scene();
         var other = source(!fitted);

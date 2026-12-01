@@ -31,8 +31,10 @@ final class GallowsTrackStoresReview {
             }
         }
         System.clearProperty(SELECTOR);
+        System.clearProperty(GallowsNativeLevel.FINISH_PROPERTY);
+        System.setProperty(GallowsNativeLevel.BASELINE_PROPERTY,"true");
         var base=new HouseMap(SITE);
-        require(base.level().revision().equals(ORIGINAL_REVISION)&&resolves(base),"Ordinary Gallows default changed");
+        require(base.level().revision().equals(ORIGINAL_REVISION)&&resolves(base),"Original Gallows revision changed");
         HouseMap map;
         if(args.length==4) {
             var packet=Path.of(args[3]);

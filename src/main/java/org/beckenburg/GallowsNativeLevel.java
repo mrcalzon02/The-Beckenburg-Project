@@ -2,6 +2,7 @@ package org.beckenburg;
 
 /** Packaged scene of Gallows Pass Railway. */
 final class GallowsNativeLevel {
+    static final String BASELINE_PROPERTY = "beckenburg.review.gallowsBaseline";
     static final String TRACK_STORES_PROPERTY = "beckenburg.review.gallowsTrackStores";
     static final String TRACK_STORES_DIRECTORY = "/org/beckenburg/sites/wld-12/track-stores/";
 
@@ -26,7 +27,8 @@ final class GallowsNativeLevel {
 
     private static SurveyedNativeLevel.Source source() {
         if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
-        return Boolean.getBoolean(TRACK_STORES_PROPERTY) ? TrackStores.SOURCE : Packaged.SOURCE;
+        if (Boolean.getBoolean(TRACK_STORES_PROPERTY)) return TrackStores.SOURCE;
+        return Boolean.getBoolean(BASELINE_PROPERTY) ? Packaged.SOURCE : SiteFinishes.SOURCE;
     }
 
     static LevelDefinition definition() {

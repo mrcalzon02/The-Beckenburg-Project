@@ -39,7 +39,10 @@ final class GallowsSiteFinishReview {
         verifyBundledSource(Path.of(args[1]));
         System.clearProperty(TRACK_STORES);
         System.clearProperty(FINISHES);
-        var defaultRailway=checkDispatch(RAILWAY,RAILWAY_PHYSICS,ORIGINAL,FINISHED);
+        System.clearProperty(GallowsNativeLevel.BASELINE_PROPERTY);
+        var ordinary=checkDispatch(FINISHED,PHYSICS,RAILWAY,ORIGINAL);
+        System.setProperty(GallowsNativeLevel.BASELINE_PROPERTY,"true");
+        var railway=checkDispatch(RAILWAY,RAILWAY_PHYSICS,ORIGINAL,FINISHED);
         System.setProperty(TRACK_STORES,"true");
         var before=checkDispatch(ORIGINAL,PHYSICS,RAILWAY,FINISHED);
         System.clearProperty(TRACK_STORES);
@@ -47,14 +50,19 @@ final class GallowsSiteFinishReview {
         var after=checkDispatch(FINISHED,PHYSICS,RAILWAY,ORIGINAL);
         System.setProperty(TRACK_STORES,"true");
         var both=checkDispatch(FINISHED,PHYSICS,RAILWAY,ORIGINAL);
-        require(both.nativeInvestigation()==after.nativeInvestigation(),"Cumulative selector precedence changed");
+        require(both.nativeInvestigation()==after.nativeInvestigation()
+                && ordinary.nativeInvestigation()==after.nativeInvestigation(),
+                "Ordinary or cumulative selector scene binding changed");
         System.clearProperty(FINISHES);
         require(checkDispatch(ORIGINAL,PHYSICS,RAILWAY,FINISHED).nativeInvestigation()==before.nativeInvestigation(),
                 "Prior Track Stores dispatch changed");
         System.clearProperty(TRACK_STORES);
-        require(checkDispatch(RAILWAY,RAILWAY_PHYSICS,ORIGINAL,FINISHED).nativeInvestigation()==defaultRailway.nativeInvestigation(),
+        require(checkDispatch(RAILWAY,RAILWAY_PHYSICS,ORIGINAL,FINISHED).nativeInvestigation()==railway.nativeInvestigation(),
                 "Original Gallows dispatch changed");
-        System.out.println("PASS three exact Gallows archive revisions, explicit cumulative precedence and inactive network rejection");
+        System.clearProperty(GallowsNativeLevel.BASELINE_PROPERTY);
+        require(checkDispatch(FINISHED,PHYSICS,RAILWAY,ORIGINAL).nativeInvestigation()==ordinary.nativeInvestigation(),
+                "Ordinary Gallows dispatch changed");
+        System.out.println("PASS ordinary and three explicit Gallows selections, cumulative precedence and inactive network rejection");
         require(after.valid() && RitualSites.valid(after) && before.level().sockets().equals(after.level().sockets())
                 && before.level().rooms().equals(after.level().rooms()) && before.level().portals().equals(after.level().portals())
                 && before.level().dock().equals(after.level().dock()) && before.level().sounds().equals(after.level().sounds())

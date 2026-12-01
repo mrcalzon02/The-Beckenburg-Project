@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-874 — Wharf field fixture expires before an accepted rite can settle
+
+**Status:** FIXTURE_DEADLINE_CORRECTED_AND_LOCALLY_REPLAYED · **Affected:** Wharf four-peer field case regression witness
+
+The case accepted the ward and started the correct rite, then the fixture stopped waiting for the result after 8.5 seconds.
+
+Cause / uncertainty: The fixed wait expired before a valid rite running for 750 to 1,050 host ticks could settle.
+
+Fix / next action: Use the shared deadline-aware ritual witness and keep exact result assertions on all four peers for banishment, cleansing and absolution.
+
+Evidence and verification: [Wharf ordinary case and packaged evidence](../levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md)
+
+Older-map obligation: Use the authoritative configured duration in local case witnesses and preserve wrong and broken ritual rejection.
+
 ### DEV-873 — Eight Pines washer controls face across the intended working approach
 
 **Status:** NAMED_LAUNDRY_FIT_VERIFIED · **Affected:** Eight Pines Motor Lodge laundry washer and folding aisle

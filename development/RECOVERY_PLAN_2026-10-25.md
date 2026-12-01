@@ -1,5 +1,13 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Wharf and Gallows ordinary Solo and LAN dispatch
+
+The local Windows archive `d8db96943b6b5c2a7f489dc1dce6ff42e68fcb16c23955f6f358428ab83cc08f` loads the fitted Wharf and Gallows through the normal Castle Solo picker and LAN selection. Both desktop cases advanced real gameplay frames, and the older explicit selectors kept their source revisions. The archive retains all 281 native site resources and reproduces 20 software gallery frames. [Exact selection reports](levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md)
+
+No-flag Wharf passed both reading postures, the fish-house camera and blocked sightline, spatial EMF, the extraction roster, and all three authored rites on four peers each. The Gallows three-peer case reached `ABSOLVED` with 534 credits and 154 XP on source-identical collision. The independent packaged round and native Castle startup passed. The complete Castle and 29-site residency check finished in 85.68 seconds. [Wharf field cases](levels/rebuild/verification/wharf-gallows-default-2026-11-30/wharf-field-cases.tsv) · [Gallows case](levels/rebuild/verification/wharf-gallows-default-2026-11-30/gallows-case.tsv)
+
+The next measured room is St. Brigid's music archive beside the choir. Main remains `cad0f82176d732062fd0095c98c8c9e0b3eb458d`, and draft PR #88 retains the authorized `e47037a56a6847d96f16a4a30d8dbd10d94a485f`. Clean-machine installation, hosted confirmation and production publication remain open. [Draft review](https://github.com/mrcalzon02/The-Beckenburg-Project/pull/88)
+
 ## 2026-11-30 — Eight Pines laundry working aisle
 
 The fitted washer points its drum and controls into the work aisle and carries the same electrical device identity. A supported folding table reuses the existing lodge model and holds the original towel stock. The final setback retained all 22 routes, 504 door checks and 2,502 cleansing posture checks, with two added usable stances. The package reproduced eight matched views. [Eight Pines fitting](levels/rebuild/eight-pines-laundry-pass/README.md)

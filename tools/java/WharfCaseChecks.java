@@ -14,7 +14,21 @@ final class WharfCaseChecks {
 
     public static void main(String[] args) throws Exception {
         var report = new java.util.ArrayList<String>();
-        fieldActions(WharfNativeLevel.definition(), report);
+        if (args.length == 0) {
+            fieldActions(WharfNativeLevel.definition(), report);
+        } else {
+            require(args.length == 3 && args[0].equals("--ordinary"),
+                "WharfCaseChecks [--ordinary <revision> <collision-sha256>]");
+            require(System.getProperties().stringPropertyNames().stream().noneMatch(
+                key -> key.startsWith("beckenburg.review.wharf")), "Ordinary Wharf must have no review override");
+            var map = new HouseMap(HouseMap.Site.WHARF);
+            require(map.level().revision().equals(args[1])
+                && map.nativeInvestigation().physics().sha256().equals(args[2]), "Ordinary Wharf selected a different signed revision");
+            auditDispatch(map.level(),map.nativeInvestigation());
+            report.add("ordinary_revision\t"+map.level().revision());
+            report.add("collision_sha256\t"+map.nativeInvestigation().physics().sha256());
+            fieldActions(map.level(),report);
+        }
         report.forEach(System.out::println);
     }
 
@@ -189,12 +203,13 @@ final class WharfCaseChecks {
             sendRite(witness.client, rite);
             witness.await("ACCEPT|" + operation + "|RITUAL STARTED");
             remote.awaitExact("RITUAL|STARTED|" + rite);
-            String result = switch (rite) {
-                case BANISHMENT -> "BANISHED";
-                case CLEANSING -> "CLEANSED";
-                case ABSOLUTION -> "ABSOLVED";
+            var result = switch (rite) {
+                case BANISHMENT -> LanCase.Outcome.BANISHED;
+                case CLEANSING -> LanCase.Outcome.CLEANSED;
+                case ABSOLUTION -> LanCase.Outcome.ABSOLVED;
             };
-            for (var peer : peers) peer.await("RESULT|" + result, 8500);
+            NativeSchoolInteriorReview.awaitRiteResult(host,witness,result);
+            for (var peer : peers) if (peer != witness) peer.awaitExact("RESULT|" + result);
             require(!host.running(), "Accepted Wharf rite did not settle");
             report.add("named_" + rite.name().toLowerCase(java.util.Locale.ROOT) + "\t" + map.roomName(site.room())
                        + ", van refusal, " + result + " on all four peers");
