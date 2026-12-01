@@ -15,12 +15,13 @@ final class AsylumContinuousReview {
     private AsylumContinuousReview(){}
 
     public static void main(String[] args)throws Exception{
-        System.setProperty(AsylumNativeLevel.REVIEW_PROPERTY,"true");
         var map=new HouseMap(SITE);
+        require(map.nativeInvestigation()!=null,"Hospital dispatch did not load the native reconstruction");
         var report=new ArrayList<String>();
         report.add("named_revision\t"+map.level().revision());
-        review(map,report);
-        Files.write(Path.of(args[0]),report);
+        report.add("collision_sha256\t"+map.nativeInvestigation().physics().sha256());
+        try{review(map,report);}
+        finally{Files.write(Path.of(args[0]),report);}
     }
 
     private static void review(HouseMap map,List<String> report)throws Exception{
@@ -46,23 +47,23 @@ final class AsylumContinuousReview {
             for(int i=0;i<9;i++)at=NativeSchoolInteriorReview.step(scout,0,-100,0);
             at=walk(scout,at,new Vec(27.772,0,76),new Vec(27.772,0,72),new Vec(32,0,72),
                 new Vec(32,0,64),new Vec(30,0,64));
-            at=open(map,replica,scout,witness,at,470);
+            at=open(authority,replica,scout,witness,at,470);
             at=walk(scout,at,new Vec(30,0,54),new Vec(32,0,52));
-            at=open(map,replica,scout,witness,at,471);
+            at=open(authority,replica,scout,witness,at,471);
             at=walk(scout,at,new Vec(39.5,0,52));
-            at=open(map,replica,scout,witness,at,472);
+            at=open(authority,replica,scout,witness,at,472);
             at=walk(scout,at,new Vec(39.5,0,56),new Vec(41,0,56));
             at=refuge(authority,scout,at,8,report);
             pass(report,"admission","Real cargo ramp, admission door, interview door and records door");
             at=walk(scout,at,new Vec(41,0,56),new Vec(39.5,0,56),new Vec(39.5,0,52),
                 new Vec(32,0,52),new Vec(27.5,0,54));
-            at=open(map,replica,scout,witness,at,473);
+            at=open(authority,replica,scout,witness,at,473);
             at=walk(scout,at,new Vec(27.5,0,45));
-            at=open(map,replica,scout,witness,at,477);
+            at=open(authority,replica,scout,witness,at,477);
             at=walk(scout,at,new Vec(18,0,45),new Vec(18,0,46),new Vec(12.1,0,46));
             at=refuge(authority,scout,at,2,report);
             at=walk(scout,at,new Vec(12.1,0,46),new Vec(18,0,46),new Vec(18,0,42));
-            at=open(map,replica,scout,witness,at,474);
+            at=open(authority,replica,scout,witness,at,474);
             require(room(authority,at)==12,"Court doors did not lead to the supported patient court");
             at=walk(scout,at,new Vec(18,0,34.5),new Vec(18,0,42),new Vec(18,0,45),new Vec(27.5,0,45),
                 new Vec(27.5,0,31),new Vec(27.5,0,28.10),new Vec(30.25,0,28.10),new Vec(30.25,0,21.1),new Vec(32,0,21.1));
@@ -89,12 +90,16 @@ final class AsylumContinuousReview {
             pass(report,"service_stair","The physical cellar flight reached −3 m and returned to the ground service corridor");
 
             at=walk(scout,at,new Vec(27.5,0,20.5));
-            at=open(map,replica,scout,witness,at,476);
+            at=open(authority,replica,scout,witness,at,476);
             at=walk(scout,at,new Vec(18,0,20.5));
             require(room(authority,at)==4,"The ward door did not reach the true anchor");
+            ghost.client.ghost(GhostDomain.Action.WHISPER,4);
+            ghost.await("ACCEPT|GHOST|WHISPER|");
             scout.client.scan(LanCase.Tool.EMF);
             scout.await("ACCEPT|SCAN|READING EMF");
-            witness.awaitMatching(frame->frame.startsWith("CASEFILE|")&&frame.contains("|EMF|"),"ward EMF observation",5000);
+            var observation=witness.awaitMatching(frame->frame.startsWith("CASEFILE|")&&frame.contains("|EMF|"),"ward EMF observation",5000);
+            require(LanEvidenceJournal.Entry.decode(observation).finding()==LanEvidenceJournal.Finding.OBSERVED,
+                "Hospital witness did not receive a real evidence observation");
             scout.client.identify(TYPE);
             scout.await("ACCEPT|IDENTIFY|ENTITY HYPOTHESIS RECORDED SPIRIT");
             scout.client.ward();
@@ -107,9 +112,7 @@ final class AsylumContinuousReview {
             scout.client.absolve();
             scout.await("ACCEPT|ABSOLVE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|ABSOLUTION");
-            scout.await("RESULT|ABSOLVED",15000);
-            witness.awaitExact("RESULT|ABSOLVED");
-            ghost.awaitExact("RESULT|ABSOLVED");
+            NativeSchoolInteriorReview.awaitCaseSettlement(host,scout,witness,ghost,"ABSOLVED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));
             require(result.outcome()==LanCase.Outcome.ABSOLVED&&result.credits()>0&&result.xp()>0,
                 "The host did not settle the resolved ward investigation");
