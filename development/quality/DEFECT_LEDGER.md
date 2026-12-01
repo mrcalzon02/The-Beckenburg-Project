@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-875 — St. Brigid music archive has an empty working room above the choir
+
+**Status:** NAMED_ARCHIVE_AND_TCP_VERIFIED · **Affected:** St. Brigid Parish music archive and its west approach from the choir
+
+The upper archive contains the room shell and door without a place to store or read its scores.
+
+Cause / uncertainty: The devotional furnishing pass fitted worship and refuge areas while the music library retained its architectural blockout.
+
+Fix / next action: Fit the existing archive cabinet, desk and facing chair on the signed slab. Seat bound stock and an open evensong score on the actual desk surface. Exercise both working approaches and the connected choir stair.
+
+Evidence and verification: [St. Brigid music archive fitting](../levels/rebuild/parish-music-archive-pass/README.md)
+
+Older-map obligation: Check each child room against its assigned use and verify desk bearing and chair direction before baking floor wear.
+
 ### DEV-874 — Wharf field fixture expires before an accepted rite can settle
 
 **Status:** FIXTURE_DEADLINE_CORRECTED_AND_LOCALLY_REPLAYED · **Affected:** Wharf four-peer field case regression witness

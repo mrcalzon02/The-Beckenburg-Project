@@ -21,6 +21,7 @@ final class ParishNativeLevel {
     static final String SERVICE_FURNISHINGS_PROPERTY = "beckenburg.review.parishServiceFurnishings";
     static final String FINISH_PROPERTY = "beckenburg.review.parishSiteFinishes";
     static final String DEVOTIONAL_PROPERTY = "beckenburg.review.parishDevotionalFurnishings";
+    static final String MUSIC_ARCHIVE_PROPERTY = "beckenburg.review.parishMusicArchive";
     private static final String BINDING = "parish-measured-scene";
     private static final Dock DOCK = new Dock(22, 0, 51, -Math.PI / 2);
     private static final Set<String> VAULTS = Set.of("vault-west-a", "vault-west-b", "vault-east", "vault-north");
@@ -32,7 +33,7 @@ final class ParishNativeLevel {
             || Boolean.getBoolean(CHAPEL_PROPERTY) || Boolean.getBoolean(NAVE_PROPERTY)
             || Boolean.getBoolean(ARCHITECTURE_PROPERTY) || Boolean.getBoolean(DETAIL_PROPERTY)
             || Boolean.getBoolean(SERVICE_FURNISHINGS_PROPERTY) || Boolean.getBoolean(FINISH_PROPERTY)
-            || Boolean.getBoolean(DEVOTIONAL_PROPERTY);
+            || Boolean.getBoolean(DEVOTIONAL_PROPERTY) || Boolean.getBoolean(MUSIC_ARCHIVE_PROPERTY);
     }
 
     static LevelDefinition definition() {
@@ -85,7 +86,13 @@ final class ParishNativeLevel {
             load("parish-devotional-furnishings", "devotional-furnishings/", true);
     }
 
+    private static final class MusicArchive {
+        static final PackagedInvestigationLevel.Source SOURCE =
+            load("parish-music-archive", "music-archive/", true);
+    }
+
     private static PackagedInvestigationLevel.Source selected() {
+        if (Boolean.getBoolean(MUSIC_ARCHIVE_PROPERTY)) return MusicArchive.SOURCE;
         if (Boolean.getBoolean(DEVOTIONAL_PROPERTY)) return Devotional.SOURCE;
         if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
         if (Boolean.getBoolean(SERVICE_FURNISHINGS_PROPERTY)) return ServiceFurnishings.SOURCE;

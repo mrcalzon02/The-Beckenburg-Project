@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16208,
+  "count": 16214,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -153336,6 +153336,72 @@
       "bytes": 349374,
       "sha256": "ece8e9ac1182e40e125afa7f1a0dede85c1332f45b4b4a2ec7cf02c4d1a14a88",
       "git_blob_sha": "0e97047e23decec894a482585451512893653ef9"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-cabinet-before.png",
+      "url": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-cabinet-before.png",
+      "title": "Music archive cabinet before",
+      "kind": "Runtime Parish choir archive furnishings and evensong score",
+      "width": 880,
+      "height": 580,
+      "bytes": 315528,
+      "sha256": "d3acfe6693eb7aef0a915572b3c4f9c657492191a37451533454487239cbaa7a",
+      "git_blob_sha": "6024bee5aa6c0c145cb91334455f3cd930214895"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-cabinet-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-cabinet-fitted.png",
+      "title": "Music archive cabinet fitted",
+      "kind": "Runtime Parish choir archive furnishings and evensong score",
+      "width": 880,
+      "height": 580,
+      "bytes": 198851,
+      "sha256": "e255ea3e135a29713cbad526964e0591a6f0ba7929d4d02a84c886ba5f586f07",
+      "git_blob_sha": "40416cae48e530de3f5ada719536de215f456539"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-from-entry-before.png",
+      "url": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-from-entry-before.png",
+      "title": "Music archive from entry before",
+      "kind": "Runtime Parish choir archive furnishings and evensong score",
+      "width": 880,
+      "height": 580,
+      "bytes": 395094,
+      "sha256": "d1d3dbe99eb282c869aa05699b3bc0fd673a8f4838e59291d8d0d85169d73703",
+      "git_blob_sha": "b2c86d4ad00fe33676302f9beed19a9b95cc8f50"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-from-entry-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-from-entry-fitted.png",
+      "title": "Music archive from entry fitted",
+      "kind": "Runtime Parish choir archive furnishings and evensong score",
+      "width": 880,
+      "height": 580,
+      "bytes": 377923,
+      "sha256": "6325be825708952d39143467509075ba070fe0c2598eae1194baf53588aa4248",
+      "git_blob_sha": "91123fec20e621263e168c95883f5c1d08942ad9"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-working-score-before.png",
+      "url": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-working-score-before.png",
+      "title": "Music archive working score before",
+      "kind": "Runtime Parish choir archive furnishings and evensong score",
+      "width": 880,
+      "height": 580,
+      "bytes": 360040,
+      "sha256": "5ac89f8a2e0b19f168617b495530ba081a0d378087f3e49df03522900113187f",
+      "git_blob_sha": "463aa9c3e255d583dc69fcebbbb2962e848767fe"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-working-score-fitted.png",
+      "url": "development/levels/rebuild/captures/parish-music-archive-pass/music-archive-working-score-fitted.png",
+      "title": "Music archive working score fitted",
+      "kind": "Runtime Parish choir archive furnishings and evensong score",
+      "width": 880,
+      "height": 580,
+      "bytes": 309881,
+      "sha256": "37c16655f8d360b59554984cf6b05192a5d7c0603ef6c6e60f03f97da701af16",
+      "git_blob_sha": "bd9bf6e4484e25dd3e7063da71f7792e7aae0f96"
     },
     {
       "path": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-fitted.png",

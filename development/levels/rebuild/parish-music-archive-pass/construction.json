@@ -1,0 +1,187 @@
+{
+  "source": {
+    "parish-devotional-furnishings.glb": "161422917f2ce4486c7801348ef7c05195962178b0526c020529d5833390815c",
+    "parish-devotional-furnishings.hcs2": "d9c54e96188ff9f05d3939e505f73833a78c605dc98b7fc5f82482d9be84c550",
+    "runtime-input.tsv": "43454300259133b72ef4c55a7cea74f22b654bd922e288da06b974ad59954e09",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "exact_parent_archive_sha256": "6c5fcd715c99fc494a1a83158b735a7f120243b6fe5567ae5c2729b994aa5432",
+  "signed": {
+    "parish-music-archive.glb": "9f07e5f3b0b1fa5186b316f388e81dd160a23af6ac33baa6f302f01b3f4cecfb",
+    "parish-music-archive.hcs2": "4131a2619b4b7ee0d3df1676f1aa3df7df587de4ab85a6475e7db6e42c3e684c",
+    "runtime-input.tsv": "43454300259133b72ef4c55a7cea74f22b654bd922e288da06b974ad59954e09",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "floor_authority": "CHURCH bay complete plate ([26, 26, 34, 34], 3) region0",
+  "inherited_component_bytes": 586,
+  "added_components": 5,
+  "exported_faces": 888,
+  "original_glb": {
+    "original_binary_bytes_preserved": 6783664,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  },
+  "delivered": {
+    "score desk": {
+      "asset": "level_blockout_headmaster_desk",
+      "sha256": "0c5e6f6383716091ccd60c36337dc6bae4fa2b0d9b0320e7b46c55c04516a617",
+      "bounds": [
+        [
+          31.267498,
+          3.0,
+          26.483002
+        ],
+        [
+          32.932499,
+          3.7245,
+          27.257
+        ]
+      ],
+      "pivot": [
+        32.099998474121094,
+        2.941499948501587,
+        26.8700008392334
+      ],
+      "yaw": 0,
+      "scale": 0.9,
+      "support": "measured existing slab",
+      "nodes": [
+        "Parish score desk 01"
+      ]
+    },
+    "score chair": {
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          31.842724,
+          3.0,
+          27.877295
+        ],
+        [
+          32.357269,
+          4.008264,
+          28.402702
+        ]
+      ],
+      "pivot": [
+        32.099891662597656,
+        3.0,
+        28.122350692749023
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab",
+      "nodes": [
+        "Parish score chair 01"
+      ]
+    },
+    "folio cabinet": {
+      "asset": "level_blockout_archive_cabinet",
+      "sha256": "e4b5e2e6f085980a68b8d151aa4fdbec3ee359f5e7a8ccf02d6c3a0d4f6583ec",
+      "bounds": [
+        [
+          33.286499,
+          3.0,
+          28.309999
+        ],
+        [
+          33.813499,
+          5.0,
+          29.390001
+        ]
+      ],
+      "pivot": [
+        33.57849884033203,
+        3.0,
+        28.850000381469727
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "nodes": [
+        "Parish folio cabinet 01"
+      ]
+    },
+    "open working score": {
+      "asset": "open_book_mp_1",
+      "sha256": "1b7199f26c1313f661f025dff618535752ae40ddb9626f083b7f449cf8aa5795",
+      "bounds": [
+        [
+          31.733191,
+          3.7115,
+          26.724199
+        ],
+        [
+          32.18681,
+          3.760983,
+          27.0158
+        ]
+      ],
+      "pivot": [
+        31.959999084472656,
+        3.7121384143829346,
+        26.869998931884766
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1.08,
+      "support": [
+        "Mine case score desk 01"
+      ],
+      "tabletop_contact_y": 3.7109999656677246,
+      "contact_gap_m": 0.0005,
+      "nodes": [
+        "Parish open working score 01"
+      ],
+      "printed_leaves": {
+        "top_face_count": 16,
+        "image_sha256": "f2be9a9d3e3bbd8849828dd44dea02c9f10958c77931c1209091ddbd96e15488",
+        "reads_from": "positive world Z"
+      }
+    },
+    "spare bound folio": {
+      "asset": "book_mp_2",
+      "sha256": "fb8d4f4115ae583a24c07971df34367992d1983d19842e4be5194495fde5449f",
+      "bounds": [
+        [
+          32.537094,
+          3.7115,
+          26.805059
+        ],
+        [
+          32.762909,
+          3.76286,
+          27.114939
+        ]
+      ],
+      "pivot": [
+        32.65000915527344,
+        3.711496353149414,
+        26.959999084472656
+      ],
+      "yaw": 3.021592653589793,
+      "scale": 1.07,
+      "support": [
+        "Mine case score desk 01"
+      ],
+      "tabletop_contact_y": 3.7109999656677246,
+      "contact_gap_m": 0.0005,
+      "nodes": [
+        "Parish spare bound folio 01"
+      ]
+    }
+  },
+  "working_faces": {
+    "open_knee_gap_faces": "positive world Z",
+    "chair_back_z_m": [
+      28.32359504699707,
+      28.40270233154297
+    ],
+    "cabinet_pulls_x_m": [
+      33.2864990234375,
+      33.30649948120117
+    ]
+  }
+}

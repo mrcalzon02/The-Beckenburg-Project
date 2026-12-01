@@ -1,0 +1,14 @@
+{
+  "standard_archive_sha256": "290c0f43cd6d351743e17c9e71db89c4e470629ca6c5d4e865c914f3c73d0cd6",
+  "shaded_archive_sha256": "0b78b50ab926eeaedefd97f35c3c2e3855242312a06a6e9e53382db16f50173d",
+  "exact_members": {
+    "org/beckenburg/sites/church/devotional-furnishings/parish-devotional-furnishings.glb": "161422917f2ce4486c7801348ef7c05195962178b0526c020529d5833390815c",
+    "org/beckenburg/sites/church/devotional-furnishings/parish-devotional-furnishings.hcs2": "d9c54e96188ff9f05d3939e505f73833a78c605dc98b7fc5f82482d9be84c550",
+    "org/beckenburg/sites/church/devotional-furnishings/runtime-input.tsv": "43454300259133b72ef4c55a7cea74f22b654bd922e288da06b974ad59954e09",
+    "org/beckenburg/sites/church/devotional-furnishings/source-hashes.tsv": "e0852f1ce9ac168c36d215649085d21d7ccd94cb2bc14d57ccd00c46f0bca296",
+    "org/beckenburg/sites/church/music-archive/parish-music-archive.glb": "9f07e5f3b0b1fa5186b316f388e81dd160a23af6ac33baa6f302f01b3f4cecfb",
+    "org/beckenburg/sites/church/music-archive/parish-music-archive.hcs2": "4131a2619b4b7ee0d3df1676f1aa3df7df587de4ab85a6475e7db6e42c3e684c",
+    "org/beckenburg/sites/church/music-archive/runtime-input.tsv": "43454300259133b72ef4c55a7cea74f22b654bd922e288da06b974ad59954e09",
+    "org/beckenburg/sites/church/music-archive/source-hashes.tsv": "18e44e715e86152296be3b08661ee8a513be387dcd4401bce45de8fe6b061b6b"
+  }
+}

@@ -15,13 +15,14 @@ final class ParishNativeReview {
     private static final int FRONT_DOOR = 1507;
 
     public static void main(String[] args) throws Exception {
-        if(args.length!=1&&(args.length!=2||!args[1].equals("--devotional")))
-            throw new IllegalArgumentException("ParishNativeReview <output> [--devotional]");
-        boolean devotional=args.length==2;
+        if(args.length!=1&&(args.length!=2||!List.of("--devotional","--music-archive").contains(args[1])))
+            throw new IllegalArgumentException("ParishNativeReview <output> [--devotional|--music-archive]");
+        String mode=args.length==2?args[1]:"";
         Path output = Files.createDirectories(Path.of(args[0]));
         var report = new ArrayList<>(List.of("check\tresult"));
         System.clearProperty(ParishNativeLevel.REVIEW_PROPERTY);
         System.clearProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY);
+        System.clearProperty(ParishNativeLevel.MUSIC_ARCHIVE_PROPERTY);
         var legacy = new HouseMap(SITE);
         require(legacy.valid() && !legacy.nativeSite(), "Ordinary Parish must retain its legacy source");
         System.setProperty(ParishNativeLevel.REVIEW_PROPERTY, "true");
@@ -37,9 +38,14 @@ final class ParishNativeReview {
         }
         pass(report, "legacy_dispatch", "Default and saved Parish retain the legacy source");
 
-        if(devotional)System.setProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY,"true");
+        if(mode.equals("--devotional"))System.setProperty(ParishNativeLevel.DEVOTIONAL_PROPERTY,"true");
+        if(mode.equals("--music-archive"))System.setProperty(ParishNativeLevel.MUSIC_ARCHIVE_PROPERTY,"true");
         var map = new HouseMap(SITE);
         require(map.nativeSite() && map.valid() && RitualSites.valid(map), "Invalid measured Parish revision");
+        if(mode.equals("--music-archive")) {
+            require(map.level().revision().equals("b334b7383204d24e097ab9d12d33153aeecd81c8a197a7cf232463bf5fbc60ac-83e48f50d0b9c1e9"),
+                "The normal Parish selector missed the signed music archive");
+        }
         report.add("named_revision\t" + map.level().revision());
         report.add("collision_sha256\t" + map.nativeInvestigation().physics().sha256());
         pass(report, "rite_installations", "Banishment, cleansing and absolution have supported, distinct room anchors");

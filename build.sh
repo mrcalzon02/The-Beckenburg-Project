@@ -208,6 +208,10 @@ mkdir -p "$parish_resource/devotional-furnishings"
 for member in parish-devotional-furnishings.glb parish-devotional-furnishings.hcs2 runtime-input.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/parish-devotional-pass/$member" "$parish_resource/devotional-furnishings/"
 done
+mkdir -p "$parish_resource/music-archive"
+for member in parish-music-archive.glb parish-music-archive.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-music-archive-pass/$member" "$parish_resource/music-archive/"
+done
 academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
 academy_runtime=development/levels/rebuild/academy-runtime-review
 academy_resource=build/classes/org/beckenburg/sites/academy

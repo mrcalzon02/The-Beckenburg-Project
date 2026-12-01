@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-875",
+      "title": "St. Brigid music archive has an empty working room above the choir",
+      "status": "NAMED_ARCHIVE_AND_TCP_VERIFIED",
+      "affected": "St. Brigid Parish music archive and its west approach from the choir",
+      "symptom": "The upper archive contains the room shell and door without a place to store or read its scores.",
+      "cause": "The devotional furnishing pass fitted worship and refuge areas while the music library retained its architectural blockout.",
+      "action": "Fit the existing archive cabinet, desk and facing chair on the signed slab. Seat bound stock and an open evensong score on the actual desk surface. Exercise both working approaches and the connected choir stair.",
+      "older_maps": "Check each child room against its assigned use and verify desk bearing and chair direction before baking floor wear.",
+      "evidence": "[St. Brigid music archive fitting](../levels/rebuild/parish-music-archive-pass/README.md)"
+    },
+    {
       "id": "DEV-874",
       "title": "Wharf field fixture expires before an accepted rite can settle",
       "status": "FIXTURE_DEADLINE_CORRECTED_AND_LOCALLY_REPLAYED",

@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2194,
-  "unique_local_file_hashes": 2013,
+  "local_files": 2195,
+  "unique_local_file_hashes": 2014,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 231,
+    "additional_custom_model_sources": 232,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -30372,6 +30372,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "161422917f2ce4486c7801348ef7c05195962178b0526c020529d5833390815c",
       "bytes": 8034336
+    },
+    {
+      "id": "parish-music-archive",
+      "label": "parish-music-archive",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-music-archive-pass/parish-music-archive.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9f07e5f3b0b1fa5186b316f388e81dd160a23af6ac33baa6f302f01b3f4cecfb",
+      "bytes": 8320156
     },
     {
       "id": "parish-nave-fit",

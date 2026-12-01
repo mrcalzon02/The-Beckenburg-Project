@@ -1,5 +1,13 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — St. Brigid music archive and published map checkpoint
+
+The local Windows archive `290c0f43cd6d351743e17c9e71db89c4e470629ca6c5d4e865c914f3c73d0cd6` carries the fitted music archive. A chair faces the writing desk, and cabinet pulls face the aisle. Supported folios and an open evensong score fill the working surface. The named selector passed both working approaches and the choir stair in both postures, reproduced all six software captures and retained the confessional checks. Three peers verified arrival, nave EMF and confessional hiding and emergence. The archive passed the independent packaged round. [Music archive evidence](levels/rebuild/parish-music-archive-pass/README.md)
+
+The music archive adds 888 submitted triangles and 1,204,224 first-use texture bytes in the RTX score view. Both measured poses had zero warm uploads. The fitted warm worker median cost ranged from 0.077 ms to 0.304 ms across the two positions and run orders. [Physical renderer results](levels/rebuild/parish-music-archive-pass/rtx-comparison.tsv)
+
+Draft PR #88 now contains the exact approved `d95b34de147670d2b492bcc29ec136c9445a4172` checkpoint. The hosted gallery and Pages staging passed. Public gallery files and the Wharf crouched and Eight Pines washer captures matched the committed bytes. The Windows checks were still running at readback. The local music archive is a separate follow-up. [Draft review](https://github.com/mrcalzon02/The-Beckenburg-Project/pull/88) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46548600450) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46548600426) · [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46548600477)
+
 ## 2026-11-30 — Wharf and Gallows ordinary Solo and LAN dispatch
 
 The local Windows archive `d8db96943b6b5c2a7f489dc1dce6ff42e68fcb16c23955f6f358428ab83cc08f` loads the fitted Wharf and Gallows through the normal Castle Solo picker and LAN selection. Both desktop cases advanced real gameplay frames, and the older explicit selectors kept their source revisions. The archive retains all 281 native site resources and reproduces 20 software gallery frames. [Exact selection reports](levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md)

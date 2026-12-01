@@ -755,6 +755,7 @@ def classify_capture(path):
     elif '/rebuild/captures/baseline/' in path:kind='Runtime baseline capture'
     elif '/rebuild/captures/site-finish-relief/' in path:kind='Runtime OpenGL flashlight relief comparison'
     elif '/rebuild/captures/parish-devotional-pass/' in path:kind='Runtime Parish devotional fit and candle shadow comparison'
+    elif '/rebuild/captures/parish-music-archive-pass/' in path:kind='Runtime Parish choir archive furnishings and evensong score'
     elif '/rebuild/captures/blackwater-prop-polish-pass/' in path:kind='Runtime Blackwater workshop and valve fixture comparison'
     elif '/rebuild/captures/blackwater-shift-register-pass/' in path:kind='Runtime Blackwater shift records table and south work aisle'
     elif '/rebuild/captures/greywater-production-equipment-pass/' in path:
