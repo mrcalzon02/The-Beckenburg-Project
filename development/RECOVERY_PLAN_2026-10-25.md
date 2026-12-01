@@ -1,5 +1,13 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Greywater ordinary Solo and LAN dispatch
+
+The ordinary Greywater selector now loads the exact signed refuse map, with all earlier signed selections still available and incompatible historical LAN versions rejected. The Windows archive `12093d56c697e2f37776a5f2bd6b57d928b22a14046f27089e189e9c5c9da043` passed the actual Castle-to-Solo selection, native launcher startup, 76 default route runs, 16 fitted doors, cupboard posture and boiler supply checks, and both loose tin interactions. The independent packaged TCP round passed. The no-flag cannery case reached `ABSOLVED` with 534 credits and 154 XP. [Release-candidate evidence](levels/rebuild/greywater-default-pass/README.md)
+
+The exact shaded renderer matched all 65 accepted positions, per-frame upload, mip and triangle counts, and two raw PNG samples against the previous explicit selection. Both first views uploaded 30,301,376 texture bytes and built 16 mip chains. The six-map case driver now checks the current ordinary WLD-13 collision while retaining its historical receipt source. [Renderer and package comparison](levels/rebuild/greywater-default-pass/package-and-rtx.json)
+
+Main remains `cad0f82176d732062fd0095c98c8c9e0b3eb458d`. The last authorized public review `e47037a56a6847d96f16a4a30d8dbd10d94a485f` passed its packaged multiplayer and native-launcher job. The completed advisory manifest reported 425 passing tests out of 427. `LanGhostLegacyHearingIntegrationTest` failed its recent-audio assertion and `WorldResidencyTest` reached its 90-second timeout. Installer and public delivery remain open on the local follow-up. Continue the fitted Wharf work bay, the Gallows room palette and the remaining projects' default and installed gates. [Hosted acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46534219850)
+
 ## 2026-11-30 — Gallows track stores and the Hollow Creek washhouse path
 
 The combined Windows archive `6a18638c08ee8337255a1aa4661f766d911377e2ef99c6f796070122ccfb8e68` passed the independent full multiplayer round. Gallows Pass's named refit pulls the work chest off the wall, seats the handle assembly and fits the spare relay and marked bench stock facing the same usable aisle. It retained 18 routes across 6,112 paired posture controls and 396 closed and open door controls. Eight captures reproduced exactly. The named TCP case retained the signal door, working generator, breaker, refuge and live UV trace, and reached `ABSOLVED` with 479 credits and 146 XP. [Gallows fitting and case](levels/rebuild/gallows-track-stores-pass/README.md)

@@ -1,7 +1,8 @@
 package org.beckenburg;
 
-/** Packaged native review of Greywater Cannery. */
+/** Packaged Greywater Cannery, with earlier signed scenes available for review. */
 final class GreywaterNativeLevel {
+    static final String BASELINE_PROPERTY = "beckenburg.review.greywaterBaseline";
     static final String PROCESSING_PROPERTY = "beckenburg.review.greywaterProcessingFurnishings";
     static final String FINISH_PROPERTY = "beckenburg.review.greywaterSiteFinishes";
     static final String EQUIPMENT_PROPERTY = "beckenburg.review.greywaterProductionEquipment";
@@ -36,7 +37,8 @@ final class GreywaterNativeLevel {
         if (Boolean.getBoolean(REFUSE_PROPERTY)) return Refuse.SOURCE;
         if (Boolean.getBoolean(EQUIPMENT_PROPERTY)) return ProductionEquipment.SOURCE;
         if (Boolean.getBoolean(FINISH_PROPERTY)) return SiteFinishes.SOURCE;
-        return Boolean.getBoolean(PROCESSING_PROPERTY) ? Processing.SOURCE : Packaged.SOURCE;
+        if (Boolean.getBoolean(PROCESSING_PROPERTY)) return Processing.SOURCE;
+        return Boolean.getBoolean(BASELINE_PROPERTY) ? Packaged.SOURCE : Refuse.SOURCE;
     }
 
     static LevelDefinition definition() {

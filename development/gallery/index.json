@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16176,
+  "count": 16178,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148815,6 +148815,28 @@
       "bytes": 580661,
       "sha256": "437e8dacca70f1e0e8cc423b5db7b44d46fdf3aa8f646d708af2d35cb84f9664",
       "git_blob_sha": "456b27055adf1e7cf5b9e0663aab5bef5ce02a89"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-default-pass/gallery-default-software.png",
+      "url": "development/levels/rebuild/captures/greywater-default-pass/gallery-default-software.png",
+      "title": "Gallery default software",
+      "kind": "Runtime Greywater through ordinary dispatch",
+      "width": 960,
+      "height": 640,
+      "bytes": 373102,
+      "sha256": "15a54a7cbf624dbc76086261b2090b8730a5f4a49125ab7eba49f15b5fe97328",
+      "git_blob_sha": "39902deb81661dd0489b777996a3382517d61c7f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/greywater-default-pass/processing-default-rtx.png",
+      "url": "development/levels/rebuild/captures/greywater-default-pass/processing-default-rtx.png",
+      "title": "Processing default rtx",
+      "kind": "Runtime Greywater through ordinary dispatch",
+      "width": 880,
+      "height": 552,
+      "bytes": 419446,
+      "sha256": "e0caacdb1957b78f216b5b291a35bcce8664457812800aef6f6fd4a3491ebf38",
+      "git_blob_sha": "eb55c210bd86f6d1e8f1b41996b4e043db1b179c"
     },
     {
       "path": "development/levels/rebuild/captures/greywater-processing-furnishing-pass/cold-store-before.png",

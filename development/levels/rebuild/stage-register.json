@@ -5553,13 +5553,15 @@
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/preservation.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-revision-routes/route-regressions.json",
-            "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json"
+            "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json",
+            "development/levels/rebuild/greywater-refuse-pass/README.md"
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-870"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Retain the fitted working faces and supported refuse. Continue the remaining occupied-room and routine prop checks."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -5583,11 +5585,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "45fe78867a541e2af24fa7abceca47c8530f678f",
+          "evidence": [
+            "development/levels/rebuild/greywater-default-pass/README.md"
+          ],
+          "defects": [
+            "DEV-870"
+          ],
+          "next_action": "Preserve ordinary Solo and LAN dispatch and verify the exact installed and publicly delivered revision."
         }
       },
       "arrival_bearing_pass": {

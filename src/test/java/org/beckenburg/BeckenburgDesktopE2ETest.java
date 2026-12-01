@@ -30,7 +30,7 @@ import java.util.concurrent.TimeoutException;
  * Run on a desktop runner, not in headless synthetic graphics mode.
  */
 public final class BeckenburgDesktopE2ETest {
-    private static final Path OUTPUT=Path.of("build","e2e");
+    private static final Path OUTPUT=Path.of(System.getProperty("beckenburg.desktopReview.output","build/e2e"));
     private BeckenburgDesktopE2ETest(){}
     private static JButton button(Container container,String label){
         for(Component child:container.getComponents()){
@@ -173,6 +173,10 @@ public final class BeckenburgDesktopE2ETest {
     }
     public static void main(String[] args)throws Exception{
         if(GraphicsEnvironment.isHeadless())throw new AssertionError("Actual desktop required");
+        boolean greywater=java.util.List.of(args).contains("--greywater");
+        var location=greywater?SiteCatalog.Location.GREYWATER:SiteCatalog.Location.HOUSE;
+        if(greywater&&System.getProperties().stringPropertyNames().stream().anyMatch(key->key.startsWith("beckenburg.review.greywater")))
+            throw new AssertionError("Greywater needs to launch without any review override");
         Files.createDirectories(OUTPUT);
         try{
             InvestigationGame.main(new String[0]);
@@ -227,7 +231,7 @@ public final class BeckenburgDesktopE2ETest {
             SwingUtilities.invokeAndWait(()->useStation(castle,CastleHubMap.Station.EXPEDITION));
             // The previous smoke stopped at the menu and could never detect
             // BECK-LIVE-012 (case start locked the user's process). Open the
-            // actual dispatch dialog, explicitly choose HOUSE, and demand an
+            // actual dispatch dialog, explicitly choose the site, and demand an
             // advancing, first-frame-complete case on the live Swing UI.
             Container dispatch=waitForResponsive(()->{
                 var panel=CampaignMenuWorkflowTest.named(frame.getContentPane(),"solo",javax.swing.JPanel.class);
@@ -239,9 +243,9 @@ public final class BeckenburgDesktopE2ETest {
             SwingUtilities.invokeLater(()->{
                 JComboBox<?> site=sitePicker(dispatch);
                 if(site==null)throw new AssertionError("Solo location selector missing");
-                site.setSelectedItem(SiteCatalog.Location.HOUSE);
-                if(site.getSelectedItem()!=SiteCatalog.Location.HOUSE)
-                    throw new AssertionError("Could not dispatch authored House site");
+                site.setSelectedItem(location);
+                if(site.getSelectedItem()!=location)
+                    throw new AssertionError("Could not dispatch authored "+location.label);
                 JButton approve=button(dispatch,"START ROUND");
                 if(approve==null)throw new AssertionError("Solo START ROUND button unavailable");
                 approve.doClick();
@@ -253,6 +257,22 @@ public final class BeckenburgDesktopE2ETest {
                 ()->soloInitialFrameReady(solo)?solo:null,65);
             if(rendered==null)throw new AssertionError(
                 "Solo case first actual sized scene never completed; inspect diagnostics");
+            if(greywater){
+                var mapField=LanWorldPanel.class.getDeclaredField("map");
+                mapField.setAccessible(true);
+                var map=waitForResponsive(()->{
+                    var current=(HouseMap)mapField.get(solo);
+                    return current.site()==HouseMap.Site.GREYWATER&&soloFrameCount(solo)>=3?current:null;
+                },20);
+                if(map==null||!map.nativeInvestigation().physics().sha256().equals("481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df")
+                        ||map.clutter().states().stream().filter(tin->tin.kind()==LooseClutter.Kind.FISH_TIN).count()!=2)
+                    throw new AssertionError("Ordinary Solo did not render the signed Greywater map and its two reject tins");
+                Files.writeString(OUTPUT.resolve("desktop-load.txt"),"PASS Greywater from the ordinary Solo picker\nrevision="+map.level().revision()
+                    +"\ncollision_sha256="+map.nativeInvestigation().physics().sha256()+"\nfish_tins=2\n");
+                SwingUtilities.invokeAndWait(frame::dispose);
+                System.out.println("PASS signed Greywater loaded from the ordinary Solo location picker and advanced the live view");
+                System.exit(0);
+            }
             Boolean opening=waitForResponsive(
                 ()->soloOpeningActive(solo)?Boolean.TRUE:null,3);
             if(opening==null)throw new AssertionError(

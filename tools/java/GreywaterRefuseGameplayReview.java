@@ -13,12 +13,18 @@ final class GreywaterRefuseGameplayReview {
     private static final HouseMap.Site CANNERY=HouseMap.Site.GREYWATER;
 
     public static void main(String[] args)throws Exception{
-        if(args.length!=1)throw new IllegalArgumentException("GreywaterRefuseGameplayReview <output>");
+        boolean ordinary=args.length==2&&args[1].equals("--default");
+        if(args.length!=1&&!ordinary)throw new IllegalArgumentException("GreywaterRefuseGameplayReview <output> [--default]");
         var output=Files.createDirectories(Path.of(args[0]));
-        System.clearProperty(GreywaterNativeLevel.REFUSE_PROPERTY);
-        System.setProperty(GreywaterNativeLevel.EQUIPMENT_PROPERTY,"true");
-        require(new HouseMap(CANNERY).clutter().states().isEmpty(),"The parent already contains reject tins");
-        System.setProperty(GreywaterNativeLevel.REFUSE_PROPERTY,"true");
+        if(ordinary){
+            require(System.getProperties().stringPropertyNames().stream().noneMatch(key->key.startsWith("beckenburg.review.greywater")),
+                "Default dispatch must start without a Greywater review property");
+        }else{
+            System.clearProperty(GreywaterNativeLevel.REFUSE_PROPERTY);
+            System.setProperty(GreywaterNativeLevel.EQUIPMENT_PROPERTY,"true");
+            require(new HouseMap(CANNERY).clutter().states().isEmpty(),"The parent already contains reject tins");
+            System.setProperty(GreywaterNativeLevel.REFUSE_PROPERTY,"true");
+        }
         var model=GlbProps.model(LooseClutter.Kind.FISH_TIN.mesh());
         require(!model.triangles().isEmpty(),"The reject tin mesh is unavailable");
         var actions=new ArrayList<>(List.of("check\tresult"));

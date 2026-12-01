@@ -1,5 +1,7 @@
 # Greywater cannery refuse
 
+The signed refuse scene now has a local candidate that loads through the ordinary picker. [No-flag dispatch, package and live case proof](../greywater-default-pass/README.md)
+
 Discarded tins now collect beside the seamer. Three open rusted cans sit in the reject pail, with one spent tin on its side and another upright beside it. The workers’ washbasin has three faded return tubs stacked on metal cleats. Two low open pans beside the receiving crates contain old scales and dried residue. The hand-transfer zone, switch approaches and receiving lane stay clear.
 
 | Placement | Floor centre in metres | Nearest measured route gap |

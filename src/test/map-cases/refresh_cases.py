@@ -23,6 +23,12 @@ CASES = (
     ("WLD-13", "GreywaterInvestigationReview", "ABSOLVED"),
 )
 
+# Keep the historical receipt's source identity when an ordinary scene is promoted.
+DEFAULT_COLLISION = {
+    "WLD-13": ("development/levels/rebuild/greywater-refuse-pass/greywater-review.hcs2",
+               "org/beckenburg/sites/wld-13/refuse/greywater-review.hcs2"),
+}
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -105,9 +111,11 @@ def main():
             summary["cases"].append(row)
             try:
                 historical = prior[site]
-                source = ROOT / historical["source_file"]
-                packaged = "org/beckenburg/sites/" + site.lower() + "/" + source.name
-                row.update(source_file=historical["source_file"], source_sha256=sha(source),
+                source_name = historical["source_file"]
+                packaged = "org/beckenburg/sites/" + site.lower() + "/" + Path(source_name).name
+                source_name, packaged = DEFAULT_COLLISION.get(site, (source_name, packaged))
+                source = ROOT / source_name
+                row.update(source_file=source_name, source_sha256=sha(source),
                            historical_receipt_sha256=historical["receipt_collision_sha256"],
                            packaged_entry=packaged, packaged_sha256=digest(archive.read(packaged)))
                 if row["source_sha256"] != row["packaged_sha256"]:

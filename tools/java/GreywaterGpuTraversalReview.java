@@ -22,13 +22,19 @@ final class GreywaterGpuTraversalReview {
     private static final Vec WORKSTATION=new Vec(42.2,.99,43.9);
 
     public static void main(String[] args)throws Exception{
-        if(args.length!=2||!List.of("finishes","equipment","refuse").contains(args[1]))
-            throw new IllegalArgumentException("GreywaterGpuTraversalReview <output> finishes|equipment|refuse");
+        if(args.length!=2||!List.of("default","finishes","equipment","refuse").contains(args[1]))
+            throw new IllegalArgumentException("GreywaterGpuTraversalReview <output> default|finishes|equipment|refuse");
         Path output=Files.createDirectories(Path.of(args[0]));
-        System.setProperty(GreywaterNativeLevel.FINISH_PROPERTY,"true");
-        System.setProperty(GreywaterNativeLevel.EQUIPMENT_PROPERTY,Boolean.toString(!args[1].equals("finishes")));
-        boolean refuse=args[1].equals("refuse");
-        System.setProperty(GreywaterNativeLevel.REFUSE_PROPERTY,Boolean.toString(refuse));
+        boolean ordinary=args[1].equals("default");
+        boolean refuse=ordinary||args[1].equals("refuse");
+        if(ordinary){
+            require(System.getProperties().stringPropertyNames().stream().noneMatch(key->key.startsWith("beckenburg.review.greywater")),
+                "The default arm requires an ordinary launch");
+        }else{
+            System.setProperty(GreywaterNativeLevel.FINISH_PROPERTY,"true");
+            System.setProperty(GreywaterNativeLevel.EQUIPMENT_PROPERTY,Boolean.toString(!args[1].equals("finishes")));
+            System.setProperty(GreywaterNativeLevel.REFUSE_PROPERTY,Boolean.toString(refuse));
+        }
         var boot=GpuDesktop.class.getDeclaredMethod("startGpu");
         var stop=GpuDesktop.class.getDeclaredMethod("stopReviewGpu");
         boot.setAccessible(true);

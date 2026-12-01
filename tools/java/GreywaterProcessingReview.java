@@ -36,7 +36,9 @@ public final class GreywaterProcessingReview {
     public static void main(String[] args) throws Exception {
         var out = Files.createDirectories(Path.of(args[1]));
         System.clearProperty(FLAG);
+        System.setProperty(GreywaterNativeLevel.BASELINE_PROPERTY,"true");
         var original = new HouseMap(SITE);
+        System.clearProperty(GreywaterNativeLevel.BASELINE_PROPERTY);
         System.setProperty(FLAG,"true");
         var fitted = new HouseMap(SITE);
         var scene = fitted.nativeInvestigation();

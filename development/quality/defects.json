@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-870",
+      "title": "Ordinary Greywater dispatch uses the earlier unfurnished revision",
+      "status": "ORDINARY_DISPATCH_VERIFIED_ON_LOCAL_CANDIDATE",
+      "affected": "Greywater Cannery Solo and LAN selection",
+      "symptom": "The ordinary location picker loaded the original signed scene. Fitted machinery, room finishes, cannery waste and both loose tins required a developer review property.",
+      "cause": "The native selector's fallback remained on the original collision and scene bundle after the cumulative proof.",
+      "action": "Use the exact signed refuse packet in the ordinary map path. Keep the earlier scene under an explicit baseline selector and keep the historical receipt source separate from the active default audit.",
+      "older_maps": "Verify the ordinary picker, host-advertised revision, client copy and installed-runtime evidence when a reviewed scene becomes the default.",
+      "evidence": "[Greywater ordinary dispatch and native package proof](../levels/rebuild/greywater-default-pass/README.md)"
+    },
+    {
       "id": "DEV-869",
       "title": "Hollow Creek's proposed hand pump has a capped outlet and incomplete pivot",
       "status": "NAMED_SUPPORTED_WASH_POINT_VERIFIED",

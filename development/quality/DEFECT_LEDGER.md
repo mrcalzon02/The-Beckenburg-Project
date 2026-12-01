@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-870 — Ordinary Greywater dispatch uses the earlier unfurnished revision
+
+**Status:** ORDINARY_DISPATCH_VERIFIED_ON_LOCAL_CANDIDATE · **Affected:** Greywater Cannery Solo and LAN selection
+
+The ordinary location picker loaded the original signed scene. Fitted machinery, room finishes, cannery waste and both loose tins required a developer review property.
+
+Cause / uncertainty: The native selector's fallback remained on the original collision and scene bundle after the cumulative proof.
+
+Fix / next action: Use the exact signed refuse packet in the ordinary map path. Keep the earlier scene under an explicit baseline selector and keep the historical receipt source separate from the active default audit.
+
+Evidence and verification: [Greywater ordinary dispatch and native package proof](../levels/rebuild/greywater-default-pass/README.md)
+
+Older-map obligation: Verify the ordinary picker, host-advertised revision, client copy and installed-runtime evidence when a reviewed scene becomes the default.
+
 ### DEV-869 — Hollow Creek's proposed hand pump has a capped outlet and incomplete pivot
 
 **Status:** NAMED_SUPPORTED_WASH_POINT_VERIFIED · **Affected:** Hollow Creek washhouse clearing and reused iron hand pump
