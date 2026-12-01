@@ -1,0 +1,5 @@
+*.glb -text
+*.hcs2 -text
+source-hashes.tsv text eol=lf
+runtime-input.tsv -text whitespace=cr-at-eol
+door-schedule.tsv -text whitespace=cr-at-eol

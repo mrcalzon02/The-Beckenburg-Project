@@ -1,0 +1,59 @@
+{
+  "parent_archive_sha256": "6a18638c08ee8337255a1aa4661f766d911377e2ef99c6f796070122ccfb8e68",
+  "selector": "beckenburg.review.wharfSorterFit",
+  "tested_named_resource_prefix": "org/beckenburg/sites/wharf/sorter-fit/",
+  "fitted_payload_sha256": {
+    "wharf-sorter-fit.glb": "187b4359df851a9fd3b7366247fb921bcfd3a7ac09aa79edb1734e2d44f07f0f",
+    "wharf-sorter-fit.hcs2": "1f3dd259ee5a72f8b2107b3589d5151785183fdb8a7a5e346392fe134bfe7cbe",
+    "room-layout.tsv": "bfe69269545d530d16915c26231e5c2e0ef467ca1f6529d2a23609ab17984045",
+    "door-schedule.tsv": "d2acf236185150f4660af99dd81f637dd06ab7634b32ef54b338b3e73917634c",
+    "tide.water": "7e1e938d27f92bb2c111f55f929fc8618588ceeafb753254d3e5fbe98ea6d3e0"
+  },
+  "prior_physics": {
+    "faces": 55312,
+    "components": 914
+  },
+  "fitted_physics": {
+    "faces": 56324,
+    "components": 921
+  },
+  "captures": {
+    "before/catch-crates.png": "bd4dbbef6505efea7307d0b38167350fac76a1c86acb47b60e8108572605bc94",
+    "before/crossing-sheet-crouched.png": "c54540431d4ff9d0c2a0d9a1e0f4c2f4ceeaef60fe2f50f9b6267f125a09c8e7",
+    "before/fish-house-arrival.png": "708c99bdc6c5d7e257a82132307f71c55cafb09e72af301264c5359d397e4d28",
+    "before/sorter-working-face.png": "a642108e78a441f78724c2448f67b84c07baaa48bb1bd9dde62d3af07ab195cb",
+    "fitted/catch-crates.png": "9bece4ab6f53dbac8adc6842cb7c8c9fb1a7ac659eaf31c24d9b8b96fd0e8617",
+    "fitted/crossing-sheet-crouched.png": "bb9bdf7d141a1fcab571ba08055be1bec7d79fc61f16694b0f0d6d810a3db218",
+    "fitted/fish-house-arrival.png": "d9724bf9b42ca53eadf8fdf61754a382ff4e4ccecf826579a299b541a47ee186",
+    "fitted/sorter-working-face.png": "dc434fc92a85b7a7d892fac990127286e7bde6f4441b7881db12a0bd92613698"
+  },
+  "isolated_named_archive_sha256": "2f3c232f0a2a1c7beff4f7ba6481e7e0d662a84a25006bb6d50c303d7bd45a25",
+  "exact_five_earlier_archive_payloads_preserved": true,
+  "exact_five_named_archive_payloads_verified": true,
+  "same_geometry_after_named_selection_and_replica": true,
+  "incompatible_revision_rejected_after_selection_changes": true,
+  "named_gameplay": {
+    "base_network_revision": "c6ee715fccb7885c9e7622e9007b918b2286c8b2a93aafb9e75e2199e9047850-c3ecc7c202104ddd",
+    "fitted_network_revision": "f46237face9852484d323481abe8369367b77d4a2e246a1c5a56de9fab32f9ba-262ce6f1255f5ed0",
+    "old_crouch_crossing_sheet_first_hit": "117:level_blockout_fish_sorting_bench.001",
+    "new_standing_and_crouched_game_focus": "PASS",
+    "raised_splash_before_after_ray_fractions": "0.5855259142423928 / 0.9056944596140003",
+    "turned_bench_wall_clearance_m": "0.0850143215332011",
+    "retained_route_and_door_checks": "19 paths and 8 doors",
+    "paired_software_gameplay_captures": "8",
+    "packaged_default_legacy_named_bindings_and_mismatch_rejection": "PASS"
+  },
+  "authoritative_tcp": {
+    "revision": "f46237face9852484d323481abe8369367b77d4a2e246a1c5a56de9fab32f9ba-262ce6f1255f5ed0",
+    "peers": 4,
+    "standing": true,
+    "crouched": true
+  },
+  "software_captures_byte_identical": 8,
+  "runtime_geometry_delta": {
+    "glb_bytes": 310356,
+    "hcs2_bytes": 37761,
+    "active_faces": 1012
+  },
+  "named_package_review_status": "scratch ordinary package only"
+}

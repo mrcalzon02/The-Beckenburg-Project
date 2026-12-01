@@ -1,0 +1,241 @@
+{
+  "source_binary_bytes_retained": 9674864,
+  "retained_node_transforms": 638,
+  "modified_architecture_nodes": [
+    "Floor signal",
+    "Floor store",
+    "WLD-12 clean signal N pier0",
+    "WLD-12 clean signal N lintel0",
+    "WLD-12 clean signal N end",
+    "WLD-12 clean signal W end",
+    "WLD-12 clean signal E pier0",
+    "WLD-12 clean signal E lintel0",
+    "WLD-12 clean signal E end",
+    "WLD-12 clean store N end",
+    "WLD-12 clean store S pier0",
+    "WLD-12 clean store S lintel0",
+    "WLD-12 clean store S end",
+    "WLD-12 clean store W end",
+    "WLD-12 clean store E end",
+    "Gallows Pass Railway signal exterior facade signal s exterior doorway preceding pier region0",
+    "Gallows Pass Railway signal exterior facade signal s exterior doorway lintel region0",
+    "Gallows Pass Railway signal exterior facade end pier region0"
+  ],
+  "rebound_triangles_by_material": {
+    "Beckenburg site finish / Gallows / signal blue verdigris matchboarding and cream distemper": 20,
+    "Beckenburg site finish / Gallows / signal hut tarred pitch pine": 2,
+    "Beckenburg site finish / Gallows / track stores aggregate service slab": 2,
+    "Beckenburg site finish / Gallows / track stores red stock brick and lime skim": 12
+  },
+  "source_track_stores_glb": "f2131f19ceb0fc18b393d12f5a23ade6a2ee25d00cab069798460a113270f9f1",
+  "signed": {
+    "railway-site-finishes.glb": "e13a7b8d5b3eea1787a91d3c8ba517f5adde03e86bfe36fcb52258bc4baf4455",
+    "railway-site-finishes.hcs2": "fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79",
+    "runtime-input.tsv": "bd3d4a956223f13817805a073d489ebae7bbf7e9a91844bf5188f70e95d5ca3e",
+    "door-schedule.tsv": "30a07bda149d1ad338cc43e82b03cbf0c3472e3f392ba3ad0ea49040a510445c"
+  },
+  "tangent_audit": {
+    "rebound_faces": {
+      "signal blue verdigris matchboarding and cream distemper": 20,
+      "signal hut tarred pitch pine": 2,
+      "track stores aggregate service slab": 2,
+      "track stores red stock brick and lime skim": 12
+    },
+    "min_orthogonal_tangent_handedness": 1.0
+  },
+  "traffic_world_metres": {
+    "track stores aggregate service slab": [
+      [
+        0.47,
+        0.82,
+        [
+          [
+            58,
+            29.88
+          ],
+          [
+            58,
+            23
+          ],
+          [
+            58,
+            18.45
+          ]
+        ]
+      ],
+      [
+        0.34,
+        0.79,
+        [
+          [
+            54.895,
+            17.75
+          ],
+          [
+            54.895,
+            19.3
+          ],
+          [
+            60.46,
+            19.3
+          ],
+          [
+            60.46,
+            18.21
+          ]
+        ]
+      ],
+      [
+        0.45,
+        0.51,
+        [
+          [
+            57.64,
+            18.28
+          ],
+          [
+            57.64,
+            19.3
+          ]
+        ]
+      ],
+      [
+        0.49,
+        0.35,
+        [
+          [
+            58,
+            23
+          ],
+          [
+            60.37,
+            22.82
+          ]
+        ]
+      ]
+    ],
+    "signal hut tarred pitch pine": [
+      [
+        0.51,
+        0.84,
+        [
+          [
+            20,
+            76
+          ],
+          [
+            20,
+            69
+          ],
+          [
+            19.6,
+            67
+          ],
+          [
+            17.6,
+            65.17
+          ]
+        ]
+      ],
+      [
+        0.46,
+        0.56,
+        [
+          [
+            14,
+            62.12
+          ],
+          [
+            14.1,
+            63.2
+          ],
+          [
+            16.2,
+            66.0
+          ],
+          [
+            19.6,
+            67
+          ]
+        ]
+      ],
+      [
+        0.61,
+        0.79,
+        [
+          [
+            27.88,
+            69
+          ],
+          [
+            24,
+            69
+          ],
+          [
+            20,
+            69
+          ]
+        ]
+      ],
+      [
+        0.42,
+        0.76,
+        [
+          [
+            20,
+            69
+          ],
+          [
+            24,
+            69
+          ],
+          [
+            24,
+            73.22
+          ],
+          [
+            26.1,
+            73.98
+          ]
+        ]
+      ],
+      [
+        0.43,
+        0.57,
+        [
+          [
+            20,
+            69
+          ],
+          [
+            18,
+            72.5
+          ],
+          [
+            16.24,
+            72.5
+          ]
+        ]
+      ]
+    ]
+  },
+  "minor_material_work_only": true,
+  "atlas_sizes_px": {
+    "track stores aggregate service slab": [
+      576,
+      672
+    ],
+    "signal hut tarred pitch pine": [
+      768,
+      672
+    ],
+    "track stores red stock brick and lime skim": [
+      528,
+      300
+    ],
+    "signal blue verdigris matchboarding and cream distemper": [
+      528,
+      300
+    ]
+  }
+}

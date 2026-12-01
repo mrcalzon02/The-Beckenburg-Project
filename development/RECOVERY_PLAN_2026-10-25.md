@@ -1,5 +1,15 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Wharf working aisle and Gallows railway hut finishes
+
+The fitted Wharf rotates the sorter toward the working aisle and puts the original Crossing Sheet on a braced ledge. Four TCP peers verified standing and crouched reads. The measured bay retains 19 routes and eight doors and carries labeled empties and line crates on the slab. [Wharf work bay](levels/rebuild/wharf-sorter-fit-pass/README.md)
+
+Gallows Track Stores has brick, lime skim and a worn aggregate slab. The Signal Hut has pitch-pine boards, blue-green matchboarding and distemper. The new diffuse and tangent-normal textures retain 43,640 triangles and exact paired depth. The three-peer case reached `ABSOLVED` with 534 credits and 154 XP. Two physical RTX views showed flashlight relief and first-use mip uploads followed by zero warm uploads. Frame-time results varied with run order. [Gallows finishes](levels/rebuild/gallows-site-finish-pass/README.md) · [RTX and archive proof](levels/rebuild/verification/wharf-gallows-2026-11-30/README.md)
+
+The Windows archive `29149d65721d15bbe489f6142ff5ecae2dfeb4c1872eafa62c4782b878b1168d` passed the independent TCP round and reached Castle Home from a clean-profile portable launcher. The corrected hearing fixture passed locally. The unchanged residency diagnostic completed Castle and all 29 sites in 101.61 seconds. The six frozen default TCP cases on `6a18638c` also passed before the separate ordinary Greywater promotion. [Local checks](levels/rebuild/verification/wharf-gallows-2026-11-30/README.md)
+
+Main remains `cad0f82176d732062fd0095c98c8c9e0b3eb458d`. Draft PR #88 retains the authorized `e47037a56a6847d96f16a4a30d8dbd10d94a485f`. The updated Wharf and Gallows reviews, default promotion and installer gates remain open. [Draft review](https://github.com/mrcalzon02/The-Beckenburg-Project/pull/88)
+
 ## 2026-11-30 — Greywater ordinary Solo and LAN dispatch
 
 The ordinary Greywater selector now loads the exact signed refuse map, with all earlier signed selections still available and incompatible historical LAN versions rejected. The Windows archive `12093d56c697e2f37776a5f2bd6b57d928b22a14046f27089e189e9c5c9da043` passed the actual Castle-to-Solo selection, native launcher startup, 76 default route runs, 16 fitted doors, cupboard posture and boiler supply checks, and both loose tin interactions. The independent packaged TCP round passed. The no-flag cannery case reached `ABSOLVED` with 534 credits and 154 XP. [Release-candidate evidence](levels/rebuild/greywater-default-pass/README.md)

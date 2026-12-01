@@ -32,18 +32,26 @@ final class SiteFinishGpuReview {
             new Vec(23.68,0,27.10),new Vec(21,.90,24.67)),
         new Shot("parish",HouseMap.Site.CHURCH,ParishNativeLevel.SERVICE_FURNISHINGS_PROPERTY,ParishNativeLevel.FINISH_PROPERTY,
             new Vec(13.45,0,28.85),new Vec(12.01,.95,27)));
+    private static final List<Shot> GALLOWS=List.of(
+        new Shot("gallows-stores",HouseMap.Site.GALLOWS,GallowsNativeLevel.TRACK_STORES_PROPERTY,GallowsNativeLevel.FINISH_PROPERTY,
+            new Vec(56.6,0,19.95),new Vec(58,.53,16.7)),
+        new Shot("gallows-signal",HouseMap.Site.GALLOWS,GallowsNativeLevel.TRACK_STORES_PROPERTY,GallowsNativeLevel.FINISH_PROPERTY,
+            new Vec(19.7,0,67.4),new Vec(17.36,.87,64.21)));
 
     public static void main(String[] args)throws Exception {
+        boolean gallows=args.length>0 && args[args.length-1].equals("--gallows");
+        if(gallows)args=Arrays.copyOf(args,args.length-1);
+        var shots=gallows?GALLOWS:SHOTS;
         if(args.length==3 && args[0].equals("--relief")){
-            verifyRelief(Path.of(args[1]),Path.of(args[2]));
+            verifyRelief(Path.of(args[1]),Path.of(args[2]),shots);
             return;
         }
-        if(args.length!=1 && (args.length!=2||!List.of("gpu","software").contains(args[1])))
-            throw new IllegalArgumentException("SiteFinishGpuReview <output> [gpu|software] or --relief <flat> <mapped>");
+        if((args.length!=1 || gallows) && (args.length!=2||!List.of("gpu","software").contains(args[1])))
+            throw new IllegalArgumentException("SiteFinishGpuReview <output> [gpu|software] or --relief <flat> <mapped>; add --gallows to either relief mode");
         Path output=Files.createDirectories(Path.of(args[0]));
         System.clearProperty(RuntimeTextureMipPolicy.OPT_IN_PROPERTY);
         if(args.length==2&&args[1].equals("software")){
-            captureRelief(output,null);
+            captureRelief(output,null,shots);
             return;
         }
         var boot=GpuDesktop.class.getDeclaredMethod("startGpu");
@@ -56,7 +64,7 @@ final class SiteFinishGpuReview {
             boot.invoke(null);
             var gpu=(OpenGlWorldRenderer)GpuWorldRenderer.active();
             if(args.length==2){
-                captureRelief(output,gpu);
+                captureRelief(output,gpu,shots);
                 return;
             }
             for(Shot shot:SHOTS){
@@ -103,9 +111,9 @@ final class SiteFinishGpuReview {
 
     private record ReliefFrame(BufferedImage image,String depth,int mips,long bytes) {}
 
-    private static void captureRelief(Path output,OpenGlWorldRenderer gpu)throws Exception{
+    private static void captureRelief(Path output,OpenGlWorldRenderer gpu,List<Shot> shots)throws Exception{
         var rows=new ArrayList<>(List.of("view\tdark_depth_sha\tlit_depth_sha\tdark_mips\tlit_mips\tlit_upload_bytes\twarm_p50_ns\twarm_p95_ns"));
-        for(var shot:SHOTS){
+        for(var shot:shots){
             System.setProperty(shot.finish(),"true");
             var map=new HouseMap(shot.site());
             var renderer=renderer(shot,map);
@@ -153,13 +161,13 @@ final class SiteFinishGpuReview {
         return new ReliefFrame(copy,hash(depth.array()),0,0);
     }
 
-    private static void verifyRelief(Path flat,Path mapped)throws Exception{
+    private static void verifyRelief(Path flat,Path mapped,List<Shot> shots)throws Exception{
         var baseline=Files.readAllLines(flat.resolve("relief.tsv"));
         var fitted=Files.readAllLines(mapped.resolve("relief.tsv"));
-        require(baseline.size()==SHOTS.size()+1&&fitted.size()==baseline.size(),"Missing relief results");
+        require(baseline.size()==shots.size()+1&&fitted.size()==baseline.size(),"Missing relief results");
         var rows=new ArrayList<>(List.of("view\tlit_changed_pixels\tlit_brighter_pixels\tlit_darker_pixels\tdepth_sha\tlit_normal_mips\tlit_normal_upload_bytes\tflat_p50_ns\tmapped_p50_ns\tflat_p95_ns\tmapped_p95_ns"));
-        for(int i=0;i<SHOTS.size();i++){
-            String shot=SHOTS.get(i).name();
+        for(int i=0;i<shots.size();i++){
+            String shot=shots.get(i).name();
             var stock=baseline.get(i+1).split("\t");
             var update=fitted.get(i+1).split("\t");
             require(shot.equals(stock[0])&&shot.equals(update[0])&&stock[1].equals(update[1])&&stock[2].equals(update[2]),
@@ -185,7 +193,7 @@ final class SiteFinishGpuReview {
                 update[2],update[4],update[5],stock[6],update[6],stock[7],update[7]));
         }
         Files.write(mapped.resolve("relief-comparison.tsv"),rows);
-        System.out.println("PASS player flashlight relief, exact lamp-off pixels and raw depth for "+SHOTS.size()+" furnished locations");
+        System.out.println("PASS player flashlight relief, exact lamp-off pixels and raw depth for "+shots.size()+" furnished views");
     }
 
     private static String hash(byte[] bytes)throws Exception{

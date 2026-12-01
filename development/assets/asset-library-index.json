@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2191,
-  "unique_local_file_hashes": 2010,
+  "local_files": 2193,
+  "unique_local_file_hashes": 2012,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 228,
+    "additional_custom_model_sources": 230,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -29258,6 +29258,18 @@
       "bytes": 9848084
     },
     {
+      "id": "railway-site-finishes",
+      "label": "railway-site-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/gallows-site-finish-pass/railway-site-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e13a7b8d5b3eea1787a91d3c8ba517f5adde03e86bfe36fcb52258bc4baf4455",
+      "bytes": 12557324
+    },
+    {
       "id": "railway-stores",
       "label": "railway-stores",
       "maps": [],
@@ -32544,6 +32556,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "03be2d44feb5e3f76a291b92609bfe2e21058138966830ef2d1f585b8f8becc1",
       "bytes": 5921260
+    },
+    {
+      "id": "wharf-sorter-fit",
+      "label": "wharf-sorter-fit",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-sorter-fit-pass/wharf-sorter-fit.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "187b4359df851a9fd3b7366247fb921bcfd3a7ac09aa79edb1734e2d44f07f0f",
+      "bytes": 7105344
     },
     {
       "id": "rectangular-stair-cells",

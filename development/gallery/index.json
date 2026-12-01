@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16178,
+  "count": 16200,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148729,6 +148729,160 @@
       "git_blob_sha": "287dc9ba46d48aa1a4256247c8f0ccb5dc2b6668"
     },
     {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/gallows-signal-rtx-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/gallows-signal-rtx-finished.png",
+      "title": "Gallows signal rtx finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 640,
+      "height": 400,
+      "bytes": 271736,
+      "sha256": "12ba8baf18e399139a796673919b1fdc08441c94c654cc716024140e69884789",
+      "git_blob_sha": "a14568a8da1ea7a7a29a9d37041f88255052b2d7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/gallows-stores-rtx-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/gallows-stores-rtx-finished.png",
+      "title": "Gallows stores rtx finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 640,
+      "height": 400,
+      "bytes": 270546,
+      "sha256": "592ba45ba63ddff3a2de1bc29d7d8e2c6338f6f2f4d9ffb1b693c42d4407429b",
+      "git_blob_sha": "792550997abd61ffc89e70fe39c627fb8f1eb81d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-approach-before.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-approach-before.png",
+      "title": "Signal approach before",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 630858,
+      "sha256": "38249c0e551df711c031c0a17e1998868f0cd550512036211402ccda23b5dbef",
+      "git_blob_sha": "9e19987840c715b7f2facc1fd84d6e5805f86fac"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-approach-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-approach-finished.png",
+      "title": "Signal approach finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 522133,
+      "sha256": "c4bc7e921d3f6fed34236c6a2941078453fb74efa5dea0902c46ade781e77ec0",
+      "git_blob_sha": "34265a9922d73f6bd34779a919a7dc40834859c8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-desk-before.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-desk-before.png",
+      "title": "Signal desk before",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 652033,
+      "sha256": "50fa4c9fe92a011bc11bc7ddd59f31731bf1372b683cdec4d1e694419e0668d7",
+      "git_blob_sha": "8ed099b054a496cba0a1ecbdca6c53835cdfaa3a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-desk-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-desk-finished.png",
+      "title": "Signal desk finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 534258,
+      "sha256": "a4be25a1c5c4365eafb12816c976a24e0f46e5473cd44bc6ac24c906d8680265",
+      "git_blob_sha": "6e6b6eb7d666db3991cf8e37b49a738697a94d36"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-power-and-floor-before.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-power-and-floor-before.png",
+      "title": "Signal power and floor before",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 564437,
+      "sha256": "05c25f2791aaa27a9f0d78ab27077946ea53dc01135f86a4ff9ff6e39d5c98fd",
+      "git_blob_sha": "77bfc553e7e5ed1b51ef8ef390f988bc0ab98be5"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-power-and-floor-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/signal-power-and-floor-finished.png",
+      "title": "Signal power and floor finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 512023,
+      "sha256": "3d8c1bd70d79c775e7f899f328cd02995076a989bcd901d6712026a3b85ca201",
+      "git_blob_sha": "544509c22fe9f3d28861b73d954817553cccb664"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-bench-and-floor-before.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-bench-and-floor-before.png",
+      "title": "Stores bench and floor before",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 559839,
+      "sha256": "fe993d7dafbf37b8584b0c845a45c3d0641fb282d5a310b302e188c1d96899af",
+      "git_blob_sha": "948da6565b56566a707893bc417664846d705927"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-bench-and-floor-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-bench-and-floor-finished.png",
+      "title": "Stores bench and floor finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 502886,
+      "sha256": "50479317b6d719830397925017cee4b2b066aae3009dabe29ad73b488aedbe5c",
+      "git_blob_sha": "290f2a04d4d8c30c42729701ce5eb5185c2b3478"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-main-aisle-before.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-main-aisle-before.png",
+      "title": "Stores main aisle before",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 639719,
+      "sha256": "f974b1b432ca7fe18884f33aa0e35944d0f70f12d15902311bf2f8aaaa232e29",
+      "git_blob_sha": "cf2900cd3b4e545d17a89496858d5c204c5c1c5b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-main-aisle-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-main-aisle-finished.png",
+      "title": "Stores main aisle finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 533747,
+      "sha256": "fd9d2e402806a09df9842c5ebfcea20a19a0dbc2ff0bde9649d594d0962d105f",
+      "git_blob_sha": "53203a673ecf37f06df0c31a44dc221e2af7ffe8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-siding-threshold-before.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-siding-threshold-before.png",
+      "title": "Stores siding threshold before",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 476834,
+      "sha256": "d2cd9fe2f2f24884a2b803d4cc95d9ca54eea1cdb6fdc1715d8f02e35c531276",
+      "git_blob_sha": "d85f75f69e1a6015718c9237deaedba92c8f51a5"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-siding-threshold-finished.png",
+      "url": "development/levels/rebuild/captures/gallows-site-finish-pass/stores-siding-threshold-finished.png",
+      "title": "Stores siding threshold finished",
+      "kind": "Runtime Gallows Track Stores and Signal Hut floor and wall finishes",
+      "width": 880,
+      "height": 580,
+      "bytes": 458450,
+      "sha256": "538cae4aa619dc20f7735a8da6adaceade1a4e0143bd523f0b8c269fc239a0df",
+      "git_blob_sha": "eaf32cc42774474c8fd925bd7e3d29552804cc4e"
+    },
+    {
       "path": "development/levels/rebuild/captures/gallows-track-stores-pass/rail-tool-chest-fitted.png",
       "url": "development/levels/rebuild/captures/gallows-track-stores-pass/rail-tool-chest-fitted.png",
       "title": "Rail tool chest fitted",
@@ -159441,6 +159595,94 @@
       "bytes": 1617947,
       "sha256": "b95f542d6a8c316e795d68f18dc7f025ae1da0e90cd16a8180d9a0c1499a3555",
       "git_blob_sha": "a7211d37f2e6b35bc962835aa2a8a9f3eeef6bab"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/catch-crates-before.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/catch-crates-before.png",
+      "title": "Catch crates before",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 490279,
+      "sha256": "bd4dbbef6505efea7307d0b38167350fac76a1c86acb47b60e8108572605bc94",
+      "git_blob_sha": "f6ef424d8e1a33b5c4de63dafa44dcb3c949ebf4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/catch-crates-fitted.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/catch-crates-fitted.png",
+      "title": "Catch crates fitted",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 514065,
+      "sha256": "9bece4ab6f53dbac8adc6842cb7c8c9fb1a7ac659eaf31c24d9b8b96fd0e8617",
+      "git_blob_sha": "1cb901e5febe842a48c944cbc58dece2808b5e29"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/crossing-sheet-crouched-before.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/crossing-sheet-crouched-before.png",
+      "title": "Crossing sheet crouched before",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 338159,
+      "sha256": "c54540431d4ff9d0c2a0d9a1e0f4c2f4ceeaef60fe2f50f9b6267f125a09c8e7",
+      "git_blob_sha": "52d3594c766a49411523aaacebb8f3f93d55247e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/crossing-sheet-crouched-fitted.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/crossing-sheet-crouched-fitted.png",
+      "title": "Crossing sheet crouched fitted",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 356361,
+      "sha256": "bb9bdf7d141a1fcab571ba08055be1bec7d79fc61f16694b0f0d6d810a3db218",
+      "git_blob_sha": "67e72034966d8cab0b684ca47e9251bf9cac2f9a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/fish-house-arrival-before.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/fish-house-arrival-before.png",
+      "title": "Fish house arrival before",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 627161,
+      "sha256": "708c99bdc6c5d7e257a82132307f71c55cafb09e72af301264c5359d397e4d28",
+      "git_blob_sha": "1e210e50fd7c0bf22770d87fc15c9feedc42e399"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/fish-house-arrival-fitted.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/fish-house-arrival-fitted.png",
+      "title": "Fish house arrival fitted",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 626025,
+      "sha256": "d9724bf9b42ca53eadf8fdf61754a382ff4e4ccecf826579a299b541a47ee186",
+      "git_blob_sha": "0e7a1e305ed962ac004a2ab77be6aa65b11db562"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/sorter-working-face-before.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/sorter-working-face-before.png",
+      "title": "Sorter working face before",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 613379,
+      "sha256": "a642108e78a441f78724c2448f67b84c07baaa48bb1bd9dde62d3af07ab195cb",
+      "git_blob_sha": "bd558dc425eb7c6706aa4078462a9c25fbc39b6d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/wharf-sorter-fit-pass/sorter-working-face-fitted.png",
+      "url": "development/levels/rebuild/captures/wharf-sorter-fit-pass/sorter-working-face-fitted.png",
+      "title": "Sorter working face fitted",
+      "kind": "Runtime Wharf sorter, Crossing Sheet and labeled returns crates",
+      "width": 880,
+      "height": 620,
+      "bytes": 603213,
+      "sha256": "dc434fc92a85b7a7d892fac990127286e7bde6f4441b7881db12a0bd92613698",
+      "git_blob_sha": "224b4d254e30e520d3930dbc16b06140ce69b805"
     },
     {
       "path": "development/levels/rebuild/captures/wharf-stair-cells-batch/wharf-stair-cells.png",

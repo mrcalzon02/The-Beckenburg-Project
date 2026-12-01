@@ -3964,6 +3964,7 @@
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-06/placements.json",
+            "development/levels/rebuild/wharf-sorter-fit-pass/README.md",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -4006,12 +4007,14 @@
           "status": "IN_PROGRESS",
           "source_sha": "01c6e583ad13eb6a51c398dd8a1a38b5caeec883",
           "evidence": [
-            "development/levels/rebuild/wharf-case-pass/checkpoint.json"
+            "development/levels/rebuild/wharf-case-pass/checkpoint.json",
+            "development/levels/rebuild/wharf-sorter-fit-pass/README.md"
           ],
           "defects": [
-            "DEV-676"
+            "DEV-676",
+            "DEV-871"
           ],
-          "next_action": "Named exact-package and bounded LAN actions passed. Complete architecture, art, individual encounter, solo and physical-hardware acceptance."
+          "next_action": "The named fish house work bay passed authoritative sheet reads from both working postures. Complete the remaining furnishing survey, ordinary Solo and LAN dispatch, and physical-hardware acceptance."
         }
       },
       "arrival_bearing_pass": {
@@ -5341,10 +5344,13 @@
         },
         "S08": {
           "status": "IN_PROGRESS",
-          "source_sha": "6286ca5267ba46242e9f36ae71b74eed8644543c",
-          "evidence": ["development/levels/rebuild/gallows-track-stores-pass/README.md"],
-          "defects": ["DEV-868"],
-          "next_action": "Match the remaining railway furnishings, then refine occupied-room surfaces and standalone materials."
+          "source_sha": "65f5c10829ad9a9ff20610ef11f1082dc2158377",
+          "evidence": [
+            "development/levels/rebuild/gallows-track-stores-pass/README.md",
+            "development/levels/rebuild/gallows-site-finish-pass/README.md"
+          ],
+          "defects": ["DEV-868", "DEV-872"],
+          "next_action": "Track Stores and Signal Hut have wear, floor and wall relief fitted to their measured workstations. Finish the remaining railway rooms after verifying their furnishings and working sides."
         },
         "S09": {
           "status": "NOT_AUDITED",
@@ -5365,7 +5371,8 @@
           "source_sha": "6286ca5267ba46242e9f36ae71b74eed8644543c",
           "evidence": [
             "development/levels/rebuild/gallows-track-stores-pass/standard-package-receipt.json",
-            "development/levels/rebuild/gallows-track-stores-pass/case.tsv"
+            "development/levels/rebuild/gallows-track-stores-pass/case.tsv",
+            "development/levels/rebuild/gallows-site-finish-pass/README.md"
           ],
           "defects": [],
           "next_action": "Complete remaining room and encounter coverage, then qualify default dispatch and exact installed gameplay."

@@ -707,6 +707,28 @@
   },
   "issues": [
     {
+      "id": "DEV-872",
+      "title": "Gallows Track Stores draft brick bake has a visible texture seam",
+      "status": "NAMED_SURFACE_BAKE_VERIFIED",
+      "affected": "Track Stores workbench wall in the draft railway palette",
+      "symptom": "The first native workbench capture shows a straight wall line at the 5.28 m texture repeat.",
+      "cause": "Wall noise wrapped at a discontinuity in the first bake.",
+      "action": "Bake periodic wall noise and recheck the finished texture in the installed scene at the original workbench camera with exact depth and fitted geometry.",
+      "older_maps": "Inspect visible repeat boundaries in the room from working aisles and door approaches.",
+      "evidence": "[Gallows fitted railway finishes and matched views](../levels/rebuild/gallows-site-finish-pass/README.md)"
+    },
+    {
+      "id": "DEV-871",
+      "title": "Wharf sorter faces the wall and blocks the crouched Crossing Sheet",
+      "status": "NAMED_WORK_BAY_AND_TCP_READ_VERIFIED",
+      "affected": "Drowned Fisherman's Wharf fish house sorting bay",
+      "symptom": "The backsplash is on the aisle side. The crouched interaction ray hits it before the sheet.",
+      "cause": "The blockout placed the bench's working face toward the east wall and tucked the sheet behind the raised back.",
+      "action": "Turn the bench toward the working aisle with 85 mm wall clearance and brace an 840 mm reading ledge. Check the same sheet identifier from both postures in a live round.",
+      "older_maps": "Check service faces and story reach from actual standing and crouched player positions before the room's wear bake.",
+      "evidence": "[Wharf construction and authoritative reading](../levels/rebuild/wharf-sorter-fit-pass/README.md)"
+    },
+    {
       "id": "DEV-870",
       "title": "Ordinary Greywater dispatch uses the earlier unfurnished revision",
       "status": "ORDINARY_DISPATCH_VERIFIED_ON_LOCAL_CANDIDATE",
@@ -1050,11 +1072,11 @@
     {
       "id": "DEV-839",
       "title": "Hosted ghost hearing check intermittently misses the recent-audio status",
-      "status": "HOSTED_ASSERTION_REPRODUCED_CAUSE_UNVERIFIED",
+      "status": "FIXTURE_CORRECTED_AND_LOCALLY_REPLAYED",
       "affected": "LanGhostLegacyHearingIntegrationTest in the advisory Windows suite",
       "symptom": "The assertion that the ghost receives a permissible recent-audio status failed in one exact hosted checkpoint. An earlier hosted run passed the same check.",
-      "cause": "Undetermined. Inspect the queued tick and event order to distinguish a real gameplay loss from a test sample taken before the sound event.",
-      "action": "Collect matched TCP tick and sound-event traces on failing and passing replays before changing the hearing path or its test.",
+      "cause": "An older quiet packet already in the ghost's TCP queue could pass the fixture's tick filter before the accepted hunter step produced sound.",
+      "action": "Wait for the first audible state after movement and measure expiration from the same hunter's last accepted step. Three ordinary and three intentionally queued predecessor replays passed locally. Hosted confirmation is pending.",
       "older_maps": "Replay standard guest hearing with authoritative event ordering while preserving the ghost privacy checks.",
       "evidence": "https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46407138094/job/141808424172#step:12:1"
     },

@@ -273,6 +273,12 @@ for table in room-layout door-schedule; do
     cp "$wharf_packet/$table.tsv" "build/classes/org/beckenburg/sites/wharf-$table.tsv"
 done
 cp development/levels/rebuild/wharf-landward-pass/wharf-tide.water build/classes/org/beckenburg/sites/wharf-tide.water
+wharf_sorter_packet=development/levels/rebuild/wharf-sorter-fit-pass
+wharf_sorter_resource=build/classes/org/beckenburg/sites/wharf/sorter-fit
+mkdir -p "$wharf_sorter_resource"
+for payload in wharf-sorter-fit.glb wharf-sorter-fit.hcs2 room-layout.tsv door-schedule.tsv tide.water; do
+    cp "$wharf_sorter_packet/$payload" "$wharf_sorter_resource/$payload"
+done
 for site in wld-07 wld-07-mortuary; do
     cemetery_packet="development/levels/rebuild/cemetery-furnishings-pass/$site"
     cemetery_resource="build/classes/org/beckenburg/sites/$site"
@@ -308,6 +314,10 @@ done
 mkdir -p "$gallows_resource/track-stores"
 for member in railway-stores.glb railway-stores.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/gallows-track-stores-pass/$member" "$gallows_resource/track-stores/$member"
+done
+mkdir -p "$gallows_resource/site-finishes"
+for member in railway-site-finishes.glb railway-site-finishes.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/gallows-site-finish-pass/$member" "$gallows_resource/site-finishes/$member"
 done
 
 cinder_packet=development/levels/rebuild/cinder-6
