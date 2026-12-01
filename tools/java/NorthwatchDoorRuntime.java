@@ -156,9 +156,14 @@ final class NorthwatchDoorRuntime {
                 "Live Northwatch aim missed leaf "+id+" / "+target);
         leader.client.turn(Math.floorMod((int)Math.round(Math.toDegrees(yaw)),360));
         leader.client.interact(target,yaw,-.10);
-        leader.awaitExact("ACCEPT|INTERACT|Open door");
-        var frameState=witness.await("DOORS|");
-        while(!List.of(frameState.substring(6).split(",")).contains(Integer.toString(id)))frameState=witness.await("DOORS|");
+        // Require the real accepted interaction and the replicated door id. A slow
+        // loaded host is not proof of a failed threshold; no blind toggle retries.
+        String accepted=leader.await("ACCEPT|INTERACT|",20_000);
+        require("ACCEPT|INTERACT|Open door".equals(accepted),
+                "Unexpected action at fitted door "+id+": "+accepted);
+        var frameState=witness.awaitMatching(row->row.startsWith("DOORS|")&&
+            List.of(row.substring(6).split(",")).contains(Integer.toString(id)),
+            "DOORS containing "+id,20_000);
         replica.applyDoorSnapshot(frameState.substring(6));
         require(replica.doorOpen(id),"Witness did not apply operating leaf "+id);
         return walk(leader,at,crossed);

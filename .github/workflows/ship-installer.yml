@@ -18,6 +18,10 @@ on:
       - '.github/workflows/**'
       - 'regression-tests.txt'
       - 'src/test/**'
+      # Standalone map replay probes are compiled separately against the packaged JAR.
+      - 'tools/java/*InvestigationReview.java'
+      - 'tools/java/NativeSchoolInteriorReview.java'
+      - 'tools/java/NorthwatchDoorRuntime.java'
       # Editor test harnesses are not part of the shipped game or updater.
       # Their edits must never reserve another release version or repackage
       # an unchanged Windows installer.

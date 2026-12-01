@@ -19,8 +19,8 @@ final class NorthwatchInvestigationReview {
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        review(named,report);
-        Files.write(Path.of(args[0]),report);
+        try { review(named,report); }
+        finally { Files.write(Path.of(args[0]),report); }
     }
 
     private static void review(HouseMap named,List<String> report)throws Exception{
@@ -101,9 +101,7 @@ final class NorthwatchInvestigationReview {
             int ritualTicks=mission.requiredRitualTicks();
             // The ordinary host retains its 100 ms simulation clock and the
             // complete configured rite; the margin only covers delivery.
-            scout.await("RESULT|BANISHED",ritualTicks*100L+15_000);
-            witness.awaitExact("RESULT|BANISHED");
-            ghost.awaitExact("RESULT|BANISHED");
+            NativeSchoolInteriorReview.awaitCaseSettlement(host,scout,witness,ghost,"BANISHED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));
             require(result.outcome()==LanCase.Outcome.BANISHED&&result.credits()>0&&result.xp()>0,
                 "The host did not settle the laboratory investigation");

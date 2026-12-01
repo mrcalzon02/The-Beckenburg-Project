@@ -123,11 +123,15 @@ def main():
                           "org.beckenburg." + entrypoint, str(receipt)],
                          folder / "case.log", 480)
                 row["replay_exit"] = rc
-                if rc:
-                    raise ValueError("case replay failed; inspect case.log")
-                checks = read_receipt(receipt)
+                # Failed cases retain partial progress and the actual runtime collision
+                # digest. They are not settlement receipts.
+                checks = read_receipt(receipt) if receipt.exists() else {}
                 row["runtime_collision_sha256"] = checks.get("collision_sha256")
                 row["named_revision"] = checks.get("named_revision")
+                row["completed_checks"] = [key for key, value in checks.items()
+                                           if value.startswith("PASS ")]
+                if rc:
+                    raise ValueError("case replay failed; inspect case.log")
                 if row["runtime_collision_sha256"] != row["source_sha256"]:
                     raise ValueError("case did not exercise the packaged committed collision")
                 if not row["named_revision"]:
@@ -142,6 +146,12 @@ def main():
             finally:
                 write_summary(summary_path, summary)
                 print(site, row["status"], row.get("reason", ""), flush=True)
+                if row["status"] == "FAIL":
+                    # Surface bounded exception context in Actions as well as the artifact.
+                    for log in (folder / "compile.log", folder / "case.log"):
+                        if log.exists():
+                            print(log.name + ":\n" + "\n".join(log.read_text(
+                                encoding="utf-8", errors="replace").splitlines()[-18:]), flush=True)
     return 0 if all(row["status"] == "PASS" for row in summary["cases"]) else 1
 
 if __name__ == "__main__":

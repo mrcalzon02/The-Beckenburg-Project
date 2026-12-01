@@ -19,8 +19,8 @@ final class MourningMarshInvestigationReview {
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        review(named,report);
-        Files.write(Path.of(args[0]),report);
+        try { review(named,report); }
+        finally { Files.write(Path.of(args[0]),report); }
     }
 
     private static void review(HouseMap named,List<String> report)throws Exception{
@@ -97,9 +97,7 @@ final class MourningMarshInvestigationReview {
             scout.client.absolve();
             scout.await("ACCEPT|ABSOLVE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|ABSOLUTION");
-            scout.await("RESULT|ABSOLVED",15000);
-            witness.awaitExact("RESULT|ABSOLVED");
-            ghost.awaitExact("RESULT|ABSOLVED");
+            NativeSchoolInteriorReview.awaitCaseSettlement(host,scout,witness,ghost,"ABSOLVED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));
             require(result.outcome()==LanCase.Outcome.ABSOLVED&&result.credits()>0&&result.xp()>0,
                 "The host did not settle the chapel investigation");

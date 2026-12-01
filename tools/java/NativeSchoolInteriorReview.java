@@ -227,17 +227,66 @@ public final class NativeSchoolInteriorReview {
 
         String awaitMatching(java.util.function.Predicate<String> match,String expected,long timeoutMs)throws Exception{
             long until=System.nanoTime()+java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(timeoutMs);
+            var recent=new java.util.ArrayDeque<String>();
             while(System.nanoTime()<until){
                 String row=input.poll(100,java.util.concurrent.TimeUnit.MILLISECONDS);
-                if(row!=null&&(match.test(row)||row.startsWith("REJECT|"))){
-                    require(match.test(row),"Expected "+expected+" but host sent "+row);
+                if(row==null)continue;
+                // Keep only gameplay diagnostics, never JOIN/reconnect credentials or private chat.
+                if(row.startsWith("ACCEPT|")||row.startsWith("REJECT|")||row.startsWith("RESULT|")
+                    ||row.startsWith("RITUAL|")||row.startsWith("INFO|")||row.startsWith("SOURCE|")
+                    ||row.startsWith("LIGHTS|")||row.startsWith("PEER|")||row.startsWith("DOORS|")
+                    ||row.startsWith("PROGRESS|")){
+                    if(recent.size()==24)recent.removeFirst();
+                    recent.addLast(row);
+                }
+                if(match.test(row)||row.startsWith("REJECT|")){
+                    require(match.test(row),"Expected "+expected+" but host sent "+row+"; recent "+recent);
                     return row;
                 }
             }
-            throw new AssertionError("Missing live TCP frame "+expected);
+            throw new AssertionError("Missing live TCP frame "+expected+" after "+timeoutMs+
+                "ms; recent "+recent);
         }
 
         @Override public void close(){client.close();}
+    }
+
+    /** Use the real production rite duration; do not accelerate the host or award a fake result. */
+    static void awaitCaseSettlement(LanHost host,Peer scout,Peer witness,Peer ghost,String outcome)throws Exception{
+        var mission=(LanCase)field(host,"mission");
+        int ticks=mission.requiredRitualTicks();
+        int tickMillis=(Integer)field(host,"tickPeriodMillis");
+        long timeout=Math.multiplyExact((long)ticks,tickMillis)+45_000L;
+        System.out.println("RITE waiting for "+outcome+"; required="+ticks+" ticks at "+tickMillis+
+            "ms; deadline="+timeout+"ms");
+        String expected="RESULT|"+outcome;
+        for(var peer:List.of(scout,witness,ghost)){
+            String result=peer.await("RESULT|",peer==scout?timeout:20_000L);
+            require(expected.equals(result),"Unexpected case settlement: "+result+" expected "+expected);
+        }
+    }
+
+    /** Exercise a real panel independently of source restart and any pre-existing electrical haunt. */
+    static void verifyBreakerCycle(HouseMap map,LanHost host,Peer scout,Peer witness,Vec at,Socket breaker)
+            throws Exception{
+        var lights=(RoomLighting)field(host,"lights");
+        require(lights.sourceRunning(),"Breaker review requires the restarted source");
+        if(!lights.breaker()){
+            System.out.println("POWER breaker already tripped; restoring through the fitted control");
+            Thread.sleep(400);
+            WharfPowerChecks.use(map,scout,at,breaker);
+            require(lights.breaker()&&lights.supplied(),"Physical breaker reset did not restore supply");
+            witness.awaitExact("LIGHTS|"+lights.snapshot()+"|1");
+        }
+        Thread.sleep(400);
+        WharfPowerChecks.use(map,scout,at,breaker);
+        require(!lights.breaker()&&!lights.supplied()&&lights.sourceRunning(),
+            "Breaker did not isolate the running source");
+        witness.awaitExact("LIGHTS|"+lights.snapshot()+"|0");
+        Thread.sleep(400);
+        WharfPowerChecks.use(map,scout,at,breaker);
+        require(lights.breaker()&&lights.supplied(),"Physical breaker reset did not reconnect supply");
+        witness.awaitExact("LIGHTS|"+lights.snapshot()+"|1");
     }
 
     static Vec body(String row){
