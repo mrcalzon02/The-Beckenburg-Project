@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-11-30 — Eight Pines and Gallows roadhead fits
+
+Exact Windows archive `b6d89c53aeed1f8238d2588f72fcfff769571ed5879e8ffac8fe88336bf0f984` packages both scoped boundary reviews and retains all 285 prior site resources. At Eight Pines, the joined cutbank intercepts both player postures inside staging. All 444 landing trajectories and the actual three-peer route to the fitted washer passed. At Gallows, the steel grille and grounded shale returns stop physical and spectral movement. The road continues beyond the grille toward the depot, visible through 50 standing sightline samples. The named full Gallows and independent packaged multiplayer cases passed. [Exact boundary package and multiplayer](levels/rebuild/verification/roadheads-2026-11-30/README.md)
+
+The east service verge at Eight Pines, the rest of the perimeter roster and townward views remain in progress. The approved public draft remains at `d95b34de`. [Boundary roster](levels/rebuild/verification/roster-boundaries-2026-11-30/README.md) · [Draft PR](https://github.com/mrcalzon02/The-Beckenburg-Project/pull/88)
+
 ## 2026-11-30 — Boundary review across the authored roster
 
 Reviewed the active collision revisions and landscape evidence for Castle and all 28 built-in investigations in Windows archive `290c0f43cd6d351743e17c9e71db89c4e470629ca6c5d4e865c914f3c73d0cd6`. The coverage record identifies exact proved sectors, earlier named scenes, geometry gaps and unverified plans. The Eight Pines van and service verges allow actual walking beyond gameplay ownership. Gallows, Greywater and Morrow Point expose hard arrival lips in their active native collision. Start with fitted Eight Pines and Gallows roadside returns, retain the canonical arrival, and preserve standing, crouched and airborne grounding along the real edge. Use terrain, hedges, built walls or road barriers as appropriate to the location. Keep road continuation and town views beyond supported physical closure where the site's outlook calls for them. [Boundary evidence and measured routes](levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)

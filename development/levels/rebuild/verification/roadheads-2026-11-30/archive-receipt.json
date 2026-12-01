@@ -1,0 +1,18 @@
+{
+  "parent_commit": "cf5af055bb109253c4c4b642e7f6804d437c0952",
+  "windows_jar_sha256": "b6d89c53aeed1f8238d2588f72fcfff769571ed5879e8ffac8fe88336bf0f984",
+  "parent_archive_sha256": "290c0f43cd6d351743e17c9e71db89c4e470629ca6c5d4e865c914f3c73d0cd6",
+  "preserved_site_entries": 285,
+  "signed_source_index_and_archive": {
+    "org/beckenburg/sites/wld-16/roadhead/motor-lodge-south-bank.glb": "4a33772ca6e18d8f6823a32ed67bfe8fda5da7393bf2719baaa7e55e8513a1b0",
+    "org/beckenburg/sites/wld-16/roadhead/motor-lodge-south-bank.hcs2": "35bbc67dd8bea8bfb498d3df35192e308933006de46b6c164f7ec934e7706687",
+    "org/beckenburg/sites/wld-16/roadhead/runtime-input.tsv": "9dd6ac4c5a7d19f7489438df9cec95f27b35dd4b9f7789a50c881b3cb97db99a",
+    "org/beckenburg/sites/wld-16/roadhead/door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6",
+    "org/beckenburg/sites/wld-16/roadhead/source-hashes.tsv": "fa9efbe5619ba1077d6b90e3ceb5b74faa72536533e85521b2ee7903f9e78650",
+    "org/beckenburg/sites/wld-12/roadhead/railway-arrival-closure.glb": "b413b66272d57bbfce3515ed10fc234e6b0486d25ef4a2d9cc124cec94a38d60",
+    "org/beckenburg/sites/wld-12/roadhead/railway-arrival-closure.hcs2": "1e4b55c88bab48bb0fa07f1f6c57d4025ca44f1f58667325aa4fb18acc59b250",
+    "org/beckenburg/sites/wld-12/roadhead/runtime-input.tsv": "68ea66709b6e2ab70c633d6eb4025fe56e7923991ed4b9d91d0894b273abdfd3",
+    "org/beckenburg/sites/wld-12/roadhead/door-schedule.tsv": "30a07bda149d1ad338cc43e82b03cbf0c3472e3f392ba3ad0ea49040a510445c",
+    "org/beckenburg/sites/wld-12/roadhead/source-hashes.tsv": "ebcf5c4c959df28cb8cab8f36aeb2804eda18d74621e7e5a85fb64ba6ccc7d75"
+  }
+}

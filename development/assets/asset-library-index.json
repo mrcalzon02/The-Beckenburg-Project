@@ -1,15 +1,15 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2195,
-  "unique_local_file_hashes": 2014,
+  "local_files": 2197,
+  "unique_local_file_hashes": 2016,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 232,
+    "additional_custom_model_sources": 234,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
     "native_map_exports": 289
@@ -27446,6 +27446,18 @@
       "bytes": 5392164
     },
     {
+      "id": "motor-lodge-south-bank",
+      "label": "motor-lodge-south-bank",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/eight-pines-roadhead-pass/motor-lodge-south-bank.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "4a33772ca6e18d8f6823a32ed67bfe8fda5da7393bf2719baaa7e55e8513a1b0",
+      "bytes": 7170580
+    },
+    {
       "id": "motor-lodge",
       "label": "motor-lodge",
       "maps": [],
@@ -29268,6 +29280,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "2dfd13e282cad531908f8efaea9e456c7eec0b780f23dc8321955074b8863c78",
       "bytes": 9848084
+    },
+    {
+      "id": "railway-arrival-closure",
+      "label": "railway-arrival-closure",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/gallows-roadhead-pass/railway-arrival-closure.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b413b66272d57bbfce3515ed10fc234e6b0486d25ef4a2d9cc124cec94a38d60",
+      "bytes": 12947724
     },
     {
       "id": "railway-site-finishes",

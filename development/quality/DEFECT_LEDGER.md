@@ -46,7 +46,7 @@ Older-map obligation: Check the actual collision beyond production-yard and coas
 
 ### DEV-877 — Gallows arrival has an exposed terrain lip behind staging
 
-**Status:** NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED · **Affected:** Ordinary Gallows Pass Railway roadhead and railway returns
+**Status:** NAMED_ROADHEAD_CONTAINMENT_VERIFIED · **Affected:** Ordinary Gallows Pass Railway roadhead and railway returns
 
 Seven native lanes through X30–42 remain supported at Z107.9, lose support before Z108.5, and show no eye-level interception across the lip.
 
@@ -54,13 +54,13 @@ Cause / uncertainty: The signed rail and Track Stores updates kept the earlier e
 
 Fix / next action: Join an irregular landform and grounded returns to the working railway approach. Retain the parked van, rail and road circulation, and check actual jumps and ghost positions as well as eye rays.
 
-Evidence and verification: [Exact roster boundary review](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+Evidence and verification: [Fitted railway roadhead and actual runtime](../levels/rebuild/verification/roadheads-2026-11-30/README.md)
 
 Older-map obligation: Use exact default collisions when checking whether a previously fitted route ends at authored terrain or a numeric limit.
 
 ### DEV-876 — Eight Pines roadhead and service verge run beyond owned play space
 
-**Status:** RUNTIME_GAP_MEASURED · **Affected:** Eight Pines Motor Lodge ordinary exterior and named laundry exterior
+**Status:** NAMED_SOUTH_ROADHEAD_VERIFIED_EAST_OPEN · **Affected:** Eight Pines Motor Lodge ordinary exterior and named laundry exterior
 
 At X29, both postures move six metres beyond the southern staging edge into unowned terrain. The east service run reaches 6.1 metres past its surveyed start. Both ends have clear native sightlines and unsupported outer rims.
 
@@ -68,7 +68,7 @@ Cause / uncertainty: The signed exterior terrain retains a rectangular edge with
 
 Fix / next action: Shape the signed terrain and fit grounded returns near the usable road and service area. Preserve the van and cargo approach. Verify movement, jumping, supported recovery and real player-height views.
 
-Evidence and verification: [Measured Eight Pines movement and sightlines](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+Evidence and verification: [Measured movement and signed south roadhead](../levels/rebuild/verification/roadheads-2026-11-30/README.md)
 
 Older-map obligation: Check that model visibility and the real native capsule agree at each authored perimeter, including corners and landings.
 

@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "b6d89c53aeed1f8238d2588f72fcfff769571ed5879e8ffac8fe88336bf0f984",
+  "runtime_revision": "449c31ca20f8cc641ef808b356144deeb2c21976607edf6b95187310fa837711-38616998adde8fae",
+  "ordinary_prior_preserved": true,
+  "resource_members_match_signed_packet": true,
+  "runtime_boundary_matches_isolated": true,
+  "software_captures_match_isolated_byte_for_byte": {
+    "before-grille-continuation.png": "423b1668195d13cc5aee30af63ca981a69e6f9ecc736b5ddbaec882b953f4788",
+    "before-road-gate.png": "816e07e4a917bd6b9ace59a652ee3441e6189ea81d739b8c2ce79a31c567a142",
+    "before-van-road.png": "038c6292ce4cf40d2e1984a5c084ef5b92ce5bec0eeabe5ddc06db6149acd031",
+    "before-west-return.png": "1859dde1d6f96c8fe5599dd2503fe652b13aebfcd7dd6f23f1ad72ace260f8b2",
+    "fitted-grille-continuation.png": "47eaa7958eb6969ac6cfc85a214a725d4962d28c07e903942676aa8df273382d",
+    "fitted-road-gate.png": "b0b54bdcb4da9e06bc724dbe1a7e9bbc5ec8969b1a601273c8bf0c5cf90aaa9e",
+    "fitted-van-road.png": "2a0386161fb6c481bf495d76e5039c89994a3ee33cdbb8efea9c830de1c98aaf",
+    "fitted-west-return.png": "a329522210a892ab07c57f561816d515c749fccd4747c1cd78f8d9b16a69f78d"
+  }
+}

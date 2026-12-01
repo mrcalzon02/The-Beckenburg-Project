@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16214,
+  "count": 16228,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -144615,6 +144615,72 @@
       "git_blob_sha": "2450dae7c6aab2bfeeb2e6a0d9a6dfc0953bd54a"
     },
     {
+      "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/left-arrival-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-roadhead-pass/left-arrival-before.png",
+      "title": "Left arrival before",
+      "kind": "Runtime Eight Pines south bank and van approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 58971,
+      "sha256": "0156619b7629f6389043c99271f9f5b06c03f407791ec7c63cc84527926fbd67",
+      "git_blob_sha": "eabfc5c2cc62990d19dd1514c3e95535692173b6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/left-arrival-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-roadhead-pass/left-arrival-fitted.png",
+      "title": "Left arrival fitted",
+      "kind": "Runtime Eight Pines south bank and van approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 124713,
+      "sha256": "1fe1ab5d51043531a7743e7eecdb1530e1398a2d76db529b89429920a4bf97af",
+      "git_blob_sha": "1232248af2d99f0a03bc442d79d1a3c90ce65d6c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-before.png",
+      "title": "Right arrival before",
+      "kind": "Runtime Eight Pines south bank and van approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 61685,
+      "sha256": "eadae81b74160ffb7dac65d14c978279c4e4cab69f01be2667f1fd106cc04076",
+      "git_blob_sha": "1741a7c77f330e24bd25adf2266ae203f48024ed"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-crouched-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-crouched-before.png",
+      "title": "Right arrival crouched before",
+      "kind": "Runtime Eight Pines south bank and van approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 61051,
+      "sha256": "4bd57163804f762041c22badc73f5b8379e4e3812251b364ca3758e2f9fd88a2",
+      "git_blob_sha": "73de1974a714dd1bd013d693f218a6c7df3eee2c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-crouched-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-crouched-fitted.png",
+      "title": "Right arrival crouched fitted",
+      "kind": "Runtime Eight Pines south bank and van approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 124945,
+      "sha256": "5a406d49e36436183056c073d8b9d87db6a918ff0b12b4ad42ace9a22ce23122",
+      "git_blob_sha": "049ea147194e665440e3ec1424e1159f55bc0479"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-roadhead-pass/right-arrival-fitted.png",
+      "title": "Right arrival fitted",
+      "kind": "Runtime Eight Pines south bank and van approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 144354,
+      "sha256": "7f55508992251ab71bb85e75f8f5966125b1fe4610d4beb9ba727a19d01e7bf2",
+      "git_blob_sha": "4c80b82bd3ac155acbea69f8fcfbd82271863b42"
+    },
+    {
       "path": "development/levels/rebuild/captures/entrance-construction-batch/wld-06.png",
       "url": "development/levels/rebuild/captures/entrance-construction-batch/wld-06.png",
       "title": "Wld 06",
@@ -148815,6 +148881,94 @@
       "bytes": 1010126,
       "sha256": "104f9a238e026f3a7cb85c0d806435a454beb37f7b3afce68fa9a958ce1f31cd",
       "git_blob_sha": "287dc9ba46d48aa1a4256247c8f0ccb5dc2b6668"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/before-grille-continuation.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/before-grille-continuation.png",
+      "title": "Before grille continuation",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 14404,
+      "sha256": "423b1668195d13cc5aee30af63ca981a69e6f9ecc736b5ddbaec882b953f4788",
+      "git_blob_sha": "13386e2fe1926010e80ceb7324b55161fde7868d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/before-road-gate.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/before-road-gate.png",
+      "title": "Before road gate",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 42142,
+      "sha256": "816e07e4a917bd6b9ace59a652ee3441e6189ea81d739b8c2ce79a31c567a142",
+      "git_blob_sha": "23dca15ff7c50f1e91ccd07115965ee14b3ec6d4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/before-van-road.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/before-van-road.png",
+      "title": "Before van road",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 58460,
+      "sha256": "038c6292ce4cf40d2e1984a5c084ef5b92ce5bec0eeabe5ddc06db6149acd031",
+      "git_blob_sha": "d256db795afbe4ae8e1f3d3e2dafe69458caef7c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/before-west-return.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/before-west-return.png",
+      "title": "Before west return",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 4903,
+      "sha256": "1859dde1d6f96c8fe5599dd2503fe652b13aebfcd7dd6f23f1ad72ace260f8b2",
+      "git_blob_sha": "9f25946481fa0c87b267a78c76b67f2c311140ca"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-grille-continuation.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-grille-continuation.png",
+      "title": "Fitted grille continuation",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 72303,
+      "sha256": "47eaa7958eb6969ac6cfc85a214a725d4962d28c07e903942676aa8df273382d",
+      "git_blob_sha": "5d994e7c7820a78504e1de14b2d1d13ecf467b4c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-road-gate.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-road-gate.png",
+      "title": "Fitted road gate",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 169253,
+      "sha256": "b0b54bdcb4da9e06bc724dbe1a7e9bbc5ec8969b1a601273c8bf0c5cf90aaa9e",
+      "git_blob_sha": "f5464aa1cd1020a0272f5c358076df5a87e71ac9"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-van-road.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-van-road.png",
+      "title": "Fitted van road",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 132924,
+      "sha256": "2a0386161fb6c481bf495d76e5039c89994a3ee33cdbb8efea9c830de1c98aaf",
+      "git_blob_sha": "7d4fffb7d1b3de435f119748a731ac1b4f9bf53b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-west-return.png",
+      "url": "development/levels/rebuild/captures/gallows-roadhead-pass/fitted-west-return.png",
+      "title": "Fitted west return",
+      "kind": "Runtime Gallows rail cut, gate and road continuation",
+      "width": 880,
+      "height": 552,
+      "bytes": 234764,
+      "sha256": "a329522210a892ab07c57f561816d515c749fccd4747c1cd78f8d9b16a69f78d",
+      "git_blob_sha": "aa04abf72602f0ac873cd90e4c6243b3a031b1be"
     },
     {
       "path": "development/levels/rebuild/captures/gallows-site-finish-pass/gallows-signal-rtx-finished.png",

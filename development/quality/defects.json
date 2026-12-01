@@ -731,24 +731,24 @@
     {
       "id": "DEV-877",
       "title": "Gallows arrival has an exposed terrain lip behind staging",
-      "status": "NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED",
+      "status": "NAMED_ROADHEAD_CONTAINMENT_VERIFIED",
       "affected": "Ordinary Gallows Pass Railway roadhead and railway returns",
       "symptom": "Seven native lanes through X30–42 remain supported at Z107.9, lose support before Z108.5, and show no eye-level interception across the lip.",
       "cause": "The signed rail and Track Stores updates kept the earlier exterior terrain extent.",
       "action": "Join an irregular landform and grounded returns to the working railway approach. Retain the parked van, rail and road circulation, and check actual jumps and ghost positions as well as eye rays.",
       "older_maps": "Use exact default collisions when checking whether a previously fitted route ends at authored terrain or a numeric limit.",
-      "evidence": "[Exact roster boundary review](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)"
+      "evidence": "[Fitted railway roadhead and actual runtime](../levels/rebuild/verification/roadheads-2026-11-30/README.md)"
     },
     {
       "id": "DEV-876",
       "title": "Eight Pines roadhead and service verge run beyond owned play space",
-      "status": "RUNTIME_GAP_MEASURED",
+      "status": "NAMED_SOUTH_ROADHEAD_VERIFIED_EAST_OPEN",
       "affected": "Eight Pines Motor Lodge ordinary exterior and named laundry exterior",
       "symptom": "At X29, both postures move six metres beyond the southern staging edge into unowned terrain. The east service run reaches 6.1 metres past its surveyed start. Both ends have clear native sightlines and unsupported outer rims.",
       "cause": "The signed exterior terrain retains a rectangular edge with no fitted physical return at these two sectors.",
       "action": "Shape the signed terrain and fit grounded returns near the usable road and service area. Preserve the van and cargo approach. Verify movement, jumping, supported recovery and real player-height views.",
       "older_maps": "Check that model visibility and the real native capsule agree at each authored perimeter, including corners and landings.",
-      "evidence": "[Measured Eight Pines movement and sightlines](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)"
+      "evidence": "[Measured movement and signed south roadhead](../levels/rebuild/verification/roadheads-2026-11-30/README.md)"
     },
     {
       "id": "DEV-875",

@@ -5273,6 +5273,7 @@
           "status": "IN_PROGRESS",
           "source_sha": "f8b553adf686a053ede24f95fa04750664e94e14",
           "evidence": [
+            "development/levels/rebuild/gallows-roadhead-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/BATCH.md",
@@ -5288,6 +5289,7 @@
             "development/levels/rebuild/workyard-station-pass/checkpoint.json"
           ],
           "defects": [
+            "DEV-877",
             "DEV-390",
             "DEV-391",
             "DEV-392",
@@ -5300,7 +5302,7 @@
             "DEV-564",
             "DEV-565"
           ],
-          "next_action": "Complete drainage and edge containment beyond the scoped workyards and confirm the canonical roadheads in gameplay."
+          "next_action": "Extend the railway-shaped returns and horizon beyond the tested gated roadhead. The named southern cut retains the surveyed routes and van."
         },
         "S05": {
           "status": "IN_PROGRESS",
@@ -6218,6 +6220,7 @@
           "status": "IN_PROGRESS",
           "source_sha": "790b3cc4a9ac4fef6ad66bc54c4f6f22ece6a93d",
           "evidence": [
+            "development/levels/rebuild/eight-pines-roadhead-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/BATCH.md",
@@ -6233,6 +6236,7 @@
             "development/levels/rebuild/deck-fit-pass/verification/stair-movement.json"
           ],
           "defects": [
+            "DEV-876",
             "DEV-395",
             "DEV-396",
             "DEV-398",
@@ -6241,7 +6245,7 @@
             "DEV-405",
             "DEV-406"
           ],
-          "next_action": "Physical exterior plates now exist and retain baseline movement. Complete intermediate framing/guards and whole-site terrain/building/stair fit, real retaining/cliff/cave/water/physical boundaries and canonical van arrival before native runtime/gameplay/network/performance acceptance. Existing failures and source-only locks remain;40-space envelope/punches/source props preserved."
+          "next_action": "The named south cut passed real walking, airborne and cargo-route checks. Fit the east service verge and a visible roadside continuation toward town."
         },
         "S05": {
           "status": "NOT_AUDITED",

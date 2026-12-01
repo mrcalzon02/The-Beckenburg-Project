@@ -14,10 +14,14 @@ final class EightPinesLaundryLanReview {
     private static final String REVISION="d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284";
 
     public static void main(String[] args) throws Exception {
-        if(args.length!=1)throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv>");
-        require(Boolean.getBoolean(PinesNativeLevel.LAUNDRY_PROPERTY),"Select the named Eight Pines laundry in the Java launch");
+        if(args.length<1 || args.length>2)
+            throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> [roadhead-revision]");
+        boolean roadhead=args.length==2;
+        String selector=roadhead?PinesNativeLevel.ROADHEAD_PROPERTY:PinesNativeLevel.LAUNDRY_PROPERTY;
+        String expected=roadhead?args[1]:REVISION;
+        require(Boolean.getBoolean(selector),"Select the named Eight Pines scene in the Java launch");
         var named=new HouseMap(SITE);
-        require(named.level().revision().equals(REVISION),"Unexpected Eight Pines signed revision");
+        require(named.level().revision().equals(expected),"Unexpected Eight Pines signed revision");
         var replica=HouseMap.forNetworkRevision(SITE,named.level().revision());
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
@@ -29,7 +33,7 @@ final class EightPinesLaundryLanReview {
             var live=(HouseMap)NativeSchoolInteriorReview.field(host,"map");
             require(live.nativeInvestigation()==named.nativeInvestigation(),"Host loaded another Eight Pines scene");
             for(var peer:List.of(hunter,witness,ghost)){
-                peer.awaitExact("SITE|"+SITE+"|"+REVISION);
+                peer.awaitExact("SITE|"+SITE+"|"+expected);
                 peer.client.ready();
             }
             hunter.awaitExact("LOBBY|2|HUMAN|3|WAITING");
