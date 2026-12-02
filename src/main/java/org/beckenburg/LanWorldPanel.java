@@ -914,18 +914,10 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
                 if(p.size()==2&&p.get(1).equals("RESET")){
                     sensorNodes.clear();sensorReadings.clear();sensorAlerts.clear();
                     renderer.sensorPositions.clear();
-                }else if(p.size()==9&&p.get(1).equals("PLACE")){
-                    int nodeId=LanProtocol.integer(p.get(2),1,999999999);
-                    int owner=LanProtocol.integer(p.get(3),0,5);
-                    String tool=p.get(4);
-                    int room=LanProtocol.integer(p.get(5),0,HouseMap.INDOOR_ROOMS-1);
-                    double xx=LanProtocol.worldX(map,p.get(6));
-                    double zz=LanProtocol.worldZ(map,p.get(7));
-                    EquipmentTiers.Tier tier=EquipmentTiers.Tier.valueOf(p.get(8));
-                    var node=new VanSensorStations.Station(
-                        nodeId,owner,tool,room,xx,zz,tier);
-                    sensorNodes.put(nodeId,node);
-                    renderer.sensorPositions.put(nodeId,node);
+                }else if((p.size()==9||p.size()==10)&&p.get(1).equals("PLACE")){
+                    var node=VanSensorStations.Station.decode(map,p);
+                    sensorNodes.put(node.id(),node);
+                    renderer.sensorPositions.put(node.id(),node);
                 }else if(p.size()==3&&p.get(1).equals("CLEAR")){
                     int nodeId=LanProtocol.integer(p.get(2),1,999999999);
                     sensorNodes.remove(nodeId);

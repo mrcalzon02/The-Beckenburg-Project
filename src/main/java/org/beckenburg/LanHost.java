@@ -566,7 +566,7 @@ public final class LanHost implements AutoCloseable {
                     // Never consume a seat until its new credentials are sent.
                     LanProtocol.write(out,"WELCOME|"+seatName(slot)+"|"+LanProtocol.VERSION+"|"+peer.resumeToken+"|"+seatSequenceHighWater(peer));
                     peer.outbound.start(workers);
-                    if(slot!=GHOST_SEAT)reply(peer,"OPTICS|WITNESSES");
+                    if(slot!=GHOST_SEAT){reply(peer,"OPTICS|WITNESSES");reply(peer,"SENSOR3D|AVAILABLE");}
                     reserved[slot]=null;seats[slot]=peer;
                     if(campaignProfile!=null){
                         reply(peer,"MODE|CAMPAIGN");
@@ -620,7 +620,7 @@ public final class LanHost implements AutoCloseable {
                         java.util.concurrent.ThreadLocalRandom.current());
                     LanProtocol.write(out,"WELCOME|"+seatName(slot)+"|"+LanProtocol.VERSION+"|"+peer.resumeToken+"|"+seatSequenceHighWater(peer));
                     peer.outbound.start(workers);
-                    if(slot!=GHOST_SEAT)reply(peer,"OPTICS|WITNESSES");
+                    if(slot!=GHOST_SEAT){reply(peer,"OPTICS|WITNESSES");reply(peer,"SENSOR3D|AVAILABLE");}
                     if(campaignProfile!=null){
                         reply(peer,"MODE|CAMPAIGN");
                         reply(peer,CastleRelations.hostView(campaignProfile).frame());
@@ -740,6 +740,16 @@ public final class LanHost implements AutoCloseable {
                         throw new IllegalArgumentException("invalid optics capability");
                     peer.witnessOptics=true;
                 }
+                case "SENSOR3D" -> {
+                    if(peer.slot==GHOST_SEAT||!p.equals(List.of("SENSOR3D","ENABLE")))
+                        throw new IllegalArgumentException("invalid sensor elevation capability");
+                    if(!peer.sensorElevation){
+                        peer.sensorElevation=true;
+                        // If VIEW3D raced the capability, replace only the
+                        // placement records. Do not erase readings or alerts.
+                        if(peer.worldMode)for(var station:vanSensors.all())reply(peer,station.frame(true));
+                    }
+                }
                 case "WATCH" -> {
                     if(!peer.witnessOptics||!running||!peer.worldMode||peer.slot==GHOST_SEAT)
                         throw new IllegalArgumentException("hunter camera view unavailable");
@@ -847,7 +857,7 @@ public final class LanHost implements AutoCloseable {
                     }
                     reply(peer,"DOTS|RESET");
                     for(LanDotsProjectors.Placement placed:dots.all())reply(peer,placed.frame());
-                    for(String sensorPacket:vanSensors.snapshot())reply(peer,sensorPacket);
+                    for(String sensorPacket:vanSensors.snapshot(peer.sensorElevation))reply(peer,sensorPacket);
                     for(String readingPacket:latestSensorReadings.values())reply(peer,readingPacket);
                     if(writingBook.placed())reply(peer,writingBook.physicallyPlaced()
                         ?writingBook.deploymentFrame():"BOOK|DEPLOYED|"+writingBook.room());
@@ -1586,7 +1596,7 @@ public final class LanHost implements AutoCloseable {
                             if(room>=HouseMap.INDOOR_ROOMS)
                                 throw new IllegalArgumentException("deploy the probe inside");
                             VanSensorStations.Change change=vanSensors.placeOrRetrieve(
-                                peer.slot,id,room,body.x(),body.z(),gear.owned(id));
+                                peer.slot,id,room,body.x(),body.y(),body.z(),gear.owned(id));
                             if(change.removed()!=null){
                                 int removed=change.removed().id();
                                 latestSensorReadings.remove(removed);
@@ -1595,7 +1605,8 @@ public final class LanHost implements AutoCloseable {
                                 reading="Node "+removed+" retrieved / "+
                                     vanSensors.count(peer.slot,id)+" stations active";
                             }else{
-                                notifyHunters(change.placed().frame());
+                                for(int n=0;n<HUNTERS;n++)if(seats[n]!=null)
+                                    reply(seats[n],change.placed().frame(seats[n].sensorElevation));
                                 reading="Node "+change.placed().id()+" placed in "+
                                     map.roomName(room)+" / "+vanSensors.count(peer.slot,id)+
                                     " of "+VanSensorStations.capacity(id,gear.owned(id));
@@ -2302,7 +2313,7 @@ public final class LanHost implements AutoCloseable {
         // Chat and live voice use ghost cues but never invent speech PCM for
         // other hunters; actual voice packets continue through the UDP relay.
         if(type==LanGhostPursuit.Sound.CHAT||type==LanGhostPursuit.Sound.VOICE)
-            sensorSound(body.room(),body.x(),body.z(),Math.max(1,profile.intensity()/12));
+            sensorSound(body.room(),body.x(),body.y(),body.z(),Math.max(1,profile.intensity()/12));
         if(type!=LanGhostPursuit.Sound.VOICE&&type!=LanGhostPursuit.Sound.CHAT
                 &&(type!=LanGhostPursuit.Sound.FOOTSTEP
                     ||tick-lastHunterSound[seat]>=4)){
@@ -2313,7 +2324,7 @@ public final class LanHost implements AutoCloseable {
                 case RITUAL->LanSound.Cue.RITUAL;
                 default->LanSound.Cue.EQUIPMENT;
             };
-            sensorSound(body.room(),body.x(),body.z(),Math.max(1,cue.baseGain/10));
+            sensorSound(body.room(),body.x(),body.y(),body.z(),Math.max(1,cue.baseGain/10));
             for(int listener=0;listener<HUNTERS;listener++){
                 LanSound.CueEvent sound=LanSound.project(map,world.body(listener),body.room(),
                     body.x(),body.y(),body.z(),cue,tick);
@@ -2488,7 +2499,7 @@ public final class LanHost implements AutoCloseable {
     }
     /** Sound and audio recording must originate from the physical acting Twin. */
     private void broadcastGhostSound(LanSound.Cue cue,LanGhostSpatial.Pose pose){
-        sensorSound(pose.room(),pose.x(),pose.z(),Math.max(1,cue.baseGain/10));
+        sensorSound(pose.room(),pose.x(),pose.y(),pose.z(),Math.max(1,cue.baseGain/10));
         for(int i=0;i<HUNTERS;i++){
             if((seats[i]==null||!seats[i].worldMode)
                     &&(reserved[i]==null||!reserved[i].worldMode))continue;
@@ -2508,7 +2519,7 @@ public final class LanHost implements AutoCloseable {
         if(score==null)return;
         var beat=score.beats().get(index);
         var pose=track.source();
-        sensorSound(pose.room(),pose.x(),pose.z(),Math.max(1,beat.cue().baseGain/10));
+        sensorSound(pose.room(),pose.x(),pose.y(),pose.z(),Math.max(1,beat.cue().baseGain/10));
         for(int i=0;i<HUNTERS;i++){
             if((seats[i]==null||!seats[i].worldMode)
                     &&(reserved[i]==null||!reserved[i].worldMode))continue;
@@ -2997,7 +3008,7 @@ public final class LanHost implements AutoCloseable {
             var coverSearch=ghostPose.pose();world.revealOutdoorNear(coverSearch.x(),coverSearch.y(),coverSearch.z());
             var fixtureSounds=map.fixtures().advance(tick);broadcastFixtures();
             for(var sound:fixtureSounds){
-                var f=sound.source();sensorSound(f.room(),f.x(),f.z(),Math.max(1,sound.cue().baseGain/10));for(int seat=0;seat<HUNTERS;seat++)if(seats[seat]!=null&&seats[seat].worldMode){
+                var f=sound.source();sensorSound(f.room(),f.x(),f.y(),f.z(),Math.max(1,sound.cue().baseGain/10));for(int seat=0;seat<HUNTERS;seat++)if(seats[seat]!=null&&seats[seat].worldMode){
                     var cue=LanSound.project(map,world.body(seat),f.room(),f.x(),f.y(),f.z(),sound.cue(),tick);if(cue!=null)reply(seats[seat],"DEVICE_SOUND|"+f.id()+"|"+cue.pan()+"|"+cue.volume()+"|"+tick);
                 }
                 Peer spirit=seats[GHOST_SEAT];if(spirit!=null&&spirit.ghostWorldMode){var pose=ghostPose.pose();var cue=LanSound.project(map,new LanWorld.Body(pose.x(),pose.y(),pose.z(),0,pose.room()),f.room(),f.x(),f.y(),f.z(),sound.cue(),tick);if(cue!=null)reply(spirit,"DEVICE_SOUND|"+f.id()+"|"+cue.pan()+"|"+cue.volume()+"|"+tick);}
@@ -3009,7 +3020,7 @@ public final class LanHost implements AutoCloseable {
             }
             for(var noise:map.clutter().drainNoises()){
                 int room=map.roomAt(noise.x(),noise.y(),noise.z());if(room<0)continue;
-                sensorSound(room,noise.x(),noise.z(),9);
+                sensorSound(room,noise.x(),noise.y(),noise.z(),9);
                 for(int seat=0;seat<HUNTERS;seat++)if(seats[seat]!=null&&seats[seat].worldMode){
                     var cue=LanSound.project(map,world.body(seat),room,noise.x(),noise.y(),noise.z(),LanSound.Cue.IMPACT,tick);
                     if(cue!=null)reply(seats[seat],cue.frame());
@@ -3044,7 +3055,7 @@ public final class LanHost implements AutoCloseable {
                 twinCompanion.advance(tick,ghostPose.pose());
                 if(twinCompanion.moved()&&ghost.manifested()&&tick%10==0){
                     var companion=twinCompanion.pose();
-                    sensorSound(companion.room(),companion.x(),companion.z(),3);
+                    sensorSound(companion.room(),companion.x(),companion.y(),companion.z(),3);
                 }
             }
             sampleMotionDetectors();
@@ -3458,11 +3469,11 @@ public final class LanHost implements AutoCloseable {
     private void emitSensorAlerts(java.util.List<FieldSensorDetection.Pulse> events){
         for(var event:events)notifyHunters(event.frame());
     }
-    private void sensorSound(int room,double x,double z,int volume){
+    private void sensorSound(int room,double x,double y,double z,int volume){
         if(room<0||room>=HouseMap.INDOOR_ROOMS)return;
         int loudness=RoomAcousticPresets.microphoneLevel(
             map.level(),room,Math.max(1,Math.min(10,volume)));
-        emitSensorAlerts(fieldDetectors.sound(room,x,z,loudness,
+        emitSensorAlerts(fieldDetectors.sound(room,x,y,z,loudness,
             tick,map,activeFieldDetectors("SOUND_SENSOR")));
     }
     private void sampleMotionDetectors(){
@@ -3470,21 +3481,21 @@ public final class LanHost implements AutoCloseable {
         if(stations.isEmpty())return;
         LanGhostSpatial.Pose pose=ghostPose.pose();
         if(pose.room()>=0&&pose.room()<HouseMap.INDOOR_ROOMS)
-            emitSensorAlerts(fieldDetectors.movement("G",pose.room(),pose.x(),pose.z(),
+            emitSensorAlerts(fieldDetectors.movement("G",pose.room(),pose.x(),pose.y(),pose.z(),
                 tick,map,stations));
         if(ghostType.baseType()==GhostIdentity.Type.TWINS){
             var second=new TwinGhostPair.Member("b",twinCompanion.pose()).pose();
             if(second.room()>=0&&second.room()<HouseMap.INDOOR_ROOMS
                     &&Math.hypot(second.x()-pose.x(),second.z()-pose.z())>.2)
                 emitSensorAlerts(fieldDetectors.movement("G2",second.room(),
-                    second.x(),second.z(),tick,map,stations));
+                    second.x(),second.y(),second.z(),tick,map,stations));
         }
         for(int seat=0;seat<HUNTERS;seat++)
             if((seats[seat]!=null||reserved[seat]!=null)&&mission.alive(seat)){
                 LanWorld.Body body=world.body(seat);
                 if(body.room()>=0&&body.room()<HouseMap.INDOOR_ROOMS)
                     emitSensorAlerts(fieldDetectors.movement("H"+seat,body.room(),
-                        body.x(),body.z(),tick,map,stations));
+                        body.x(),body.y(),body.z(),tick,map,stations));
             }
     }
     private void broadcastSensorReadings(){
@@ -3511,8 +3522,10 @@ public final class LanHost implements AutoCloseable {
                     ?Math.max(0,lastEvidenceEventPower-age/7):0;
                 double distance=Math.hypot(station.x()-ghostPose.pose().x(),
                     station.z()-ghostPose.pose().z());
+                var pose=ghostPose.pose();
                 boolean inRange=distance<=EquipmentTiers.stage(
-                    station.tool(),station.tier()).reachCm()/100.0;
+                    station.tool(),station.tier()).reachCm()/100.0
+                    &&SensorCoverage.sameFloor(map,station,pose.room(),pose.x(),pose.y(),pose.z());
                 LanCase.Report report=mission.stationMeasured(
                     station.tool().equals("EMF_ARRAY")?LanCase.Tool.EMF:LanCase.Tool.THERMOMETER,
                     station.room(),ghost.room(),tick,
@@ -3613,7 +3626,7 @@ public final class LanHost implements AutoCloseable {
         final GhostListeningFeed hearingFeed=new GhostListeningFeed();
         final UvVisibleSnapshotFeed uvVisibilityFeed=new UvVisibleSnapshotFeed();
 
-        boolean twinInSight,witnessOptics;
+        boolean twinInSight,witnessOptics,sensorElevation;
         final boolean[] twinOnCamera=new boolean[HUNTERS+1];
         int cameraWatch=-1;
         double lensPitch;

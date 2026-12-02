@@ -23,7 +23,7 @@ public final class VanSiteMapScreen {
             SitePlanLayout plan,int page,VanSensorStations.Station station,SitePlanLayout.Projection p){
         Rectangle clip=p.clip();
         String key=map.level().revision()+":"+map.doorSnapshot()+":"+map.windowSnapshot()+":"+page+":"+
-            station.id()+":"+station.room()+":"+station.tool()+":"+station.tier()+":"+station.x()+":"+station.z()+":"+p;
+            station.id()+":"+station.room()+":"+station.tool()+":"+station.tier()+":"+station.x()+":"+station.y()+":"+station.z()+":"+p;
         List<java.awt.Point> cached=MASKS.get(key);
         if(cached!=null)return cached;
         int radius=(int)Math.ceil(SensorCoverage.radius(station)*p.scale());
@@ -34,8 +34,7 @@ public final class VanSiteMapScreen {
         for(int sy=Math.max(clip.y,cy-radius);sy<Math.min(clip.y+clip.height,cy+radius+1);sy+=step)
             for(int sx=Math.max(clip.x,cx-radius);sx<Math.min(clip.x+clip.width,cx+radius+1);sx+=step){
                 double wx=p.worldX(sx+step/2d),wz=p.worldZ(sy+step/2d);
-                if(plan.sensorPage(map,station.room(),wx,wz)==page&&
-                        SensorCoverage.contains(map,station,station.room(),wx,wz))
+                if(SensorCoverage.contains(map,station,station.room(),wx,wz))
                     points.add(new java.awt.Point(sx,sy));
             }
         cached=List.copyOf(points);MASKS.put(key,cached);return cached;
@@ -84,7 +83,7 @@ public final class VanSiteMapScreen {
             var placed=new ArrayList<VanSensorStations.Station>();
             var unresolved=new ArrayList<VanSensorStations.Station>();
             for(var s:source){
-                int location=plan.sensorPage(map,s.room(),s.x(),s.z());
+                int location=plan.sensorPage(map,s);
                 if(location==page)placed.add(s);
                 else if(location<0)unresolved.add(s);
             }

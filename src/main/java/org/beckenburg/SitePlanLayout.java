@@ -116,6 +116,10 @@ final class SitePlanLayout {
      * owner may cover multiple floors. Refuse a guessed marker in that case;
      * the monitor still lists the authoritative reading as unresolved elevation.
      */
+    int sensorPage(HouseMap map,VanSensorStations.Station station){
+        return station.hasElevation()?positionPage(map,station.room(),station.x(),station.y(),station.z()):
+            sensorPage(map,station.room(),station.x(),station.z());
+    }
     int sensorPage(HouseMap map,int owner,double x,double z){
         if(owner<0||owner>=HouseMap.INDOOR_ROOMS)return -1;
         if(!surveyed)return nearest(map.floorY(owner));

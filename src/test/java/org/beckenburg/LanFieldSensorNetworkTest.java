@@ -33,8 +33,15 @@ public final class LanFieldSensorNetworkTest {
                 AuthoredTestSupport.place(map,world,1,kitchen);
             }
             a.client.useHeldEquipment();
-            ok(a.await("SENSOR|PLACE|").contains("|MOTION_SENSOR|2|"),
-                "deployed motion node reaches team with authored room");
+            String placed=a.await("SENSOR|PLACE|");
+            ok(placed.contains("|MOTION_SENSOR|2|"),"deployed motion node reaches team with authored room");
+            var decoded=VanSensorStations.Station.decode(map,LanProtocol.parts(placed));
+            ok(decoded.hasElevation()&&Math.abs(decoded.y()-kitchen.y())<.001,
+                "Negotiated hunter receives the actual host elevation");
+            // VIEW3D replay must preserve the identical host node.
+            b.client.view3D();b.await("ACCEPT|VIEW3D");
+            var replicated=VanSensorStations.Station.decode(map,LanProtocol.parts(b.await("SENSOR|PLACE|")));
+            ok(replicated.equals(decoded),"Other hunter sees the same XYZ placement");
             a.await("ACCEPT|GEARUSE|MOTION_SENSOR|");
             Thread.sleep(270);
             synchronized(lock){

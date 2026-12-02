@@ -1389,8 +1389,9 @@ public final class SceneRenderer {
         // Physical array models appear only for host-authorized placed nodes.
         for(VanSensorStations.Station node:sensorPositions.values()){
             if(Math.hypot(node.x()-x,node.z()-z)>13.5)continue;
-            imported(out,node.model(),node.x(),map.groundHeight(node.x(),node.z(),node.room())+.04,
-                node.z(),1.0,0);
+            double floor=node.floor(map);
+            if(!Double.isFinite(floor))continue; // legacy ambiguous placement, no invented mesh position
+            imported(out,node.model(),node.x(),floor+.04,node.z(),1.0,0);
         }
         // This device exists ONLY after an owner physically deploys it.
         // Projected light is a physical effect, not an evidence qualification check.

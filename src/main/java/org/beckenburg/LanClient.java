@@ -303,6 +303,10 @@ public final class LanClient implements AutoCloseable {
                     }
                     continue;
                 }
+                if(line.equals("SENSOR3D|AVAILABLE")){
+                    synchronized(this){if(!leaving)send("SENSOR3D|ENABLE");}
+                    continue;
+                }
                 if(line.startsWith("PING|")){
                     var fields=LanProtocol.parts(line);
                     if(fields.size()!=2)throw new IOException("invalid host heartbeat");
