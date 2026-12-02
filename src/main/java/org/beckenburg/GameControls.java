@@ -15,6 +15,7 @@ public final class GameControls {
         "LMB use or shutter / RMB power / T light / G place",
         "R drop / LMB throw held prop / wheel turn held prop",
         "TAB journal / J casefile / M map (wheel / PgUp/Dn floors / Home return) / H help / ESC menu",
+        "Map: CTRL+wheel or +/- zoom / drag to pan / 0 or % FIT reset",
         "C radio voice / V local voice / ENTER local text / SHIFT+ENTER radio text",
         "K field actions, supplies, rituals and voice options",
         "CTRL+SHIFT+F7 performance HUD / CTRL+SHIFT+F8 save frame capture"

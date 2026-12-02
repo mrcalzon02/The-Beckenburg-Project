@@ -254,6 +254,15 @@ final class SitePlanLayout {
         return new Projection(new Rectangle(plot),minX,minZ,scale,
             plot.x+(plot.width-spanX*scale)/2,plot.y+(plot.height-spanZ*scale)/2);
     }
+    Projection fit(int page,Rectangle plot,SiteMapViewport viewport){
+        var base=fit(page,plot);
+        if(base==null||viewport==null)return base;
+        double cx=plot.getCenterX(),cz=plot.getCenterY(),zoom=viewport.zoom();
+        viewport.constrain(plot,2*(cx-base.offsetX()),2*(cz-base.offsetZ()));
+        return new Projection(base.clip(),base.minX(),base.minZ(),base.scale()*zoom,
+            cx+(base.offsetX()-cx)*zoom+viewport.offsetX(plot),
+            cz+(base.offsetZ()-cz)*zoom+viewport.offsetY(plot));
+    }
     void drawBase(Graphics2D graphics,int page,Projection projection){
         if(projection==null)return;
         var g=(Graphics2D)graphics.create();
@@ -273,7 +282,7 @@ final class SitePlanLayout {
             var labels=new ArrayList<Rectangle>();
             g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));
             for(var a:spaces.stream().sorted(Comparator.comparingDouble(Area::area)).toList()){
-                Rectangle r=projection.bounds(a);
+                Rectangle r=projection.bounds(a).intersection(projection.clip());
                 if(r.width<25||r.height<15)continue;
                 String title=fitLabel(g.getFontMetrics(),a.accessible()?a.label():"× "+a.label(),r.width-6);
                 if(title.isEmpty())continue;

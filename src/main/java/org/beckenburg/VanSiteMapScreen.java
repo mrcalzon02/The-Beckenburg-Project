@@ -54,6 +54,13 @@ public final class VanSiteMapScreen {
         var plan=map.sitePlan();
         return plan.floorControlPage(panelBounds(width,height),current,plan.vanPage(),x,y);
     }
+    static Rectangle plotBounds(int width,int height,boolean expanded){
+        var panel=panelBounds(width,height);
+        int sidebar=Math.min(272,Math.max(100,panel.width/3));
+        int toolbar=expanded?SiteMapViewport.toolbarHeight(panel):0;
+        return new Rectangle(panel.x+10,panel.y+52+toolbar,Math.max(1,panel.width-sidebar-28),
+            Math.max(1,panel.height-87-toolbar));
+    }
     public static void draw(Graphics2D g,int width,int height,HouseMap map,
             List<VanSensorStations.Station> source,Map<Integer,Reading> readings,
             int requestedFloor,int requestedScroll,int tick){
@@ -64,6 +71,14 @@ public final class VanSiteMapScreen {
             Map<Integer,FieldSensorDetection.Pulse> alerts,
             List<LanVideoCameras.Camera> cameras,Map<Integer,Boolean> cameraPower,
             int requestedFloor,int requestedScroll,int tick){
+        draw(graphics,width,height,map,source,readings,alerts,cameras,cameraPower,
+            requestedFloor,requestedScroll,tick,null);
+    }
+    static void draw(Graphics2D graphics,int width,int height,HouseMap map,
+            List<VanSensorStations.Station> source,Map<Integer,Reading> readings,
+            Map<Integer,FieldSensorDetection.Pulse> alerts,
+            List<LanVideoCameras.Camera> cameras,Map<Integer,Boolean> cameraPower,
+            int requestedFloor,int requestedScroll,int tick,SiteMapViewport viewport){
         Rectangle panel=panelBounds(width,height);
         if(panel.width<180||panel.height<95)return;
         var g=(Graphics2D)graphics.create();
@@ -72,10 +87,10 @@ public final class VanSiteMapScreen {
             var plan=map.sitePlan();int page=plan.page(requestedFloor);
             int x=panel.x,y=panel.y,w=panel.width,h=panel.height;
             int sidebar=Math.min(272,Math.max(100,w/3));
-            int left=x+10,right=x+w-sidebar-8,top=y+52;
+            var plot=plotBounds(width,height,viewport!=null);
+            int left=x+10,right=x+w-sidebar-8,top=plot.y;
             int landmarkRows=13;
-            var plot=new Rectangle(left,top,Math.max(1,right-left-10),Math.max(1,y+h-top-22-landmarkRows));
-            var projection=plan.fit(page,plot);
+            var projection=plan.fit(page,plot,viewport);
             g.setColor(new Color(7,14,20,248));g.fillRoundRect(x,y,w,h,10,10);
             g.setColor(new Color(153,209,188));g.drawRoundRect(x,y,w-1,h-1,10,10);
             g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,14));
@@ -84,6 +99,7 @@ public final class VanSiteMapScreen {
                 SitePlanLayout.homeFloorBounds(panel).x-left-6),left,y+17);
             plan.drawHomeFloor(g,panel,page,plan.vanPage(),"VAN");
             plan.drawFloorControls(g,panel,page);
+            if(viewport!=null)viewport.drawControls(g,panel);
             var placed=new ArrayList<VanSensorStations.Station>();
             var unresolved=new ArrayList<VanSensorStations.Station>();
             for(var s:source){
@@ -137,8 +153,9 @@ public final class VanSiteMapScreen {
             unresolved.sort(Comparator.comparingInt(VanSensorStations.Station::id));rows.addAll(unresolved);
             var side=(Graphics2D)g.create();
             try{
-                side.clipRect(right,y+46,sidebar+2,Math.max(1,h-48));
-                side.setColor(new Color(126,168,165));side.drawLine(right,y+46,right,y+h-8);
+                int sideTop=top-6;
+                side.clipRect(right,sideTop,sidebar+2,Math.max(1,y+h-sideTop-2));
+                side.setColor(new Color(126,168,165));side.drawLine(right,sideTop,right,y+h-8);
                 int sx=right+8,available=sidebar-10;
                 side.setFont(new Font(Font.SANS_SERIF,Font.BOLD,12));
                 side.setColor(new Color(214,225,217));

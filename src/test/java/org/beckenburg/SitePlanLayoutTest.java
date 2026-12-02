@@ -77,6 +77,20 @@ public final class SitePlanLayoutTest {
                 ||site==HouseMap.Site.SCHOOL||site==HouseMap.Site.COLLEGE)
             check(obstructionPixels>0,"No authored indoor obstruction geometry "+site);
         System.out.println("Fixed obstruction pixels="+obstructionPixels);
+        var viewport=new SiteMapViewport();
+        var samplePlot=new Rectangle(10,20,600,400);
+        viewport.zoomAt(samplePlot,2,samplePlot.getCenterX()+50,samplePlot.getCenterY()-30);
+        check(Math.abs(viewport.zoom()-2)<1e-9&&Math.abs(viewport.offsetX(samplePlot)+50)<1e-9
+            &&Math.abs(viewport.offsetY(samplePlot)-30)<1e-9,"Cursor anchor drift");
+        viewport.pan(samplePlot,100000,-100000);
+        check(Math.abs(viewport.offsetX(samplePlot)-300)<1e-9&&Math.abs(viewport.offsetY(samplePlot)+200)<1e-9,"Pan escaped bounds");
+        viewport.constrain(samplePlot,100,400);
+        check(viewport.offsetX(samplePlot)==0,"Narrow floor escaped plot");
+        viewport.zoomAt(samplePlot,10000,samplePlot.getCenterX(),samplePlot.getCenterY());
+        check(viewport.zoom()==8,"Unbounded zoom");
+        viewport.zoomAt(samplePlot,-10000,samplePlot.getCenterX(),samplePlot.getCenterY());
+        check(viewport.zoom()==1&&viewport.offsetX(samplePlot)==0&&viewport.offsetY(samplePlot)==0,"Fit reset failed");
+        viewport.reset();
         var start=map.spawn(0);
         var probe=new VanSensorStations.Station(1,0,"MOTION_SENSOR",0,Math.max(0,start.x()),
             Math.max(0,start.z()),EquipmentTiers.Tier.I);
@@ -93,8 +107,10 @@ public final class SitePlanLayoutTest {
                     try{
                         g.setColor(new Color(SENTINEL,true));g.fillRect(0,0,size[0],size[1]);
                         Rectangle oldClip=new Rectangle(0,0,size[0],size[1]);g.setClip(oldClip);
-                        draw(g,size[0],size[1],map,page,van,probe,camera);
+                        draw(g,size[0],size[1],map,page,van,probe,camera,false);
                         check(oldClip.equals(g.getClipBounds()),"Caller graphics clip leaked");
+                        draw(g,size[0],size[1],map,page,van,probe,camera,true);
+                        check(oldClip.equals(g.getClipBounds()),"Zoomed graphics clip leaked");
                     }finally{g.dispose();}
                     Rectangle panel=van?VanSiteMapScreen.panelBounds(size[0],size[1]):SiteMapView.panelBounds(size[0],size[1]);
                     for(var b:plan.floorControls(panel,page)){
@@ -113,6 +129,15 @@ public final class SitePlanLayoutTest {
                     check(panel.contains(home),"Home shortcut outside panel");
                     for(var b:plan.floorControls(panel,page))
                         check(!home.intersects(b.bounds()),"Home shortcut overlaps floor selector");
+                    if(SiteMapViewport.toolbarHeight(panel)>0){
+                        for(int action=-1;action<=1;action++){
+                            var b=SiteMapViewport.control(panel,action);
+                            check(SiteMapViewport.controlAt(panel,b.x+b.width/2,b.y+b.height/2)==action,"Zoom control hitbox");
+                            check(panel.contains(b)&&!home.intersects(b),"Zoom control overlaps home");
+                            for(var floor:plan.floorControls(panel,page))
+                                check(!b.intersects(floor.bounds()),"Zoom control overlaps floor selector");
+                        }
+                    }
                     if(plan.floors().size()>1){
                         var buttons=plan.floorControls(panel,page);
                         check(buttons.get(0).target()==plan.page(page-1)&&buttons.get(1).target()==plan.page(page+1),
@@ -140,33 +165,45 @@ public final class SitePlanLayoutTest {
         if(args.length>1){
             Path out=Path.of(args[1]);Files.createDirectories(out);
             int ground=plan.nearest(map.van().placement().y());if(ground<0)ground=cameraPage;
-            capture(out.resolve(site+"-handheld.png"),map,ground,false,probe,camera);
-            capture(out.resolve(site+"-van.png"),map,cameraPage,true,probe,camera);
+            capture(out.resolve(site+"-handheld.png"),map,ground,false,probe,camera,false);
+            capture(out.resolve(site+"-van.png"),map,cameraPage,true,probe,camera,false);
+            capture(out.resolve(site+"-handheld-zoom.png"),map,ground,false,probe,camera,true);
+            capture(out.resolve(site+"-van-zoom.png"),map,cameraPage,true,probe,camera,true);
             if(plan.floors().size()>1){
                 capture(out.resolve(site+"-alternate-floor.png"),map,
-                    (ground+1)%plan.floors().size(),false,probe,camera);
-                if(ground!=0)capture(out.resolve(site+"-lower-floor.png"),map,0,false,probe,camera);
+                    (ground+1)%plan.floors().size(),false,probe,camera,false);
+                if(ground!=0)capture(out.resolve(site+"-lower-floor.png"),map,0,false,probe,camera,false);
             }
         }
     }
     private static void draw(Graphics2D g,int w,int h,HouseMap map,int page,boolean van,
-            VanSensorStations.Station probe,LanVideoCameras.Camera camera){
+            VanSensorStations.Station probe,LanVideoCameras.Camera camera,boolean zoomed){
+        var view=new SiteMapViewport();
+        if(zoomed){
+            var plot=van?VanSiteMapScreen.plotBounds(w,h,true):SiteMapView.plotBounds(w,h,true);
+            view.zoomAt(plot,4,plot.getCenterX(),plot.getCenterY());
+            view.pan(plot,plot.width/6,plot.height/7);
+            var fitted=map.sitePlan().fit(page,plot);
+            var enlarged=map.sitePlan().fit(page,plot,view);
+            if(fitted!=null)check(enlarged!=null&&enlarged.clip().equals(plot)&&
+                Math.abs(enlarged.scale()-4*fitted.scale())<1e-8,"Zoomed projection changed clip or scale");
+        }
         if(van)VanSiteMapScreen.draw(g,w,h,map,List.of(probe),
             Map.of(1,new VanSiteMapScreen.Reading(100,"Motion: awaiting activity")),
-            Map.of(),List.of(camera),Map.of(0,true),page,0,100);
+            Map.of(),List.of(camera),Map.of(0,true),page,0,100,view);
         else{
-            var p=map.spawn(0);SiteMapView.draw(g,w,h,map,page,p.x(),p.y(),p.z());
+            var p=map.spawn(0);SiteMapView.draw(g,w,h,map,page,p.x(),p.y(),p.z(),view);
         }
     }
     private static void capture(Path file,HouseMap map,int page,boolean van,VanSensorStations.Station probe,
-                                LanVideoCameras.Camera camera)throws Exception{
+                                LanVideoCameras.Camera camera,boolean zoomed)throws Exception{
         var frame=new JFrame("Production site map overlay / "+map.site());
         try{
             SwingUtilities.invokeAndWait(()->{
                 frame.setContentPane(new JPanel(){
                     @Override protected void paintComponent(Graphics g){
                         super.paintComponent(g);
-                        draw((Graphics2D)g,getWidth(),getHeight(),map,page,van,probe,camera);
+                        draw((Graphics2D)g,getWidth(),getHeight(),map,page,van,probe,camera,zoomed);
                     }
                 });
                 frame.getContentPane().setBackground(new Color(22,29,33));

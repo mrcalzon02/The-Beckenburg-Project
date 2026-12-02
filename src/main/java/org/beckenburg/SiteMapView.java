@@ -20,8 +20,18 @@ public final class SiteMapView {
         var plan=map.sitePlan();
         return plan.floorControlPage(panelBounds(width,height),current,plan.hunterPage(map,px,py,pz),x,y);
     }
+    static Rectangle plotBounds(int width,int height,boolean expanded){
+        var panel=panelBounds(width,height);
+        int toolbar=expanded?SiteMapViewport.toolbarHeight(panel):0;
+        return new Rectangle(panel.x+12,panel.y+52+toolbar,Math.max(1,panel.width-24),
+            Math.max(1,panel.height-91-toolbar));
+    }
     public static void draw(Graphics2D graphics,int width,int height,HouseMap map,int requestedPage,
                             double px,double py,double pz){
+        draw(graphics,width,height,map,requestedPage,px,py,pz,null);
+    }
+    static void draw(Graphics2D graphics,int width,int height,HouseMap map,int requestedPage,
+                            double px,double py,double pz,SiteMapViewport viewport){
         Rectangle panel=panelBounds(width,height);
         if(panel.width<100||panel.height<85)return;
         var g=(Graphics2D)graphics.create();
@@ -40,9 +50,10 @@ public final class SiteMapView {
                 SitePlanLayout.homeFloorBounds(panel).x-left-6),left,top+5);
             plan.drawHomeFloor(g,panel,page,home,actual>=0?"YOU":"NEAR");
             plan.drawFloorControls(g,panel,page);
+            if(viewport!=null)viewport.drawControls(g,panel);
             int landmarkRows=13;
-            var plot=new Rectangle(left,panel.y+52,panel.width-24,Math.max(1,panel.height-78-landmarkRows));
-            var projection=plan.fit(page,plot);
+            var plot=plotBounds(width,height,viewport!=null);
+            var projection=plan.fit(page,plot,viewport);
             if(projection!=null){
                 plan.drawBase(g,page,projection);
                 plan.drawPortals(g,map,page,projection);
