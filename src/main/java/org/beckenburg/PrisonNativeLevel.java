@@ -13,7 +13,9 @@ import org.beckenburg.LevelDefinition.Room;
 import org.beckenburg.LevelDefinition.Socket;
 import org.beckenburg.LevelDefinition.Vec;
 
-/** Binds the surveyed Prison case to its exact structural, mechanical and service exports. */
+/** Binds the shipped Prison reconstruction to its exact structural, mechanical and service exports.
+ * Fresh named dispatch uses the native source; historical editor documents keep their legacy geometry.
+ */
 final class PrisonNativeLevel {
     static final String REVIEW_PROPERTY="beckenburg.review.prisonNative";
     private static final String BINDING="prison-scene-hash";
@@ -26,7 +28,7 @@ final class PrisonNativeLevel {
     private PrisonNativeLevel(){}
 
     static boolean reviewEnabled(){
-        return Boolean.getBoolean(REVIEW_PROPERTY);
+        return Boolean.parseBoolean(System.getProperty(REVIEW_PROPERTY,"true"));
     }
 
     static LevelDefinition definition(){

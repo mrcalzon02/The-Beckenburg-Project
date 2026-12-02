@@ -30,11 +30,13 @@ public final class SiteMapView {
             g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));g.setColor(new Color(175,196,189));
             String hint=(page+1)+"/"+plan.floors().size()+"  •  "+(plan.surveyed()?"Surveyed rooms":"Room plan")+"  •  Page Up/Down  •  Esc";
             g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),hint,panel.width-24),left,top+27);
-            var plot=new Rectangle(left,top+35,panel.width-24,Math.max(1,panel.height-70));
+            int landmarkRows=plan.landmarks().isEmpty()?0:13;
+            var plot=new Rectangle(left,top+35,panel.width-24,Math.max(1,panel.height-70-landmarkRows));
             var projection=plan.fit(page,plot);
             if(projection!=null){
                 plan.drawBase(g,page,projection);
                 plan.drawPortals(g,map,page,projection);
+                plan.drawLandmarks(g,page,projection);
                 int owner=map.roomAt(px,py,pz);
                 if(plan.positionPage(map,owner,px,py,pz)==page&&projection.visible(px,pz)){
                     var mark=(Graphics2D)g.create();
@@ -45,7 +47,8 @@ public final class SiteMapView {
                     }finally{mark.dispose();}
                 }
             }
-            SitePlanLayout.legend(g,left,panel.y+panel.height-9,panel.width-24,plan.surveyed());
+            SitePlanLayout.legend(g,left,panel.y+panel.height-9-landmarkRows,panel.width-24,plan.surveyed());
+            plan.landmarkLegend(g,left,panel.y+panel.height-7,panel.width-24);
         }finally{g.dispose();}
     }
 }

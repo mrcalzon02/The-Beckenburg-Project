@@ -45,7 +45,7 @@ public final class LevelPlans {
             ||site==HouseMap.Site.CEMETERY||site==HouseMap.Site.MORTUARY||site==HouseMap.Site.NORTHWATCH||site==HouseMap.Site.BLACKWATER
             ||site==HouseMap.Site.MONASTERY||site==HouseMap.Site.RED_MESA||site==HouseMap.Site.MOURNING_MARSH||site==HouseMap.Site.GREYWATER||site==HouseMap.Site.GALLOWS||site==HouseMap.Site.MORROW||site==HouseMap.Site.ELARA||site==HouseMap.Site.PINES||site==HouseMap.Site.CINDER)return source;
         // The supplier is called only for a genuinely fresh built-in site.
-        // Saved legacy Hospital props/partition edits keep their original
+        // Saved legacy Hospital and Prison props/partition edits keep their original
         // coordinates; never compose them onto the baked surveyed packet.
         if(site==HouseMap.Site.ASYLUM&&AsylumNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,AsylumNativeLevel::definition);

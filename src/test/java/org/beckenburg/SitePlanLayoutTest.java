@@ -38,6 +38,22 @@ public final class SitePlanLayoutTest {
                     "Prison basement/upper gallery page missing");
             }
         }
+        if(plan.surveyed()){
+            for(var mark:plan.landmarks()){
+                var socket=map.level().sockets().stream().filter(s->s.id().equals(mark.id())).findFirst().orElseThrow();
+                check(java.util.Set.of("ritual","breaker","generator").contains(socket.type())
+                    &&socket.x()==mark.x()&&socket.y()==mark.y()&&socket.z()==mark.z()
+                    &&socket.room()==mark.owner(),"Nonpublic or invented landmark");
+                check(mark.page()==plan.positionPage(map,mark.owner(),mark.x(),mark.y(),mark.z()),
+                    "Landmark on the wrong floor");
+            }
+            if(site==HouseMap.Site.PRISON||site==HouseMap.Site.ASYLUM){
+                check(plan.landmarks().stream().map(SitePlanLayout.Landmark::code).collect(java.util.stream.Collectors.toSet())
+                    .containsAll(java.util.Set.of("A","B","P","X")),"Missing institutional public installations");
+                check(plan.landmarks().stream().filter(m->m.code().equals("B")).allMatch(m->plan.floors().get(m.page())==-3.0),
+                    "Basement breaker assigned to another floor");
+            }
+        }else check(plan.landmarks().isEmpty(),"Legacy map received native marker assumptions");
         var start=map.spawn(0);
         var probe=new VanSensorStations.Station(1,0,"MOTION_SENSOR",0,Math.max(0,start.x()),
             Math.max(0,start.z()),EquipmentTiers.Tier.I);
@@ -75,15 +91,18 @@ public final class SitePlanLayoutTest {
             }
         }
         System.out.println("PASS "+site+" pages="+plan.floors()+" measured="+plan.surveyed()+
-            " areas="+plan.all().size()+" cameraPage="+cameraPage+" sensorPage="+probePage+
+            " areas="+plan.all().size()+" publicLandmarks="+plan.landmarks().size()+" cameraPage="+cameraPage+" sensorPage="+probePage+
             " both production overlays clipped at 320x240, 640x400, 1280x720");
         if(args.length>1){
             Path out=Path.of(args[1]);Files.createDirectories(out);
             int ground=plan.nearest(map.van().placement().y());if(ground<0)ground=cameraPage;
             capture(out.resolve(site+"-handheld.png"),map,ground,false,probe,camera);
             capture(out.resolve(site+"-van.png"),map,cameraPage,true,probe,camera);
-            if(plan.floors().size()>1)capture(out.resolve(site+"-alternate-floor.png"),map,
-                (ground+1)%plan.floors().size(),false,probe,camera);
+            if(plan.floors().size()>1){
+                capture(out.resolve(site+"-alternate-floor.png"),map,
+                    (ground+1)%plan.floors().size(),false,probe,camera);
+                if(ground!=0)capture(out.resolve(site+"-lower-floor.png"),map,0,false,probe,camera);
+            }
         }
     }
     private static void draw(Graphics2D g,int w,int h,HouseMap map,int page,boolean van,

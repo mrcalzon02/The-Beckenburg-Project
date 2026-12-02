@@ -75,8 +75,8 @@ final class NativePrisonEntryReview {
         var specs=staged.swingingDoors();
         boolean packaged=List.of(args).contains("--packaged");
         if(packaged){
-            check(!new HouseMap(HouseMap.Site.PRISON).level().equals(definition),"Prison review must be opt-in");
-            System.setProperty(PrisonNativeLevel.REVIEW_PROPERTY,"true");
+            check(System.getProperty(PrisonNativeLevel.REVIEW_PROPERTY)==null,
+                "Use a fresh profile and ordinary Prison selection for packaged review");
         }
         var map=packaged?new HouseMap(HouseMap.Site.PRISON):new HouseMap(HouseMap.Site.PRISON,definition,null,scene);
         var guest=packaged?HouseMap.forNetworkRevision(HouseMap.Site.PRISON,definition.revision())

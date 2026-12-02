@@ -69,7 +69,8 @@ public final class VanSiteMapScreen {
             int x=panel.x,y=panel.y,w=panel.width,h=panel.height;
             int sidebar=Math.min(272,Math.max(100,w/3));
             int left=x+10,right=x+w-sidebar-8,top=y+50;
-            var plot=new Rectangle(left,top,Math.max(1,right-left-10),Math.max(1,y+h-top-22));
+            int landmarkRows=plan.landmarks().isEmpty()?0:13;
+            var plot=new Rectangle(left,top,Math.max(1,right-left-10),Math.max(1,y+h-top-22-landmarkRows));
             var projection=plan.fit(page,plot);
             g.setColor(new Color(7,14,20,248));g.fillRoundRect(x,y,w,h,10,10);
             g.setColor(new Color(153,209,188));g.drawRoundRect(x,y,w-1,h-1,10,10);
@@ -103,6 +104,7 @@ public final class VanSiteMapScreen {
                     }
                 }finally{overlay.dispose();}
                 plan.drawPortals(g,map,page,projection);
+                plan.drawLandmarks(g,page,projection);
                 var marks=(Graphics2D)g.create();
                 try{
                     marks.clip(plot);
@@ -123,7 +125,8 @@ public final class VanSiteMapScreen {
                     }
                 }finally{marks.dispose();}
             }
-            SitePlanLayout.legend(g,left,y+h-7,Math.max(0,right-left-12),plan.surveyed());
+            SitePlanLayout.legend(g,left,y+h-7-landmarkRows,Math.max(0,right-left-12),plan.surveyed());
+            plan.landmarkLegend(g,left,y+h-6,Math.max(0,right-left-12));
             // A sensor whose elevation is absent/ambiguous is not removed from
             // the operator's readings; show it without a fabricated map marker.
             var rows=new ArrayList<VanSensorStations.Station>(placed);

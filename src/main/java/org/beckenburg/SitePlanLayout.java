@@ -38,6 +38,10 @@ final class SitePlanLayout {
                 Math.max(1,z(a.z1())-z(a.z0())));
         }
     }
+    /** Static public navigation mounts, never the selected rite or current evidence. */
+    record Landmark(String id,String code,int owner,double x,double y,double z,int page){}
+    private static final Color POWER_MARK=new Color(249,204,119), RITE_MARK=new Color(219,190,243);
+    private final List<Landmark> landmarks;
     private final boolean surveyed;
     private final List<Area> all;
     private final List<Double> floors;
@@ -45,13 +49,31 @@ final class SitePlanLayout {
     private final int vanPage;
 
     private SitePlanLayout(boolean surveyed,List<Area> areas,List<Double> floors,
-                           List<VanStaging.Position> van,double dockY){
+                           List<VanStaging.Position> van,double dockY,HouseMap map){
         this.surveyed=surveyed;
         this.all=areas.stream().sorted(Comparator.comparing(Area::outside).reversed()
             .thenComparing(Comparator.comparingDouble(Area::area).reversed())
             .thenComparing(Area::id)).toList();
         this.floors=List.copyOf(floors);this.van=List.copyOf(van);
         this.vanPage=nearest(dockY);
+        var publicMounts=new ArrayList<Landmark>();
+        if(surveyed)for(var s:map.level().sockets()){
+            String code=switch(s.type()){
+                case "breaker"->"B";
+                case "generator"->"G";
+                case "ritual"->switch(s.style()){
+                    case "absolution"->"A";case "cleansing"->"P";case "banishment"->"X";
+                    default->"";
+                };
+                default->"";
+            };
+            if(code.isEmpty())continue;
+            int floor=positionPage(map,s.room(),s.x(),s.y(),s.z());
+            // Socket heights are wall/lens heights rather than hunter feet.
+            // Resolve measured space ownership only; don't guess a storey.
+            if(floor>=0)publicMounts.add(new Landmark(s.id(),code,s.room(),s.x(),s.y(),s.z(),floor));
+        }
+        this.landmarks=List.copyOf(publicMounts);
     }
     static SitePlanLayout from(HouseMap map){
         var areas=new ArrayList<Area>();
@@ -83,7 +105,7 @@ final class SitePlanLayout {
                     Math.abs(datum-pages.get(pages.size()-1))>DATUM_EPS))pages.add(datum);
         }
         if(pages.isEmpty())pages.add(map.van().placement().y());
-        return new SitePlanLayout(scene!=null,areas,pages,map.van().cargoCorners(),map.van().placement().y());
+        return new SitePlanLayout(scene!=null,areas,pages,map.van().cargoCorners(),map.van().placement().y(),map);
     }
     boolean surveyed(){return surveyed;}
     List<Double> floors(){return floors;}
@@ -208,6 +230,31 @@ final class SitePlanLayout {
                 else g.fillRect(x-2,z-half,4,2*half);
             }
         }finally{g.dispose();}
+    }
+    List<Landmark> landmarks(){return landmarks;}
+    void drawLandmarks(Graphics2D graphics,int page,Projection projection){
+        if(projection==null||landmarks.isEmpty())return;
+        var g=(Graphics2D)graphics.create();
+        try{
+            g.clip(projection.clip());
+            g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,10));
+            for(var m:landmarks){
+                if(m.page()!=page||!projection.visible(m.x(),m.z()))continue;
+                int x=projection.x(m.x()),z=projection.z(m.z());
+                g.setColor(new Color(15,24,30));g.fillRoundRect(x-6,z-6,13,13,4,4);
+                g.setColor(m.code().equals("B")||m.code().equals("G")?POWER_MARK:RITE_MARK);
+                g.drawRoundRect(x-6,z-6,12,12,4,4);
+                g.drawString(m.code(),x-g.getFontMetrics().stringWidth(m.code())/2,z+4);
+            }
+        }finally{g.dispose();}
+    }
+    /** Keep the legend compact at in-world monitor size; full names are in the field dossier. */
+    void landmarkLegend(Graphics2D g,int x,int baseline,int width){
+        if(landmarks.isEmpty()||width<70)return;
+        g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,10));g.setColor(TEXT);
+        String full="B breaker / G generator / A absolution / P cleansing / X banishment";
+        String compact="B breaker  G gen  A/P/X rites";
+        g.drawString(fitLabel(g.getFontMetrics(),g.getFontMetrics().stringWidth(full)<=width?full:compact,width),x,baseline);
     }
     static String fitLabel(FontMetrics fm,String text,int width){
         if(width<=0)return "";

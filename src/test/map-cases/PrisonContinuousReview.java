@@ -8,7 +8,7 @@ import org.beckenburg.LevelDefinition.Vec;
 import org.beckenburg.NativeSchoolInteriorReview.Peer;
 
 /** One continuous native Prison case with real TCP movement and actual rite time.
- * The source remains review-enabled until this case and remaining map work pass.
+ * Ordinary fresh Prison dispatch, with no development override.
  * No mutation of ghost energy, collision, positions or mission settlement.
  */
 final class PrisonContinuousReview {
@@ -16,7 +16,8 @@ final class PrisonContinuousReview {
     private static final GhostIdentity.Type TYPE=GhostIdentity.Type.SPIRIT;
     private static final int PUBLIC_ENTRY=450,INTAKE=465,WEST_CELLHOUSE=458;
     public static void main(String[] args)throws Exception{
-        System.setProperty(PrisonNativeLevel.REVIEW_PROPERTY,"true");
+        require(System.getProperty(PrisonNativeLevel.REVIEW_PROPERTY)==null,
+            "Run with ordinary default Prison dispatch, without a review override");
         var map=new HouseMap(SITE);
         require(map.nativeInvestigation()!=null&&map.valid()&&RitualSites.valid(map),"Native Prison source unavailable");
         var report=new ArrayList<String>(List.of("check\tresult","named_revision\t"+map.level().revision(),
