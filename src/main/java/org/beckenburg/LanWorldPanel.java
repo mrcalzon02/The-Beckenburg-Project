@@ -135,7 +135,7 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
         new java.util.EnumMap<>(LanCase.Tool.class);
     private int casefileScroll;
     private boolean casefileOpen,helpVisible,interactionHeld,ledgerTabHeld;
-    private String interfaceOpen="";private int mapFloor;
+    private String interfaceOpen="";private int mapFloor,fieldMapFloor;
     private final SiteCaseFiles.Reader assignmentReader=new SiteCaseFiles.Reader(),storyReader=new SiteCaseFiles.Reader();
     private final FieldJournal fieldNotes=new FieldJournal();
     private int journalPage,guideCursor,guideGhostIndex;
@@ -190,6 +190,12 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
         });
         addMouseListener(new MouseAdapter(){
             @Override public void mousePressed(MouseEvent e){
+                if(mapInterfaceOpen()&&!casefileOpen&&SwingUtilities.isLeftMouseButton(e)){
+                    int target=interfaceOpen.equals("MAP")
+                        ?VanSiteMapScreen.floorAt(getWidth(),getHeight(),map,mapFloor,e.getX(),e.getY())
+                        :SiteMapView.floorAt(getWidth(),getHeight(),map,fieldMapFloor,e.getX(),e.getY());
+                    if(target>=0){setMapPage(target);e.consume();repaint();return;}
+                }
                 if(casefileOpen&&((journalPage==1&&handleJournalClick(e.getX(),e.getY(),
                         SwingUtilities.isRightMouseButton(e)))
                         ||(journalPage==2&&handleArchiveClick(e.getX(),e.getY())))){
@@ -198,6 +204,10 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
             }
         });
         addMouseWheelListener(event->{
+            if(mapInterfaceOpen()&&!casefileOpen){
+                setMapPage(currentMapPage()-event.getWheelRotation());
+                event.consume();repaint();return;
+            }
             if(casefileOpen||!interfaceOpen.isEmpty()||helpVisible||opening!=null||chatInput.isVisible())return;
             if(map.clutter().held(seat)>=0){
                 int id=map.clutter().held(seat);
@@ -392,7 +402,7 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
                 var incoming=HouseMap.forNetworkRevision(HouseMap.Site.valueOf(p.get(1)),p.get(2));
                 clearPlacementSelection();
                 downedHunters.clear();hunterPain.clear();applyHunterReactions();
-                map=incoming;lights.setSourceRunning(true);
+                map=incoming;mapFloor=Math.max(0,map.sitePlan().vanPage());fieldMapFloor=mapFloor;lights.setSourceRunning(true);
                 map.configureHiding(renderer.hidingDensity);
                 crouched=false;crouchCamera.reset(false);lastVisualFrame=System.nanoTime();visualMotion.reset();
                 lastDoorState=lastWindowState=null;
@@ -1335,6 +1345,14 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
         renderTimer.setInitialDelay(PresentationRate.nextDelayMillis(elapsedNs));
         renderTimer.restart();
     }
+    private boolean mapInterfaceOpen(){return interfaceOpen.equals("MAP")||interfaceOpen.equals("FIELD_MAP");}
+    private int currentMapPage(){return interfaceOpen.equals("MAP")?mapFloor:fieldMapFloor;}
+    private void setMapPage(int requested){
+        int next=map.sitePlan().page(requested);
+        if(interfaceOpen.equals("MAP")){
+            if(mapFloor!=next){mapFloor=next;vanMapScroll=0;lastMapTextureTick=-100000;}
+        }else if(interfaceOpen.equals("FIELD_MAP"))fieldMapFloor=next;
+    }
     private boolean gameplayInputEnabled(){
         return LanMovementGate.enabled(isShowing(),isDisplayable(),isFocusOwner(),
             visualMotion.authoritative()!=null,health>0,caseResult.isEmpty(),
@@ -1673,6 +1691,8 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
                     g.drawString("CAM "+(chosen.owner()+1)+" LIVE / C NEXT",vx+4,vy+vh+15);
                 }
             }
+            if(interfaceOpen.equals("FIELD_MAP"))
+                SiteMapView.draw(g,getWidth(),h,map,fieldMapFloor,renderer.x,renderer.eyeHeight-eyeOffset(),renderer.z);
             if(interfaceOpen.startsWith("STORY_"))SiteStories.draw(g,getWidth(),h,map,interfaceOpen.substring(6),storyReader);
             if(interfaceOpen.equals("BRIEFING")){
                 var status=new java.util.ArrayList<String>();
@@ -1975,9 +1995,15 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
         }
         if(chatInput.isVisible())return;
         if(!keys.add(e.getKeyCode()))return;
-        if(e.getKeyCode()==KeyEvent.VK_M&&insideVan()&&!casefileOpen){
-            if(interfaceOpen.equals("MAP")){interfaceOpen="";keys.clear();mouseLook.resume();}
-            else{interfaceOpen="MAP";vanMapScroll=0;keys.clear();mouseLook.release();}
+        if(e.getKeyCode()==KeyEvent.VK_M&&!casefileOpen&&!helpVisible&&health>0&&caseResult.isEmpty()
+                &&(interfaceOpen.isEmpty()||mapInterfaceOpen())){
+            if(mapInterfaceOpen()){interfaceOpen="";keys.clear();mouseLook.resume();}
+            else{
+                interfaceOpen=insideVan()?"MAP":"FIELD_MAP";
+                if(interfaceOpen.equals("FIELD_MAP"))
+                    fieldMapFloor=map.sitePlan().hunterPage(map,renderer.x,renderer.eyeHeight-eyeOffset(),renderer.z);
+                vanMapScroll=0;keys.clear();releaseVoice();toolGrip.release();toolPlacement=false;mouseLook.release();
+            }
             repaint();return;
         }
         if(!interfaceOpen.isEmpty()){
@@ -1992,12 +2018,12 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
             }
             if(e.getKeyCode()==KeyEvent.VK_ESCAPE||e.getKeyCode()==KeyEvent.VK_E){
                 interfaceOpen="";keys.clear();mouseLook.resume();
-            }else if(e.getKeyCode()==KeyEvent.VK_PAGE_UP||e.getKeyCode()==KeyEvent.VK_RIGHT){
-                mapFloor++;vanMapScroll=0;
-            }else if(e.getKeyCode()==KeyEvent.VK_PAGE_DOWN||e.getKeyCode()==KeyEvent.VK_LEFT){
-                mapFloor--;vanMapScroll=0;
-            }else if(e.getKeyCode()==KeyEvent.VK_UP)vanMapScroll=Math.max(0,vanMapScroll-1);
-            else if(e.getKeyCode()==KeyEvent.VK_DOWN)vanMapScroll++;
+            }else if(mapInterfaceOpen()&&(e.getKeyCode()==KeyEvent.VK_PAGE_UP||e.getKeyCode()==KeyEvent.VK_RIGHT)){
+                setMapPage(currentMapPage()+1);
+            }else if(mapInterfaceOpen()&&(e.getKeyCode()==KeyEvent.VK_PAGE_DOWN||e.getKeyCode()==KeyEvent.VK_LEFT)){
+                setMapPage(currentMapPage()-1);
+            }else if(interfaceOpen.equals("MAP")&&e.getKeyCode()==KeyEvent.VK_UP)vanMapScroll=Math.max(0,vanMapScroll-1);
+            else if(interfaceOpen.equals("MAP")&&e.getKeyCode()==KeyEvent.VK_DOWN)vanMapScroll++;
             repaint();return;
         }
         if(e.getKeyCode()==GameControls.HELP){

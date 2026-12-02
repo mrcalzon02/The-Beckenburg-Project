@@ -42,6 +42,7 @@ final class SitePlanLayout {
     record Landmark(String id,String code,int owner,double x,double y,double z,int page){}
     private static final Color POWER_MARK=new Color(249,204,119), RITE_MARK=new Color(219,190,243);
     private final List<Landmark> landmarks;
+    private final SitePlanObstructions obstructions;
     private final boolean surveyed;
     private final List<Area> all;
     private final List<Double> floors;
@@ -57,10 +58,12 @@ final class SitePlanLayout {
         this.floors=List.copyOf(floors);this.van=List.copyOf(van);
         this.vanPage=nearest(dockY);
         var publicMounts=new ArrayList<Landmark>();
-        if(surveyed)for(var s:map.level().sockets()){
+        for(var s:map.level().sockets()){
             String code=switch(s.type()){
                 case "breaker"->"B";
                 case "generator"->"G";
+                case "switch"->"S";
+                case "gate_release"->"R";
                 case "ritual"->switch(s.style()){
                     case "absolution"->"A";case "cleansing"->"P";case "banishment"->"X";
                     default->"";
@@ -71,9 +74,13 @@ final class SitePlanLayout {
             int floor=positionPage(map,s.room(),s.x(),s.y(),s.z());
             // Socket heights are wall/lens heights rather than hunter feet.
             // Resolve measured space ownership only; don't guess a storey.
-            if(floor>=0)publicMounts.add(new Landmark(s.id(),code,s.room(),s.x(),s.y(),s.z(),floor));
+            if(floor>=0&&(surveyed||areas.stream().anyMatch(a->a.owner()==s.room()&&a.accessible()&&a.at(s.x(),s.z()))))
+                publicMounts.add(new Landmark(s.id(),code,s.room(),s.x(),s.y(),s.z(),floor));
         }
+        // Important public installations remain on top of numerous room switches.
+        publicMounts.sort(Comparator.comparingInt(m->m.code().equals("S")?0:m.code().equals("R")?1:2));
         this.landmarks=List.copyOf(publicMounts);
+        this.obstructions=new SitePlanObstructions(map);
     }
     static SitePlanLayout from(HouseMap map){
         var areas=new ArrayList<Area>();
@@ -112,6 +119,53 @@ final class SitePlanLayout {
     List<Area> all(){return all;}
     int vanPage(){return vanPage;}
     int page(int requested){return Math.floorMod(requested,floors.size());}
+    /** Geometry and input use exactly the same button bounds on both displays. */
+    record FloorControl(Rectangle bounds,int target,String label,boolean selected){}
+    List<FloorControl> floorControls(Rectangle panel,int requested){
+        int current=page(requested);
+        var bar=new Rectangle(panel.x+10,panel.y+24,Math.max(0,panel.width-20),22);
+        if(bar.width<40)return List.of();
+        var result=new ArrayList<FloorControl>();
+        if(floors.size()==1)return List.of(new FloorControl(bar,0,floorLabel(0),true));
+        int arrow=Math.min(29,bar.width/5);
+        result.add(new FloorControl(new Rectangle(bar.x,bar.y,arrow,bar.height),page(current-1),"‹",false));
+        result.add(new FloorControl(new Rectangle(bar.x+bar.width-arrow,bar.y,arrow,bar.height),page(current+1),"›",false));
+        int start=bar.x+arrow+3,available=bar.width-2*arrow-6;
+        if(available>=floors.size()*39){
+            for(int i=0;i<floors.size();i++){
+                int x=start+i*available/floors.size(),end=start+(i+1)*available/floors.size();
+                String label=floorLabel(i).replace("LOWER ","").replace("UPPER ","").replace("GROUND","G");
+                result.add(new FloorControl(new Rectangle(x,bar.y,Math.max(1,end-x-2),bar.height),i,label,i==current));
+            }
+        }else result.add(new FloorControl(new Rectangle(start,bar.y,available,bar.height),current,
+            floorLabel(current)+"  "+(current+1)+"/"+floors.size(),true));
+        return List.copyOf(result);
+    }
+    int floorControlPage(Rectangle panel,int current,int x,int y){
+        for(var b:floorControls(panel,current))if(b.bounds().contains(x,y))return b.target();
+        return -1;
+    }
+    void drawFloorControls(Graphics2D g,Rectangle panel,int current){
+        g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,11));
+        for(var b:floorControls(panel,current)){
+            var r=b.bounds();
+            g.setColor(b.selected()?new Color(69,101,103):new Color(31,45,51));
+            g.fillRoundRect(r.x,r.y,r.width,r.height,5,5);
+            g.setColor(b.selected()?new Color(238,215,153):new Color(138,178,172));
+            g.drawRoundRect(r.x,r.y,r.width-1,r.height-1,5,5);
+            String label=fitLabel(g.getFontMetrics(),b.label(),r.width-6);
+            g.drawString(label,r.x+(r.width-g.getFontMetrics().stringWidth(label))/2,r.y+15);
+        }
+    }
+    int hunterPage(HouseMap map,double x,double y,double z){
+        int actual=positionPage(map,map.roomAt(x,y,z),x,y,z);
+        if(actual>=0)return actual;
+        // A hunter between floor datums may still browse the nearest page.
+        // The position marker itself remains subject to exact ownership.
+        int best=0;
+        for(int i=1;i<floors.size();i++)if(Math.abs(floors.get(i)-y)<Math.abs(floors.get(best)-y))best=i;
+        return best;
+    }
     int nearest(double y){
         if(!Double.isFinite(y))return -1;
         int best=-1;double distance=Double.POSITIVE_INFINITY;
@@ -187,6 +241,7 @@ final class SitePlanLayout {
                 g.setColor(a.accessible()?BORDER:MUTED);
                 g.drawRect(r.x,r.y,r.width,r.height);
             }
+            drawObstructions(g,page,projection);
             // Draw the smaller rooms first for label placement, then the large
             // courtyard/background names only where they do not obscure them.
             var labels=new ArrayList<Rectangle>();
@@ -214,6 +269,9 @@ final class SitePlanLayout {
             }
         }finally{g.dispose();}
     }
+    void drawObstructions(Graphics2D graphics,int page,Projection projection){
+        obstructions.draw(graphics,page,floors.get(page),areas(page),projection);
+    }
     void drawPortals(Graphics2D graphics,HouseMap map,int page,Projection projection){
         if(projection==null)return;
         var g=(Graphics2D)graphics.create();
@@ -228,6 +286,15 @@ final class SitePlanLayout {
                     p.door()?(map.doorOpen(p.id())?OPEN:CLOSED):MUTED);
                 if(p.alongX())g.fillRect(x-half,z-2,2*half,4);
                 else g.fillRect(x-2,z-half,4,2*half);
+                if(p.kind().equals("stair")||p.door()&&map.outside(p.a())!=map.outside(p.b())){
+                    // Portal coordinate is the authored threshold, not a guessed
+                    // second stair landing. Use a symbol in addition to the line.
+                    String symbol=p.kind().equals("stair")?"↕":"E";
+                    Color ink=p.kind().equals("stair")?STAIR:VAN;
+                    g.setColor(new Color(15,24,30));g.fillRoundRect(x+4,z-12,12,12,3,3);
+                    g.setColor(ink);g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,10));
+                    g.drawString(symbol,x+6,z-2);
+                }
             }
         }finally{g.dispose();}
     }
@@ -242,7 +309,12 @@ final class SitePlanLayout {
                 if(m.page()!=page||!projection.visible(m.x(),m.z()))continue;
                 int x=projection.x(m.x()),z=projection.z(m.z());
                 g.setColor(new Color(15,24,30));g.fillRoundRect(x-6,z-6,13,13,4,4);
-                g.setColor(m.code().equals("B")||m.code().equals("G")?POWER_MARK:RITE_MARK);
+                g.setColor(switch(m.code()){
+                    case "B","G" -> POWER_MARK;
+                    case "S" -> new Color(169,221,175);
+                    case "R" -> VAN;
+                    default -> RITE_MARK;
+                });
                 g.drawRoundRect(x-6,z-6,12,12,4,4);
                 g.drawString(m.code(),x-g.getFontMetrics().stringWidth(m.code())/2,z+4);
             }
@@ -252,8 +324,8 @@ final class SitePlanLayout {
     void landmarkLegend(Graphics2D g,int x,int baseline,int width){
         if(landmarks.isEmpty()||width<70)return;
         g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,10));g.setColor(TEXT);
-        String full="B breaker / G generator / A absolution / P cleansing / X banishment";
-        String compact="B breaker  G gen  A/P/X rites";
+        String full="B breaker  G generator  S switch  R release  E entry  A/P/X rites";
+        String compact="B/G power  S switch  R gate  E entry  A/P/X rites";
         g.drawString(fitLabel(g.getFontMetrics(),g.getFontMetrics().stringWidth(full)<=width?full:compact,width),x,baseline);
     }
     static String fitLabel(FontMetrics fm,String text,int width){
@@ -267,8 +339,8 @@ final class SitePlanLayout {
     static void legend(Graphics2D g,int x,int baseline,int width,boolean surveyed){
         g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));
         int at=x;
-        Color[] colors={CLOSED,OPEN,STAIR};
-        String[] labels={"Closed","Open","Stair"};
+        Color[] colors={SitePlanObstructions.INK,CLOSED,OPEN,STAIR,WINDOW};
+        String[] labels={"Fixed solids","Closed","Open","Stair","Window"};
         for(int i=0;i<labels.length;i++){
             int size=13+g.getFontMetrics().stringWidth(labels[i])+9;
             if(at+size>x+width)break;

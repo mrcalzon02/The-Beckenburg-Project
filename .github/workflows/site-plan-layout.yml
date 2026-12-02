@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'src/main/java/org/beckenburg/SitePlanLayout.java'
+      - 'src/main/java/org/beckenburg/SitePlanObstructions.java'
+      - 'src/main/java/org/beckenburg/LanWorldPanel.java'
+      - 'src/main/java/org/beckenburg/AuthoredSitePhysics.java'
       - 'src/main/java/org/beckenburg/SiteMapView.java'
       - 'src/main/java/org/beckenburg/VanSiteMapScreen.java'
       - 'src/test/java/org/beckenburg/SitePlanLayoutTest.java'
@@ -37,7 +40,7 @@ jobs:
           & javac --release 17 -encoding UTF-8 -cp build/beckenburg-game.jar -d build/site-plan-classes src/test/java/org/beckenburg/SitePlanLayoutTest.java
           if ($LASTEXITCODE -ne 0) { throw 'Site plan test compilation failed' }
           $failed=@()
-          foreach ($site in @('PRISON','ASYLUM','GREYWATER','BLACKWATER','HOUSE')) {
+          foreach ($site in @('PRISON','ASYLUM','GREYWATER','BLACKWATER','HOUSE','SCHOOL','COLLEGE')) {
             $homeDir=Join-Path $PWD "build/site-plan-home-$site"
             New-Item -ItemType Directory -Force $homeDir | Out-Null
             & java -ea '-Xmx2g' '-Djava.awt.headless=true' "-Duser.home=$homeDir" -cp 'build/beckenburg-game.jar;build/site-plan-classes' org.beckenburg.SitePlanLayoutTest $site 2>&1 | Tee-Object "build/site-plan/$site.txt"
@@ -50,7 +53,7 @@ jobs:
         run: |
           if (!(Test-Path 'build/site-plan-classes/org/beckenburg/SitePlanLayoutTest.class')) { throw 'Test class missing' }
           $failed=@()
-          foreach ($site in @('PRISON','GREYWATER','HOUSE')) {
+          foreach ($site in @('PRISON','GREYWATER','HOUSE','SCHOOL','COLLEGE')) {
             $homeDir=Join-Path $PWD "build/site-plan-desktop-$site"
             New-Item -ItemType Directory -Force $homeDir | Out-Null
             & java -ea '-Xmx2g' '-Djava.awt.headless=false' "-Duser.home=$homeDir" -cp 'build/beckenburg-game.jar;build/site-plan-classes' org.beckenburg.SitePlanLayoutTest $site build/site-plan 2>&1 | Tee-Object "build/site-plan/$site-desktop.txt"

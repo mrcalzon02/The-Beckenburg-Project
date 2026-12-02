@@ -41,7 +41,7 @@ public final class SitePlanLayoutTest {
         if(plan.surveyed()){
             for(var mark:plan.landmarks()){
                 var socket=map.level().sockets().stream().filter(s->s.id().equals(mark.id())).findFirst().orElseThrow();
-                check(java.util.Set.of("ritual","breaker","generator").contains(socket.type())
+                check(java.util.Set.of("ritual","breaker","generator","switch","gate_release").contains(socket.type())
                     &&socket.x()==mark.x()&&socket.y()==mark.y()&&socket.z()==mark.z()
                     &&socket.room()==mark.owner(),"Nonpublic or invented landmark");
                 check(mark.page()==plan.positionPage(map,mark.owner(),mark.x(),mark.y(),mark.z()),
@@ -53,7 +53,30 @@ public final class SitePlanLayoutTest {
                 check(plan.landmarks().stream().filter(m->m.code().equals("B")).allMatch(m->plan.floors().get(m.page())==-3.0),
                     "Basement breaker assigned to another floor");
             }
-        }else check(plan.landmarks().isEmpty(),"Legacy map received native marker assumptions");
+        }else for(var mark:plan.landmarks()){
+            var socket=map.level().sockets().stream().filter(s->s.id().equals(mark.id())).findFirst().orElseThrow();
+            check(java.util.Set.of("ritual","breaker","generator","switch","gate_release").contains(socket.type())
+                &&plan.positionPage(map,socket.room(),socket.x(),socket.y(),socket.z())==mark.page(),
+                "Legacy marker lacks authored socket/floor authority");
+        }
+        var rotated=SitePlanObstructions.colliderFootprint(new LevelDefinition.Collider(10,0,10,1,.25,1,Math.PI/2));
+        check(rotated.contains(10,10.8)&&!rotated.contains(10.8,10),"Collider footprint yaw incorrect");
+        int obstructionPixels=0;
+        for(int p=0;p<plan.floors().size();p++){
+            var projection=plan.fit(p,new Rectangle(8,8,304,224));
+            if(projection==null)continue;
+            var mask=new BufferedImage(320,240,BufferedImage.TYPE_INT_ARGB);
+            var graphics=mask.createGraphics();
+            try{plan.drawObstructions(graphics,p,projection);plan.drawObstructions(graphics,p,projection);}
+            finally{graphics.dispose();}
+            for(int y=0;y<240;y++)for(int x=0;x<320;x++)if((mask.getRGB(x,y)>>>24)!=0){
+                check(projection.clip().contains(x,y),"Obstruction escaped map plot");obstructionPixels++;
+            }
+        }
+        if(site==HouseMap.Site.PRISON||site==HouseMap.Site.ASYLUM||site==HouseMap.Site.HOUSE
+                ||site==HouseMap.Site.SCHOOL||site==HouseMap.Site.COLLEGE)
+            check(obstructionPixels>0,"No authored indoor obstruction geometry "+site);
+        System.out.println("Fixed obstruction pixels="+obstructionPixels);
         var start=map.spawn(0);
         var probe=new VanSensorStations.Station(1,0,"MOTION_SENSOR",0,Math.max(0,start.x()),
             Math.max(0,start.z()),EquipmentTiers.Tier.I);
@@ -74,6 +97,18 @@ public final class SitePlanLayoutTest {
                         check(oldClip.equals(g.getClipBounds()),"Caller graphics clip leaked");
                     }finally{g.dispose();}
                     Rectangle panel=van?VanSiteMapScreen.panelBounds(size[0],size[1]):SiteMapView.panelBounds(size[0],size[1]);
+                    for(var b:plan.floorControls(panel,page)){
+                        int bx=b.bounds().x+b.bounds().width/2,by=b.bounds().y+b.bounds().height/2;
+                        int hit=van?VanSiteMapScreen.floorAt(size[0],size[1],map,page,bx,by):
+                            SiteMapView.floorAt(size[0],size[1],map,page,bx,by);
+                        check(hit==b.target(),"Floor selector hit test does not match drawn button");
+                        check(panel.contains(b.bounds()),"Floor control outside panel");
+                    }
+                    if(plan.floors().size()>1){
+                        var buttons=plan.floorControls(panel,page);
+                        check(buttons.get(0).target()==plan.page(page-1)&&buttons.get(1).target()==plan.page(page+1),
+                            "Previous/next floor selectors do not navigate");
+                    }
                     int changed=0;
                     for(int y=0;y<size[1];y++)for(int x=0;x<size[0];x++)if(image.getRGB(x,y)!=SENTINEL){
                         check(panel.contains(x,y),"Map escaped panel: "+site+" at "+x+","+y+" on "+page);

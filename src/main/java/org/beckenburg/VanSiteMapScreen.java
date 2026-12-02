@@ -50,6 +50,9 @@ public final class VanSiteMapScreen {
         int margin=width<600?10:20,top=height<340?36:64;
         return new Rectangle(margin,top,Math.max(0,width-margin*2),Math.max(0,height-top-14));
     }
+    static int floorAt(int width,int height,HouseMap map,int current,int x,int y){
+        return map.sitePlan().floorControlPage(panelBounds(width,height),current,x,y);
+    }
     public static void draw(Graphics2D g,int width,int height,HouseMap map,
             List<VanSensorStations.Station> source,Map<Integer,Reading> readings,
             int requestedFloor,int requestedScroll,int tick){
@@ -68,7 +71,7 @@ public final class VanSiteMapScreen {
             var plan=map.sitePlan();int page=plan.page(requestedFloor);
             int x=panel.x,y=panel.y,w=panel.width,h=panel.height;
             int sidebar=Math.min(272,Math.max(100,w/3));
-            int left=x+10,right=x+w-sidebar-8,top=y+50;
+            int left=x+10,right=x+w-sidebar-8,top=y+52;
             int landmarkRows=plan.landmarks().isEmpty()?0:13;
             var plot=new Rectangle(left,top,Math.max(1,right-left-10),Math.max(1,y+h-top-22-landmarkRows));
             var projection=plan.fit(page,plot);
@@ -76,11 +79,9 @@ public final class VanSiteMapScreen {
             g.setColor(new Color(153,209,188));g.drawRoundRect(x,y,w-1,h-1,10,10);
             g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,14));
             g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),
-                "SITE MAP / LIVE SENSOR NETWORK — "+plan.floorLabel(page)+" ("+(page+1)+"/"+plan.floors().size()+")",w-20),
-                left,y+19);
-            g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));
-            g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),
-                "M / Esc close   Page / Left-Right floor   Up-Down probes",w-20),left,y+36);
+                "SITE MAP / "+plan.floorLabel(page)+"   M close / ↑↓ probes",w-20),
+                left,y+17);
+            plan.drawFloorControls(g,panel,page);
             var placed=new ArrayList<VanSensorStations.Station>();
             var unresolved=new ArrayList<VanSensorStations.Station>();
             for(var s:source){

@@ -12,6 +12,9 @@ public final class SiteMapView {
         int left=width<500?10:16,top=height<350?35:85;
         return new Rectangle(left,top,Math.max(0,width-2*left),Math.max(0,height-top-20));
     }
+    static int floorAt(int width,int height,HouseMap map,int current,int x,int y){
+        return map.sitePlan().floorControlPage(panelBounds(width,height),current,x,y);
+    }
     public static void draw(Graphics2D graphics,int width,int height,HouseMap map,int requestedPage,
                             double px,double py,double pz){
         Rectangle panel=panelBounds(width,height);
@@ -25,13 +28,11 @@ public final class SiteMapView {
             g.setColor(new Color(10,17,23,248));g.fillRoundRect(panel.x,panel.y,panel.width,panel.height,12,12);
             g.setColor(new Color(148,185,178));g.drawRoundRect(panel.x,panel.y,panel.width-1,panel.height-1,12,12);
             g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,14));g.setColor(new Color(228,209,166));
-            g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),map.level().title()+" / "+plan.floorLabel(page),
-                panel.width-24),left,top+11);
-            g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));g.setColor(new Color(175,196,189));
-            String hint=(page+1)+"/"+plan.floors().size()+"  •  "+(plan.surveyed()?"Surveyed rooms":"Room plan")+"  •  Page Up/Down  •  Esc";
-            g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),hint,panel.width-24),left,top+27);
+            g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),map.level().title()+" / "+plan.floorLabel(page)+"   M / Esc close",
+                panel.width-24),left,top+5);
+            plan.drawFloorControls(g,panel,page);
             int landmarkRows=plan.landmarks().isEmpty()?0:13;
-            var plot=new Rectangle(left,top+35,panel.width-24,Math.max(1,panel.height-70-landmarkRows));
+            var plot=new Rectangle(left,panel.y+52,panel.width-24,Math.max(1,panel.height-78-landmarkRows));
             var projection=plan.fit(page,plot);
             if(projection!=null){
                 plan.drawBase(g,page,projection);

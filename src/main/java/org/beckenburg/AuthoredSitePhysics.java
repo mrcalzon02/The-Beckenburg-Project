@@ -156,6 +156,16 @@ public final class AuthoredSitePhysics {
     public int movementBlockerCount(){return blockers.size();}
     public Triangle triangle(int index){if(index<0||index>=flags.length)throw new IndexOutOfBoundsException();return new Triangle(v(index,0),v(index,1),v(index,2),flags[index],owner[index]);}
     public String componentName(int component){return parts[component].name();}
+    /** Read-only presentation metadata: actual authored stair treads are not furniture. */
+    boolean mapStepComponent(int component){return steps[component];}
+    /** A compact floor-standing closed component can be projected in full,
+     * including cabinet tops above the standing body. This is a map footprint
+     * only; the physics queries and support flags remain untouched. */
+    boolean mapCompactFloorSolid(int component,double floor){
+        var part=parts[component];var b=part.bounds();
+        return part.closed()&&!steps[component]&&b[1]>=floor-.08&&b[1]<=floor+.65
+            &&b[4]>floor+.12&&b[4]<=floor+2.8&&b[3]-b[0]<=6&&b[5]-b[2]<=6;
+    }
     private static int cell(double v){return (int)Math.floor(v/CELL);}
     private static long key(int x,int z){return ((long)x<<32)^(z&0xffffffffL);}
     private Vec v(int t,int n){return vertex(xyz,t,n);}
