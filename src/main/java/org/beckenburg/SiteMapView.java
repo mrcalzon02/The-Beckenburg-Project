@@ -15,6 +15,11 @@ public final class SiteMapView {
     static int floorAt(int width,int height,HouseMap map,int current,int x,int y){
         return map.sitePlan().floorControlPage(panelBounds(width,height),current,x,y);
     }
+    static int floorAt(int width,int height,HouseMap map,int current,int x,int y,
+                       double px,double py,double pz){
+        var plan=map.sitePlan();
+        return plan.floorControlPage(panelBounds(width,height),current,plan.hunterPage(map,px,py,pz),x,y);
+    }
     public static void draw(Graphics2D graphics,int width,int height,HouseMap map,int requestedPage,
                             double px,double py,double pz){
         Rectangle panel=panelBounds(width,height);
@@ -28,18 +33,21 @@ public final class SiteMapView {
             g.setColor(new Color(10,17,23,248));g.fillRoundRect(panel.x,panel.y,panel.width,panel.height,12,12);
             g.setColor(new Color(148,185,178));g.drawRoundRect(panel.x,panel.y,panel.width-1,panel.height-1,12,12);
             g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,14));g.setColor(new Color(228,209,166));
+            int owner=map.roomAt(px,py,pz);
+            int actual=plan.positionPage(map,owner,px,py,pz);
+            int home=actual>=0?actual:plan.hunterPage(map,px,py,pz);
             g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),map.level().title()+" / "+plan.floorLabel(page)+"   M / Esc close",
-                panel.width-24),left,top+5);
+                SitePlanLayout.homeFloorBounds(panel).x-left-6),left,top+5);
+            plan.drawHomeFloor(g,panel,page,home,actual>=0?"YOU":"NEAR");
             plan.drawFloorControls(g,panel,page);
-            int landmarkRows=plan.landmarks().isEmpty()?0:13;
+            int landmarkRows=13;
             var plot=new Rectangle(left,panel.y+52,panel.width-24,Math.max(1,panel.height-78-landmarkRows));
             var projection=plan.fit(page,plot);
             if(projection!=null){
                 plan.drawBase(g,page,projection);
                 plan.drawPortals(g,map,page,projection);
                 plan.drawLandmarks(g,page,projection);
-                int owner=map.roomAt(px,py,pz);
-                if(plan.positionPage(map,owner,px,py,pz)==page&&projection.visible(px,pz)){
+                if(actual==page&&projection.visible(px,pz)){
                     var mark=(Graphics2D)g.create();
                     try{
                         mark.clip(plot);mark.setColor(new Color(241,210,117));
@@ -49,7 +57,7 @@ public final class SiteMapView {
                 }
             }
             SitePlanLayout.legend(g,left,panel.y+panel.height-9-landmarkRows,panel.width-24,plan.surveyed());
-            plan.landmarkLegend(g,left,panel.y+panel.height-7,panel.width-24);
+            plan.landmarkLegend(g,left,panel.y+panel.height-7,panel.width-24,page,true);
         }finally{g.dispose();}
     }
 }

@@ -145,6 +145,32 @@ final class SitePlanLayout {
         for(var b:floorControls(panel,current))if(b.bounds().contains(x,y))return b.target();
         return -1;
     }
+    /** Header shortcut uses the same bounds for drawing and hit testing. */
+    static Rectangle homeFloorBounds(Rectangle panel){
+        int width=Math.min(146,Math.max(64,panel.width/3));
+        return new Rectangle(panel.x+panel.width-width-10,panel.y+3,width,20);
+    }
+    int floorControlPage(Rectangle panel,int current,int home,int x,int y){
+        if(home>=0&&home<floors.size()&&homeFloorBounds(panel).contains(x,y))return home;
+        return floorControlPage(panel,current,x,y);
+    }
+    void drawHomeFloor(Graphics2D graphics,Rectangle panel,int current,int home,String context){
+        if(home<0||home>=floors.size())return;
+        var g=(Graphics2D)graphics.create();
+        try{
+            Rectangle r=homeFloorBounds(panel);
+            g.clip(r);
+            boolean selected=page(current)==home;
+            g.setColor(selected?new Color(69,101,103):new Color(31,45,51));
+            g.fillRoundRect(r.x,r.y,r.width,r.height,5,5);
+            g.setColor(new Color(241,210,117));
+            g.drawRoundRect(r.x,r.y,r.width-1,r.height-1,5,5);
+            g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,11));
+            String floor=floorLabel(home).replace("LOWER ","").replace("UPPER ","").replace("GROUND","G");
+            String label=fitLabel(g.getFontMetrics(),context+": "+floor,r.width-8);
+            g.drawString(label,r.x+(r.width-g.getFontMetrics().stringWidth(label))/2,r.y+14);
+        }finally{g.dispose();}
+    }
     void drawFloorControls(Graphics2D g,Rectangle panel,int current){
         g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,11));
         for(var b:floorControls(panel,current)){
@@ -320,13 +346,35 @@ final class SitePlanLayout {
             }
         }finally{g.dispose();}
     }
-    /** Keep the legend compact at in-world monitor size; full names are in the field dossier. */
-    void landmarkLegend(Graphics2D g,int x,int baseline,int width){
-        if(landmarks.isEmpty()||width<70)return;
+    /** Always explain the entry symbol, including sites without authored sockets. */
+    void landmarkLegend(Graphics2D g,int x,int baseline,int width,int page,boolean handheld){
+        if(width<35)return;
         g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,10));g.setColor(TEXT);
-        String full="B breaker  G generator  S switch  R release  E entry  A/P/X rites";
-        String compact="B/G power  S switch  R gate  E entry  A/P/X rites";
-        g.drawString(fitLabel(g.getFontMetrics(),g.getFontMetrics().stringWidth(full)<=width?full:compact,width),x,baseline);
+        var codes=new java.util.HashSet<String>();
+        for(var m:landmarks)if(m.page()==page)codes.add(m.code());
+        var labels=new ArrayList<String>();
+        if(handheld)labels.add("● You");
+        labels.add("E entry");
+        if(codes.contains("B"))labels.add("B breaker");
+        if(codes.contains("G"))labels.add("G generator");
+        if(codes.contains("R"))labels.add("R gate");
+        if(codes.contains("A"))labels.add("A absolution");
+        if(codes.contains("P"))labels.add("P cleansing");
+        if(codes.contains("X"))labels.add("X banishment");
+        if(codes.contains("S"))labels.add("S switch");
+        String full=String.join("  ",labels);
+        if(g.getFontMetrics().stringWidth(full)>width){
+            labels.clear();
+            if(handheld)labels.add("● You");
+            labels.add("E entry");
+            if(codes.contains("B")||codes.contains("G"))
+                labels.add((codes.contains("B")&&codes.contains("G")?"B/G":codes.contains("B")?"B":"G")+" power");
+            if(codes.contains("R"))labels.add("R gate");
+            String rites=String.join("/",List.of("A","P","X").stream().filter(codes::contains).toList());
+            if(!rites.isEmpty())labels.add(rites+" rites");
+            if(codes.contains("S"))labels.add("S switch");
+        }
+        g.drawString(fitLabel(g.getFontMetrics(),String.join("  ",labels),width),x,baseline);
     }
     static String fitLabel(FontMetrics fm,String text,int width){
         if(width<=0)return "";

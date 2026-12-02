@@ -104,6 +104,15 @@ public final class SitePlanLayoutTest {
                         check(hit==b.target(),"Floor selector hit test does not match drawn button");
                         check(panel.contains(b.bounds()),"Floor control outside panel");
                     }
+                    var home=SitePlanLayout.homeFloorBounds(panel);
+                    int hx=home.x+home.width/2,hy=home.y+home.height/2;
+                    int homeHit=van?VanSiteMapScreen.floorAt(size[0],size[1],map,page,hx,hy):
+                        SiteMapView.floorAt(size[0],size[1],map,page,hx,hy,start.x(),start.y(),start.z());
+                    check(homeHit==(van?plan.vanPage():plan.hunterPage(map,start.x(),start.y(),start.z())),
+                        "Home shortcut does not return to the contextual floor");
+                    check(panel.contains(home),"Home shortcut outside panel");
+                    for(var b:plan.floorControls(panel,page))
+                        check(!home.intersects(b.bounds()),"Home shortcut overlaps floor selector");
                     if(plan.floors().size()>1){
                         var buttons=plan.floorControls(panel,page);
                         check(buttons.get(0).target()==plan.page(page-1)&&buttons.get(1).target()==plan.page(page+1),

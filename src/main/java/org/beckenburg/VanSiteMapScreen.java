@@ -51,7 +51,8 @@ public final class VanSiteMapScreen {
         return new Rectangle(margin,top,Math.max(0,width-margin*2),Math.max(0,height-top-14));
     }
     static int floorAt(int width,int height,HouseMap map,int current,int x,int y){
-        return map.sitePlan().floorControlPage(panelBounds(width,height),current,x,y);
+        var plan=map.sitePlan();
+        return plan.floorControlPage(panelBounds(width,height),current,plan.vanPage(),x,y);
     }
     public static void draw(Graphics2D g,int width,int height,HouseMap map,
             List<VanSensorStations.Station> source,Map<Integer,Reading> readings,
@@ -72,15 +73,16 @@ public final class VanSiteMapScreen {
             int x=panel.x,y=panel.y,w=panel.width,h=panel.height;
             int sidebar=Math.min(272,Math.max(100,w/3));
             int left=x+10,right=x+w-sidebar-8,top=y+52;
-            int landmarkRows=plan.landmarks().isEmpty()?0:13;
+            int landmarkRows=13;
             var plot=new Rectangle(left,top,Math.max(1,right-left-10),Math.max(1,y+h-top-22-landmarkRows));
             var projection=plan.fit(page,plot);
             g.setColor(new Color(7,14,20,248));g.fillRoundRect(x,y,w,h,10,10);
             g.setColor(new Color(153,209,188));g.drawRoundRect(x,y,w-1,h-1,10,10);
             g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,14));
             g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),
-                "SITE MAP / "+plan.floorLabel(page)+"   M close / ↑↓ probes",w-20),
-                left,y+17);
+                "SITE MAP / "+plan.floorLabel(page)+"   M close / ↑↓ probes",
+                SitePlanLayout.homeFloorBounds(panel).x-left-6),left,y+17);
+            plan.drawHomeFloor(g,panel,page,plan.vanPage(),"VAN");
             plan.drawFloorControls(g,panel,page);
             var placed=new ArrayList<VanSensorStations.Station>();
             var unresolved=new ArrayList<VanSensorStations.Station>();
@@ -127,7 +129,7 @@ public final class VanSiteMapScreen {
                 }finally{marks.dispose();}
             }
             SitePlanLayout.legend(g,left,y+h-7-landmarkRows,Math.max(0,right-left-12),plan.surveyed());
-            plan.landmarkLegend(g,left,y+h-6,Math.max(0,right-left-12));
+            plan.landmarkLegend(g,left,y+h-6,Math.max(0,right-left-12),page,false);
             // A sensor whose elevation is absent/ambiguous is not removed from
             // the operator's readings; show it without a fabricated map marker.
             var rows=new ArrayList<VanSensorStations.Station>(placed);
