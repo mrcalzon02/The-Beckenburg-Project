@@ -1,0 +1,143 @@
+{
+  "status": "CANDIDATE_FITTED_CUSTODY_LEAVES_NOT_YET_ACCEPTED",
+  "source_commit": "5865630b07bed306f5639804bc1ed06ac5113083",
+  "base_packet": "development/levels/rebuild/prison-vehicle-sally-pass",
+  "base_model_sha256": "6dffd2d22029521e7a07a63c9e1260bfb2b90afa28de4a2b58a032b6c7909bb1",
+  "base_collision_sha256": "c0b786825f6d999ec7aaacd57777daf3883e9d63e209d61b1d5d61d6cab5840b",
+  "frame_authority": "development/levels/rebuild/institution-doorway-pass/prison/authored-layout.json",
+  "retained_swinging_doors": [
+    450,
+    451
+  ],
+  "retained_sliding_gates": [
+    452,
+    457
+  ],
+  "new_fits": [
+    {
+      "fit": [
+        465,
+        "PRISON-z-62-14",
+        "reception",
+        "intake",
+        1,
+        1,
+        14,
+        0,
+        62.244,
+        1.8,
+        "z",
+        62.218,
+        62.27,
+        2.3,
+        2,
+        1,
+        1,
+        "f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9"
+      ],
+      "frame": {
+        "id": "PRISON-z-62-14",
+        "axis": "z",
+        "boundary": 62,
+        "along": 14,
+        "door_type": "service",
+        "clear_width": 1.8,
+        "clear_height": 2.3,
+        "sill_y": 0,
+        "frame_span": [
+          61.76,
+          62.24
+        ],
+        "rooms": [
+          "reception",
+          "intake"
+        ],
+        "side": "N",
+        "frame_depth": 0.480000000000004,
+        "frame_center": [
+          14,
+          0,
+          62
+        ],
+        "boundary_center": [
+          14,
+          0,
+          62
+        ]
+      },
+      "hinge_axis": 62.244,
+      "swing": 1
+    },
+    {
+      "fit": [
+        458,
+        "PRISON-z-58-14",
+        "intake",
+        "a-front-link",
+        1,
+        0,
+        14,
+        0,
+        57.756,
+        1.8,
+        "z",
+        57.73,
+        57.782,
+        2.3,
+        2,
+        1,
+        -1,
+        "f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9"
+      ],
+      "frame": {
+        "id": "PRISON-z-58-14",
+        "axis": "z",
+        "boundary": 58,
+        "along": 14,
+        "door_type": "service",
+        "clear_width": 1.8,
+        "clear_height": 2.3,
+        "sill_y": 0,
+        "frame_span": [
+          57.76,
+          58.24
+        ],
+        "rooms": [
+          "intake",
+          "a-front-link"
+        ],
+        "side": "N",
+        "frame_depth": 0.480000000000004,
+        "frame_center": [
+          14,
+          0,
+          58
+        ],
+        "boundary_center": [
+          14,
+          0,
+          58
+        ]
+      },
+      "hinge_axis": 57.756,
+      "swing": -1
+    }
+  ],
+  "transition_replaced": {
+    "id": 458,
+    "link": "L073",
+    "previous_kind": "trail",
+    "current_kind": "door"
+  },
+  "new_same_owner_door": {
+    "id": 465,
+    "owner": 1,
+    "link": "L067"
+  },
+  "unchanged_geometry": true,
+  "remaining": [
+    "Verify measured sweeps and physical crossing/optics on final packaged source",
+    "Complete remaining west-cellhouse/security scope beyond these two surveyed frames, room function, rituals, rescue and extraction",
+    "Native default promotion and editor persistence are not performed"
+  ]
+}

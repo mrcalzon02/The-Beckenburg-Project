@@ -59,8 +59,10 @@ final class PrisonNativeLevel {
                 var gates=List.of(new GateSource(rows(gate),leaf),new GateSource(rows(vehicle),vehicleLeaf));
                 var source=read(rows(arrival),rows(doors),rows(mission),gates,rows(services),model,collision);
                 var level=source.definition();
-                if(source.scene().doors().size()!=4||level.portals().size()!=15
-                    ||level.socket("breaker",11)==null||HidingBudget.candidates(level).size()!=3)
+                if(source.scene().doors().size()!=6||source.swingingDoors().size()!=4||level.portals().size()!=16
+                    ||level.socket("breaker",11)==null||HidingBudget.candidates(level).size()!=3
+                    ||level.portals().stream().noneMatch(p->p.id()==458&&p.door()&&p.joins(1,0))
+                    ||level.portals().stream().noneMatch(p->p.id()==465&&p.door()&&p.joins(1,1)))
                     throw new IOException("Incomplete Prison review packet");
                 return source;
             }catch(IOException failure){
