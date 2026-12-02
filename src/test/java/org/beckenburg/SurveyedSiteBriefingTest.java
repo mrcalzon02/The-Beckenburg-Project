@@ -11,7 +11,7 @@ import javax.swing.*;
 public final class SurveyedSiteBriefingTest {
     static void check(boolean ok,String reason){if(!ok)throw new AssertionError(reason);}
     public static void main(String[] args)throws Exception{
-        for(var site:List.of(HouseMap.Site.PRISON,HouseMap.Site.ASYLUM)){
+        for(var site:List.of(HouseMap.Site.PRISON,HouseMap.Site.ASYLUM,HouseMap.Site.SCHOOL,HouseMap.Site.COLLEGE)){
             var nativeMap=NativeMapReview.open(site);
             var legacy=new HouseMap(site,LevelPlans.buildSource(site));
             var file=SiteCaseFiles.forMap(nativeMap);
@@ -21,8 +21,46 @@ public final class SurveyedSiteBriefingTest {
             check(text.contains("SURVEYED FLOOR PAGES:")&&text.contains("MAIN BREAKER:")
                 &&text.contains("Sealed Iron Circle:")&&text.contains("Purification Font:")&&text.contains("Memorial Lectern:"),
                 "Missing public fixture index "+site);
-            check(text.contains("LOWER -3 m")&&text.contains("UPPER +3.4 m"),"Floor conditions lost "+site);
-            check(!old.contains("SURVEYED FLOOR PAGES:")&&!old.contains("3.4 m"),"Native-specific claims appeared in saved legacy briefing");
+            String upper=site==HouseMap.Site.SCHOOL||site==HouseMap.Site.COLLEGE?"UPPER +3.6 m":"UPPER +3.4 m";
+            check(text.contains("LOWER -3 m")&&text.contains(upper),"Floor conditions lost "+site);
+            check(!old.contains("SURVEYED FLOOR PAGES:")&&!old.contains("3.4 m")&&!old.contains("3.6 m"),
+                "Native-specific claims appeared in saved legacy briefing");
+            check(SiteCaseFiles.forMap(legacy).equals(SiteCaseFiles.forSite(legacy.level().id())),
+                "Retained legacy conditions changed with native source selection "+site);
+            if(site==HouseMap.Site.SCHOOL)
+                check(text.contains("main school corridor")&&text.contains("separate service stair"),"School circulation guidance missing");
+            if(site==HouseMap.Site.COLLEGE){
+                check(text.contains("campus green")&&text.contains("Hatched rooms")&&text.contains("east cellar stairs"),
+                    "College circulation or sealed-context guidance missing");
+                check(!file.history().get(0).contains("not yet authored"),"College public history missing");
+                check(text.contains("GENERATOR:"),"College generator missing");
+            }
+            var plan=nativeMap.sitePlan();
+            for(var socket:nativeMap.level().sockets()){
+                String name=switch(socket.type()){
+                    case "breaker" -> "MAIN BREAKER";
+                    case "generator" -> "GENERATOR";
+                    case "ritual" -> switch(socket.style()){
+                        case "banishment" -> "Sealed Iron Circle";
+                        case "cleansing" -> "Purification Font";
+                        case "absolution" -> "Memorial Lectern";
+                        default -> "";
+                    };
+                    default -> "";
+                };
+                if(name.isEmpty())continue;
+                var marker=plan.landmarks().stream().filter(m->m.id().equals(socket.id())).findFirst();
+                if(marker.isEmpty()){
+                    check(file.conditions().contains(name+": Survey location unresolved; confirm in the field"),
+                        "Dossier guessed a floor for an uncharted installation "+socket.id());
+                }else{
+                    var m=marker.get();
+                    var space=nativeMap.nativeInvestigation().spaceAt(m.x(),m.y(),m.z());
+                    check(space!=null&&space.accessible()&&space.owner()==m.owner(),"Marker lost measured ownership "+socket.id());
+                    check(file.conditions().contains(name+": "+space.id().replace('-', ' ')+" / "+plan.floorLabel(m.page())),
+                        "Dossier disagrees with surveyed map marker "+socket.id());
+                }
+            }
             check(!text.contains("ANCHOR:")&&!text.contains("SPIRIT")&&!text.contains("HIDING|"),"Hidden mission data exposed");
             var first=SiteCaseFiles.page(nativeMap,2,List.of("LIVE TEST STATUS"));
             check(first.contains("LIVE TEST STATUS")&&first.containsAll(file.conditions()),"Field page did not retain live status");
