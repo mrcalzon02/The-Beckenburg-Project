@@ -18,6 +18,16 @@ public final class HouseMap {
     private final AuthoredSitePhysics nativeSite;
     private final NativeInvestigationScene nativeInvestigation;
     NativeInvestigationScene nativeInvestigation(){return nativeInvestigation;}
+    // Immutable authored plan; door snapshots and sensor readings stay live.
+    private volatile SitePlanLayout sitePlan;
+    SitePlanLayout sitePlan(){
+        var current=sitePlan;
+        if(current==null)synchronized(this){
+            if(sitePlan==null)sitePlan=SitePlanLayout.from(this);
+            current=sitePlan;
+        }
+        return current;
+    }
     private final List<List<Portal>> wallPortals;
     /** Immutable owner-only portal index for repeated cold architectural
      * shadow rays. Unlike wallPortals, this must not inherit child-room

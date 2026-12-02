@@ -1,0 +1,119 @@
+package org.beckenburg;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.nio.file.*;
+import java.util.List;
+import java.util.Map;
+import javax.imageio.ImageIO;
+import javax.swing.*;
+
+/** Actual production drawing methods, source volumes and clipping checks. */
+public final class SitePlanLayoutTest {
+    private static void check(boolean ok,String detail){if(!ok)throw new AssertionError(detail);}
+    private static final int SENTINEL=0xffab2373;
+    private static HouseMap map(HouseMap.Site site){
+        return NativeMapReview.sites().contains(site)?NativeMapReview.open(site):new HouseMap(site);
+    }
+    public static void main(String[] args)throws Exception{
+        var site=HouseMap.Site.valueOf(args[0]);
+        HouseMap map=map(site);
+        var plan=map.sitePlan();
+        check(plan==map.sitePlan(),"Immutable plan not retained");
+        check(!plan.floors().isEmpty()&&plan.floors().equals(VanSiteMapScreen.floors(map))&&
+                plan.floors().size()==SiteMapView.floors(map).length,"Floor page authority differs");
+        if(map.nativeInvestigation()!=null){
+            check(plan.surveyed(),"Native layout ignored");
+            for(var s:map.nativeInvestigation().spaces()){
+                if(s.owner()==HouseMap.EXTRACTION_ROOM||s.outside()&&!s.accessible())continue;
+                check(plan.all().stream().anyMatch(a->a.id().equals(s.id())&&a.owner()==s.owner()&&
+                    a.x0()==s.x0()&&a.x1()==s.x1()&&a.z0()==s.z0()&&a.z1()==s.z1()&&
+                    a.datum()==s.floor()&&a.accessible()==s.accessible()),"Lost measured volume "+s.id());
+            }
+            for(var a:plan.all())if(a.accessible())check(plan.nearest(a.datum())>=0,"Lost accessible floor "+a.id());
+            if(site==HouseMap.Site.PRISON){
+                check(plan.all().size()>40&&plan.all().stream().anyMatch(a->!a.accessible()),
+                    "Prison cell and sealed volumes reduced to abstract owner boxes");
+                check(plan.floors().stream().anyMatch(y->y<-.5)&&plan.floors().stream().anyMatch(y->y>1),
+                    "Prison basement/upper gallery page missing");
+            }
+        }
+        var start=map.spawn(0);
+        var probe=new VanSensorStations.Station(1,0,"MOTION_SENSOR",0,Math.max(0,start.x()),
+            Math.max(0,start.z()),EquipmentTiers.Tier.I);
+        var camera=new LanVideoCameras.Camera(0,0,start.x(),start.y(),start.z(),0,EquipmentTiers.Tier.I);
+        int cameraPage=plan.positionPage(map,camera.room(),camera.x(),camera.y(),camera.z());
+        check(cameraPage>=0,"Camera on supported room anchor not located");
+        int probePage=plan.sensorPage(map,probe.room(),probe.x(),probe.z());
+        check(probePage<0||probePage<plan.floors().size(),"Invalid sensor floor");
+        for(int page=0;page<plan.floors().size();page++){
+            for(int[] size:new int[][]{{320,240},{640,400},{1280,720}}){
+                for(boolean van:new boolean[]{false,true}){
+                    var image=new BufferedImage(size[0],size[1],BufferedImage.TYPE_INT_ARGB);
+                    var g=image.createGraphics();
+                    try{
+                        g.setColor(new Color(SENTINEL,true));g.fillRect(0,0,size[0],size[1]);
+                        Rectangle oldClip=new Rectangle(0,0,size[0],size[1]);g.setClip(oldClip);
+                        draw(g,size[0],size[1],map,page,van,probe,camera);
+                        check(oldClip.equals(g.getClipBounds()),"Caller graphics clip leaked");
+                    }finally{g.dispose();}
+                    Rectangle panel=van?VanSiteMapScreen.panelBounds(size[0],size[1]):SiteMapView.panelBounds(size[0],size[1]);
+                    int changed=0;
+                    for(int y=0;y<size[1];y++)for(int x=0;x<size[0];x++)if(image.getRGB(x,y)!=SENTINEL){
+                        check(panel.contains(x,y),"Map escaped panel: "+site+" at "+x+","+y+" on "+page);
+                        changed++;
+                    }
+                    check(changed>100,"Map overlay empty");
+                    var plot=new Rectangle(5,5,Math.max(1,panel.width-10),Math.max(1,panel.height-10));
+                    var projection=plan.fit(page,plot);
+                    if(projection!=null)for(var a:plan.areas(page)){
+                        var r=projection.bounds(a);
+                        check(r.x>=plot.x&&r.y>=plot.y&&r.x+r.width<=plot.x+plot.width+1&&
+                            r.y+r.height<=plot.y+plot.height+1,"Volume not fitted to plot "+a.id());
+                    }
+                }
+            }
+        }
+        System.out.println("PASS "+site+" pages="+plan.floors()+" measured="+plan.surveyed()+
+            " areas="+plan.all().size()+" cameraPage="+cameraPage+" sensorPage="+probePage+
+            " both production overlays clipped at 320x240, 640x400, 1280x720");
+        if(args.length>1){
+            Path out=Path.of(args[1]);Files.createDirectories(out);
+            int ground=plan.nearest(map.van().placement().y());if(ground<0)ground=cameraPage;
+            capture(out.resolve(site+"-handheld.png"),map,ground,false,probe,camera);
+            capture(out.resolve(site+"-van.png"),map,cameraPage,true,probe,camera);
+            if(plan.floors().size()>1)capture(out.resolve(site+"-alternate-floor.png"),map,
+                (ground+1)%plan.floors().size(),false,probe,camera);
+        }
+    }
+    private static void draw(Graphics2D g,int w,int h,HouseMap map,int page,boolean van,
+            VanSensorStations.Station probe,LanVideoCameras.Camera camera){
+        if(van)VanSiteMapScreen.draw(g,w,h,map,List.of(probe),
+            Map.of(1,new VanSiteMapScreen.Reading(100,"Motion: awaiting activity")),
+            Map.of(),List.of(camera),Map.of(0,true),page,0,100);
+        else{
+            var p=map.spawn(0);SiteMapView.draw(g,w,h,map,page,p.x(),p.y(),p.z());
+        }
+    }
+    private static void capture(Path file,HouseMap map,int page,boolean van,VanSensorStations.Station probe,
+                                LanVideoCameras.Camera camera)throws Exception{
+        var frame=new JFrame("Production site map overlay / "+map.site());
+        try{
+            SwingUtilities.invokeAndWait(()->{
+                frame.setContentPane(new JPanel(){
+                    @Override protected void paintComponent(Graphics g){
+                        super.paintComponent(g);
+                        draw((Graphics2D)g,getWidth(),getHeight(),map,page,van,probe,camera);
+                    }
+                });
+                frame.getContentPane().setBackground(new Color(22,29,33));
+                frame.setSize(1120,740);frame.setLocation(20,20);
+                frame.setAlwaysOnTop(true);frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                frame.setVisible(true);frame.toFront();
+            });
+            var robot=new Robot();robot.waitForIdle();Thread.sleep(400);
+            check(ImageIO.write(robot.createScreenCapture(frame.getBounds()),"png",file.toFile()),"PNG unavailable");
+            System.out.println("Captured actual desktop production overlay "+file);
+        }finally{SwingUtilities.invokeAndWait(frame::dispose);}
+    }
+}

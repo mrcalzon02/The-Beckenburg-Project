@@ -1,0 +1,243 @@
+package org.beckenburg;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.TreeSet;
+
+/** Shared measured-volume plan for the handheld map and the van sensor monitor.
+ * These are authored room-volume footprints, not inferred wall meshes or a
+ * new navigation authority. Geometry is immutable; doors and readings are live.
+ */
+final class SitePlanLayout {
+    private static final double DATUM_EPS=.125;
+    static final Color OPEN=new Color(132,209,166), CLOSED=new Color(232,159,88),
+        WINDOW=new Color(116,182,221), STAIR=new Color(193,170,226);
+    private static final Color INSIDE=new Color(39,57,62), OUTSIDE=new Color(25,40,41),
+        BORDER=new Color(124,156,155), MUTED=new Color(129,151,149),
+        TEXT=new Color(222,228,213), VAN=new Color(222,199,127);
+    private static final TexturePaint SEALED=sealedPattern();
+
+    record Area(String id,int owner,double x0,double z0,double x1,double z1,
+                double datum,boolean outside,boolean accessible){
+        double area(){return (x1-x0)*(z1-z0);}
+        boolean at(double x,double z){return x>=x0&&x<=x1&&z>=z0&&z<=z1;}
+        String label(){return id.replace('-', ' ');}
+    }
+    record Projection(Rectangle clip,double minX,double minZ,double scale,double offsetX,double offsetZ){
+        int x(double wx){return (int)Math.round(offsetX+(wx-minX)*scale);}
+        int z(double wz){return (int)Math.round(offsetZ+(wz-minZ)*scale);}
+        double worldX(double px){return minX+(px-offsetX)/scale;}
+        double worldZ(double pz){return minZ+(pz-offsetZ)/scale;}
+        boolean visible(double wx,double wz){return clip.contains(x(wx),z(wz));}
+        Rectangle bounds(Area a){
+            return new Rectangle(x(a.x0()),z(a.z0()),Math.max(1,x(a.x1())-x(a.x0())),
+                Math.max(1,z(a.z1())-z(a.z0())));
+        }
+    }
+    private final boolean surveyed;
+    private final List<Area> all;
+    private final List<Double> floors;
+    private final List<VanStaging.Position> van;
+    private final int vanPage;
+
+    private SitePlanLayout(boolean surveyed,List<Area> areas,List<Double> floors,
+                           List<VanStaging.Position> van,double dockY){
+        this.surveyed=surveyed;
+        this.all=areas.stream().sorted(Comparator.comparing(Area::outside).reversed()
+            .thenComparing(Comparator.comparingDouble(Area::area).reversed())
+            .thenComparing(Area::id)).toList();
+        this.floors=List.copyOf(floors);this.van=List.copyOf(van);
+        this.vanPage=nearest(dockY);
+    }
+    static SitePlanLayout from(HouseMap map){
+        var areas=new ArrayList<Area>();
+        var datums=new TreeSet<Double>();
+        var scene=map.nativeInvestigation();
+        if(scene!=null){
+            for(var s:scene.spaces()){
+                if(s.owner()==HouseMap.EXTRACTION_ROOM)continue;
+                // Keep indoor sealed context visible. Omit sealed exterior land
+                // so an inaccessible landscape cannot shrink the entire plan.
+                if(s.outside()&&!s.accessible())continue;
+                areas.add(new Area(s.id(),s.owner(),s.x0(),s.z0(),s.x1(),s.z1(),
+                    s.floor(),s.outside(),s.accessible()));
+                if(s.accessible())datums.add(s.floor());
+            }
+            datums.add(map.van().placement().y());
+        }else{
+            // Retain legacy room data and legacy floor paging. No invented
+            // architectural subdivision for a level lacking a surveyed scene.
+            for(var r:map.level().rooms())if(!r.outside()&&r.id()!=HouseMap.EXTRACTION_ROOM){
+                areas.add(new Area(r.name(),r.id(),r.x0(),r.z0(),r.x1(),r.z1(),r.y(),false,true));
+                datums.add(r.y());
+            }
+        }
+        var pages=new ArrayList<Double>();
+        for(double raw:datums){
+            double datum=scene!=null&&Math.abs(raw)<.08?0:raw;
+            if(pages.isEmpty()||(scene==null?datum!=pages.get(pages.size()-1):
+                    Math.abs(datum-pages.get(pages.size()-1))>DATUM_EPS))pages.add(datum);
+        }
+        if(pages.isEmpty())pages.add(map.van().placement().y());
+        return new SitePlanLayout(scene!=null,areas,pages,map.van().cargoCorners(),map.van().placement().y());
+    }
+    boolean surveyed(){return surveyed;}
+    List<Double> floors(){return floors;}
+    List<Area> all(){return all;}
+    int vanPage(){return vanPage;}
+    int page(int requested){return Math.floorMod(requested,floors.size());}
+    int nearest(double y){
+        if(!Double.isFinite(y))return -1;
+        int best=-1;double distance=Double.POSITIVE_INFINITY;
+        for(int i=0;i<floors.size();i++){
+            double d=Math.abs(floors.get(i)-y);
+            if(d<distance){distance=d;best=i;}
+        }
+        return distance<=DATUM_EPS?best:-1;
+    }
+    List<Area> areas(int page){return all.stream().filter(a->nearest(a.datum())==page).toList();}
+    String floorLabel(int page){
+        double y=floors.get(page);
+        String number=String.format(Locale.ROOT,"%+.2f",y).replaceFirst("0+$","").replaceFirst("\\.$","");
+        return Math.abs(y)<.08?"GROUND":(y<0?"LOWER ":"UPPER ")+number+" m";
+    }
+    int positionPage(HouseMap map,int owner,double x,double y,double z){
+        if(owner<0||owner>=HouseMap.ROOM_COUNT)return -1;
+        if(owner==HouseMap.EXTRACTION_ROOM)return vanPage;
+        if(!surveyed)return map.outside(owner)?nearest(y):nearest(map.floorY(owner));
+        var space=map.nativeInvestigation().spaceAt(x,y,z);
+        return space!=null&&space.accessible()&&space.owner()==owner?nearest(space.floor()):-1;
+    }
+    /** Legacy SENSOR packets carry X/Z and an owner but no elevation. A native
+     * owner may cover multiple floors. Refuse a guessed marker in that case;
+     * the monitor still lists the authoritative reading as unresolved elevation.
+     */
+    int sensorPage(HouseMap map,int owner,double x,double z){
+        if(owner<0||owner>=HouseMap.INDOOR_ROOMS)return -1;
+        if(!surveyed)return nearest(map.floorY(owner));
+        int found=-1;
+        for(var a:all)if(a.accessible()&&a.owner()==owner&&a.at(x,z)){
+            int candidate=nearest(a.datum());
+            if(candidate<0)continue;
+            if(found!=-1&&found!=candidate)return -1;
+            found=candidate;
+        }
+        return found;
+    }
+    Projection fit(int page,Rectangle plot){
+        if(plot.width<2||plot.height<2)return null;
+        double minX=Double.POSITIVE_INFINITY,minZ=Double.POSITIVE_INFINITY;
+        double maxX=Double.NEGATIVE_INFINITY,maxZ=Double.NEGATIVE_INFINITY;
+        for(var a:areas(page)){
+            minX=Math.min(minX,a.x0());minZ=Math.min(minZ,a.z0());
+            maxX=Math.max(maxX,a.x1());maxZ=Math.max(maxZ,a.z1());
+        }
+        if(page==vanPage)for(var p:van){
+            minX=Math.min(minX,p.x());minZ=Math.min(minZ,p.z());
+            maxX=Math.max(maxX,p.x());maxZ=Math.max(maxZ,p.z());
+        }
+        if(!Double.isFinite(minX+minZ+maxX+maxZ))return null;
+        double spanX=Math.max(1,maxX-minX),spanZ=Math.max(1,maxZ-minZ);
+        double padding=Math.min(8,Math.min(plot.width,plot.height)*.08);
+        double scale=Math.min((plot.width-2*padding)/spanX,(plot.height-2*padding)/spanZ);
+        if(!(scale>0)||!Double.isFinite(scale))return null;
+        return new Projection(new Rectangle(plot),minX,minZ,scale,
+            plot.x+(plot.width-spanX*scale)/2,plot.y+(plot.height-spanZ*scale)/2);
+    }
+    void drawBase(Graphics2D graphics,int page,Projection projection){
+        if(projection==null)return;
+        var g=(Graphics2D)graphics.create();
+        try{
+            g.clip(projection.clip());
+            var spaces=areas(page);
+            for(var a:spaces){
+                Rectangle r=projection.bounds(a);
+                g.setPaint(!a.accessible()?SEALED:a.outside()?OUTSIDE:INSIDE);
+                g.fillRect(r.x,r.y,r.width,r.height);
+                g.setColor(a.accessible()?BORDER:MUTED);
+                g.drawRect(r.x,r.y,r.width,r.height);
+            }
+            // Draw the smaller rooms first for label placement, then the large
+            // courtyard/background names only where they do not obscure them.
+            var labels=new ArrayList<Rectangle>();
+            g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));
+            for(var a:spaces.stream().sorted(Comparator.comparingDouble(Area::area)).toList()){
+                Rectangle r=projection.bounds(a);
+                if(r.width<25||r.height<15)continue;
+                String title=fitLabel(g.getFontMetrics(),a.accessible()?a.label():"× "+a.label(),r.width-6);
+                if(title.isEmpty())continue;
+                Rectangle text=new Rectangle(r.x+3,r.y+2,g.getFontMetrics().stringWidth(title),13);
+                if(labels.stream().anyMatch(text::intersects))continue;
+                labels.add(text);g.setColor(a.accessible()?(a.outside()?MUTED:TEXT):new Color(172,172,155));
+                g.drawString(title,text.x,text.y+11);
+            }
+            if(page==vanPage){
+                var polygon=new Polygon();
+                for(var p:van)polygon.addPoint(projection.x(p.x()),projection.z(p.z()));
+                g.setColor(new Color(67,67,46));g.fillPolygon(polygon);
+                g.setColor(VAN);g.drawPolygon(polygon);
+                Rectangle r=polygon.getBounds();
+                int cx=r.x+r.width/2,cz=r.y+r.height/2;
+                g.fillOval(cx-2,cz-2,5,5);
+                g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,11));
+                g.drawString("VAN",cx+5,cz-4);
+            }
+        }finally{g.dispose();}
+    }
+    void drawPortals(Graphics2D graphics,HouseMap map,int page,Projection projection){
+        if(projection==null)return;
+        var g=(Graphics2D)graphics.create();
+        try{
+            g.clip(projection.clip());
+            for(var p:map.level().portals()){
+                int floor=p.a()==HouseMap.EXTRACTION_ROOM||p.b()==HouseMap.EXTRACTION_ROOM?vanPage:nearest(p.y());
+                if(floor!=page||!projection.visible(p.x(),p.z()))continue;
+                int x=projection.x(p.x()),z=projection.z(p.z());
+                int half=Math.max(2,(int)Math.round(p.width()*projection.scale()/2));
+                g.setColor(p.kind().equals("window")?WINDOW:p.kind().equals("stair")?STAIR:
+                    p.door()?(map.doorOpen(p.id())?OPEN:CLOSED):MUTED);
+                if(p.alongX())g.fillRect(x-half,z-2,2*half,4);
+                else g.fillRect(x-2,z-half,4,2*half);
+            }
+        }finally{g.dispose();}
+    }
+    static String fitLabel(FontMetrics fm,String text,int width){
+        if(width<=0)return "";
+        if(fm.stringWidth(text)<=width)return text;
+        if(fm.stringWidth("…")>width)return "";
+        int end=text.length();
+        while(end>0&&fm.stringWidth(text.substring(0,end)+"…")>width)end--;
+        return end==0?"":text.substring(0,end)+"…";
+    }
+    static void legend(Graphics2D g,int x,int baseline,int width,boolean surveyed){
+        g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));
+        int at=x;
+        Color[] colors={CLOSED,OPEN,STAIR};
+        String[] labels={"Closed","Open","Stair"};
+        for(int i=0;i<labels.length;i++){
+            int size=13+g.getFontMetrics().stringWidth(labels[i])+9;
+            if(at+size>x+width)break;
+            g.setColor(colors[i]);g.fillRect(at,baseline-8,9,8);
+            g.setColor(TEXT);g.drawString(labels[i],at+12,baseline);
+            at+=size;
+        }
+        if(surveyed&&at+13+g.getFontMetrics().stringWidth("Sealed")<=x+width){
+            g.setPaint(SEALED);g.fillRect(at,baseline-8,9,8);
+            g.setColor(TEXT);g.drawString("Sealed",at+12,baseline);
+        }
+    }
+    private static TexturePaint sealedPattern(){
+        var tile=new BufferedImage(8,8,BufferedImage.TYPE_INT_RGB);
+        var g=tile.createGraphics();
+        try{
+            g.setColor(new Color(28,33,37));g.fillRect(0,0,8,8);
+            g.setColor(new Color(55,63,64));g.drawLine(0,7,7,0);
+            g.drawLine(-4,7,7,-4);g.drawLine(4,7,7,4);
+        }finally{g.dispose();}
+        return new TexturePaint(tile,new Rectangle(0,0,8,8));
+    }
+}
