@@ -26,16 +26,13 @@ final class EightPinesEastVergeReview {
         var out=Files.createDirectories(Path.of(args[0]));
         HouseMap parent,map;
         Path layout;
+        System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
+            .forEach(System::clearProperty);
         if(args[1].equals("--packaged")) {
             var packet=Path.of(args[2]);
             verifyPackage(packet);
             layout=packet.resolve("runtime-input.tsv");
-            System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
-            System.clearProperty(PinesNativeLevel.ROADHEAD_PROPERTY);
-            System.clearProperty(PinesNativeLevel.LAUNDRY_PROPERTY);
-            System.clearProperty(PinesNativeLevel.BASELINE_PROPERTY);
             var choices=new ArrayList<>(List.of("selector\trevision\tcollision\tchooser"));
-            map=verifyDispatch(EAST,"ordinary",choices);
             System.setProperty(PinesNativeLevel.BASELINE_PROPERTY,"true");
             verifyDispatch(BASELINE,"original motor lodge",choices);
             System.setProperty(PinesNativeLevel.LAUNDRY_PROPERTY,"true");
@@ -43,14 +40,13 @@ final class EightPinesEastVergeReview {
             System.setProperty(PinesNativeLevel.ROADHEAD_PROPERTY,"true");
             parent=verifyDispatch(ROADHEAD,"south-roadhead over laundry",choices);
             System.setProperty(PinesNativeLevel.EAST_VERGE_PROPERTY,"true");
-            verifyDispatch(EAST,"east-verge over all earlier reviews",choices);
+            map=verifyDispatch(EAST,"east-verge over all earlier reviews",choices);
             System.clearProperty(PinesNativeLevel.ROADHEAD_PROPERTY);
             System.clearProperty(PinesNativeLevel.LAUNDRY_PROPERTY);
             System.clearProperty(PinesNativeLevel.BASELINE_PROPERTY);
             var named=verifyDispatch(EAST,"east-verge alone",choices);
-            check(named.nativeInvestigation()==map.nativeInvestigation(),"Ordinary and explicit east verge did not share the native scene");
+            check(named.nativeInvestigation()==map.nativeInvestigation(),"East Verge selected different scenes with older overrides present");
             System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
-            verifyDispatch(EAST,"ordinary after named reviews",choices);
             Files.write(out.resolve("choosers.tsv"),choices);
         } else {
             System.setProperty(PinesNativeLevel.ROADHEAD_PROPERTY,"true");

@@ -12,7 +12,7 @@ import org.beckenburg.editor.DefaultPlayerMotion;
 /** Exercises grounded approaches and stock jump trajectories against the visible south cut. */
 public final class EightPinesRoadheadJumpReview {
     private static final HouseMap.Site SITE=HouseMap.Site.PINES;
-    private static final String ORDINARY="2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
+    private static final String EAST_VERGE="2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
     private static final String LAUNDRY="d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284";
     private static final String ROADHEAD="dfb323b9608562707cbbfda116292c3da5c1794203c0f741dd3f691c424f7803-9397893568f4d284";
     private record Result(double far, double x, double y, double z, boolean landed, int room) {}
@@ -22,23 +22,28 @@ public final class EightPinesRoadheadJumpReview {
         require(args.length==3 && args[1].equals("--packaged"),
                 "EightPinesRoadheadJumpReview <report> --packaged <signed-packet>");
         verifyMembers(Path.of(args[2]));
-        System.clearProperty(PinesNativeLevel.ROADHEAD_PROPERTY);
-        System.clearProperty(PinesNativeLevel.LAUNDRY_PROPERTY);
-        accepted(ORDINARY);
+        System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
+            .forEach(System::clearProperty);
+        System.setProperty(PinesNativeLevel.EAST_VERGE_PROPERTY,"true");
+        var eastVerge=accepted(EAST_VERGE);
         rejected(LAUNDRY);
         rejected(ROADHEAD);
+        System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
         System.setProperty(PinesNativeLevel.LAUNDRY_PROPERTY,"true");
         var baseline=accepted(LAUNDRY);
-        rejected(ORDINARY);
+        rejected(EAST_VERGE);
         rejected(ROADHEAD);
         System.setProperty(PinesNativeLevel.ROADHEAD_PROPERTY,"true");
         var map=accepted(ROADHEAD);
         rejected(LAUNDRY);
-        rejected(ORDINARY);
+        rejected(EAST_VERGE);
         System.clearProperty(PinesNativeLevel.LAUNDRY_PROPERTY);
         accepted(ROADHEAD);
         System.clearProperty(PinesNativeLevel.ROADHEAD_PROPERTY);
-        accepted(ORDINARY);
+        System.setProperty(PinesNativeLevel.EAST_VERGE_PROPERTY,"true");
+        require(accepted(EAST_VERGE).nativeInvestigation()==eastVerge.nativeInvestigation(),
+                "East Verge selected a different scene after the Roadhead review");
+        System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
         verifyLandAndAuthority(baseline,map);
         verifyWalks(baseline,map);
         verifyJumps(baseline,map,Path.of(args[0]));

@@ -67,7 +67,7 @@ final class PinesNativeLevel {
         if (Boolean.getBoolean(EAST_VERGE_PROPERTY)) return EastVerge.SOURCE;
         if (Boolean.getBoolean(ROADHEAD_PROPERTY)) return Roadhead.SOURCE;
         if (Boolean.getBoolean(LAUNDRY_PROPERTY)) return Laundry.SOURCE;
-        return Boolean.getBoolean(BASELINE_PROPERTY) ? Packaged.SOURCE : EastVerge.SOURCE;
+        return Boolean.getBoolean(BASELINE_PROPERTY) ? Packaged.SOURCE : TownRoad.SOURCE;
     }
 
     static LevelDefinition definition() {

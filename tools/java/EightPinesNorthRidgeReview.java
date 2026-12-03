@@ -39,15 +39,13 @@ final class EightPinesNorthRidgeReview {
         HouseMap fitted;
         if (args[1].equals("--packaged")) {
             verifyResources(packet, RESOURCE, true);
-            check(new HouseMap(SITE).nativeInvestigation() == parent.nativeInvestigation(),
-                    "The staged ridge changed ordinary Eight Pines selection");
             System.setProperty(PROPERTY, "true");
             fitted = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, fitted.level().revision()).nativeInvestigation() == fitted.nativeInvestigation(),
                     "The named north ridge did not serve its own native scene");
             try {
                 HouseMap.forNetworkRevision(SITE, parent.level().revision());
-                throw new AssertionError("The named ridge accepted the ordinary east-verge network revision");
+                throw new AssertionError("The named ridge accepted the inactive East Verge network revision");
             } catch (IllegalArgumentException expected) {
                 check(expected.getMessage().equals("incompatible level revision"), "Unexpected network revision error " + expected);
             }
@@ -88,16 +86,15 @@ final class EightPinesNorthRidgeReview {
     }
 
     private static HouseMap parent() {
-        System.clearProperty(PROPERTY);
-        System.clearProperty(PinesNativeLevel.ROADHEAD_PROPERTY);
-        System.clearProperty(PinesNativeLevel.LAUNDRY_PROPERTY);
-        System.clearProperty(PinesNativeLevel.BASELINE_PROPERTY);
+        System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
+                .forEach(System::clearProperty);
         System.setProperty(PinesNativeLevel.EAST_VERGE_PROPERTY, "true");
         var parent = new HouseMap(SITE);
-        System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
         check(parent.level().revision().equals(PARENT_REVISION)
-                        && parent.nativeInvestigation().physics().sha256().equals(PARENT_COLLISION),
+                        && parent.nativeInvestigation().physics().sha256().equals(PARENT_COLLISION)
+                        && HouseMap.forNetworkRevision(SITE, PARENT_REVISION).nativeInvestigation() == parent.nativeInvestigation(),
                 "The reference is not the signed east verge");
+        System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
         return parent;
     }
 

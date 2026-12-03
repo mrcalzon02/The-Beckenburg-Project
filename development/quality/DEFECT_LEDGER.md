@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-893 — St. Brigid Parish has only one authored hiding candidate
+
+**Status:** OPEN_REPRODUCED_ON_BOTH_WINDOWS_ARCHIVES · **Affected:** St. Brigid Parish candidate count and the roster hiding-budget check
+
+The signed Church revision supplies one candidate against a shared maximum of three. The roster test stops at Church on both the named and ordinary Town Road archives.
+
+Cause / uncertainty: The selected Church layout supplies only one socket to the combined indoor and outdoor hiding budget.
+
+Fix / next action: Fit and verify two additional supports, then exercise all difficulty densities and approaches with the normal Church scene.
+
+Evidence and verification: [Church and Eight Pines comparison](../levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/hiding-comparison.txt)
+
+Older-map obligation: Audit the candidate count and body fit per signed location. Eight Pines passes with three candidates on both tested archives.
+
 ### DEV-892 — An early Eight Pines town gate can stall a descending hunter
 
 **Status:** NAMED_GATE_AND_WEST_LANDING_SHELF_RECHECKED · **Affected:** Eight Pines south apron, grille, and approach to the west pier
@@ -60,15 +74,15 @@ Older-map obligation: Record or establish source and breaker states separately i
 
 ### DEV-889 — A diagonal sprint jump can stall against the closed reception jamb
 
-**Status:** INHERITED_CORNER_AND_WEST_ARRIVAL_REPRODUCED · **Affected:** Eight Pines reception door 1401 and normal hunter jump movement
+**Status:** CLOSED_RECEPTION_HANDLE_CONTACT_ISOLATED · **Affected:** Eight Pines reception door 1401 and normal hunter jump movement
 
 Two sprint launches from X18.65 near Z50.35 and Z50.40 still had feet above Y0.92 after 2.5 seconds against the closed jamb. The final positions match on the signed Corner Returns and West Arrival scenes.
 
-Cause / uncertainty: The observed stop occurs where the airborne capsule meets the existing jamb beside a closed leaf. The precise movement failure still needs isolation.
+Cause / uncertainty: The signed closed leaf's projecting handle stops the tucked capsule during descent. The failing probes touch the handle and clear the slab, trim and static terrain. The two launches land with the leaf open.
 
-Fix / next action: Isolate the jamb clip and downward recovery. Retest the exact closed-door launch points and keep the verified standing and crouched open-door crossings.
+Fix / next action: Correct downward recovery at the handle while preserving the closed door barrier and real handle interaction. Retest both exact launches and the standing and crouched open-door crossings.
 
-Evidence and verification: [Identical normal-motion samples before and after the west fit](../levels/rebuild/eight-pines-west-arrival-pass/inherited-jamb-two-sprints.tsv)
+Evidence and verification: [Identical normal-motion samples before and after the west fit](../levels/rebuild/eight-pines-west-arrival-pass/inherited-jamb-two-sprints.tsv) and [ordinary Town Road handle contacts](../levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/dev-889-reception-jamb.tsv)
 
 Older-map obligation: Test oblique sprint jumps at closed thresholds separately from ordinary supported doorway traversal.
 

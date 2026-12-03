@@ -1,5 +1,13 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Town Road in ordinary Eight Pines play
+
+The signed Town Road now dispatches from the regular Castle Solo picker and through ordinary LAN. Windows archive `9dd61916d1d1692c877de387960b8e2807570aee45402536fd5c9c97cfe62262` retains all 320 prior site resources. Eighteen selector checks kept all earlier review revisions available and verified that the network accepts the active revision. The ordinary three-peer case blocked the road crossing, retained plant and laundry interactions, and reached absolution for all peers. Each hunter received 534 credits and 154 XP. [Ordinary Town Road evidence](levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/README.md)
+
+The earlier named checkpoint `63d463526bd2e3593fa28cb2a6513f7d958262bb` passed hosted Windows multiplayer, desktop startup and the portable EXE launch. The gallery and Pages staging also passed. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47144824980/job/144389920482) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47144825315/job/144389856770) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47144825008/job/144389859894)
+
+The two closed reception jumps now trace to the projecting handle on door 1401. Both land at road grade with the leaf open. Correct that contact, then continue the remaining guest and service rooms, encounters and clean-machine installed play. The separate roster hiding audit reaches the same Church shortfall on both Windows archives. [Handle contact samples](levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/dev-889-reception-jamb.tsv) · [Hiding audit](levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/hiding-comparison.txt)
+
 ## 2026-12-03 — Eight Pines town road
 
 The signed Town Road revision opens a gravel view toward town from both supported eye heights beside the van and near the grille. The grille retains physical closure. Recessing its sill and widening the west landing shelf brought all 48 new gate jumps and 444 inherited south jumps through supported landings. Both spectral approaches, 272 inherited west checks, 42 north and east controls, and 4,518 route posture samples passed. The office door and van cargo route retain their verified approaches. [Town Road evidence](levels/rebuild/eight-pines-town-road-pass/README.md)

@@ -16,14 +16,16 @@ import org.beckenburg.editor.DefaultPlayerMotion;
 /** Verifies the view down the town road and the physical end of the playable Eight Pines drive. */
 final class EightPinesTownRoadReview {
     private static final HouseMap.Site SITE = HouseMap.Site.PINES;
-    private static final String PROPERTY = "beckenburg.review.eightPinesTownRoad";
-    private static final String WEST_PROPERTY = "beckenburg.review.eightPinesWestArrival";
+    private static final String PROPERTY = PinesNativeLevel.TOWN_ROAD_PROPERTY;
+    private static final String WEST_PROPERTY = PinesNativeLevel.WEST_ARRIVAL_PROPERTY;
     private static final String RESOURCE = "/org/beckenburg/sites/wld-16/town-road/";
     private static final String WEST_RESOURCE = "/org/beckenburg/sites/wld-16/west-arrival/";
     private static final String STEM = "motor-lodge-town-road";
-    private static final String ORDINARY_REVISION = "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
+    private static final String EAST_REVISION = "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
     private static final String WEST_REVISION = "7c0128ed6c26c270cd368d7162ee179f2193014d0f7b89a4300e7c5761939829-9397893568f4d284";
     private static final String WEST_COLLISION = "4d22b87dd2d65f0dd226bf84a075c9a468d8ffe4f179a5f70ad0de768247f1ca";
+    private static final String TOWN_REVISION = "c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284";
+    private static final String TOWN_COLLISION = "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a";
     private static final String GATE = "Eight Pines town gate ";
     private static final String TERRAIN = "terrain-site:surface";
     private static final int STAGING = 13;
@@ -33,27 +35,49 @@ final class EightPinesTownRoadReview {
     private record View(String name, double x, double z) {}
     private record RoadSight(int parentNearTerrain, int groundedRoad, int interactiveRoad, Map<String, Integer> firstHits) {}
     private record Jump(Vec end, double furthestZ, boolean landed, boolean leftStaging, boolean gateContact) {}
+    private record Selection(String property, String revision, String collision) {}
+
+    private static final Selection TOWN = new Selection(PROPERTY, TOWN_REVISION, TOWN_COLLISION);
+    private static final List<Selection> SELECTORS = List.of(
+            new Selection(PinesNativeLevel.BASELINE_PROPERTY,
+                    "6b9b7ac6b6c083b01dad190929170a36e10ebae5914c0cf61e83bcb370d7593b-9397893568f4d284",
+                    "50f94be7ba2df82006958f429181526842a79bc629e2581bf04b0282b29a543d"),
+            new Selection(PinesNativeLevel.LAUNDRY_PROPERTY,
+                    "d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284",
+                    "2badc642c6113fc986a929f4a4ce8411f59f22ef2ce3627fce18f863c9b3befc"),
+            new Selection(PinesNativeLevel.ROADHEAD_PROPERTY,
+                    "dfb323b9608562707cbbfda116292c3da5c1794203c0f741dd3f691c424f7803-9397893568f4d284",
+                    "35bbc67dd8bea8bfb498d3df35192e308933006de46b6c164f7ec934e7706687"),
+            new Selection(PinesNativeLevel.EAST_VERGE_PROPERTY, EAST_REVISION,
+                    "133272714c9449d343298f56dc4abd43b9a32db81750585e2c9b15c385bd0e1b"),
+            new Selection(PinesNativeLevel.NORTH_RIDGE_PROPERTY,
+                    "dc8403bbf16ee3bbab3808cb69a1daafea450b45d410ca39c51f151202d60623-9397893568f4d284",
+                    "b3fecbfdc3d312ae9d8878e379edabe8913929502b8edfdbeb5202b98023d6f3"),
+            new Selection(PinesNativeLevel.CORNER_RETURNS_PROPERTY,
+                    "c93f483712de4212b39be7df0ef0cadf243476508966fd8530d28c9e4157e296-9397893568f4d284",
+                    "1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372"),
+            new Selection(WEST_PROPERTY, WEST_REVISION, WEST_COLLISION),
+            TOWN);
 
     private static final List<View> VIEWS = List.of(new View("right-flank", 31, 65.5), new View("inside-gate", 29, 70.8));
     private static final double[] GATE_WALK_X = {22.85, 23.5, 24.5, 25.5, 26.5, 27.5, 28.5, 29.15};
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 3 || !List.of("--isolated", "--packaged").contains(args[1])) {
-            throw new IllegalArgumentException("EightPinesTownRoadReview <output> --isolated|--packaged <signed-packet>");
+        if (args.length != 3 || !List.of("--isolated", "--packaged", "--ordinary").contains(args[1])) {
+            throw new IllegalArgumentException("EightPinesTownRoadReview <output> --isolated|--packaged|--ordinary <signed-packet>");
         }
         Path out = Files.createDirectories(Path.of(args[0]));
         Path packet = Path.of(args[2]);
-        boolean packaged = args[1].equals("--packaged");
-        for (String selector : List.of(PROPERTY, WEST_PROPERTY, PinesNativeLevel.CORNER_RETURNS_PROPERTY,
-                PinesNativeLevel.NORTH_RIDGE_PROPERTY, PinesNativeLevel.EAST_VERGE_PROPERTY, PinesNativeLevel.ROADHEAD_PROPERTY,
-                PinesNativeLevel.LAUNDRY_PROPERTY, PinesNativeLevel.BASELINE_PROPERTY)) System.clearProperty(selector);
-        var ordinary = new HouseMap(SITE);
-        check(ordinary.level().revision().equals(ORDINARY_REVISION), "Ordinary Eight Pines dispatch changed");
+        boolean packaged = !args[1].equals("--isolated");
+        boolean ordinaryMode = args[1].equals("--ordinary");
+        clearSelectors();
+        var ordinary = ordinaryMode ? verifySelectors(out) : null;
         System.setProperty(WEST_PROPERTY, "true");
         var parent = new HouseMap(SITE);
         check(parent.level().revision().equals(WEST_REVISION) && physics(parent).sha256().equals(WEST_COLLISION),
                 "The reference must be exact signed West Arrival");
-        var fitted = loadFitted(packet, packaged, ordinary, parent);
+        System.clearProperty(WEST_PROPERTY);
+        var fitted = loadFitted(packet, packaged, ordinary);
         verifyAuthority(parent, fitted);
 
         var failures = new ArrayList<String>();
@@ -63,6 +87,9 @@ final class EightPinesTownRoadReview {
             String name = "town-road-" + view.name() + (crouch ? "-crouched" : "-standing");
             capture(parent, out.resolve(name + "-before.png"), view, crouch);
             capture(fitted, out.resolve(name + "-fitted.png"), view, crouch);
+        }
+        if (ordinaryMode) {
+            capture(ordinary, out.resolve("town-road-ordinary-approach.png"), new View("east van approach", 29.35, 70.2), false);
         }
         int optical = verifyRoadSight(parent, fitted, out, failures);
         int closure = verifyClosure(fitted, out, failures);
@@ -74,7 +101,59 @@ final class EightPinesTownRoadReview {
         check(failures.isEmpty(), "Eight Pines town road failed a runtime control");
     }
 
-    private static HouseMap loadFitted(Path packet, boolean packaged, HouseMap ordinary, HouseMap parent) throws Exception {
+    private static HouseMap verifySelectors(Path out) throws Exception {
+        var rows = new ArrayList<>(List.of("selection\tproperty\trevision\tcollision_sha256"));
+        var ordinary = verifySelection(TOWN, "ordinary", rows);
+        for (var selection : SELECTORS) {
+            if (!selection.equals(TOWN)) rejectInactive(selection.revision());
+        }
+        for (var selection : SELECTORS) {
+            System.setProperty(selection.property(), "true");
+            var named = verifySelection(selection, "only this override", rows);
+            if (selection.equals(TOWN)) {
+                check(named.nativeInvestigation() == ordinary.nativeInvestigation(), "Named and ordinary Town Road use different scenes");
+            } else {
+                rejectInactive(TOWN_REVISION);
+            }
+            System.clearProperty(selection.property());
+        }
+        for (var selection : SELECTORS) {
+            System.setProperty(selection.property(), "true");
+            verifySelection(selection, "including preceding overrides", rows);
+        }
+        clearSelectors();
+        var restored = verifySelection(TOWN, "ordinary after clearing overrides", rows);
+        check(restored.nativeInvestigation() == ordinary.nativeInvestigation(), "Clearing the review overrides did not restore ordinary Town Road");
+        Files.write(out.resolve("town-road-selectors.tsv"), rows);
+        return restored;
+    }
+
+    private static HouseMap verifySelection(Selection expected, String selection, List<String> rows) {
+        var map = new HouseMap(SITE);
+        check(map.valid() && map.level().revision().equals(expected.revision()) && physics(map).sha256().equals(expected.collision()),
+                "Wrong Eight Pines selection " + selection + " " + expected.property() + " " + map.level().revision());
+        check(HouseMap.forNetworkRevision(SITE, expected.revision()).nativeInvestigation() == map.nativeInvestigation(),
+                "The active Eight Pines revision did not resolve to the selected scene " + expected.property());
+        String property = selection.startsWith("ordinary") ? "" : expected.property();
+        rows.add(String.join("\t", selection, property, expected.revision(), expected.collision()));
+        return map;
+    }
+
+    private static void clearSelectors() {
+        System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
+                .forEach(System::clearProperty);
+    }
+
+    private static void rejectInactive(String revision) {
+        try {
+            HouseMap.forNetworkRevision(SITE, revision);
+            throw new AssertionError("Accepted inactive Eight Pines revision " + revision);
+        } catch (IllegalArgumentException rejected) {
+            check("incompatible level revision".equals(rejected.getMessage()), "Unexpected revision error " + rejected);
+        }
+    }
+
+    private static HouseMap loadFitted(Path packet, boolean packaged, HouseMap ordinary) throws Exception {
         String folder = packaged ? RESOURCE : "/";
         for (String name : List.of(STEM + ".glb", STEM + ".hcs2", "runtime-input.tsv", "door-schedule.tsv", "source-hashes.tsv")) {
             var resource = PinesNativeLevel.class.getResource(folder + name);
@@ -90,28 +169,23 @@ final class EightPinesTownRoadReview {
         check(resourceText(WEST_RESOURCE + "door-schedule.tsv").equals(Files.readString(packet.resolve("door-schedule.tsv"))),
                 "Changed inherited door schedule");
         HouseMap fitted;
-        if (packaged) {
+        if (ordinary != null) {
+            fitted = ordinary;
+        } else if (packaged) {
             System.setProperty(PROPERTY, "true");
             fitted = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, fitted.level().revision()).nativeInvestigation() == fitted.nativeInvestigation(),
                     "Active network revision did not serve the town road");
-            for (var stale : List.of(ordinary, parent)) {
-                try {
-                    HouseMap.forNetworkRevision(SITE, stale.level().revision());
-                    throw new AssertionError("Accepted inactive revision " + stale.level().revision());
-                } catch (IllegalArgumentException rejected) {
-                    check("incompatible level revision".equals(rejected.getMessage()), "Unexpected revision error " + rejected);
-                }
-            }
+            rejectInactive(EAST_REVISION);
+            rejectInactive(WEST_REVISION);
         } else {
             var source = SurveyedNativeLevel.load("wld-16", STEM, "pines", "domestic", folder);
             fitted = new HouseMap(SITE, source.level(), null, source.scene());
         }
         var hash = Files.readAllLines(packet.resolve("source-hashes.tsv")).stream()
                 .filter(line -> line.startsWith(STEM + ".hcs2\t")).findFirst().orElseThrow().split("\t")[1];
-        check(physics(fitted).sha256().equals(hash) && !hash.equals(WEST_COLLISION), "Wrong town road collision authority");
-        check(!fitted.level().revision().equals(ORDINARY_REVISION) && !fitted.level().revision().equals(WEST_REVISION),
-                "Town road served a prior revision");
+        check(hash.equals(TOWN_COLLISION) && physics(fitted).sha256().equals(hash), "Wrong town road collision authority");
+        check(fitted.level().revision().equals(TOWN_REVISION), "Wrong signed town road revision");
         return fitted;
     }
 

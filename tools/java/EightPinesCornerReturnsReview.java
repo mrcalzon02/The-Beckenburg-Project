@@ -21,7 +21,7 @@ final class EightPinesCornerReturnsReview {
     private static final String STEM = "motor-lodge-corner-returns";
     private static final String RIDGE_REVISION = "dc8403bbf16ee3bbab3808cb69a1daafea450b45d410ca39c51f151202d60623-9397893568f4d284";
     private static final String RIDGE_COLLISION = "b3fecbfdc3d312ae9d8878e379edabe8913929502b8edfdbeb5202b98023d6f3";
-    private static final String ORDINARY_REVISION = "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
+    private static final String EAST_VERGE_REVISION = "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
     private static final double RADIUS = .22;
     private static final int OUTDOORS = 12;
     private static final boolean[] POSTURES = {false, true};
@@ -68,14 +68,18 @@ final class EightPinesCornerReturnsReview {
         var packet = Path.of(args[2]);
         boolean packaged = args[1].equals("--packaged");
         clearSelectors();
-        var ordinary = new HouseMap(SITE);
-        check(ordinary.level().revision().equals(ORDINARY_REVISION), "Ordinary Eight Pines dispatch changed");
+        System.setProperty(PinesNativeLevel.EAST_VERGE_PROPERTY, "true");
+        var eastVerge = new HouseMap(SITE);
+        check(eastVerge.level().revision().equals(EAST_VERGE_REVISION)
+                        && HouseMap.forNetworkRevision(SITE, EAST_VERGE_REVISION).nativeInvestigation() == eastVerge.nativeInvestigation(),
+                "The historical reference must be signed East Verge");
+        System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
         System.setProperty(PinesNativeLevel.NORTH_RIDGE_PROPERTY, "true");
         var parent = new HouseMap(SITE);
         check(parent.level().revision().equals(RIDGE_REVISION)
                         && parent.nativeInvestigation().physics().sha256().equals(RIDGE_COLLISION),
                 "The reference must be the signed North Ridge");
-        var fitted = fitted(packet, packaged, ordinary, parent);
+        var fitted = fitted(packet, packaged, eastVerge, parent);
         verifyAuthority(parent, fitted);
 
         var failures = new ArrayList<String>();
@@ -95,13 +99,11 @@ final class EightPinesCornerReturnsReview {
     }
 
     private static void clearSelectors() {
-        for (String property : List.of(PROPERTY, PinesNativeLevel.NORTH_RIDGE_PROPERTY, PinesNativeLevel.EAST_VERGE_PROPERTY,
-                PinesNativeLevel.ROADHEAD_PROPERTY, PinesNativeLevel.LAUNDRY_PROPERTY, PinesNativeLevel.BASELINE_PROPERTY)) {
-            System.clearProperty(property);
-        }
+        System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
+                .forEach(System::clearProperty);
     }
 
-    private static HouseMap fitted(Path packet, boolean packaged, HouseMap ordinary, HouseMap parent) throws Exception {
+    private static HouseMap fitted(Path packet, boolean packaged, HouseMap eastVerge, HouseMap parent) throws Exception {
         String folder = packaged ? RESOURCE : "/";
         for (String name : List.of(STEM + ".glb", STEM + ".hcs2", "runtime-input.tsv", "door-schedule.tsv", "source-hashes.tsv")) {
             var member = PinesNativeLevel.class.getResource(folder + name);
@@ -124,7 +126,7 @@ final class EightPinesCornerReturnsReview {
             map = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, map.level().revision()).nativeInvestigation() == map.nativeInvestigation(),
                     "Named corner revision did not serve its own scene");
-            for (var stale : List.of(ordinary, parent)) {
+            for (var stale : List.of(eastVerge, parent)) {
                 try {
                     HouseMap.forNetworkRevision(SITE, stale.level().revision());
                     throw new AssertionError("The corner scene accepted inactive revision " + stale.level().revision());
@@ -139,7 +141,7 @@ final class EightPinesCornerReturnsReview {
         var digest = Files.readAllLines(packet.resolve("source-hashes.tsv")).stream()
                 .filter(line -> line.startsWith(STEM + ".hcs2\t")).findFirst().orElseThrow().split("\t")[1];
         check(map.nativeInvestigation().physics().sha256().equals(digest), "Collision hash differs from the signed corner packet");
-        check(!ordinary.level().revision().equals(map.level().revision()) && !parent.level().revision().equals(map.level().revision()),
+        check(!eastVerge.level().revision().equals(map.level().revision()) && !parent.level().revision().equals(map.level().revision()),
                 "Corner dispatch retained the wrong scene revision");
         return map;
     }

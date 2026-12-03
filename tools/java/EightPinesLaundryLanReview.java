@@ -12,8 +12,8 @@ final class EightPinesLaundryLanReview {
     private static final HouseMap.Site SITE=HouseMap.Site.PINES;
     private static final String WASHER="Eight Pines laundry washer 01";
     private static final String REVISION="d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284";
-    private static final String EAST_VERGE_REVISION="2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
-    private static final String EAST_VERGE_COLLISION="133272714c9449d343298f56dc4abd43b9a32db81750585e2c9b15c385bd0e1b";
+    private static final String TOWN_ROAD_REVISION="c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284";
+    private static final String TOWN_ROAD_COLLISION="9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a";
     private static final GhostIdentity.Type SPIRIT=GhostIdentity.Type.SPIRIT;
     private static final int RECEPTION=4;
 
@@ -32,16 +32,16 @@ final class EightPinesLaundryLanReview {
                     + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256> "
                     + "| --town-road <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
-        boolean townRoad = mode.equals("--town-road");
+        boolean townRoad = ordinary || mode.equals("--town-road");
         boolean fittedWestApproach = mode.equals("--west-arrival") || townRoad;
         String expected;
         String expectedCollision=null;
         if(ordinary) {
-            require(System.getProperties().stringPropertyNames().stream().noneMatch(name->name.startsWith("beckenburg.review.eightPines")),
-                    "Launch the ordinary investigation without an Eight Pines review property");
+            require(System.getProperties().stringPropertyNames().stream().noneMatch(name->name.startsWith("beckenburg.review.")),
+                    "Launch the ordinary investigation without review properties");
             require(SiteCatalog.playable(SITE),"Eight Pines is absent from ordinary site selection");
-            expected=EAST_VERGE_REVISION;
-            expectedCollision=EAST_VERGE_COLLISION;
+            expected=TOWN_ROAD_REVISION;
+            expectedCollision=TOWN_ROAD_COLLISION;
         } else if (signedSelector != null) {
             require(Boolean.getBoolean(signedSelector), "Launch the named review with -D" + signedSelector + "=true");
             expected = args[2];
@@ -63,7 +63,8 @@ final class EightPinesLaundryLanReview {
                 "Eight Pines loaded the wrong collision source "+collision);
         String revisionKey=ordinary?"ordinary_revision":"named_revision";
         var report=new ArrayList<>(List.of("check\tresult",revisionKey+"\t"+expected,"collision_sha256\t"+collision));
-        if (signedSelector != null) report.add("review_selector\t" + signedSelector);
+        if (ordinary) report.add("review_selector\tnone");
+        else if (signedSelector != null) report.add("review_selector\t" + signedSelector);
         var contract=new CustomContract(2,100,150,100,100,100,100,100,CustomContract.Sprint.LIMITED,100,true,true);
         try(var host=new LanHost("127.0.0.1",0,SPIRIT,contract,false,false,SITE);
             var hunter=new Peer(host,false,"Laundry investigator");

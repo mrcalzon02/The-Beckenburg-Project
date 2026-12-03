@@ -25,7 +25,8 @@ final class EightPinesLaundryReview {
         var output=Files.createDirectories(Path.of(args[0]));
         var sourcePacket=Path.of(args[3]);
         verifyBundledPacket(sourcePacket);
-        System.clearProperty(PROPERTY);
+        System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
+            .forEach(System::clearProperty);
         System.setProperty(PinesNativeLevel.BASELINE_PROPERTY,"true");
         var prior=new HouseMap(SITE);
         require(prior.level().revision().equals(BASELINE_REVISION)

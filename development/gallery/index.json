@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16622,
+  "count": 16623,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148815,6 +148815,17 @@
       "bytes": 144354,
       "sha256": "7f55508992251ab71bb85e75f8f5966125b1fe4610d4beb9ba727a19d01e7bf2",
       "git_blob_sha": "4c80b82bd3ac155acbea69f8fcfbd82271863b42"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-default/town-road-ordinary-approach.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-default/town-road-ordinary-approach.png",
+      "title": "Town road ordinary approach",
+      "kind": "Runtime Eight Pines town road in ordinary play",
+      "width": 880,
+      "height": 580,
+      "bytes": 201328,
+      "sha256": "4f018d15f5692323e7716f2597757f30cfc6f57a1c40167d4b6e459305692aa2",
+      "git_blob_sha": "b7261304e928a3640dac7c32407993f8dbfe7675"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-crouched-before.png",

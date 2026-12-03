@@ -24,7 +24,7 @@ final class EightPinesWestArrivalReview {
     private static final String TURN_DECLARATION = "SPACE\twest office turn\t13\t17.35\t57\t19.4\t58.08\t0\t3\ttrue";
     private static final String CORNER_REVISION = "c93f483712de4212b39be7df0ef0cadf243476508966fd8530d28c9e4157e296-9397893568f4d284";
     private static final String CORNER_COLLISION = "1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372";
-    private static final String ORDINARY_REVISION = "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
+    private static final String EAST_VERGE_REVISION = "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
     private static final int STAGING = 13, COURT = 12, OFFICE = 4, OFFICE_DOOR = 1401;
     private static final double RADIUS = .22;
     private static final boolean[] POSTURES = {false, true};
@@ -80,16 +80,19 @@ final class EightPinesWestArrivalReview {
         Path out = Files.createDirectories(Path.of(args[0]));
         Path packet = Path.of(args[2]);
         boolean packaged = args[1].equals("--packaged");
-        for (String selector : List.of(PROPERTY, PinesNativeLevel.CORNER_RETURNS_PROPERTY, PinesNativeLevel.NORTH_RIDGE_PROPERTY,
-                PinesNativeLevel.EAST_VERGE_PROPERTY, PinesNativeLevel.ROADHEAD_PROPERTY, PinesNativeLevel.LAUNDRY_PROPERTY,
-                PinesNativeLevel.BASELINE_PROPERTY)) System.clearProperty(selector);
-        var ordinary = new HouseMap(SITE);
-        check(ordinary.level().revision().equals(ORDINARY_REVISION), "Ordinary Eight Pines dispatch changed");
+        System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
+                .forEach(System::clearProperty);
+        System.setProperty(PinesNativeLevel.EAST_VERGE_PROPERTY, "true");
+        var eastVerge = new HouseMap(SITE);
+        check(eastVerge.level().revision().equals(EAST_VERGE_REVISION)
+                        && HouseMap.forNetworkRevision(SITE, EAST_VERGE_REVISION).nativeInvestigation() == eastVerge.nativeInvestigation(),
+                "The historical reference must be signed East Verge");
+        System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
         System.setProperty(PinesNativeLevel.CORNER_RETURNS_PROPERTY, "true");
         var parent = new HouseMap(SITE);
         check(parent.level().revision().equals(CORNER_REVISION) && physics(parent).sha256().equals(CORNER_COLLISION),
                 "The reference must be exact signed Corner Returns");
-        var fitted = loadFitted(packet, packaged, ordinary, parent);
+        var fitted = loadFitted(packet, packaged, eastVerge, parent);
         authority(parent, fitted);
 
         var failures = new ArrayList<String>();
@@ -111,7 +114,7 @@ final class EightPinesWestArrivalReview {
         check(failures.isEmpty(), "Eight Pines west arrival failed a runtime control");
     }
 
-    private static HouseMap loadFitted(Path packet, boolean packaged, HouseMap ordinary, HouseMap parent) throws Exception {
+    private static HouseMap loadFitted(Path packet, boolean packaged, HouseMap eastVerge, HouseMap parent) throws Exception {
         String folder = packaged ? RESOURCE : "/";
         for (String file : List.of(STEM + ".glb", STEM + ".hcs2", "runtime-input.tsv", "door-schedule.tsv", "source-hashes.tsv")) {
             var resource = PinesNativeLevel.class.getResource(folder + file);
@@ -136,7 +139,7 @@ final class EightPinesWestArrivalReview {
             fitted = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, fitted.level().revision()).nativeInvestigation() == fitted.nativeInvestigation(),
                     "Active case did not serve the fitted West Arrival scene");
-            for (var stale : List.of(ordinary, parent)) {
+            for (var stale : List.of(eastVerge, parent)) {
                 try {
                     HouseMap.forNetworkRevision(SITE, stale.level().revision());
                     throw new AssertionError("Accepted inactive network map " + stale.level().revision());
@@ -151,7 +154,7 @@ final class EightPinesWestArrivalReview {
         var hash = Files.readAllLines(packet.resolve("source-hashes.tsv")).stream()
                 .filter(line -> line.startsWith(STEM + ".hcs2\t")).findFirst().orElseThrow().split("\t")[1];
         check(physics(fitted).sha256().equals(hash), "Loaded collision differs from the signed packet");
-        check(!fitted.level().revision().equals(ORDINARY_REVISION) && !fitted.level().revision().equals(CORNER_REVISION),
+        check(!fitted.level().revision().equals(EAST_VERGE_REVISION) && !fitted.level().revision().equals(CORNER_REVISION),
                 "West Arrival served a prior revision");
         return fitted;
     }
