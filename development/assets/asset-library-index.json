@@ -1,18 +1,18 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2198,
-  "unique_local_file_hashes": 2017,
+  "local_files": 2199,
+  "unique_local_file_hashes": 2018,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
     "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 235,
+    "additional_custom_model_sources": 231,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
-    "native_map_exports": 289
+    "native_map_exports": 294
   },
   "archive_index": {
     "path": "development/assets/local-library-manifest.json",
@@ -27436,48 +27436,70 @@
     {
       "id": "motor-lodge-east-verge",
       "label": "motor-lodge-east-verge",
-      "maps": [],
-      "category": "additional_custom_model_sources",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
       "path": "development/levels/rebuild/eight-pines-east-verge-pass/motor-lodge-east-verge.glb",
-      "collection": "additional_custom_model_sources",
-      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
-      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
       "sha256": "28b2d7231d343db51df2843ce27ed8df4ca79544cee4b3418e86b85056282ee7",
       "bytes": 9364360
     },
     {
       "id": "motor-lodge-laundry",
       "label": "motor-lodge-laundry",
-      "maps": [],
-      "category": "additional_custom_model_sources",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
       "path": "development/levels/rebuild/eight-pines-laundry-pass/motor-lodge-laundry.glb",
-      "collection": "additional_custom_model_sources",
-      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
-      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
       "sha256": "5f184f31e60cbbce643689cfc3ac89c97037854c490d9468f71060b7e9ccd34d",
       "bytes": 5392164
     },
     {
+      "id": "motor-lodge-north-ridge",
+      "label": "motor-lodge-north-ridge",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-north-ridge-pass/motor-lodge-north-ridge.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "db43b1b6f87746dd7dd208e772decd7461dbe4e99e4e9c489be1f62a252bc2e4",
+      "bytes": 12648804
+    },
+    {
       "id": "motor-lodge-south-bank",
       "label": "motor-lodge-south-bank",
-      "maps": [],
-      "category": "additional_custom_model_sources",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
       "path": "development/levels/rebuild/eight-pines-roadhead-pass/motor-lodge-south-bank.glb",
-      "collection": "additional_custom_model_sources",
-      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
-      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
       "sha256": "4a33772ca6e18d8f6823a32ed67bfe8fda5da7393bf2719baaa7e55e8513a1b0",
       "bytes": 7170580
     },
     {
       "id": "motor-lodge",
       "label": "motor-lodge",
-      "maps": [],
-      "category": "additional_custom_model_sources",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
       "path": "development/levels/rebuild/eight-pines/motor-lodge.glb",
-      "collection": "additional_custom_model_sources",
-      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
-      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
       "sha256": "6e29fa9ba05f23bf298c46ef15bfc4946f3a33d64558ede05c1e23609f3a6d58",
       "bytes": 5391504
     },

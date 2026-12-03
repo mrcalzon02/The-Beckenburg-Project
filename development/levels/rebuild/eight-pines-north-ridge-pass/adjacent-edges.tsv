@@ -1,0 +1,9 @@
+edge	crouch	parent_end_x	parent_end_z	parent_room	parent_sight	fitted_end_x	fitted_end_z	fitted_room	fitted_blocker	fitted_sight	parent_sprint_room	fitted_sprint_room
+northwalk-west	false	13.0250	18.8500	12	NONE	13.0250	18.8500	12	NONE	NONE	-1	-1
+northwalk-west	true	13.0250	18.8500	12	terrain-site:surface@14.0221	13.0250	18.8500	12	NONE	terrain-site:surface@14.0221	-1	-1
+northwest-diagonal	false	13.0151	17.0151	12	NONE	13.5984	17.5984	12	terrain-site:surface	terrain-site:surface@1.6244	-1	-1
+northwest-diagonal	true	13.0151	17.0151	12	terrain-site:surface@11.4656	13.4924	17.4924	12	terrain-site:surface	terrain-site:surface@1.7808	-1	-1
+northeast-diagonal	false	54.2577	15.7423	-1	NONE	52.4016	17.5984	-1	terrain-site:surface	NONE	-1	-1
+northeast-diagonal	true	54.2577	15.7423	-1	terrain-site:surface@8.8601	54.2577	15.7423	-1	terrain-site:surface	terrain-site:surface@8.8601	-1	-1
+arrival-west	false	9.7500	57.5000	-1	NONE	9.7500	57.5000	-1	terrain-site:surface	NONE	-1	-1
+arrival-west	true	9.7500	57.5000	-1	terrain-site:surface@14.8173	9.7500	57.5000	-1	terrain-site:surface	terrain-site:surface@14.8173	-1	-1

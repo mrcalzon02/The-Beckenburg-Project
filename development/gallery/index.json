@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16582,
+  "count": 16596,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148507,6 +148507,160 @@
       "bytes": 381497,
       "sha256": "48af4ceb7618d7098c90ace5e72f7398f433b738aba91ab219b69baf0b5b594d",
       "git_blob_sha": "2450dae7c6aab2bfeeb2e6a0d9a6dfc0953bd54a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-before.png",
+      "title": "North bank lamp before",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 14882,
+      "sha256": "c8e4956b7880407a2ef0e1116eb672ad49aa20bb595957fa5619e13fe3b33832",
+      "git_blob_sha": "040dc0ceb65d25dbf6afe05ca54225cc4135f1d3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-fitted.png",
+      "title": "North bank lamp fitted",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 242572,
+      "sha256": "3b7af1e27ccc1adbebd00a6a2bcd4540ca56d2ea72932641efd0ffb303be5419",
+      "git_blob_sha": "a72b58f120ec0c57491adf2a39f23251ee14305a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-court-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-court-before.png",
+      "title": "North court before",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 36420,
+      "sha256": "a9100dcf2f76fa6793b9208d6b6cfa3af8a0c526fdc0855c303516bbfce93dac",
+      "git_blob_sha": "7febec8c9e20007538ea4871f4e0648991f01fbf"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-court-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-court-fitted.png",
+      "title": "North court fitted",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 197160,
+      "sha256": "6715ff0069088e0cd5133bef205a8d8291fb6f0120f9b60fa9b1d4a7b9ac04cf",
+      "git_blob_sha": "e4fa9524eaa4c93a9722adcb1e4532fd0d90f8ca"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northeast-return-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northeast-return-before.png",
+      "title": "Northeast return before",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 28341,
+      "sha256": "5a6e5f6888c4b122cff8bab64b9da2b9cad36204edf174a118db5214726111f7",
+      "git_blob_sha": "d2ca690acd52d3a0cec20121d9d3af0c964da010"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northeast-return-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northeast-return-fitted.png",
+      "title": "Northeast return fitted",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 165460,
+      "sha256": "036b0c58a4c3d731579be3470877b46a4e9f71b72c02f8a2b8d3924c374977ec",
+      "git_blob_sha": "830a29602801103c769473bf798e6443b0e693c5"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-crouched-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-crouched-before.png",
+      "title": "Northwalk crouched before",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 3754,
+      "sha256": "eb7b50a69bee40cb916f24a9fc5eacf3cea06c1f2bda090838a6919568e84e30",
+      "git_blob_sha": "9bcd0333a398e5eadb7c5ce7c3b1dbd60b587eac"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-crouched-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-crouched-fitted.png",
+      "title": "Northwalk crouched fitted",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 113733,
+      "sha256": "22470a0fd2bd7644ec55ff89c7500c6b3a030a1eab855356403ed9c5b99489ed",
+      "git_blob_sha": "ca4056114fa8acc77192c0cce5d8312d6b8cd485"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-oblique-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-oblique-before.png",
+      "title": "Northwalk oblique before",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 91046,
+      "sha256": "9109afc46403363a99938d03cdf9205e435f0deb9d4a38a65dcb0a0b677dd913",
+      "git_blob_sha": "b4055de2e8c6a825fd7e54b58a4f52467f23a497"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-oblique-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-oblique-fitted.png",
+      "title": "Northwalk oblique fitted",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 177290,
+      "sha256": "600b26ed00e8223dc1fd7e55f67cbe8fa28fdcae18f0efa5e5a3042cc610ed21",
+      "git_blob_sha": "2fb963872f5b0e33667a2e7490469379b3e57c30"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-standing-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-standing-before.png",
+      "title": "Northwalk standing before",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 4324,
+      "sha256": "68db92c285d18d898ecac9721b349431ec48730d41e9acc9f7b20f723a2f7a76",
+      "git_blob_sha": "ead6acc1e6d7578edadad6b309e2280989505c83"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-standing-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwalk-standing-fitted.png",
+      "title": "Northwalk standing fitted",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 154295,
+      "sha256": "6d4fc33cf6f25f06a2803bb973402ca7445993ae84cac6bfa0cba103a3d64b00",
+      "git_blob_sha": "4fa8a5a9b289ebd4b06075e777f7c946484cd5df"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwest-return-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwest-return-before.png",
+      "title": "Northwest return before",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 8564,
+      "sha256": "4ee49e23ce5dbd2276d013e3d1476d7fe6060fd7aba9ab34a5f00e0bb6688372",
+      "git_blob_sha": "4ef20d7366cbb250349e11a1e79e86f6dc88b546"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwest-return-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/northwest-return-fitted.png",
+      "title": "Northwest return fitted",
+      "kind": "Runtime Eight Pines north walk and pine ridge",
+      "width": 880,
+      "height": 580,
+      "bytes": 137436,
+      "sha256": "21381813aa2c99e06f5012c6a28c564b9c6151265ea290bb667197a63dd8513f",
+      "git_blob_sha": "4104dd8ca3837c39776213e7535170bb4adda645"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/left-arrival-before.png",

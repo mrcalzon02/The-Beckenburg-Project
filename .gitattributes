@@ -483,3 +483,6 @@ tools/java/DamPowerReview.java -text whitespace=cr-at-eol
 tools/java/DamDoorReview.java text eol=lf
 development/levels/rebuild/eight-pines-roadhead-pass/*.tsv -text whitespace=cr-at-eol
 development/levels/rebuild/eight-pines-east-verge-pass/*.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-north-ridge-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-north-ridge-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-north-ridge-pass/source-hashes.tsv -text whitespace=cr-at-eol

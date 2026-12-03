@@ -7,7 +7,7 @@ import java.util.List;
 import org.beckenburg.LevelDefinition.Vec;
 import org.beckenburg.NativeSchoolInteriorReview.Peer;
 
-/** Exercises the fitted laundry and the ordinary Eight Pines investigation over TCP. */
+/** Exercises the fitted laundry and the full Eight Pines investigation over TCP. */
 final class EightPinesLaundryLanReview {
     private static final HouseMap.Site SITE=HouseMap.Site.PINES;
     private static final String WASHER="Eight Pines laundry washer 01";
@@ -18,25 +18,42 @@ final class EightPinesLaundryLanReview {
     private static final int RECEPTION=4;
 
     public static void main(String[] args) throws Exception {
-        if(args.length<1 || args.length>2)
-            throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> [--ordinary|roadhead-revision]");
+        boolean northRidge=args.length>1&&args[1].equals("--north-ridge");
+        if(args.length<1 || args.length>2&&!northRidge || northRidge&&args.length!=4)
+            throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> "
+                    +"[--ordinary | <roadhead-revision> | --north-ridge <revision> <collision-sha256>]");
         boolean ordinary=args.length==2&&args[1].equals("--ordinary");
-        String expected=ordinary?EAST_VERGE_REVISION:args.length==2?args[1]:REVISION;
+        String expected;
+        String expectedCollision=null;
         if(ordinary) {
             require(System.getProperties().stringPropertyNames().stream().noneMatch(name->name.startsWith("beckenburg.review.eightPines")),
                     "Launch the ordinary investigation without an Eight Pines review property");
             require(SiteCatalog.playable(SITE),"Eight Pines is absent from ordinary site selection");
+            expected=EAST_VERGE_REVISION;
+            expectedCollision=EAST_VERGE_COLLISION;
+        } else if(northRidge) {
+            require(Boolean.getBoolean(PinesNativeLevel.NORTH_RIDGE_PROPERTY),
+                    "Launch the named ridge with -D"+PinesNativeLevel.NORTH_RIDGE_PROPERTY+"=true");
+            expected=args[2];
+            expectedCollision=args[3];
+            require(expected.matches("[0-9a-f]{64}-[0-9a-f]{16}")&&expectedCollision.matches("[0-9a-f]{64}"),
+                    "Supply the signed ridge revision and collision SHA-256");
         } else {
-            String selector=args.length==2?PinesNativeLevel.ROADHEAD_PROPERTY:PinesNativeLevel.LAUNDRY_PROPERTY;
+            boolean roadhead=args.length==2;
+            String selector=roadhead?PinesNativeLevel.ROADHEAD_PROPERTY:PinesNativeLevel.LAUNDRY_PROPERTY;
             require(Boolean.getBoolean(selector),"Select the named Eight Pines scene in the Java launch");
+            expected=roadhead?args[1]:REVISION;
         }
         var selected=new HouseMap(SITE);
         require(selected.level().revision().equals(expected),"Unexpected Eight Pines signed revision "+selected.level().revision());
         var replica=HouseMap.forNetworkRevision(SITE,expected);
         String collision=selected.nativeInvestigation().physics().sha256();
-        if(ordinary)require(EAST_VERGE_COLLISION.equals(collision),"Ordinary play loaded the wrong collision source");
+        if(expectedCollision!=null)require(expectedCollision.equals(collision)
+                        &&expectedCollision.equals(replica.nativeInvestigation().physics().sha256()),
+                "Eight Pines loaded the wrong collision source "+collision);
         String revisionKey=ordinary?"ordinary_revision":"named_revision";
         var report=new ArrayList<>(List.of("check\tresult",revisionKey+"\t"+expected,"collision_sha256\t"+collision));
+        if(northRidge)report.add("review_selector\t"+PinesNativeLevel.NORTH_RIDGE_PROPERTY);
         var contract=new CustomContract(2,100,150,100,100,100,100,100,CustomContract.Sprint.LIMITED,100,true,true);
         try(var host=new LanHost("127.0.0.1",0,SPIRIT,contract,false,false,SITE);
             var hunter=new Peer(host,false,"Laundry investigator");
@@ -87,7 +104,7 @@ final class EightPinesLaundryLanReview {
             at=walk(hunter,at,new Vec(43.7,0,43.6),new Vec(44.31,0,43.99));
             require(live.roomAt(at.x(),at.y(),at.z())==10,"Folding approach missed the laundry");
             add(report,"folding_approach","Traversed from washer to open side of the supported folding table.");
-            if(ordinary)completeCase(host,live,replica,hunter,witness,ghost,at,report);
+            if(ordinary||northRidge)completeCase(host,live,replica,hunter,witness,ghost,at,report);
         }
         Files.write(Path.of(args[0]),report);
     }

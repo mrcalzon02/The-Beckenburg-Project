@@ -1,0 +1,6 @@
+CONTROL north sprint Jump[end=Vec[x=26.0, y=7.000000135093387E-9, z=15.477499999999907], northmost=15.477499999999907, room=-1, landed=true] -> Jump[end=Vec[x=26.0, y=0.0, z=17.616499999999967], northmost=17.616499999999967, room=12, landed=true]
+SPECTRAL northern endpoints Pose[room=12, x=26.0, y=0.0, z=17.050000000000058, heading=180] -> Pose[room=12, x=26.0, y=0.0, z=17.670000000000055, heading=180]
+PINES 2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284 -> dc8403bbf16ee3bbab3808cb69a1daafea450b45d410ca39c51f151202d60623-9397893568f4d284
+COLLISION 133272714c9449d343298f56dc4abd43b9a32db81750585e2c9b15c385bd0e1b -> b3fecbfdc3d312ae9d8878e379edabe8913929502b8edfdbeb5202b98023d6f3
+NORTH walks=26 paired jumps=884 retained posture samples=4518 failures=0
+CORRIDOR minimum supported capsule-centre span 2.150 m standing and 2.275 m crouched

@@ -4,6 +4,10 @@ import argparse,collections,hashlib,json,subprocess,os,tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'development/assets'
+PINES_NATIVE_DIRECTORIES = {
+    'eight-pines', 'eight-pines-laundry-pass', 'eight-pines-roadhead-pass',
+    'eight-pines-east-verge-pass', 'eight-pines-north-ridge-pass',
+}
 
 def write_atomic(path,raw):
     handle,name=tempfile.mkstemp(prefix='.'+path.name+'-',dir=path.parent)
@@ -51,6 +55,12 @@ def main():
     known={row['path'] for row in aliases}
     for name in sorted(paths-known-{''}):
         path=ROOT/name;assert path.is_file(),('Missing indexed model',name)
+        if (name.startswith('development/levels/rebuild/') and path.parent.name in PINES_NATIVE_DIRECTORIES
+                and path.stem.startswith('motor-lodge')):
+            aliases.append(dict(id=path.stem, label=path.stem, maps=['WLD-16'], category='native_map_exports',
+                                path=name, collection='native_map_exports', status='SIGNED_MAP_EXPORT',
+                                notes='Full Eight Pines scene. Use its matching collision and layout packet.'))
+            continue
         if name.startswith('assets/libraries/'):collection='source_library_masters'
         elif any(s in name for s in ['/site-kits/','/previews/','/relic-review/','/crypt-review/','_kit_refined_']):collection='review_assemblies'
         elif any(v in name for v in ['/terrain-fit-pass/rejected/','/stair-landing-pass/rejected/','/stair-opening-pass/rejected/','/stair-bay-pass/rejected/','/stair-terrain-pass/rejected/','/stair-connection-pass/rejected/','/flat-circulation-pass/rejected/','/arrival-bearing-pass/rejected/','/flat-terrain-pass/rejected/']):collection='reference_and_rejected_studies'

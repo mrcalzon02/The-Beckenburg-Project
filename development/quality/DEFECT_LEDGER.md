@@ -16,6 +16,48 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-884 — A recessed layer in the Eight Pines ridge can strand a jump above the walk
+
+**Status:** REJECTED_PROFILE_AND_REGRESSION_VERIFIED · **Affected:** Eight Pines north ridge development variant with a recessed middle layer
+
+In 36 movement and raw collision trajectories, the hunter stayed in the assigned room but stopped airborne at Y1.15–1.34 instead of landing.
+
+Cause / uncertainty: The recessed face could admit a tucked body at peak height, while the deeper lower profile obstructed descent into a fully supported footprint.
+
+Fix / next action: Use a continuous supported cut from the foot to the brow and place the visible variation in the atlas and on the shelf behind the brow. Replay walking and oblique sprint jumps with both normal and raw collision.
+
+Evidence and verification: [Rejected profile trajectories](../levels/rebuild/eight-pines-north-ridge-pass/rejected-recessed-face-jumps.tsv)
+
+Older-map obligation: Include descent and grounded recovery when retesting any layered bank or overhanging rock edge.
+
+### DEV-883 — Eight Pines west arrival opens past the lodge's assigned ground
+
+**Status:** BASELINE_WEST_ARRIVAL_SWEEPS_MEASURED · **Affected:** Eight Pines Motor Lodge office drive and west approaches beside the van
+
+A standing sweep west from the staging area at Z69 reaches approximately X0.225 with no room owner or physical obstruction. Additional west transects leave the office drive and paved arrival.
+
+Cause / uncertainty: The west arrival still meets the exposed extent of the older terrain, outside the areas shaped by the south roadhead and north ridge.
+
+Fix / next action: Fit grounded westward returns against the office wing and approved arrival layout. Preserve the staging width, canonical van, cargo route and open road view.
+
+Evidence and verification: [Archive baseline movement survey](../levels/rebuild/eight-pines-north-ridge-pass/baseline-movement.tsv)
+
+Older-map obligation: Check oblique van arrivals and service drives independently, even when a site's straight roadhead already passes.
+
+### DEV-882 — Eight Pines north walk and service return allow hunters past their assigned ground
+
+**Status:** NAMED_NORTH_BEARINGS_VERIFIED_CORNER_RETURNS_OPEN · **Affected:** Eight Pines Motor Lodge north walk and north service return
+
+The centre walk stops at Z17 without a visible physical blocker. A sprint jump from X26 and Z18.5 lands outside the assigned room at Z15.4775. Farther east, hunters can walk out through the service return.
+
+Cause / uncertainty: The old northern apron lacks physical closure, and the north service space meets the open ground at the northeast corner.
+
+Fix / next action: Fit a grounded north cut and verify direct and oblique jumps, spectral containment and retained corridor width. Close the remaining northwest and northeast diagonal returns in follow-up passes.
+
+Evidence and verification: [North ridge and adjacent edge evidence](../levels/rebuild/eight-pines-north-ridge-pass/README.md)
+
+Older-map obligation: Survey the join between shaped terrain and another boundary sector using both player postures and airborne paths.
+
 ### DEV-881 — Companion chat advisory fails when cold air legitimately adds a warning
 
 **Status:** LOCAL_UTC_AND_ALASKA_REGRESSION_VERIFIED · **Affected:** CampaignAllyChatTest and the hosted Windows advisory suite

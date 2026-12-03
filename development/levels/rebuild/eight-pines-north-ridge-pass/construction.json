@@ -1,0 +1,241 @@
+{
+  "parent": "4dbab2aa856653ea00ec3ea01a9998ecb2644ba64c68b9021e7f2adeb9b125c7",
+  "limits": {
+    "west": 8.0,
+    "east": 53.25,
+    "south": 17.6,
+    "former_north": 8.0
+  },
+  "sections": 127,
+  "triangles": {
+    "other_components_exact": 284,
+    "original_terrain_records_exact": 5869,
+    "original_terrain_records_intersecting_cut": 463,
+    "south_roadhead_records_exact": 1116,
+    "north_nonwalkable_faces": 1629,
+    "total_terrain_triangles": 8780,
+    "north_triangles": 2793
+  },
+  "crest_placements": [
+    {
+      "node": "Eight Pines north ridge pine_refined_a 01",
+      "asset": "level_camp_pine_refined_a",
+      "sha256": "2fe925caef9c10b8190103369b5cc5cb890828e1f421b6269e9569a262c1287e",
+      "center": [
+        13.4,
+        2.4425346437890356,
+        11.8
+      ],
+      "sampled_ground_y": 2.5425346437890357,
+      "buried_vertex_y": 2.4425346437890356,
+      "scale": 0.6,
+      "heading": 0.7
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_a 02",
+      "asset": "level_camp_pine_refined_a",
+      "sha256": "2fe925caef9c10b8190103369b5cc5cb890828e1f421b6269e9569a262c1287e",
+      "center": [
+        22.5,
+        2.520347229677619,
+        9.8
+      ],
+      "sampled_ground_y": 2.620347229677619,
+      "buried_vertex_y": 2.520347229677619,
+      "scale": 0.51,
+      "heading": -1.0
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_a 03",
+      "asset": "level_camp_pine_refined_a",
+      "sha256": "2fe925caef9c10b8190103369b5cc5cb890828e1f421b6269e9569a262c1287e",
+      "center": [
+        34.3,
+        2.513877371507717,
+        11.6
+      ],
+      "sampled_ground_y": 2.613877371507717,
+      "buried_vertex_y": 2.513877371507717,
+      "scale": 0.69,
+      "heading": 2.2
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_a 04",
+      "asset": "level_camp_pine_refined_a",
+      "sha256": "2fe925caef9c10b8190103369b5cc5cb890828e1f421b6269e9569a262c1287e",
+      "center": [
+        48.1,
+        3.0207585790708453,
+        10.7
+      ],
+      "sampled_ground_y": 3.1207585790708454,
+      "buried_vertex_y": 3.0207585790708453,
+      "scale": 0.62,
+      "heading": -0.8
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 01",
+      "asset": "level_camp_pine_refined_b",
+      "sha256": "f5224aefa1f456f2dffb3f5b92d4af1314ac7e94827bd2fcf95a72817da595f8",
+      "center": [
+        17.8,
+        1.9989268610481195,
+        8.4
+      ],
+      "sampled_ground_y": 2.0989268610481195,
+      "buried_vertex_y": 1.9989268610481195,
+      "scale": 0.68,
+      "heading": 0.4
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 02",
+      "asset": "level_camp_pine_refined_b",
+      "sha256": "f5224aefa1f456f2dffb3f5b92d4af1314ac7e94827bd2fcf95a72817da595f8",
+      "center": [
+        28.6,
+        2.783715590967525,
+        12.0
+      ],
+      "sampled_ground_y": 2.883715590967525,
+      "buried_vertex_y": 2.783715590967525,
+      "scale": 0.53,
+      "heading": -1.6
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 03",
+      "asset": "level_camp_pine_refined_b",
+      "sha256": "f5224aefa1f456f2dffb3f5b92d4af1314ac7e94827bd2fcf95a72817da595f8",
+      "center": [
+        40.8,
+        1.9409027391016114,
+        9.35
+      ],
+      "sampled_ground_y": 2.0409027391016115,
+      "buried_vertex_y": 1.9409027391016114,
+      "scale": 0.69,
+      "heading": 1.72
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 04",
+      "asset": "level_camp_pine_refined_b",
+      "sha256": "f5224aefa1f456f2dffb3f5b92d4af1314ac7e94827bd2fcf95a72817da595f8",
+      "center": [
+        51.7,
+        2.638563337792488,
+        12.3
+      ],
+      "sampled_ground_y": 2.7385633377924883,
+      "buried_vertex_y": 2.638563337792488,
+      "scale": 0.48,
+      "heading": 0.9
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 01",
+      "asset": "level_camp_fern_refined",
+      "sha256": "baf6d26cf9ed1a302ff91830aa405d831b17a5e25a8bc59c2655774c38c8be61",
+      "center": [
+        14.7,
+        2.2543393944423538,
+        16.05
+      ],
+      "sampled_ground_y": 2.315642300046597,
+      "buried_vertex_y": 2.270642300046597,
+      "scale": 0.9,
+      "heading": 1.7
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 02",
+      "asset": "level_camp_fern_refined",
+      "sha256": "baf6d26cf9ed1a302ff91830aa405d831b17a5e25a8bc59c2655774c38c8be61",
+      "center": [
+        19.3,
+        2.183358239376909,
+        15.5
+      ],
+      "sampled_ground_y": 2.243755428003139,
+      "buried_vertex_y": 2.198755428003139,
+      "scale": 0.85,
+      "heading": 0.1
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 03",
+      "asset": "level_camp_fern_refined",
+      "sha256": "baf6d26cf9ed1a302ff91830aa405d831b17a5e25a8bc59c2655774c38c8be61",
+      "center": [
+        24.4,
+        2.4456992656289787,
+        16.0
+      ],
+      "sampled_ground_y": 2.509357035376057,
+      "buried_vertex_y": 2.464357035376057,
+      "scale": 1.03,
+      "heading": 1.4
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 04",
+      "asset": "level_camp_fern_refined",
+      "sha256": "baf6d26cf9ed1a302ff91830aa405d831b17a5e25a8bc59c2655774c38c8be61",
+      "center": [
+        33.2,
+        2.3250194526950394,
+        15.65
+      ],
+      "sampled_ground_y": 2.3881337922553096,
+      "buried_vertex_y": 2.3431337922553097,
+      "scale": 1.0,
+      "heading": 2.6
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 05",
+      "asset": "level_camp_fern_refined",
+      "sha256": "baf6d26cf9ed1a302ff91830aa405d831b17a5e25a8bc59c2655774c38c8be61",
+      "center": [
+        37.8,
+        2.253596657386782,
+        16.1
+      ],
+      "sampled_ground_y": 2.313631559221806,
+      "buried_vertex_y": 2.2686315592218063,
+      "scale": 0.83,
+      "heading": -0.5
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 06",
+      "asset": "level_camp_fern_refined",
+      "sha256": "baf6d26cf9ed1a302ff91830aa405d831b17a5e25a8bc59c2655774c38c8be61",
+      "center": [
+        43.6,
+        2.522996647288335,
+        15.38
+      ],
+      "sampled_ground_y": 2.585024126474989,
+      "buried_vertex_y": 2.540024126474989,
+      "scale": 0.94,
+      "heading": 2.3
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 07",
+      "asset": "level_camp_fern_refined",
+      "sha256": "baf6d26cf9ed1a302ff91830aa405d831b17a5e25a8bc59c2655774c38c8be61",
+      "center": [
+        50.8,
+        2.782151382048061,
+        15.6
+      ],
+      "sampled_ground_y": 2.8468960121687554,
+      "buried_vertex_y": 2.8018960121687555,
+      "scale": 1.09,
+      "heading": -0.9
+    }
+  ],
+  "texture_size": [
+    2048,
+    640
+  ],
+  "signed": {
+    "motor-lodge-north-ridge.glb": "db43b1b6f87746dd7dd208e772decd7461dbe4e99e4e9c489be1f62a252bc2e4",
+    "motor-lodge-north-ridge.hcs2": "b3fecbfdc3d312ae9d8878e379edabe8913929502b8edfdbeb5202b98023d6f3",
+    "runtime-input.tsv": "d7909ef85099a396308e6d10d5522393602eb89fce0657b6440db0b8e1de3842",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  }
+}

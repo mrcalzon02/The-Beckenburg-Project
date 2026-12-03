@@ -1,10 +1,18 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines north ridge review
+
+The Windows archive `f6278417f62f64138781d0508bb361c9d9603c67c575152f2947889437545c6c` serves the signed North Ridge review and retains the ordinary east verge plus the earlier review revisions. The package retains all 300 prior site resources and reproduces 14 comparison images. The named ridge passed 26 walk and sightline pairs, 884 jump trials, 4,518 retained posture samples and the spectral approach. Three TCP peers completed the named investigation, with both hunter settlements verified. The independent packaged multiplayer round passed. [North Ridge evidence](levels/rebuild/eight-pines-north-ridge-pass/README.md)
+
+The northwest and northeast corner returns and west arrival still need physical closure. Retain the supported north walk and fitted service route while fitting those joins, then extend the visible road toward town.
+
 ## 2026-12-03 — Packaged furnishing acceptance
 
 The hosted Windows job for draft review `31efa9b0a22b012f5810c639d854312bdf47acb5` passed the packaged multiplayer round and then failed `FurnishedPackageReview` at `CHURCH preserves both existing sources`. The existing witness treated ordinary Parish dispatch as the legacy scene. The failed step prevented the hosted desktop and EXE checks from running. [Hosted Windows job](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47126476512/job/144324151723)
 
 The original assertion reproduced locally on Windows archive `4dbab2aa856653ea00ec3ea01a9998ecb2644ba64c68b9021e7f2adeb9b125c7`. The corrected witness uses `beckenburg.review.parishLegacy=true` for the Parish comparison and `beckenburg.review.asylumNative=false` for the Hospital legacy seating check. It restores each selector after loading that source. On the same archive, the Java 17 headless acceptance command passed all seven named fittings and all three legacy seating and sightline checks, and rendered three comparison views. [Packaged witness](../tools/java/FurnishedPackageReview.java)
+
+The exact fix `b6254028915ecea8d242311cf7a64c85509dd983` passed the required hosted packaged multiplayer, furnishing, desktop and portable EXE steps. The repaired furnishing witness also passed on the later North Ridge archive. [Passing hosted Windows job](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47129204530/job/144334041188)
 
 ## 2026-12-03 — Eight Pines in ordinary play
 
