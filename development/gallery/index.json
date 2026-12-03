@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16660,
+  "count": 16665,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148683,6 +148683,61 @@
       "bytes": 560649,
       "sha256": "d708bd97107d603cf3a06891b08d70053e518652527c1b6819e4d645dc35fba4",
       "git_blob_sha": "43f49cbe48cfc6684eee2e511de3fc4f47f6d0e8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-couplings-and-flue.png",
+      "url": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-couplings-and-flue.png",
+      "title": "Plant couplings and flue",
+      "kind": "Runtime Eight Pines heating room, pipework and roof flue",
+      "width": 880,
+      "height": 580,
+      "bytes": 303899,
+      "sha256": "47c8db6077d24fa789f6e708e217bc58bd5364fddb21b96557c277f3f1d1ee0b",
+      "git_blob_sha": "96051ed0ae5415c19ac6652d9cbc9f08f064d58f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-interior-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-interior-after.png",
+      "title": "Plant interior after",
+      "kind": "Runtime Eight Pines heating room, pipework and roof flue",
+      "width": 880,
+      "height": 580,
+      "bytes": 377255,
+      "sha256": "f3f08e3e70c852e4e5ab4ac4a0e25ec0fad63a8045b9e03cde2353d7deffac59",
+      "git_blob_sha": "3efc51ed10abbd9b834ec70b1cf31654d829ce41"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-interior-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-interior-before.png",
+      "title": "Plant interior before",
+      "kind": "Runtime Eight Pines heating room, pipework and roof flue",
+      "width": 880,
+      "height": 580,
+      "bytes": 365952,
+      "sha256": "12e83eacd240c91ee64aa7541cd43d43b3ad16c26a20bc7cacd9e8b322af21c5",
+      "git_blob_sha": "8e4be8983fe6dba7b894b36fc8db3a76ab626091"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-roof-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-roof-after.png",
+      "title": "Plant roof after",
+      "kind": "Runtime Eight Pines heating room, pipework and roof flue",
+      "width": 880,
+      "height": 580,
+      "bytes": 113265,
+      "sha256": "36b2fe4a7770245d7dc5a2744ffff5ba9b2da7550eb3d5d10b6f04c1af6891e4",
+      "git_blob_sha": "ffb6984bdae27c715ad3f1535c6da9f25f71af92"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-roof-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-heating-plant-pass/plant-roof-before.png",
+      "title": "Plant roof before",
+      "kind": "Runtime Eight Pines heating room, pipework and roof flue",
+      "width": 880,
+      "height": 580,
+      "bytes": 110965,
+      "sha256": "a2d1c107c086fdcaad6a63bfc8984c944941724495997eb373a693ea66944c06",
+      "git_blob_sha": "1a729a58bb4a1c96167c1c89e2fc1157003102b7"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-brackets-before.png",

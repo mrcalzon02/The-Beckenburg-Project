@@ -1,0 +1,65 @@
+route	height	reversed	held_closed	baseline_clear	fitted_clear	reached	blocked
+laundry-plant	1.78	false	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+laundry-plant	1.78	false	1403	false	false	Vec[x=42.5, y=0.0, z=45.6865671641791]	1403
+laundry-plant	1.78	true	0	true	true	Vec[x=42.5, y=0.0, z=43.0]	0
+laundry-plant	1.78	true	1403	false	false	Vec[x=42.5, y=0.0, z=46.3134328358209]	1403
+laundry-plant	1.05	false	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+laundry-plant	1.05	false	1403	false	false	Vec[x=42.5, y=0.0, z=45.73134328358209]	1403
+laundry-plant	1.05	true	0	true	true	Vec[x=42.5, y=0.0, z=43.0]	0
+laundry-plant	1.05	true	1403	false	false	Vec[x=42.5, y=0.0, z=46.26865671641791]	1403
+plant-service	1.78	false	0	true	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	0
+plant-service	1.78	false	1405	false	false	Vec[x=45.55820105820106, y=0.0, z=49.0]	1405
+plant-service	1.78	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+plant-service	1.78	true	1405	false	false	Vec[x=46.18783068783069, y=5.685185294903872E-9, z=49.0]	1405
+plant-service	1.05	false	0	true	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	0
+plant-service	1.05	false	1405	false	false	Vec[x=45.6031746031746, y=0.0, z=49.0]	1405
+plant-service	1.05	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+plant-service	1.05	true	1405	false	false	Vec[x=46.142857142857146, y=6.000000115794311E-9, z=49.0]	1405
+generator access	1.78	false	0	true	true	Vec[x=44.2, y=0.0, z=48.5]	0
+generator access	1.78	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+generator access	1.05	false	0	true	true	Vec[x=44.2, y=0.0, z=48.5]	0
+generator access	1.05	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+breaker access	1.78	false	0	true	true	Vec[x=41.15, y=0.0, z=50.64]	0
+breaker access	1.78	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+breaker access	1.05	false	0	true	true	Vec[x=41.15, y=0.0, z=50.64]	0
+breaker access	1.05	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+plant switch access	1.78	false	0	true	true	Vec[x=43.8, y=0.0, z=51.3]	0
+plant switch access	1.78	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+plant switch access	1.05	false	0	true	true	Vec[x=43.8, y=0.0, z=51.3]	0
+plant switch access	1.05	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+boiler working access	1.78	false	0	true	true	Vec[x=40.79, y=0.0, z=48.9]	0
+boiler working access	1.78	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+boiler working access	1.05	false	0	true	true	Vec[x=40.79, y=0.0, z=48.9]	0
+boiler working access	1.05	true	0	true	true	Vec[x=42.5, y=0.0, z=49.0]	0
+generator/boiler aisle 42.1	1.78	false	0	true	true	Vec[x=42.1, y=0.0, z=48.7]	0
+generator/boiler aisle 42.1	1.78	true	0	true	true	Vec[x=42.1, y=0.0, z=47.69]	0
+generator/boiler aisle 42.1	1.05	false	0	true	true	Vec[x=42.1, y=0.0, z=48.7]	0
+generator/boiler aisle 42.1	1.05	true	0	true	true	Vec[x=42.1, y=0.0, z=47.69]	0
+generator/boiler aisle 42.3	1.78	false	0	true	true	Vec[x=42.3, y=0.0, z=48.7]	0
+generator/boiler aisle 42.3	1.78	true	0	true	true	Vec[x=42.3, y=0.0, z=47.69]	0
+generator/boiler aisle 42.3	1.05	false	0	true	true	Vec[x=42.3, y=0.0, z=48.7]	0
+generator/boiler aisle 42.3	1.05	true	0	true	true	Vec[x=42.3, y=0.0, z=47.69]	0
+generator/boiler aisle 42.5	1.78	false	0	true	true	Vec[x=42.5, y=0.0, z=48.7]	0
+generator/boiler aisle 42.5	1.78	true	0	true	true	Vec[x=42.5, y=0.0, z=47.69]	0
+generator/boiler aisle 42.5	1.05	false	0	true	true	Vec[x=42.5, y=0.0, z=48.7]	0
+generator/boiler aisle 42.5	1.05	true	0	true	true	Vec[x=42.5, y=0.0, z=47.69]	0
+generator/boiler aisle 42.7	1.78	false	0	true	true	Vec[x=42.7, y=0.0, z=48.7]	0
+generator/boiler aisle 42.7	1.78	true	0	true	true	Vec[x=42.7, y=0.0, z=47.69]	0
+generator/boiler aisle 42.7	1.05	false	0	true	true	Vec[x=42.7, y=0.0, z=48.7]	0
+generator/boiler aisle 42.7	1.05	true	0	true	true	Vec[x=42.7, y=0.0, z=47.69]	0
+generator/boiler aisle 42.9	1.78	false	0	true	true	Vec[x=42.9, y=0.0, z=48.7]	0
+generator/boiler aisle 42.9	1.78	true	0	true	true	Vec[x=42.9, y=0.0, z=47.69]	0
+generator/boiler aisle 42.9	1.05	false	0	true	true	Vec[x=42.9, y=0.0, z=48.7]	0
+generator/boiler aisle 42.9	1.05	true	0	true	true	Vec[x=42.9, y=0.0, z=47.69]	0
+generator/boiler aisle 43.1	1.78	false	0	true	true	Vec[x=43.1, y=0.0, z=48.7]	0
+generator/boiler aisle 43.1	1.78	true	0	true	true	Vec[x=43.1, y=0.0, z=47.69]	0
+generator/boiler aisle 43.1	1.05	false	0	true	true	Vec[x=43.1, y=0.0, z=48.7]	0
+generator/boiler aisle 43.1	1.05	true	0	true	true	Vec[x=43.1, y=0.0, z=47.69]	0
+Sweeps	56	failures	0
+inherited roof support and optical	Vec[x=39.36, y=0.0, z=48.9]	3.0	30:Ceiling cap plant
+inherited roof support and optical	Vec[x=40.07, y=0.0, z=48.9]	3.0	30:Ceiling cap plant
+inherited roof support and optical	Vec[x=39.74, y=0.0, z=48.55]	3.0	30:Ceiling cap plant
+inherited roof support and optical	Vec[x=39.74, y=0.0, z=49.25]	3.0	30:Ceiling cap plant
+inherited roof support and optical	Vec[x=42.5, y=0.0, z=49.0]	3.0	30:Ceiling cap plant
+new flashing support and optical	3.0250000953674316	Eight Pines plant sealed roof flashing
+actual hollow flue bore meets roof hood	Eight Pines plant rain hood and stays

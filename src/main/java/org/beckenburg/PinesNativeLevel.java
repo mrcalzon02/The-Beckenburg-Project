@@ -31,6 +31,8 @@ final class PinesNativeLevel {
     static final String MANAGER_BATH_DIRECTORY = "/org/beckenburg/sites/wld-16/manager-bath/";
     static final String MANAGER_LIVING_PROPERTY = "beckenburg.review.eightPinesManagerLiving";
     static final String MANAGER_LIVING_DIRECTORY = "/org/beckenburg/sites/wld-16/manager-living/";
+    static final String HEATING_PLANT_PROPERTY = "beckenburg.review.eightPinesHeatingPlant";
+    static final String HEATING_PLANT_DIRECTORY = "/org/beckenburg/sites/wld-16/heating-plant/";
     private static final Set<NativeInvestigationScene> TOWN_ROAD_SCENES =
             Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
 
@@ -101,7 +103,12 @@ final class PinesNativeLevel {
         private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-manager-living", MANAGER_LIVING_DIRECTORY);
     }
 
+    private static final class HeatingPlant {
+        private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-heating-plant", HEATING_PLANT_DIRECTORY);
+    }
+
     private static SurveyedNativeLevel.Source source() {
+        if (Boolean.getBoolean(HEATING_PLANT_PROPERTY)) return HeatingPlant.SOURCE;
         if (Boolean.getBoolean(MANAGER_LIVING_PROPERTY)) return ManagerLiving.SOURCE;
         if (Boolean.getBoolean(MANAGER_BATH_PROPERTY)) return ManagerBath.SOURCE;
         if (Boolean.getBoolean(HOUSEKEEPING_PROPERTY)) return Housekeeping.SOURCE;

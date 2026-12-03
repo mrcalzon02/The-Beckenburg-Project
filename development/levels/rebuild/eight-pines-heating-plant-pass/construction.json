@@ -1,0 +1,54 @@
+{
+  "predecessor_archive_sha256": "a476d14b74ee5aebc7ac1a704362c58a4b3577302532a312af1796077c59e7c0",
+  "predecessor_files": {
+    "motor-lodge-manager-living.glb": "f3e00f91b692ca2235cf01f0bb9c52f2cc36b3232039d8274a85f16881a537ad",
+    "motor-lodge-manager-living.hcs2": "9e1695a700e64414eddb930509b29790e2c14586144adfe68b974d2462d70a8e",
+    "runtime-input.tsv": "23fa30728a98f15c1d549642f791cf3ab1affd13bd292869238b514e09b8134b",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "boiler": {
+    "source": "level_boiler_modern_worn.glb",
+    "sha256": "20ee5d6959c9940f9ede3206189534ef905581f262655cba85dddfed16197d7a",
+    "pivot_m": [
+      39.91,
+      0,
+      48.9
+    ],
+    "yaw_degrees": 90,
+    "render_triangles": 1452
+  },
+  "retained_native_components": 475,
+  "replacement_cap": {
+    "component": "30:Ceiling cap plant",
+    "opening_x0_x1_z0_z1": [
+      39.57,
+      39.910000000000004,
+      48.73,
+      49.07
+    ],
+    "ceiling_underside_m": 2.84,
+    "roof_top_m": 3.0,
+    "collision_flags": {
+      "6": 28,
+      "7": 12
+    }
+  },
+  "plant_collision_triangles": {
+    "Eight Pines plant worn modern boiler 01": 1420,
+    "Eight Pines plant red riser and drop": 164,
+    "Eight Pines plant red wall anchors and floor flange": 84,
+    "Eight Pines plant blue riser and drop": 164,
+    "Eight Pines plant blue wall anchors and floor flange": 84,
+    "Eight Pines plant steel flue duct": 128,
+    "Eight Pines plant sealed roof flashing": 384,
+    "Eight Pines plant rain hood and stays": 144
+  },
+  "render_glb_bytes": 14919856,
+  "active_images": 64,
+  "signed": {
+    "motor-lodge-heating-plant.glb": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+    "motor-lodge-heating-plant.hcs2": "12e0452c521aa4f9b7341c8d0cd01596c81bddd2a971f4e753e0a09817f863bb",
+    "runtime-input.tsv": "5821a5f4cb8d1fea74cf1af4890dd0eadb4d0f642b7ccd3d818ef7357ec71e74",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  }
+}

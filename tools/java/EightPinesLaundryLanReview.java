@@ -35,6 +35,7 @@ final class EightPinesLaundryLanReview {
             case "--housekeeping" -> PinesNativeLevel.HOUSEKEEPING_PROPERTY;
             case "--manager-bath" -> PinesNativeLevel.MANAGER_BATH_PROPERTY;
             case "--manager-living" -> PinesNativeLevel.MANAGER_LIVING_PROPERTY;
+            case "--heating-plant" -> PinesNativeLevel.HEATING_PLANT_PROPERTY;
             default -> null;
         };
         if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
@@ -43,9 +44,11 @@ final class EightPinesLaundryLanReview {
                     + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256> "
                     + "| --town-road <revision> <collision-sha256> | --guest-bath <revision> <collision-sha256> "
                     + "| --guest-bath-roster <revision> <collision-sha256> | --housekeeping <revision> <collision-sha256> "
-                    + "| --manager-bath <revision> <collision-sha256> | --manager-living <revision> <collision-sha256>]");
+                    + "| --manager-bath <revision> <collision-sha256> | --manager-living <revision> <collision-sha256> "
+                    + "| --heating-plant <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
-        boolean managerLiving = mode.equals("--manager-living");
+        boolean heatingPlant = mode.equals("--heating-plant");
+        boolean managerLiving = mode.equals("--manager-living") || heatingPlant;
         boolean managerBath = mode.equals("--manager-bath") || managerLiving;
         boolean housekeeping = mode.equals("--housekeeping") || managerBath;
         boolean guestBathRoster = mode.equals("--guest-bath-roster") || housekeeping;
@@ -119,7 +122,8 @@ final class EightPinesLaundryLanReview {
                     +" map replicated to all three peers. Van, court, east walk and fitted laundry door passed.");
             var device=live.fixtures().nativeDevice(WASHER);
             require(device!=null&&device.equals(replica.fixtures().nativeDevice(WASHER)),"Washer fixture identity changed");
-            if (fittedWestApproach) at = reviewWestArrivalPower(host, live, replica, hunter, witness, at, report);
+            if (fittedWestApproach)
+                at = reviewWestArrivalPower(host, live, replica, hunter, witness, at, report, heatingPlant);
             for(boolean crouched:new boolean[]{false,true}){
                 if(crouched){
                     hunter.client.crouch(true);
@@ -245,7 +249,7 @@ final class EightPinesLaundryLanReview {
             require(bathroom.equals(map.architecturalRoomAt(at.x(), at.y(), at.z()))
                             && map.roomAt(at.x(), at.y(), at.z()) == owner && map.traversable(at.x(), at.y(), at.z()),
                     "Live bath entry missed the supported child room " + bathroom + " at " + at);
-            awaitBathroomBody(witness, replica, at, bathroom, owner);
+            awaitOwnedBody(witness, replica, at, bathroom, owner);
             hunter.client.crouch(true);
             hunter.await("POSTURE|0|1|");
             witness.await("POSTURE|0|1|");
@@ -260,16 +264,16 @@ final class EightPinesLaundryLanReview {
         return walk(hunter, at, new Vec(26, 0, 31));
     }
 
-    private static void awaitBathroomBody(Peer witness, HouseMap replica, Vec at, String bathroom, int owner)
+    private static void awaitOwnedBody(Peer witness, HouseMap replica, Vec at, String room, int owner)
             throws Exception {
         witness.awaitMatching(frame -> {
             if (!frame.startsWith("BODY|0|")) return false;
             var seen = NativeSchoolInteriorReview.body(frame);
             return Math.hypot(seen.x() - at.x(), seen.z() - at.z()) < .002
                     && Math.abs(seen.y() - at.y()) < .002
-                    && bathroom.equals(replica.architecturalRoomAt(seen.x(), seen.y(), seen.z()))
+                    && room.equals(replica.architecturalRoomAt(seen.x(), seen.y(), seen.z()))
                     && replica.roomAt(seen.x(), seen.y(), seen.z()) == owner;
-        }, "replicated hunter at " + bathroom, 5000);
+        }, "replicated hunter at " + room, 5000);
     }
 
     private static void openBathroom(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
@@ -376,7 +380,7 @@ final class EightPinesLaundryLanReview {
     }
 
     private static Vec reviewWestArrivalPower(LanHost host, HouseMap map, HouseMap replica, Peer hunter, Peer witness,
-                                             Vec at, List<String> report) throws Exception {
+                                             Vec at, List<String> report, boolean heatingPlant) throws Exception {
         var lights = (RoomLighting) NativeSchoolInteriorReview.field(host, "lights");
         String initial = (lights.sourceRunning() ? "source running" : "source stopped")
                 + (lights.breaker() ? ", breaker closed" : ", breaker tripped");
@@ -407,11 +411,37 @@ final class EightPinesLaundryLanReview {
         WharfPowerChecks.use(map, hunter, at, breaker);
         witness.awaitMatching(frame -> frame.startsWith("LIGHTS|") && frame.endsWith("|1"), "closed breaker snapshot", 5000);
         require(lights.supplied(), "Physical source and breaker did not restore mains power");
-        at = walk(hunter, at, new Vec(42.5, 0, 48.4), new Vec(42.5, 0, 45.3),
-                new Vec(42.5, 0, 43.6), new Vec(43.7, 0, 42.38));
+        var plantAisle = new Vec(42.5, 0, 48.4);
+        at = walk(hunter, at, plantAisle);
+        if (heatingPlant) at = reviewBoilerApproach(map, replica, hunter, witness, at, plantAisle, report);
+        at = walk(hunter, at, new Vec(42.5, 0, 45.3), new Vec(42.5, 0, 43.6), new Vec(43.7, 0, 42.38));
         require(map.roomAt(at.x(), at.y(), at.z()) == 10, "Powered return missed the laundry");
         add(report, "west_arrival_plant_power", "Entered the plant through its live door (initially " + initial
                 + "), operated the authored generator and breaker, and saw the replicated supply states before returning to the washer.");
+        return at;
+    }
+
+    private static Vec reviewBoilerApproach(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
+                                            Vec at, Vec plantAisle, List<String> report) throws Exception {
+        var crossAisle = new Vec(42.5, 0, 48.90);
+        var operatingPosition = new Vec(41.0, 0, 48.90);
+        for (boolean crouched : new boolean[]{false,true}) {
+            if (crouched) {
+                hunter.client.crouch(true);
+                hunter.await("POSTURE|0|1|");
+                witness.await("POSTURE|0|1|");
+            }
+            at = walk(hunter, at, crossAisle, operatingPosition);
+            require(map.roomAt(at.x(),at.y(),at.z()) == 11 && HunterPosture.fits(map, at, crouched),
+                    "Boiler approach missed the supported plant floor " + at);
+            awaitOwnedBody(witness, replica, at, "plant", 11);
+            at = walk(hunter, at, crossAisle, plantAisle);
+            require(map.roomAt(at.x(),at.y(),at.z()) == 11, "Boiler return missed the plant aisle " + at);
+        }
+        hunter.client.crouch(false);
+        hunter.await("POSTURE|0|0|");
+        add(report, "heating_plant_boiler_approach", "Walked from the plant aisle to the boiler operating position "
+                + "and returned in both postures, with the supported plant position replicated to the witness.");
         return at;
     }
 
@@ -549,7 +579,7 @@ final class EightPinesLaundryLanReview {
             require("manager-bath".equals(map.architecturalRoomAt(at.x(), at.y(), at.z()))
                             && map.roomAt(at.x(), at.y(), at.z()) == owner && HunterPosture.fits(map, at, crouched),
                     "Manager bath entry missed its supported owner 9 aisle " + at);
-            awaitBathroomBody(witness, replica, at, "manager-bath", owner);
+            awaitOwnedBody(witness, replica, at, "manager-bath", owner);
             at = walk(hunter, at, aisleTurn, threshold, approach);
             require("manager".equals(map.architecturalRoomAt(at.x(), at.y(), at.z()))
                             && map.roomAt(at.x(), at.y(), at.z()) == owner,

@@ -1,5 +1,15 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines heating plant
+
+The signed Heating Plant review installs the indexed boiler on the west slab, routes both branches into supported floor connections, and fits the flue through the actual roof cap. The rebuilt cap supports sealed flashing and the flue bore remains clear below its hood. The fit retains 475 original collision records and clears 364 existing service-door poses. Fifty-six native sweeps passed for the service routes, power controls and boiler aisle in both postures. [Heating Plant evidence](levels/rebuild/eight-pines-heating-plant-pass/README.md)
+
+Windows archive `18dc2fc898b2374a621210648559cdea6292ac3639e8deac6ce17dcfd44d0a73` preserves all 345 previous site resources and 1,115 model resources. It reproduced seven Heating Plant and ten historical Manager Living outputs. Ordinary Castle Solo played signed Town Road. The named three-peer case verified the boiler approach and return in both postures, retained all 21 doors and reached absolution. The selector is `beckenburg.review.eightPinesHeatingPlant`. [Archive receipt](levels/rebuild/eight-pines-heating-plant-pass/archive-receipt.json) · [Named case](levels/rebuild/eight-pines-heating-plant-pass/packaged-named-case.tsv)
+
+The Manager Living predecessor `ce26a0cb60bab5d515af728de997ca97236a2a6b` passed required hosted Windows multiplayer, desktop startup and portable executable launch. It also passed gallery verification and Pages staging. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47170855535/job/144483561998) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47170855404) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47170855542)
+
+The guest register anchors the lodge's late-2022 stranded-traveller story. A scratch study measured a manager's ledger and mug on the fitted table. Its tabletop supports the objects independently of player footing, and 54 compared player jumps retained the signed Heating Plant results. The remaining story and encounter work and clean-machine acceptance stay open.
+
 ## 2026-12-03 — Eight Pines manager kitchenette and sitting area
 
 The signed Manager Living review seats the original oak counter along the east wall and puts the original chair and side table in the south sitting area. It preserves all 472 inherited collision records and adds working fixture controls for the kitchen sink and the manager's bath basin. Opening two hidden faces inside the placed counter gives the kitchen bowl a visible fill. The three furniture fits passed 246 movement checks and retained both existing doors across 182 reimported positions. [Manager Living evidence](levels/rebuild/eight-pines-manager-living-pass/README.md)

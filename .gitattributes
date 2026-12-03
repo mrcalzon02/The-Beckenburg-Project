@@ -510,3 +510,6 @@ development/levels/rebuild/eight-pines-manager-bath-pass/source-hashes.tsv -text
 development/levels/rebuild/eight-pines-manager-living-pass/runtime-input.tsv -text whitespace=cr-at-eol
 development/levels/rebuild/eight-pines-manager-living-pass/door-schedule.tsv -text whitespace=cr-at-eol
 development/levels/rebuild/eight-pines-manager-living-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-heating-plant-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-heating-plant-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-heating-plant-pass/source-hashes.tsv -text whitespace=cr-at-eol

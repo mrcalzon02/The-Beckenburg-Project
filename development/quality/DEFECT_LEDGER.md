@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-902 — Eight Pines heating room lacks its boiler and connections
+
+**Status:** FIXED_IN_HEATING_PLANT_REVIEW · **Affected:** The west side of the Eight Pines heating and service room
+
+The signed service room contains a working generator and breaker but lacks heating equipment and the visible pipe and flue connections needed for its former use.
+
+Cause / uncertainty: The electrical fit and service routes were authored before the room's heating installation.
+
+Fix / next action: Seat the indexed stock boiler on the slab, run the two branches into the slab at the west wall, and fit a capped flue into a sealed opening in the actual roof cap. Recheck the accessible aisle, generator and breaker, two service doors and roof sightlines.
+
+Evidence and verification: [Heating Plant fit](../levels/rebuild/eight-pines-heating-plant-pass/README.md) and [independent reimport](../levels/rebuild/eight-pines-heating-plant-pass/reimport-summary.json)
+
+Older-map obligation: Verify supported mechanical equipment and its visible connections against each location brief. Check any roof penetration against the render shell and optical collision together.
+
 ### DEV-901 — Two hidden cabinet faces cover the fitted manager kitchen basin
 
 **Status:** FIXED_IN_MANAGER_LIVING_REVIEW · **Affected:** The original counter installed on the east wall of the Eight Pines manager's quarters

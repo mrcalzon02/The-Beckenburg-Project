@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-902",
+      "title": "Eight Pines heating room lacks its boiler and connections",
+      "status": "FIXED_IN_HEATING_PLANT_REVIEW",
+      "affected": "The west side of the Eight Pines heating and service room",
+      "symptom": "The signed service room contains a working generator and breaker but lacks heating equipment and the visible pipe and flue connections needed for its former use.",
+      "cause": "The electrical fit and service routes were authored before the room's heating installation.",
+      "action": "Seat the indexed stock boiler on the slab, run the two branches into the slab at the west wall, and fit a capped flue into a sealed opening in the actual roof cap. Recheck the accessible aisle, generator and breaker, two service doors and roof sightlines.",
+      "older_maps": "Verify supported mechanical equipment and its visible connections against each location brief. Check any roof penetration against the render shell and optical collision together.",
+      "evidence": "[Heating Plant fit](../levels/rebuild/eight-pines-heating-plant-pass/README.md) and [independent reimport](../levels/rebuild/eight-pines-heating-plant-pass/reimport-summary.json)"
+    },
+    {
       "id": "DEV-901",
       "title": "Two hidden cabinet faces cover the fitted manager kitchen basin",
       "status": "FIXED_IN_MANAGER_LIVING_REVIEW",

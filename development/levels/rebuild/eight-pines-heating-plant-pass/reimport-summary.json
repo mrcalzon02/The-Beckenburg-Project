@@ -1,0 +1,43 @@
+{
+  "glb_sha256": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+  "hcs_sha256": "12e0452c521aa4f9b7341c8d0cd01596c81bddd2a971f4e753e0a09817f863bb",
+  "unchanged_Living_collision_records": 475,
+  "raw_registered_meshes_after_blender": {
+    "30:Ceiling cap plant": 40,
+    "Eight Pines plant worn modern boiler 01": 1452,
+    "Eight Pines plant red riser and drop": 164,
+    "Eight Pines plant red wall anchors and floor flange": 84,
+    "Eight Pines plant blue riser and drop": 164,
+    "Eight Pines plant blue wall anchors and floor flange": 84,
+    "Eight Pines plant steel flue duct": 128,
+    "Eight Pines plant sealed roof flashing": 384,
+    "Eight Pines plant rain hood and stays": 144
+  },
+  "positive_geometry_contact_pair_counts": {
+    "red": {
+      "source_terminal_contact_pairs": 74,
+      "clamp_riser_contact_pairs": 164,
+      "wall_bracket_contact_pairs": 16,
+      "slab_contact_y": 0.0
+    },
+    "blue": {
+      "source_terminal_contact_pairs": 70,
+      "clamp_riser_contact_pairs": 164,
+      "wall_bracket_contact_pairs": 16,
+      "slab_contact_y": 0.0
+    },
+    "flue": {
+      "stock_collar_pairs": 93,
+      "duct_flashing_pairs": 304,
+      "flashing_signed_cap_pairs": 224,
+      "roof_hood_stay_pairs": 75
+    }
+  },
+  "stock_sole_contacts": 4,
+  "electrical_geometry_clear": 15,
+  "tested_leaf_poses": 364,
+  "leaf_minimum_gaps_m": {
+    "1403": 1.0065035634765636,
+    "1405": 4.544502631591797
+  }
+}

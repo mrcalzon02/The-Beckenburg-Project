@@ -1,0 +1,38 @@
+{
+  "previous_commit": "ce26a0cb60bab5d515af728de997ca97236a2a6b",
+  "reconciled_main_commit": "f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844",
+  "previous_windows_archive_sha256": "a476d14b74ee5aebc7ac1a704362c58a4b3577302532a312af1796077c59e7c0",
+  "windows_archive_sha256": "18dc2fc898b2374a621210648559cdea6292ac3639e8deac6ce17dcfd44d0a73",
+  "windows_archive_bytes": 707409034,
+  "identical_site_resources": 345,
+  "identical_model_resources": 1115,
+  "total_site_resources": 350,
+  "signed_heating_plant_revision": "cb839bf13a9cfb16a43ca38a766d6235fd439a64574293cd7fe43840098af3da-2dca4f147f800dae",
+  "signed_heating_plant_members": {
+    "motor-lodge-heating-plant.glb": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+    "motor-lodge-heating-plant.hcs2": "12e0452c521aa4f9b7341c8d0cd01596c81bddd2a971f4e753e0a09817f863bb",
+    "runtime-input.tsv": "5821a5f4cb8d1fea74cf1af4890dd0eadb4d0f642b7ccd3d818ef7357ec71e74",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "reproduced_heating_plant_output_sha256": {
+    "heating-plant-geometry.tsv": "eefa0e406f6d0b9f7f33a6d762e170904b68e2c178312cee123f68236e49bf5a",
+    "heating-plant-movement.tsv": "62e55f404ef99587f17e32e622a662eab5acc8904c1ae61b2299888f95f87bf0",
+    "plant-couplings-and-flue.png": "47c8db6077d24fa789f6e708e217bc58bd5364fddb21b96557c277f3f1d1ee0b",
+    "plant-interior-after.png": "f3f08e3e70c852e4e5ab4ac4a0e25ec0fad63a8045b9e03cde2353d7deffac59",
+    "plant-interior-before.png": "12e83eacd240c91ee64aa7541cd43d43b3ad16c26a20bc7cacd9e8b322af21c5",
+    "plant-roof-after.png": "36b2fe4a7770245d7dc5a2744ffff5ba9b2da7550eb3d5d10b6f04c1af6891e4",
+    "plant-roof-before.png": "a2d1c107c086fdcaad6a63bfc8984c944941724495997eb373a693ea66944c06"
+  },
+  "reproduced_historical_manager_living_output_sha256": {
+    "manager-bath-sink-dry.png": "941433071dc8f35a003abcb7ec585d4117415867244c50208d0c32eca4c21c34",
+    "manager-bath-sink-running.png": "cd27de654f5770ae8cdd646a6628661a4110d859eccf3f671f81e4d5a066a3d9",
+    "manager-kitchen-sink-dry.png": "8fa0268ef7efae0e1f4d99f92cf28968c66c07e04ed509a5f80d3a82a690ca3b",
+    "manager-kitchen-sink-running.png": "a22a3465211d69e13a2902139d05ba5eec250bec9f40bcaa3cd270aab5889bbd",
+    "manager-kitchenette-after.png": "95771ddd4e5b7e8dc7024ce04114e42eee8366b3030d9d13f17d3fc7b618af46",
+    "manager-kitchenette-before.png": "dbf445004f0e0df87b1a7ee2a426dbeeaeb14aa357e7ec5de01a9b45da9086d2",
+    "manager-living-movement.tsv": "a54c804557dcd686959678444c4e47fcba79621df5ed8b4ff93386b2c760a28b",
+    "manager-living-sinks.tsv": "73e300e2f9c142402c0cd01d7f4aaa6e7d74cc8b39cebe5533a74b39556fe4ef",
+    "manager-sitting-area-after.png": "fe4a07036d1d8b9416f0f743409e9f6f8ebfb2ce148ccbda8a84cda8dd79418b",
+    "manager-sitting-area-before.png": "8915d5a8389c29ec8ed37e6db23cd89de7b3869bbe4ee2b2b50e0a7ae1f7c882"
+  }
+}
