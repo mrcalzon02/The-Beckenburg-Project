@@ -28,7 +28,7 @@ public final class HauntedFixtures {
                     Kind kind=Kind.valueOf(s.style());
                     boolean mains=switch(kind){
                         case WASHING_MACHINE,RADIO,WATER_PUMP -> true;
-                        case TOWER_BELL,PHONE,SINK_BATH -> false;
+                        case TOWER_BELL,PHONE,SINK_BATH,SINK_KITCHEN -> false;
                         default -> throw new IllegalArgumentException("Unsupported native device: "+kind);
                     };
                     add(kind,s.room(),s.x(),s.y(),s.z(),s.yaw());

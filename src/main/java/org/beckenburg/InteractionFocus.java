@@ -94,9 +94,14 @@ public final class InteractionFocus {
                             SiteStories.document(map.level().id(),socket.style()).title(),hit.fraction()*2);
                     else{
                         var device=map.fixtures().nativeDevice(hit.component());
-                        if(device!=null)candidate(targets,Kind.FIXTURE,""+device.id(),
-                            device.kind()==HauntedFixtures.Kind.SINK_BATH?"Wash basin":label(device.kind().name()),
-                            hit.fraction()*2);
+                        if(device!=null){
+                            String name=switch(device.kind()){
+                                case SINK_BATH -> "Wash basin";
+                                case SINK_KITCHEN -> "Kitchen sink";
+                                default -> label(device.kind().name());
+                            };
+                            candidate(targets,Kind.FIXTURE,""+device.id(),name,hit.fraction()*2);
+                        }
                     }
                 }
             }

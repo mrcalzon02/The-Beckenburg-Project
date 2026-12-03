@@ -16,6 +16,12 @@ final class EightPinesLaundryLanReview {
     private static final String TOWN_ROAD_COLLISION="9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a";
     private static final GhostIdentity.Type SPIRIT=GhostIdentity.Type.SPIRIT;
     private static final int RECEPTION=4;
+    private static final ManagerWaterFixture KITCHEN_SINK = new ManagerWaterFixture("Eight Pines manager kitchen sink",
+            HauntedFixtures.Kind.SINK_KITCHEN, new Vec(12.435, .92, 42.45), new Vec(12.475, 1.13, 42.45));
+    private static final ManagerWaterFixture BATH_BASIN = new ManagerWaterFixture("Eight Pines manager bath basin",
+            HauntedFixtures.Kind.SINK_BATH, new Vec(10.53, .86, 40.491), new Vec(10.53, 1.07, 40.461));
+
+    private record ManagerWaterFixture(String component, HauntedFixtures.Kind kind, Vec anchor, Vec tap) { }
 
     public static void main(String[] args) throws Exception {
         String mode = args.length > 1 ? args[1] : "";
@@ -28,6 +34,7 @@ final class EightPinesLaundryLanReview {
             case "--guest-bath-roster" -> PinesNativeLevel.GUEST_BATH_ROSTER_PROPERTY;
             case "--housekeeping" -> PinesNativeLevel.HOUSEKEEPING_PROPERTY;
             case "--manager-bath" -> PinesNativeLevel.MANAGER_BATH_PROPERTY;
+            case "--manager-living" -> PinesNativeLevel.MANAGER_LIVING_PROPERTY;
             default -> null;
         };
         if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
@@ -36,9 +43,10 @@ final class EightPinesLaundryLanReview {
                     + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256> "
                     + "| --town-road <revision> <collision-sha256> | --guest-bath <revision> <collision-sha256> "
                     + "| --guest-bath-roster <revision> <collision-sha256> | --housekeeping <revision> <collision-sha256> "
-                    + "| --manager-bath <revision> <collision-sha256>]");
+                    + "| --manager-bath <revision> <collision-sha256> | --manager-living <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
-        boolean managerBath = mode.equals("--manager-bath");
+        boolean managerLiving = mode.equals("--manager-living");
+        boolean managerBath = mode.equals("--manager-bath") || managerLiving;
         boolean housekeeping = mode.equals("--housekeeping") || managerBath;
         boolean guestBathRoster = mode.equals("--guest-bath-roster") || housekeeping;
         boolean guestBath = mode.equals("--guest-bath") || guestBathRoster;
@@ -133,7 +141,8 @@ final class EightPinesLaundryLanReview {
             require(live.roomAt(at.x(),at.y(),at.z())==10,"Folding approach missed the laundry");
             add(report,"folding_approach","Traversed from washer to open side of the supported folding table.");
             if (housekeeping) at = reviewHousekeepingShelf(live, hunter, witness, at, report);
-            if (ordinary || signedSelector != null) completeCase(host,live,replica,hunter,witness,ghost,at,report,managerBath);
+            if (ordinary || signedSelector != null)
+                completeCase(host,live,replica,hunter,witness,ghost,at,report,managerBath,managerLiving);
         }
         Files.write(Path.of(args[0]),report);
     }
@@ -439,14 +448,14 @@ final class EightPinesLaundryLanReview {
     }
 
     private static void completeCase(LanHost host,HouseMap map,HouseMap replica,Peer hunter,Peer witness,Peer ghost,
-                                     Vec at,List<String> report,boolean managerBath) throws Exception {
+                                     Vec at,List<String> report,boolean managerBath,boolean managerLiving) throws Exception {
         at=walk(hunter,at,new Vec(43.7,0,43.6),new Vec(43.7,0,43),new Vec(37.5,0,43),
                 new Vec(26,0,43),new Vec(26,0,53),new Vec(18,0,53));
         at=NorthwatchDoorRuntime.open(map,replica,map.nativeInvestigation(),hunter,witness,at,1401);
         at=walk(hunter,at,new Vec(18,0,46));
         require(map.roomAt(at.x(),at.y(),at.z())==RECEPTION,"Investigation route missed the reception floor");
         add(report,"reception_arrival","Returned through the fitted laundry doorway and operated the south reception leaf from the drive.");
-        if (managerBath) at = reviewManagerBathroom(map, replica, hunter, witness, at, report);
+        if (managerBath) at = reviewManagerBathroom(map, replica, hunter, witness, at, report, managerLiving);
 
         ghost.client.viewGhost3D();
         ghost.awaitExact("ACCEPT|GVIEW3D");
@@ -486,7 +495,7 @@ final class EightPinesLaundryLanReview {
     }
 
     private static Vec reviewManagerBathroom(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
-                                             Vec at, List<String> report) throws Exception {
+                                             Vec at, List<String> report, boolean managerLiving) throws Exception {
         int owner = 9;
         var bathDoor = map.nativeInvestigation().doors().stream().map(NativeInvestigationDoor::spec)
                 .filter(spec -> spec.portal().id() == 1422 && spec.roomA().equals("manager")
@@ -503,7 +512,17 @@ final class EightPinesLaundryLanReview {
         var aisle = new Vec(11.24, 0, 41.42);
         at = walk(hunter, at, office);
         at = NorthwatchDoorRuntime.open(map, replica, map.nativeInvestigation(), hunter, witness, at, 1402);
-        at = walk(hunter, at, landing, hall, approach);
+        at = walk(hunter, at, landing);
+        if (managerLiving) {
+            var kitchenTurn = new Vec(10.75, 0, 44.10);
+            var cooktopAisle = new Vec(11.42, 0, 43.65);
+            at = walk(hunter, at, kitchenTurn, cooktopAisle, new Vec(11.42, 0, 42.45));
+            require("manager".equals(map.architecturalRoomAt(at.x(), at.y(), at.z())),
+                    "Kitchen working position missed manager lodging " + at);
+            reviewManagerWater(map, replica, hunter, witness, at, KITCHEN_SINK, report);
+            at = walk(hunter, at, cooktopAisle, kitchenTurn, landing);
+        }
+        at = walk(hunter, at, hall, approach);
         require("manager".equals(map.architecturalRoomAt(at.x(), at.y(), at.z())),
                 "Live manager entrance missed the lodging approach " + at);
         openBathroom(map, replica, hunter, witness, at, threshold, bathDoor);
@@ -519,7 +538,14 @@ final class EightPinesLaundryLanReview {
                 hunter.await("POSTURE|0|1|");
                 witness.await("POSTURE|0|1|");
             }
-            at = walk(hunter, at, threshold, aisleTurn, aisle);
+            at = walk(hunter, at, threshold);
+            if (managerLiving && !crouched) {
+                at = walk(hunter, at, new Vec(10.54, .004, 41.09));
+                require("manager-bath".equals(map.architecturalRoomAt(at.x(), at.y(), at.z())),
+                        "Basin working position missed the manager bathroom " + at);
+                reviewManagerWater(map, replica, hunter, witness, at, BATH_BASIN, report);
+            }
+            at = walk(hunter, at, aisleTurn, aisle);
             require("manager-bath".equals(map.architecturalRoomAt(at.x(), at.y(), at.z()))
                             && map.roomAt(at.x(), at.y(), at.z()) == owner && HunterPosture.fits(map, at, crouched),
                     "Manager bath entry missed its supported owner 9 aisle " + at);
@@ -536,6 +562,60 @@ final class EightPinesLaundryLanReview {
         add(report, "manager_bath_routes", "Opened the fitted manager and bath doors. Entered the bathroom and "
                 + "returned in both postures, with the witness receiving the child space under owner 9. Rejoined reception.");
         return at;
+    }
+
+    private static void reviewManagerWater(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
+                                           Vec feet, ManagerWaterFixture sink, List<String> report) throws Exception {
+        var fixture = map.fixtures().nativeDevice(sink.component());
+        require(fixture != null && fixture.equals(replica.fixtures().nativeDevice(sink.component()))
+                        && fixture.kind() == sink.kind() && fixture.room() == 9
+                        && Math.abs(fixture.x() - sink.anchor().x()) < .00001
+                        && Math.abs(fixture.y() - sink.anchor().y()) < .00001
+                        && Math.abs(fixture.z() - sink.anchor().z()) < .00001
+                        && !fixture.active() && fixture.water() == 0,
+                "Expected the signed dry manager water fixture " + sink.component() + " / " + fixture);
+        require(map.roomAt(feet.x(),feet.y(),feet.z()) == 9 && HunterPosture.fits(map, feet, false),
+                "No supported standing approach to " + sink.component() + " at " + feet);
+        var tip = sink.tap();
+        double dx = tip.x() - feet.x(), dz = tip.z() - feet.z();
+        double yaw = Math.atan2(dx, dz);
+        double pitch = Math.atan2(tip.y() - feet.y() - HunterPosture.STANDING_EYE, Math.hypot(dx,dz));
+        var eye = new LooseClutter.Observer(0, feet.x(), feet.y(), feet.z(), yaw, pitch, true);
+        clickManagerWater(map, hunter, eye, fixture.id());
+        var running = awaitManagerWater(replica, witness, fixture.id(), true, false);
+        require(map.fixtures().state(fixture.id()).active(), "Host did not retain running water for " + sink.component());
+        Thread.sleep(400);
+        clickManagerWater(map, hunter, eye, fixture.id());
+        var draining = awaitManagerWater(replica, witness, fixture.id(), false, false);
+        var drained = awaitManagerWater(replica, witness, fixture.id(), false, true);
+        var host = map.fixtures().state(fixture.id());
+        require(!host.active() && host.water() == 0 && drained.water() == 0,
+                "Manager water did not drain on host and witness " + sink.component());
+        add(report, sink.kind() == HauntedFixtures.Kind.SINK_KITCHEN ? "manager_kitchen_sink" : "manager_bath_basin",
+                "Aimed at the fitted tap, filled, shut off and drained. The witness received running water "
+                        + running.water() + ", shutoff at " + draining.water() + " and a final level of 0 at " + sink.anchor() + ".");
+    }
+
+    private static void clickManagerWater(HouseMap map, Peer hunter, LooseClutter.Observer eye, int id)
+            throws Exception {
+        var target = InteractionFocus.pick(map, eye, List.of());
+        require(target != null && target.kind() == InteractionFocus.Kind.FIXTURE && target.id().equals(Integer.toString(id)),
+                "Aimed manager faucet missed fixture " + id + " at " + eye + " / " + target);
+        hunter.client.turn(Math.floorMod((int)Math.round(Math.toDegrees(eye.yaw())), 360));
+        hunter.client.interact(target, eye.yaw(), eye.pitch());
+        hunter.awaitExact("ACCEPT|INTERACT|" + target.name());
+    }
+
+    private static HauntedFixtures.State awaitManagerWater(HouseMap replica, Peer witness, int id, boolean running,
+                                                            boolean dry) throws Exception {
+        String prefix = "FIXTURE|" + id + "|" + (running ? 1 : 0) + "|";
+        var frame = witness.awaitMatching(row -> {
+            if (!row.startsWith(prefix)) return false;
+            int water = LanProtocol.integer(LanProtocol.parts(row).get(3), 0, 1000);
+            return dry ? water == 0 : water >= (running ? 12 : 1);
+        }, "manager fixture " + id + (running ? " running" : dry ? " drained" : " stopped with water left"), 5000);
+        replica.fixtures().accept(LanProtocol.parts(frame));
+        return replica.fixtures().state(id);
     }
 
     private static ContractRewards.Settlement payout(Peer hunter) throws Exception {

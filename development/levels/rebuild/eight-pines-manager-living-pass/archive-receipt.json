@@ -1,0 +1,37 @@
+{
+  "previous_commit": "4b91e3a6e2e4efcd25f74004c519fb4588772430",
+  "reconciled_main_commit": "f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844",
+  "previous_windows_archive_sha256": "2e04c199524f619a2f9cb180aa82294beca215a7e4a8e0a1989e9ccbbece7db5",
+  "windows_archive_sha256": "a476d14b74ee5aebc7ac1a704362c58a4b3577302532a312af1796077c59e7c0",
+  "windows_archive_bytes": 695746848,
+  "identical_site_resources": 340,
+  "identical_model_resources": 1115,
+  "total_site_resources": 345,
+  "signed_manager_living_revision": "a9b11f20da834f53e773f393f27c5f45f5a1473a84322ea80dcbc62a61ff2309-2dca4f147f800dae",
+  "signed_manager_living_members": {
+    "motor-lodge-manager-living.glb": "f3e00f91b692ca2235cf01f0bb9c52f2cc36b3232039d8274a85f16881a537ad",
+    "motor-lodge-manager-living.hcs2": "9e1695a700e64414eddb930509b29790e2c14586144adfe68b974d2462d70a8e",
+    "runtime-input.tsv": "23fa30728a98f15c1d549642f791cf3ab1affd13bd292869238b514e09b8134b",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "reproduced_manager_living_output_sha256": {
+    "manager-bath-sink-dry.png": "941433071dc8f35a003abcb7ec585d4117415867244c50208d0c32eca4c21c34",
+    "manager-bath-sink-running.png": "cd27de654f5770ae8cdd646a6628661a4110d859eccf3f671f81e4d5a066a3d9",
+    "manager-kitchen-sink-dry.png": "8fa0268ef7efae0e1f4d99f92cf28968c66c07e04ed509a5f80d3a82a690ca3b",
+    "manager-kitchen-sink-running.png": "a22a3465211d69e13a2902139d05ba5eec250bec9f40bcaa3cd270aab5889bbd",
+    "manager-kitchenette-after.png": "95771ddd4e5b7e8dc7024ce04114e42eee8366b3030d9d13f17d3fc7b618af46",
+    "manager-kitchenette-before.png": "dbf445004f0e0df87b1a7ee2a426dbeeaeb14aa357e7ec5de01a9b45da9086d2",
+    "manager-living-movement.tsv": "a54c804557dcd686959678444c4e47fcba79621df5ed8b4ff93386b2c760a28b",
+    "manager-living-sinks.tsv": "73e300e2f9c142402c0cd01d7f4aaa6e7d74cc8b39cebe5533a74b39556fe4ef",
+    "manager-sitting-area-after.png": "fe4a07036d1d8b9416f0f743409e9f6f8ebfb2ce148ccbda8a84cda8dd79418b",
+    "manager-sitting-area-before.png": "8915d5a8389c29ec8ed37e6db23cd89de7b3869bbe4ee2b2b50e0a7ae1f7c882"
+  },
+  "reproduced_historical_manager_bath_output_sha256": {
+    "manager-bath-entry.png": "c93787635e4c34604d0c2ba54e39fc63c787d06e00daa929d005ac31773e9132",
+    "manager-bath-runtime.tsv": "46b85c0ab9796d55f9da59dc7c50b619c3c6444f3d5633d5b74c3f25f6e84ed6",
+    "manager-bedroom-after.png": "7fdface59fdff40b1e679db37f1a2ee57e04c87d5b3614585986afab1f63b5ff",
+    "manager-bedroom-before.png": "9ec91360121bc6395c426303a15c5c7ca998e4ccfe48e91358f562214ef8da57",
+    "manager-shower.png": "2a7d25d9c83d6a3fc533a45bff8de33332f103e401de34c72120993f8ed0be93",
+    "manager-toilet-mount.png": "f172a24b2dda37a26eed13db151701c6b1e70194496badba21351a228e5f02aa"
+  }
+}

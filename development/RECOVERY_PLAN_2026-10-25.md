@@ -1,5 +1,15 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines manager kitchenette and sitting area
+
+The signed Manager Living review seats the original oak counter along the east wall and puts the original chair and side table in the south sitting area. It preserves all 472 inherited collision records and adds working fixture controls for the kitchen sink and the manager's bath basin. Opening two hidden faces inside the placed counter gives the kitchen bowl a visible fill. The three furniture fits passed 246 movement checks and retained both existing doors across 182 reimported positions. [Manager Living evidence](levels/rebuild/eight-pines-manager-living-pass/README.md)
+
+Windows archive `a476d14b74ee5aebc7ac1a704362c58a4b3577302532a312af1796077c59e7c0` preserves all 340 prior site resources and 1,115 model resources. It reproduced ten Manager Living and six historical Manager Bath outputs. Ordinary Castle Solo played signed Town Road. The named three-peer case replicated running, shutoff and drained states at both sinks with all 21 doors open, then reached absolution. The selector is `beckenburg.review.eightPinesManagerLiving`. [Archive receipt](levels/rebuild/eight-pines-manager-living-pass/archive-receipt.json) · [Named case](levels/rebuild/eight-pines-manager-living-pass/packaged-named-case.tsv)
+
+The Manager Bath predecessor `4b91e3a6e2e4efcd25f74004c519fb4588772430` passed required hosted Windows multiplayer, desktop startup and portable executable launch. It also passed gallery verification and Pages staging. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47168092727/job/144473739700) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47168092620) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47168092816)
+
+The live fixture model handles water aim, fill, drain and sound in both sinks. The next plant trial fits the stock west-wall boiler, connects both branches and seats the flue in the existing roof cap. The scratch render remains within the current GLB and image limits. Heating plant acceptance, physical distribution, the authored encounters and clean-machine acceptance continue under the site program.
+
 ## 2026-12-03 — Eight Pines manager bathroom
 
 The signed Manager Bath review fits a private sanitary compartment in the northeast bay. The original toilet faces the aisle and seats against the north wall. A recessed shower tray, basin and manager-circuit lamp complete the bath. The 13 added render and collision components retain all 459 predecessor collision records. Both the office and bathroom leaves cleared 182 reimported poses. Forty standing and crouched capsule sweeps passed across the new bath and the original office and furnishing routes. [Manager Bath evidence](levels/rebuild/eight-pines-manager-bath-pass/README.md)

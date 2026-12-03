@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-901 — Two hidden cabinet faces cover the fitted manager kitchen basin
+
+**Status:** FIXED_IN_MANAGER_LIVING_REVIEW · **Affected:** The original counter installed on the east wall of the Eight Pines manager's quarters
+
+The first interactive fit produced a visible water stream but most of the rising water stayed hidden inside the bowl.
+
+Cause / uncertainty: Two faces from the oak cabinet's closed top cross the inside of the bowl at local Y0.86. Those faces are closer to the player than the water surface through most of its fill range.
+
+Fix / next action: Open the two hidden faces in the placed counter and preserve its visible surfaces and original assets. Register the real basin and faucet as their own aimed collision component. Check visible fill, shutoff, drain and aim around the hob and cabinet.
+
+Evidence and verification: [Manager Living fit](../levels/rebuild/eight-pines-manager-living-pass/README.md) and [runtime fixture controls](../levels/rebuild/eight-pines-manager-living-pass/manager-living-runtime.tsv)
+
+Older-map obligation: Where another site uses this counter, inspect the fitted bowl and verify visible water separately before changing the shared source model.
+
 ### DEV-900 — Eight Pines door state stops replicating at the twentieth open door
 
 **Status:** FIXED_IN_MANAGER_BATH_REVIEW · **Affected:** The authoritative door snapshot on the multi-peer Eight Pines manager route

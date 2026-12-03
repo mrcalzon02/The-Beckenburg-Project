@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16652,
+  "count": 16660,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148892,6 +148892,94 @@
       "bytes": 581834,
       "sha256": "f172a24b2dda37a26eed13db151701c6b1e70194496badba21351a228e5f02aa",
       "git_blob_sha": "237e79cf629ef4468d7667164ad5d6f38f445b05"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-bath-sink-dry.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-bath-sink-dry.png",
+      "title": "Manager bath sink dry",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 503623,
+      "sha256": "941433071dc8f35a003abcb7ec585d4117415867244c50208d0c32eca4c21c34",
+      "git_blob_sha": "467355a71b045fafebc67e4cf5d51f52ec94b5d6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-bath-sink-running.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-bath-sink-running.png",
+      "title": "Manager bath sink running",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 503075,
+      "sha256": "cd27de654f5770ae8cdd646a6628661a4110d859eccf3f671f81e4d5a066a3d9",
+      "git_blob_sha": "12ef59eceb3dab23a6528650f20d057298556560"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchen-sink-dry.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchen-sink-dry.png",
+      "title": "Manager kitchen sink dry",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 328796,
+      "sha256": "8fa0268ef7efae0e1f4d99f92cf28968c66c07e04ed509a5f80d3a82a690ca3b",
+      "git_blob_sha": "0ab77095e698c803a54aa86616efd9866032e6f3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchen-sink-running.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchen-sink-running.png",
+      "title": "Manager kitchen sink running",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 322357,
+      "sha256": "a22a3465211d69e13a2902139d05ba5eec250bec9f40bcaa3cd270aab5889bbd",
+      "git_blob_sha": "566971d717b75fe97adeebb764c534089d0b1c98"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchenette-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchenette-after.png",
+      "title": "Manager kitchenette after",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 326083,
+      "sha256": "95771ddd4e5b7e8dc7024ce04114e42eee8366b3030d9d13f17d3fc7b618af46",
+      "git_blob_sha": "7873de8521b8110841ccf9a681c5d86fa7776cc4"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchenette-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-kitchenette-before.png",
+      "title": "Manager kitchenette before",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 295418,
+      "sha256": "dbf445004f0e0df87b1a7ee2a426dbeeaeb14aa357e7ec5de01a9b45da9086d2",
+      "git_blob_sha": "4081a49e44f86e2f5a138398ade40cb5f0de2a69"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-sitting-area-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-sitting-area-after.png",
+      "title": "Manager sitting area after",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 342275,
+      "sha256": "fe4a07036d1d8b9416f0f743409e9f6f8ebfb2ce148ccbda8a84cda8dd79418b",
+      "git_blob_sha": "26f8e8399dd8ee2f6b6cfe7abaa5f9b7015ef626"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-sitting-area-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-living-pass/manager-sitting-area-before.png",
+      "title": "Manager sitting area before",
+      "kind": "Runtime Eight Pines manager kitchenette and sitting area",
+      "width": 880,
+      "height": 580,
+      "bytes": 302537,
+      "sha256": "8915d5a8389c29ec8ed37e6db23cd89de7b3869bbe4ee2b2b50e0a7ae1f7c882",
+      "git_blob_sha": "c49914d2b2a2fa2be970c1b71debb42b7d931eb2"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-before.png",
