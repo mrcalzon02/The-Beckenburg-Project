@@ -1,5 +1,7 @@
 package org.beckenburg;
 
+import org.beckenburg.editor.DefaultPlayerMotion;
+
 /** Shared-world host movement model, isolated from the legacy room-only demonstration.
  * Peers submit direction impulses; only this class owns collision and transforms.
  */
@@ -11,19 +13,23 @@ public final class LanWorld {
     private static final double TRUCK_RESCUE_DEPTH=8;
     private final LanRealtimeClock[] motionClocks={new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock()};
     private final HouseMap map;
+    private final DefaultPlayerMotion.Collision mapJumpCollision;
     private final double truckRescueY;
-    private final org.beckenburg.editor.DefaultPlayerMotion[] jumps=new org.beckenburg.editor.DefaultPlayerMotion[6];
+    private final DefaultPlayerMotion[] jumps=new DefaultPlayerMotion[6];
     private final double[] momentumX=new double[6],momentumZ=new double[6];
     private final boolean[] requestedCrouch=new boolean[6];
     private int lastPhysicsTick=-1;
     private final int[] jumpStartedTick=new int[6];
-    private org.beckenburg.editor.DefaultPlayerMotion.Collision jumpCollision(int seat){
-        return new org.beckenburg.editor.DefaultPlayerMotion.Collision(){
+    private DefaultPlayerMotion.Collision jumpCollision(int seat){
+        return new DefaultPlayerMotion.Collision(){
             public boolean clear(double x,double y,double z,double height){
                 return (!exitSealed||body(seat).room()==HouseMap.EXTRACTION_ROOM
-                    ||map.roomAt(x,y,z)!=HouseMap.EXTRACTION_ROOM)&&map.airborneClear(x,y,z,height);
+                    ||map.roomAt(x,y,z)!=HouseMap.EXTRACTION_ROOM)&&mapJumpCollision.clear(x,y,z,height);
             }
-            public double landing(double x,double z,double from,double to){return map.jumpLanding(x,z,from,to);}
+            public double landing(double x,double z,double from,double to){return mapJumpCollision.landing(x,z,from,to);}
+            public boolean allowLateralDescent(double x,double y,double z,double height){
+                return mapJumpCollision.allowLateralDescent(x,y,z,height);
+            }
         };
     }
     public boolean airborne(int seat){seat(seat);return jumps[seat].airborne();}
@@ -109,9 +115,10 @@ public final class LanWorld {
     }
     public LanWorld(HouseMap map){
         this.map=java.util.Objects.requireNonNull(map);
+        mapJumpCollision=map.playerJumpCollision();
         truckRescueY=map.minimumSupportY()-TRUCK_RESCUE_DEPTH;
         for(int i=0;i<6;i++){
-            jumps[i]=new org.beckenburg.editor.DefaultPlayerMotion();
+            jumps[i]=new DefaultPlayerMotion();
             returnToTruck(i);
             if(!map.traversable(xs[i],ys[i],zs[i]))throw new IllegalStateException("invalid van spawn pad");
         }

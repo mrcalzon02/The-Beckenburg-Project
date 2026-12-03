@@ -4,12 +4,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.beckenburg.LevelDefinition.Portal;
+import org.beckenburg.LevelDefinition.Vec;
 
 /** The fitted portal, canonical leaf mesh and its two authoritative physical poses. */
-record NativeInvestigationDoor(Spec spec, Pose closedPose, Pose openPose, double slideTravel) {
+record NativeInvestigationDoor(Spec spec, Pose closedPose, Pose openPose, double slideTravel,
+                               HandleContact closedHandleContact) {
     static final String ASSET = "door_1_loose";
     private static final double SOURCE_HEIGHT = 2.1;
     private static final double SOURCE_HALF_DEPTH = .03;
+    private static final String RECEPTION_SOURCE_SHA = "f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9";
 
     record Spec(String frameId, String roomA, String roomB, Portal portal, double frameFrom,
                 double frameTo, double clearHeight, int leaves, int hingeSide, int swingDirection,
@@ -31,9 +34,32 @@ record NativeInvestigationDoor(Spec spec, Pose closedPose, Pose openPose, double
     }
 
     record Pose(GlbProps.Model model, AuthoredSitePhysics physics) { }
+    private record HandleContact(AuthoredSitePhysics handle, AuthoredSitePhysics remainder) { }
 
     static NativeInvestigationDoor fit(Spec spec, GlbProps.Model source) throws IOException {
-        return new NativeInvestigationDoor(spec, pose(spec,source,false), pose(spec,source,true), 0);
+        var closed = pose(spec,source,false);
+        return new NativeInvestigationDoor(spec, closed, pose(spec,source,true), 0, fitReceptionHandle(spec,source,closed));
+    }
+
+    private static HandleContact fitReceptionHandle(Spec spec, GlbProps.Model source, Pose closed) throws IOException {
+        if(spec.portal().id()!=1401||spec.leaves()!=1||!spec.frameId().equals("WLD-16-z-50-18-y0")
+                ||!spec.leafSourceSha256().equals(RECEPTION_SOURCE_SHA))return null;
+        var handleFaces=GlbProps.signedNodeFaces(ASSET,RECEPTION_SOURCE_SHA,"door_1_loose_handle",source);
+        var handle=new ArrayList<GlbProps.Triangle>();
+        var remainder=new ArrayList<GlbProps.Triangle>();
+        // The single fitted leaf transforms the original sequence without reordering faces.
+        for(int index=0;index<closed.model().triangles().size();index++){
+            (handleFaces.get(index)?handle:remainder).add(closed.model().triangles().get(index));
+        }
+        return new HandleContact(
+                AuthoredSitePhysics.meshObstacles(spec.frameId()+" handle",new GlbProps.Model(List.copyOf(handle))),
+                AuthoredSitePhysics.meshObstacles(spec.frameId()+" leaf",new GlbProps.Model(List.copyOf(remainder))));
+    }
+
+    /** Classify contact while the caller holds the door closed. Its full pose remains authoritative. */
+    boolean closedHandleOnlyBlocks(Vec feet, double height, double radius) {
+        return closedHandleContact!=null&&closedHandleContact.handle().bodyBlocked(feet,height,radius)
+                &&!closedHandleContact.remainder().bodyBlocked(feet,height,radius);
     }
 
     static NativeInvestigationDoor slide(Spec spec, GlbProps.Model closed, double travel) throws IOException {
@@ -44,7 +70,7 @@ record NativeInvestigationDoor(Spec spec, Pose closedPose, Pose openPose, double
             offset(face.a(),x,z),offset(face.b(),x,z),offset(face.c(),x,z),face.material())).toList());
         return new NativeInvestigationDoor(spec,
             new Pose(closed,AuthoredSitePhysics.meshObstacles(spec.frameId(),closed)),
-            new Pose(open,AuthoredSitePhysics.meshObstacles(spec.frameId(),open)),travel);
+            new Pose(open,AuthoredSitePhysics.meshObstacles(spec.frameId(),open)),travel,null);
     }
 
     private static GlbProps.Vertex offset(GlbProps.Vertex v,double x,double z){

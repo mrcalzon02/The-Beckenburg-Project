@@ -1,0 +1,22 @@
+check	condition	x	feet_y	z	completed	owners	steps
+handle-only capsule contact	closed	17.735000984	0.920600006	50.142045678	true	[13]	0
+handle-only capsule contact	closed	17.610228390	0.902000006	50.171250246	true	[13]	0
+slab body and optics	closed	18.000000000	0.550000000	49.880000000	true	[]	0
+recovery disabled	closed Z50.35	17.735000984	0.940600006	50.142045678	false	[13]	250
+oblique sprint jump	closed Z50.35	17.762717370	0.000000007	50.153526181	true	[13]	45
+recovery disabled	closed Z50.4	17.610228390	0.922000006	50.171250246	false	[13]	250
+oblique sprint jump	closed Z50.4	17.624370526	0.000000006	50.185392382	true	[13]	46
+ordinary threshold walk	closed standing inward	18.000000000	0.000000006	50.158000000	false	[13]	0
+ordinary threshold walk	closed standing outward	18.000000000	0.000000000	49.595750000	false	[4]	0
+ordinary threshold walk	closed crouched inward	18.000000000	0.000000006	50.158000000	false	[13]	0
+ordinary threshold walk	closed crouched outward	18.000000000	0.000000000	49.595750000	false	[4]	0
+boundary sprint jump	closed reception slab	18.000000000	0.000000007	50.131500000	true	[13]	45
+boundary sprint jump	solid reception wall	19.350000000	0.000000003	50.245500000	true	[13]	65
+boundary sprint jump	west return	18.477000000	0.000000007	65.000000000	true	[13]	65
+boundary sprint jump	town gate	27.500000000	0.000000000	73.211500000	true	[13]	65
+oblique sprint jump	open Z50.35	17.693410119	0.000000007	50.121250246	true	[13]	45
+oblique sprint jump	open Z50.4	17.610228390	0.000000006	50.171250246	true	[13]	46
+ordinary threshold walk	open standing inward	18.000000000	0.000000000	49.120000000	true	[13, 4]	0
+ordinary threshold walk	open standing outward	18.000000000	0.000000004	50.850000000	true	[4, 13]	0
+ordinary threshold walk	open crouched inward	18.000000000	0.000000000	49.120000000	true	[13, 4]	0
+ordinary threshold walk	open crouched outward	18.000000000	0.000000004	50.850000000	true	[4, 13]	0

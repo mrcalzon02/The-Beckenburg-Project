@@ -6232,6 +6232,7 @@
             "development/levels/rebuild/eight-pines-west-arrival-pass/README.md",
             "development/levels/rebuild/eight-pines-town-road-pass/README.md",
             "development/levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/README.md",
+            "development/levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/README.md",
             "development/levels/rebuild/verification/eight-pines-default-2026-12-03/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
@@ -6267,7 +6268,7 @@
             "DEV-405",
             "DEV-406"
           ],
-          "next_action": "Correct the closed reception handle contact during diagonal jumps, then finish the remaining room and encounter checks and verify the exact install on a clean machine."
+          "next_action": "Finish the remaining guest and service room and encounter checks, then verify the exact install on a clean machine."
         },
         "S05": {
           "status": "NOT_AUDITED",
@@ -6289,6 +6290,7 @@
           "evidence": [
             "development/levels/rebuild/furnishings/wld-16/placements.json",
             "development/levels/rebuild/eight-pines-laundry-pass/README.md",
+            "development/levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/guest-room-entry-audit.tsv",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -6299,9 +6301,10 @@
           "defects": [
             "DEV-370",
             "DEV-371",
-            "DEV-873"
+            "DEV-873",
+            "DEV-894"
           ],
-          "next_action": "The washer drum and controls face the working aisle. The fitted laundry retains the cleansing approach and supports the folding counter and towels. Check the remaining guest and service rooms before expanding surface wear."
+          "next_action": "Fit the first private sanitary compartments in mirrored guest Rooms 2 and 6. Preserve the signed entry routes, beds, cupboards and circuit access before extending the fit to the remaining guest and service rooms."
         },
         "S08": {
           "status": "NOT_AUDITED",

@@ -1,5 +1,13 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines reception jump recovery
+
+Ordinary Town Road now recovers both diagonal reception jumps when the signed closed handle is the sole blocker. The full capsule moves 20–30 mm laterally through clear space and gravity brings it to the supported approach side. Both jumps landed in under half a second in an actual Solo session. The ordinary three-peer case replicated the supported landings, operated the door and reached absolution. The closed slab and open threshold controls passed. Windows archive `95e6f302bea610dac11c7807d8389767c36f6e0aad32e6cbf6acc007944f65ab` retains all 320 site and 1,115 model resources byte for byte and reproduces all 13 Town Road capture and movement outputs. [Reception acceptance](levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/README.md)
+
+The ordinary Town Road predecessor `3f9c5a0fb74a88b1941ab6508ebc320cb602294a` passed hosted Windows multiplayer, desktop startup and portable executable launch. Gallery verification and Pages staging also passed. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47147950076/job/144401234254) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47147949916/job/144401097782) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47147950051/job/144401099381)
+
+The signed guest rooms lack the planned private sanitary compartments. Begin with the measured mirrored Rooms 2 and 6 while preserving the existing entrances, cupboards, beds and circuit controls. Continue the other guest and service rooms, encounters and the clean-machine installed case. [Guest-room floor and route audit](levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/guest-room-entry-audit.tsv)
+
 ## 2026-12-03 — Town Road in ordinary Eight Pines play
 
 The signed Town Road now dispatches from the regular Castle Solo picker and through ordinary LAN. Windows archive `9dd61916d1d1692c877de387960b8e2807570aee45402536fd5c9c97cfe62262` retains all 320 prior site resources. Eighteen selector checks kept all earlier review revisions available and verified that the network accepts the active revision. The ordinary three-peer case blocked the road crossing, retained plant and laundry interactions, and reached absolution for all peers. Each hunter received 534 credits and 154 XP. [Ordinary Town Road evidence](levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/README.md)

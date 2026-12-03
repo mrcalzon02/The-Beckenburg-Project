@@ -1,0 +1,155 @@
+revision	c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284	collision	9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a
+fields	name	crouch	backward	open	complete	end_x	end_z	room_owners	first_blocked_target
+route	05-manager	false	false	false	false	13.2778	45.0000	[4]	13.2328,45.0000 support=Vec[x=13.232804232804233, y=0.0, z=45.0] []
+route	05-manager	false	true	false	false	12.7381	45.0000	[9]	12.7831,45.0000 support=Vec[x=12.783068783068783, y=0.0, z=45.0] []
+route	05-manager	true	false	false	false	13.2778	45.0000	[4]	13.2328,45.0000 support=Vec[x=13.232804232804233, y=0.0, z=45.0] []
+route	05-manager	true	true	false	false	12.7381	45.0000	[9]	12.7831,45.0000 support=Vec[x=12.783068783068783, y=0.0, z=45.0] []
+route	05-manager	false	false	true	true	9.5000	45.0000	[4, 9]	none
+route	05-manager	false	true	true	true	18.0000	46.0000	[9, 4]	none
+route	05-manager	true	false	true	true	9.5000	45.0000	[4, 9]	none
+route	05-manager	true	true	true	true	18.0000	46.0000	[9, 4]	none
+route	11-laundry-to-plant	false	false	false	false	42.5000	45.6866	[10]	42.5000,45.7313 support=Vec[x=42.5, y=0.0, z=45.73134328358209] []
+route	11-laundry-to-plant	false	true	false	false	42.5000	46.3134	[11]	42.5000,46.2687 support=Vec[x=42.5, y=0.0, z=46.26865671641791] []
+route	11-laundry-to-plant	true	false	false	false	42.5000	45.7313	[10]	42.5000,45.7761 support=Vec[x=42.5, y=0.0, z=45.776119402985074] []
+route	11-laundry-to-plant	true	true	false	false	42.5000	46.2687	[11]	42.5000,46.2239 support=Vec[x=42.5, y=0.0, z=46.223880597014926] []
+route	11-laundry-to-plant	false	false	true	true	42.5000	49.0000	[10, 11]	none
+route	11-laundry-to-plant	false	true	true	true	42.5000	43.0000	[11, 10]	none
+route	11-laundry-to-plant	true	false	true	true	42.5000	49.0000	[10, 11]	none
+route	11-laundry-to-plant	true	true	true	true	42.5000	43.0000	[11, 10]	none
+route	12-plant-to-service	false	false	false	false	45.5582	49.0000	[11]	45.6032,49.0000 support=Vec[x=45.6031746031746, y=0.0, z=49.0] []
+route	12-plant-to-service	false	true	false	false	46.1878	49.0000	[12]	46.1429,49.0000 support=Vec[x=46.142857142857146, y=6.000000115794311E-9, z=49.0] []
+route	12-plant-to-service	true	false	false	false	45.6032	49.0000	[11]	45.6481,49.0000 support=Vec[x=45.648148148148145, y=0.0, z=49.0] []
+route	12-plant-to-service	true	true	false	false	46.1429	49.0000	[12]	46.0979,49.0000 support=Vec[x=46.097883597883595, y=6.314814936684798E-9, z=49.0] []
+route	12-plant-to-service	false	false	true	true	51.0000	37.0000	[11, 12]	none
+route	12-plant-to-service	false	true	true	true	42.5000	49.0000	[12, 11]	none
+route	12-plant-to-service	true	false	true	true	51.0000	37.0000	[11, 12]	none
+route	12-plant-to-service	true	true	true	true	42.5000	49.0000	[12, 11]	none
+route	15-room1	false	false	false	false	13.1607	22.5000	[12]	13.1161,22.5000 support=Vec[x=13.116071428571429, y=0.0, z=22.5] []
+route	15-room1	false	true	false	false	12.6250	22.5000	[0]	12.6696,22.5000 support=Vec[x=12.669642857142858, y=0.0, z=22.5] []
+route	15-room1	true	false	false	false	13.1607	22.5000	[12]	13.1161,22.5000 support=Vec[x=13.116071428571429, y=0.0, z=22.5] []
+route	15-room1	true	true	false	false	12.6250	22.5000	[0]	12.6696,22.5000 support=Vec[x=12.669642857142858, y=0.0, z=22.5] []
+route	15-room1	false	false	true	true	9.5000	22.5000	[12, 0]	none
+route	15-room1	false	true	true	true	14.5000	22.5000	[0, 12]	none
+route	15-room1	true	false	true	true	9.5000	22.5000	[12, 0]	none
+route	15-room1	true	true	true	true	14.5000	22.5000	[0, 12]	none
+route	16-room2	false	false	false	false	13.1607	27.5000	[12]	13.1161,27.5000 support=Vec[x=13.116071428571429, y=0.0, z=27.5] []
+route	16-room2	false	true	false	false	12.6250	27.5000	[1]	12.6696,27.5000 support=Vec[x=12.669642857142858, y=0.0, z=27.5] []
+route	16-room2	true	false	false	false	13.1607	27.5000	[12]	13.1161,27.5000 support=Vec[x=13.116071428571429, y=0.0, z=27.5] []
+route	16-room2	true	true	false	false	12.6250	27.5000	[1]	12.6696,27.5000 support=Vec[x=12.669642857142858, y=0.0, z=27.5] []
+route	16-room2	false	false	true	true	9.5000	27.5000	[12, 1]	none
+route	16-room2	false	true	true	true	14.5000	27.5000	[1, 12]	none
+route	16-room2	true	false	true	true	9.5000	27.5000	[12, 1]	none
+route	16-room2	true	true	true	true	14.5000	27.5000	[1, 12]	none
+route	17-room3	false	false	false	false	13.1607	32.5000	[12]	13.1161,32.5000 support=Vec[x=13.116071428571429, y=0.0, z=32.5] []
+route	17-room3	false	true	false	false	12.6250	32.5000	[2]	12.6696,32.5000 support=Vec[x=12.669642857142858, y=0.0, z=32.5] []
+route	17-room3	true	false	false	false	13.1607	32.5000	[12]	13.1161,32.5000 support=Vec[x=13.116071428571429, y=0.0, z=32.5] []
+route	17-room3	true	true	false	false	12.6250	32.5000	[2]	12.6696,32.5000 support=Vec[x=12.669642857142858, y=0.0, z=32.5] []
+route	17-room3	false	false	true	true	9.5000	32.5000	[12, 2]	none
+route	17-room3	false	true	true	true	14.5000	32.5000	[2, 12]	none
+route	17-room3	true	false	true	true	9.5000	32.5000	[12, 2]	none
+route	17-room3	true	true	true	true	14.5000	32.5000	[2, 12]	none
+route	18-room4	false	false	false	false	13.1607	37.5000	[12]	13.1161,37.5000 support=Vec[x=13.116071428571429, y=0.0, z=37.5] []
+route	18-room4	false	true	false	false	12.6250	37.5000	[3]	12.6696,37.5000 support=Vec[x=12.669642857142858, y=0.0, z=37.5] []
+route	18-room4	true	false	false	false	13.1607	37.5000	[12]	13.1161,37.5000 support=Vec[x=13.116071428571429, y=0.0, z=37.5] []
+route	18-room4	true	true	false	false	12.6250	37.5000	[3]	12.6696,37.5000 support=Vec[x=12.669642857142858, y=0.0, z=37.5] []
+route	18-room4	false	false	true	true	9.5000	37.5000	[12, 3]	none
+route	18-room4	false	true	true	true	14.5000	37.5000	[3, 12]	none
+route	18-room4	true	false	true	true	9.5000	37.5000	[12, 3]	none
+route	18-room4	true	true	true	true	14.5000	37.5000	[3, 12]	none
+route	19-room5	false	false	false	false	38.8393	22.5000	[12]	38.8839,22.5000 support=Vec[x=38.88392857142857, y=0.0, z=22.5] []
+route	19-room5	false	true	false	false	39.3750	22.5000	[5]	39.3304,22.5000 support=Vec[x=39.330357142857146, y=0.0, z=22.5] []
+route	19-room5	true	false	false	false	38.8393	22.5000	[12]	38.8839,22.5000 support=Vec[x=38.88392857142857, y=0.0, z=22.5] []
+route	19-room5	true	true	false	false	39.3750	22.5000	[5]	39.3304,22.5000 support=Vec[x=39.330357142857146, y=0.0, z=22.5] []
+route	19-room5	false	false	true	true	42.5000	22.5000	[12, 5]	none
+route	19-room5	false	true	true	true	37.5000	22.5000	[5, 12]	none
+route	19-room5	true	false	true	true	42.5000	22.5000	[12, 5]	none
+route	19-room5	true	true	true	true	37.5000	22.5000	[5, 12]	none
+route	20-room6	false	false	false	false	38.8393	27.5000	[12]	38.8839,27.5000 support=Vec[x=38.88392857142857, y=0.0, z=27.5] []
+route	20-room6	false	true	false	false	39.3750	27.5000	[6]	39.3304,27.5000 support=Vec[x=39.330357142857146, y=0.0, z=27.5] []
+route	20-room6	true	false	false	false	38.8393	27.5000	[12]	38.8839,27.5000 support=Vec[x=38.88392857142857, y=0.0, z=27.5] []
+route	20-room6	true	true	false	false	39.3750	27.5000	[6]	39.3304,27.5000 support=Vec[x=39.330357142857146, y=0.0, z=27.5] []
+route	20-room6	false	false	true	true	42.5000	27.5000	[12, 6]	none
+route	20-room6	false	true	true	true	37.5000	27.5000	[6, 12]	none
+route	20-room6	true	false	true	true	42.5000	27.5000	[12, 6]	none
+route	20-room6	true	true	true	true	37.5000	27.5000	[6, 12]	none
+route	21-room7	false	false	false	false	38.8393	32.5000	[12]	38.8839,32.5000 support=Vec[x=38.88392857142857, y=0.0, z=32.5] []
+route	21-room7	false	true	false	false	39.3750	32.5000	[7]	39.3304,32.5000 support=Vec[x=39.330357142857146, y=0.0, z=32.5] []
+route	21-room7	true	false	false	false	38.8393	32.5000	[12]	38.8839,32.5000 support=Vec[x=38.88392857142857, y=0.0, z=32.5] []
+route	21-room7	true	true	false	false	39.3750	32.5000	[7]	39.3304,32.5000 support=Vec[x=39.330357142857146, y=0.0, z=32.5] []
+route	21-room7	false	false	true	true	42.5000	32.5000	[12, 7]	none
+route	21-room7	false	true	true	true	37.5000	32.5000	[7, 12]	none
+route	21-room7	true	false	true	true	42.5000	32.5000	[12, 7]	none
+route	21-room7	true	true	true	true	37.5000	32.5000	[7, 12]	none
+route	22-room8	false	false	false	false	38.8393	37.5000	[12]	38.8839,37.5000 support=Vec[x=38.88392857142857, y=0.0, z=37.5] []
+route	22-room8	false	true	false	false	39.3750	37.5000	[8]	39.3304,37.5000 support=Vec[x=39.330357142857146, y=0.0, z=37.5] []
+route	22-room8	true	false	false	false	38.8393	37.5000	[12]	38.8839,37.5000 support=Vec[x=38.88392857142857, y=0.0, z=37.5] []
+route	22-room8	true	true	false	false	39.3750	37.5000	[8]	39.3304,37.5000 support=Vec[x=39.330357142857146, y=0.0, z=37.5] []
+route	22-room8	false	false	true	true	42.5000	37.5000	[12, 8]	none
+route	22-room8	false	true	true	true	37.5000	37.5000	[8, 12]	none
+route	22-room8	true	false	true	true	42.5000	37.5000	[12, 8]	none
+route	22-room8	true	true	true	true	37.5000	37.5000	[8, 12]	none
+point	1	10.350	29.550	[WLD-16 clean room2 S end]
+point	1	10.600	29.550	[WLD-16 clean room2 S end]
+point	1	10.850	29.550	[WLD-16 clean room2 S end]
+point	1	11.100	29.550	[WLD-16 clean room2 S end]
+point	1	11.350	29.550	[WLD-16 clean room2 S end]
+point	1	11.600	29.550	[WLD-16 clean room2 S end]
+point	1	11.850	28.050	[]
+point	1	11.850	28.300	[]
+point	1	11.850	29.550	[WLD-16 clean room2 S end]
+point	1	12.100	28.050	[]
+point	1	12.100	28.300	[]
+point	1	12.100	29.550	[WLD-16 clean room2 S end]
+point	1	12.350	28.050	[]
+point	1	12.350	29.550	[WLD-16 clean room2 S end]
+point	1	12.600	28.050	[WLD-16 clean room2 E end, WLD-16-x-13-27.5-y0 indexed jambs and head]
+point	1	12.600	28.300	[WLD-16 clean room2 E end]
+point	1	12.600	28.550	[WLD-16 clean room2 E end]
+point	1	12.600	28.800	[WLD-16 clean room2 E end]
+point	1	12.600	29.050	[WLD-16 clean room2 E end]
+point	1	12.600	29.300	[WLD-16 clean room2 E end]
+point	1	12.600	29.550	[WLD-16 clean room2 S end, WLD-16 clean room2 E end]
+footprint	1	x 10.350..12.600	z 28.05..29.55	support 70/70	standing 49	crouch 51	y 0.000000000..0.000000000	grade 0.000000..0.000000	visible from arcade at eye 5
+point	6	39.400	28.050	[WLD-16 clean room6 W end, WLD-16-x-39-27.5-y0 indexed jambs and head]
+point	6	39.400	28.300	[WLD-16 clean room6 W end]
+point	6	39.400	28.550	[WLD-16 clean room6 W end]
+point	6	39.400	28.800	[WLD-16 clean room6 W end]
+point	6	39.400	29.050	[WLD-16 clean room6 W end]
+point	6	39.400	29.300	[WLD-16 clean room6 W end]
+point	6	39.400	29.550	[WLD-16 clean room6 S end, WLD-16 clean room6 W end]
+point	6	39.650	28.050	[]
+point	6	39.650	29.550	[WLD-16 clean room6 S end]
+point	6	39.900	28.050	[]
+point	6	39.900	28.300	[]
+point	6	39.900	29.550	[WLD-16 clean room6 S end]
+point	6	40.150	28.050	[]
+point	6	40.150	28.300	[]
+point	6	40.150	29.550	[WLD-16 clean room6 S end]
+point	6	40.400	29.550	[WLD-16 clean room6 S end]
+point	6	40.650	29.550	[WLD-16 clean room6 S end]
+point	6	40.900	29.550	[WLD-16 clean room6 S end]
+point	6	41.150	29.550	[WLD-16 clean room6 S end]
+point	6	41.400	29.550	[WLD-16 clean room6 S end]
+point	6	41.650	29.550	[WLD-16 clean room6 S end]
+footprint	6	x 39.400..41.650	z 28.05..29.55	support 70/70	standing 49	crouch 51	y 0.000000000..0.000000000	grade 0.000000..0.000000	visible from arcade at eye 5
+socket	1	Socket[id=pines-room2-switch, type=switch, room=1, x=6.241, y=1.25, z=26.5, yaw=1.5707963267948966, style=EP-01]
+socket	1	Socket[id=pines-room2-light, type=light, room=1, x=6.424, y=2.35, z=28.35, yaw=0.0, style=native-string]
+socket	1	Socket[id=pines-room2-cupboard, type=hide, room=1, x=7.45, y=0.0, z=28.8, yaw=-1.5707963267948966, style=walk-in-cupboard]
+cover	pines-room2-cupboard	density 0	available false	crouch false	entry sweep 25/25	feet Vec[x=7.45, y=0.0, z=28.8]	owned 1
+cover	pines-room2-cupboard	density 0	available false	crouch true	entry sweep 25/25	feet Vec[x=7.45, y=0.0, z=28.8]	owned 1
+cover	pines-room2-cupboard	density 100	available true	crouch false	entry sweep 25/25	feet Vec[x=7.45, y=0.0, z=28.8]	owned 1
+cover	pines-room2-cupboard	density 100	available true	crouch true	entry sweep 25/25	feet Vec[x=7.45, y=0.0, z=28.8]	owned 1
+socket	6	Socket[id=pines-room6-switch, type=switch, room=6, x=45.758999, y=1.25, z=26.5, yaw=-1.5707963267948966, style=EP-06]
+socket	6	Socket[id=pines-room6-light, type=light, room=6, x=45.576, y=2.35, z=28.35, yaw=0.0, style=native-string]
+socket	6	Socket[id=pines-room6-cupboard, type=hide, room=6, x=44.55, y=0.0, z=28.8, yaw=1.5707963267948966, style=walk-in-cupboard]
+cover	pines-room6-cupboard	density 0	available false	crouch false	entry sweep 25/25	feet Vec[x=44.55, y=0.0, z=28.8]	owned 6
+cover	pines-room6-cupboard	density 0	available false	crouch true	entry sweep 25/25	feet Vec[x=44.55, y=0.0, z=28.8]	owned 6
+cover	pines-room6-cupboard	density 100	available true	crouch false	entry sweep 25/25	feet Vec[x=44.55, y=0.0, z=28.8]	owned 6
+cover	pines-room6-cupboard	density 100	available true	crouch true	entry sweep 25/25	feet Vec[x=44.55, y=0.0, z=28.8]	owned 6
+socket	9	Socket[id=pines-manager-switch, type=switch, room=9, x=6.241, y=1.25, z=43.0, yaw=1.5707963267948966, style=EP-09]
+socket	9	Socket[id=pines-manager-light, type=light, room=9, x=6.424, y=2.35, z=44.599998, yaw=0.0, style=native-string]
+socket	9	Socket[id=pines-manager-cupboard, type=hide, room=9, x=7.55, y=0.0, z=48.0, yaw=-1.5707963267948966, style=walk-in-cupboard]
+cover	pines-manager-cupboard	density 0	available false	crouch false	entry sweep 25/25	feet Vec[x=7.55, y=0.0, z=48.0]	owned 9
+cover	pines-manager-cupboard	density 0	available false	crouch true	entry sweep 25/25	feet Vec[x=7.55, y=0.0, z=48.0]	owned 9
+cover	pines-manager-cupboard	density 100	available true	crouch false	entry sweep 25/25	feet Vec[x=7.55, y=0.0, z=48.0]	owned 9
+cover	pines-manager-cupboard	density 100	available true	crouch true	entry sweep 25/25	feet Vec[x=7.55, y=0.0, z=48.0]	owned 9

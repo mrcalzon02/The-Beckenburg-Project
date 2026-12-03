@@ -77,4 +77,8 @@ final class PinesNativeLevel {
     static NativeInvestigationScene sceneFor(LevelDefinition level) {
         return source().sceneFor(level);
     }
+
+    static boolean isTownRoad(NativeInvestigationScene scene) {
+        return scene == TownRoad.SOURCE.scene();
+    }
 }

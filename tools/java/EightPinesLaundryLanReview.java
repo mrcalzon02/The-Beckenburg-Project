@@ -90,6 +90,7 @@ final class EightPinesLaundryLanReview {
             if (townRoad) at = reviewTownRoadGate(host, live, hunter, witness, at, report);
             at=walk(hunter,at,new Vec(26,0,57));
             if (fittedWestApproach) at = reviewWestArrival(live, hunter, at, report);
+            if (ordinary) at = reviewClosedReceptionJumps(host, live, hunter, witness, at, report);
             at=walk(hunter,at,new Vec(26,0,43),new Vec(26,0,31),new Vec(37.5,0,34),new Vec(37.5,0,43));
             at=NorthwatchDoorRuntime.open(live,replica,live.nativeInvestigation(),hunter,witness,at,1404);
             at=walk(hunter,at,new Vec(42.5,0,43),new Vec(43.7,0,42.38));
@@ -185,6 +186,84 @@ final class EightPinesLaundryLanReview {
         hunter.await("POSTURE|0|0|");
         add(report, "west_arrival_approach", "Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.");
         return at;
+    }
+
+    private static Vec reviewClosedReceptionJumps(LanHost host, HouseMap map, Peer hunter, Peer witness,
+                                                   Vec at, List<String> report) throws Exception {
+        var drive = new Vec(26, 0, 53);
+        var apron = new Vec(18, 0, 53);
+        at = walk(hunter, at, drive, apron);
+        for (double startZ : new double[]{50.35, 50.40}) {
+            require(!map.doorOpen(1401), "Reception door must be closed for the jamb jump");
+            var expectedLaunch = new Vec(18.65, 0, startZ);
+            double sprintDistance = .465;
+            double directionLength = Math.hypot(100, 50);
+            var beforeSprint = new Vec(expectedLaunch.x() + sprintDistance * 100 / directionLength, 0,
+                    expectedLaunch.z() + sprintDistance * 50 / directionLength);
+            at = walk(hunter, at, beforeSprint);
+            positionForSprint(host, hunter, beforeSprint);
+
+            Thread.sleep(150);
+            hunter.client.step(-100, -50, true);
+            hunter.client.jump();
+            hunter.awaitExact("ACCEPT|STEP");
+            var launch = NativeSchoolInteriorReview.body(hunter.await("BODY|0|"));
+            require(Math.hypot(launch.x() - expectedLaunch.x(), launch.z() - expectedLaunch.z()) < .006,
+                    "Sprint missed the recorded reception launch " + expectedLaunch + ", got " + launch);
+            hunter.awaitExact("ACCEPT|JUMP");
+            var takeoff = NativeSchoolInteriorReview.body(hunter.await("BODY|0|"));
+            require(takeoff.y() - launch.y() > .6, "Reception jump did not lift off " + takeoff);
+
+            String landedFrame;
+            try {
+                landedFrame = hunter.awaitMatching(frame -> {
+                    if (!frame.startsWith("BODY|0|")) return false;
+                    var feet = NativeSchoolInteriorReview.body(frame);
+                    return Math.abs(feet.y() - launch.y()) < .04;
+                }, "grounded reception jump from Z" + startZ, 2300);
+            } catch (AssertionError timedOut) {
+                var stopped = host.devAdminSnapshot().hunters().get(0).body();
+                throw new AssertionError("Closed reception jump from " + launch + " did not land: " + stopped, timedOut);
+            }
+            var landed = NativeSchoolInteriorReview.body(landedFrame);
+            var body = host.devAdminSnapshot().hunters().get(0).body();
+            require(landed.x() < launch.x() - .45 && landed.z() < launch.z() - .08
+                            && body.room() == 13 && map.roomAt(landed.x(), landed.y(), landed.z()) == 13
+                            && Math.hypot(landed.x() - body.x(), landed.z() - body.z()) < .002
+                            && Math.abs(landed.y() - body.y()) < .002
+                            && map.traversable(landed.x(), landed.y(), landed.z(), HunterPosture.CROUCH_HEIGHT),
+                    "Oblique reception jump did not land on supported exterior ground " + landed);
+            witness.awaitExact(landedFrame);
+            require(!map.doorOpen(1401), "Reception door opened during a closed-door jump");
+            add(report, "reception_closed_jump_" + startZ, "Sprint-jumped to the closed south reception jamb from "
+                    + launch + ". The host and witness received the same supported outdoor landing " + landed + ".");
+            at = walk(hunter, landed, apron);
+            hunter.client.crouch(false);
+            hunter.await("POSTURE|0|0|");
+        }
+        return walk(hunter, at, drive);
+    }
+
+    private static void positionForSprint(LanHost host, Peer hunter, Vec target) throws Exception {
+        var body = host.devAdminSnapshot().hunters().get(0).body();
+        double dx = target.x() - body.x(), dz = target.z() - body.z();
+        double distance = Math.hypot(dx, dz);
+        if (distance < .002) return;
+        // Two normal input steps can meet at either intersection of their equal-radius
+        // circles. Use the intersection farther south so both steps stay on the apron.
+        double step = .31;
+        require(distance < 2 * step, "Could not position near the reception jump start");
+        double offset = Math.copySign(Math.sqrt(step * step - distance * distance / 4), dx);
+        var midpoint = new Vec(body.x() + dx / 2 - dz / distance * offset, 0,
+                body.z() + dz / 2 + dx / distance * offset);
+        var halfway = stepToward(hunter, body.x(), body.z(), midpoint);
+        stepToward(hunter, halfway.x(), halfway.z(), target);
+    }
+
+    private static Vec stepToward(Peer hunter, double x, double z, Vec target) throws Exception {
+        double dx = target.x() - x, dz = target.z() - z;
+        double scale = 100 / Math.max(Math.abs(dx), Math.abs(dz));
+        return NativeSchoolInteriorReview.step(hunter, 0, (int) Math.round(dx * scale), (int) Math.round(dz * scale));
     }
 
     private static Vec reviewWestArrivalPower(LanHost host, HouseMap map, HouseMap replica, Peer hunter, Peer witness,

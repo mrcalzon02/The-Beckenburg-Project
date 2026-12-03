@@ -2,6 +2,7 @@ package org.beckenburg;
 
 import java.util.*;
 import org.beckenburg.LevelDefinition.*;
+import org.beckenburg.editor.DefaultPlayerMotion;
 
 /** Authored metre-based mission geometry and authoritative physical queries. */
 public final class HouseMap {
@@ -179,9 +180,9 @@ public final class HouseMap {
         // Author access against every potential cupboard, then restore the default.
         configureHiding(100);fixtures=new HauntedFixtures(this);configureHiding(70);
     }
-    private boolean nativeDoorBodyBlocked(Vec feet,double height,double radius){
+    private boolean nativeDoorBodyBlocked(Vec feet,double height,double radius,NativeInvestigationDoor excluded){
         if(nativeInvestigation!=null)for(var door:nativeInvestigation.doors())
-            if(door.pose(doorOpen(door.spec().portal().id())).physics().bodyBlocked(feet,height,radius))return true;
+            if(door!=excluded&&door.pose(doorOpen(door.spec().portal().id())).physics().bodyBlocked(feet,height,radius))return true;
         return false;
     }
 
@@ -480,6 +481,9 @@ public final class HouseMap {
         return capsuleClear(x,y,z,bodyHeight,false);
     }
     private boolean capsuleClear(double x,double y,double z,double bodyHeight,boolean grounded){
+        return capsuleClear(x,y,z,bodyHeight,grounded,null);
+    }
+    private boolean capsuleClear(double x,double y,double z,double bodyHeight,boolean grounded,NativeInvestigationDoor excluded){
         // A fitted physical perimeter can extend beyond the nominal gameplay rooms.
         boolean physicalPerimeter=nativeInvestigation!=null &&
             (site==Site.MONASTERY || level.socket("native_perimeter",13)!=null);
@@ -494,7 +498,7 @@ public final class HouseMap {
         if(parcelBoundary!=null&&parcelBoundary.bodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
         if(nativeSite!=null){
             if(nativePropCollision!=null&&nativePropCollision.blocksBody(x,y,z,bodyHeight,radius))return false;
-            if(nativeDoorBodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
+            if(nativeDoorBodyBlocked(new Vec(x,y,z),bodyHeight,radius,excluded))return false;
             Double sy=van.supportHeight(x,z);boolean blocked=van.collides(x,z,radius)&&y+bodyHeight>van.placement().y()&&y<van.placement().y()+VanStaging.ROOF_Y;
             if(sy!=null)return (!grounded||Math.abs(y-sy)<.08)&&!blocked&&!nativeSite.bodyBlocked(new Vec(x,y,z),bodyHeight,radius);
             if(WorldWater.module(level.water()).bodies().stream().anyMatch(w->y<w.y()-.01&&w.wet(x,z)))return false;
@@ -579,6 +583,27 @@ public final class HouseMap {
         Double floor=supportNear(x,z,(fromY+toY)/2);
         return floor!=null&&floor<=fromY+.0001&&floor>=toY-.0001
             &&traversable(x,floor,z,HunterPosture.CROUCH_HEIGHT)?floor:Double.NaN;
+    }
+    DefaultPlayerMotion.Collision playerJumpCollision(){
+        return new DefaultPlayerMotion.Collision(){
+            public boolean clear(double x,double y,double z,double height){return airborneClear(x,y,z,height);}
+            public double landing(double x,double z,double from,double to){return jumpLanding(x,z,from,to);}
+            public boolean allowLateralDescent(double x,double y,double z,double height){
+                return receptionHandleBlocksDescent(x,y,z,height);
+            }
+        };
+    }
+    private boolean receptionHandleBlocksDescent(double x,double y,double z,double height){
+        if(site!=Site.PINES||nativeInvestigation==null||height!=HunterPosture.CROUCH_HEIGHT
+            ||roomAt(x,y,z)!=13||doorOpen(1401))return false;
+        var feet=new Vec(x,y,z);
+        for(var door:nativeInvestigation.doors()){
+            if(door.spec().portal().id()==1401&&door.closedHandleOnlyBlocks(feet,height,.22)){
+                // Excluding the leaf here identifies the obstruction. Motion still sweeps the full leaf.
+                return PinesNativeLevel.isTownRoad(nativeInvestigation)&&capsuleClear(x,y,z,height,false,door);
+            }
+        }
+        return false;
     }
     /** Swept horizontal input; elevation comes solely from contiguous authored support. */
     public Vec resolveMove(Vec from,double x,double z){return resolveMove(from,x,z,HunterPosture.STANDING_HEIGHT);}

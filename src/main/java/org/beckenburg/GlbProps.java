@@ -12,6 +12,7 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.BitSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -375,6 +376,35 @@ public final class GlbProps {
             return m;
         }catch(IOException failure){throw new IllegalStateException("Model unavailable: "+name,failure);}
     }
+
+    /** Resolve one uniquely named node on the signed packaged source and verify its runtime face ordering. */
+    static BitSet signedNodeFaces(String asset,String expectedSha,String nodeName,Model model)throws IOException{
+        if(!asset.matches("[A-Za-z0-9_-]{1,90}"))throw new IOException("Invalid packaged GLB source ID");
+        try(var in=GlbProps.class.getResourceAsStream("/org/beckenburg/models/"+asset+".glb")){
+            if(in==null)throw new IOException("Missing packaged GLB source "+asset);
+            var source=org.beckenburg.editor.EditorGlbReader.read(in.readNBytes(4_000_001));
+            if(!source.fingerprint().equals(expectedSha)||source.faces().size()!=model.triangles().size())
+                throw new IOException("Runtime faces do not match signed GLB source "+asset);
+            var result=new BitSet();
+            int matchedNode=-1;
+            for(int index=0;index<source.faces().size();index++){
+                var face=source.faces().get(index);
+                var current=model.triangles().get(index);
+                if(!current.equals(sourceTriangle(face,current.material())))
+                    throw new IOException("Runtime face ordering differs from signed GLB source "+asset);
+                int node=face.primitive().node();
+                if(nodeName.equals(source.nodeName(node))){
+                    if(matchedNode>=0&&matchedNode!=node)throw new IOException("Ambiguous signed GLB node "+nodeName);
+                    matchedNode=node;
+                    result.set(index);
+                }
+            }
+            if(result.isEmpty()||result.cardinality()==source.faces().size())
+                throw new IOException("Signed GLB node has no usable face subset "+nodeName);
+            return result;
+        }
+    }
+
     /** Preserve authored atlas resolution during GPU upload; tightly packed UV
      * islands cannot survive an unconditional 128px nearest downsample. */
     public static synchronized int textureWidth(int material){if(material==VAN_MAP_MATERIAL)return vanMapImage.getWidth();int i=material-TEXTURE_BASE;return i>=0&&i<textures.size()?textures.get(i).getWidth():128;}
@@ -621,12 +651,8 @@ public final class GlbProps {
         var result=new ArrayList<Triangle>(source.faces().size());
         for(var face:source.faces()){
             var primitive=face.primitive();
-            int i=face.triangle()*3;
-            var a=primitive.world().get(primitive.indices().get(i));
-            var b=primitive.world().get(primitive.indices().get(i+1));
-            var c=primitive.world().get(primitive.indices().get(i+2));
             int material=primitive.material();
-            var triangle=new Triangle(runtimeCorner(a),runtimeCorner(b),runtimeCorner(c),materialIds[material]);
+            var triangle=sourceTriangle(face,materialIds[material]);
             if(bakedFloors!=null&&bakedFloors.contains(primitive)){
                 var baked=floorBake.apply(triangle);
                 if(baked!=triangle){result.add(baked);continue;}
@@ -652,5 +678,15 @@ public final class GlbProps {
         }
         return new Model(List.copyOf(result));
     }
+
+    private static Triangle sourceTriangle(org.beckenburg.editor.EditorGlbReader.Face face,int material){
+        var primitive=face.primitive();
+        int i=face.triangle()*3;
+        var a=primitive.world().get(primitive.indices().get(i));
+        var b=primitive.world().get(primitive.indices().get(i+1));
+        var c=primitive.world().get(primitive.indices().get(i+2));
+        return new Triangle(runtimeCorner(a),runtimeCorner(b),runtimeCorner(c),material);
+    }
+
     private static Vertex runtimeCorner(org.beckenburg.editor.EditorMeshPipeline.Vertex v){var n=v.normal();return new Vertex(v.x(),v.y(),v.z(),v.u(),v.v(),n==null?0:n.x(),n==null?0:n.y(),n==null?0:n.z());}
 }

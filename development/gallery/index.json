@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16623,
+  "count": 16625,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148749,6 +148749,28 @@
       "bytes": 137436,
       "sha256": "21381813aa2c99e06f5012c6a28c564b9c6151265ea290bb667197a63dd8513f",
       "git_blob_sha": "4104dd8ca3837c39776213e7535170bb4adda645"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-reception-jump/reception-jamb-closed.png",
+      "url": "development/levels/rebuild/captures/eight-pines-reception-jump/reception-jamb-closed.png",
+      "title": "Reception jamb closed",
+      "kind": "Runtime Eight Pines reception door and approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 253135,
+      "sha256": "3f8e67abab09434f5901758be7e852fb8f46955b795b6b1d84fcd035050cb88d",
+      "git_blob_sha": "6cdf4b089f99fc5c396b77bb1a7b445dc5aae85d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-reception-jump/reception-jamb-open.png",
+      "url": "development/levels/rebuild/captures/eight-pines-reception-jump/reception-jamb-open.png",
+      "title": "Reception jamb open",
+      "kind": "Runtime Eight Pines reception door and approach",
+      "width": 880,
+      "height": 580,
+      "bytes": 274144,
+      "sha256": "5d9961badf5e26a927778c9957b7b969478ad29090c6d2dca42b2e6be79672af",
+      "git_blob_sha": "524736ab66f0e7cdcef7c71eebd7c718b4a656a0"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-roadhead-pass/left-arrival-before.png",
