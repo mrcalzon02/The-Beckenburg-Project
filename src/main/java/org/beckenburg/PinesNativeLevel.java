@@ -17,6 +17,8 @@ final class PinesNativeLevel {
     static final String WEST_ARRIVAL_DIRECTORY = "/org/beckenburg/sites/wld-16/west-arrival/";
     static final String TOWN_ROAD_PROPERTY = "beckenburg.review.eightPinesTownRoad";
     static final String TOWN_ROAD_DIRECTORY = "/org/beckenburg/sites/wld-16/town-road/";
+    static final String GUEST_BATH_PROPERTY = "beckenburg.review.eightPinesGuestBath";
+    static final String GUEST_BATH_DIRECTORY = "/org/beckenburg/sites/wld-16/guest-bath/";
 
     private PinesNativeLevel() {}
 
@@ -59,7 +61,13 @@ final class PinesNativeLevel {
                 "pines", "domestic", TOWN_ROAD_DIRECTORY);
     }
 
+    private static final class GuestBath {
+        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-16", "motor-lodge-guest-bath",
+                "pines", "domestic", GUEST_BATH_DIRECTORY);
+    }
+
     private static SurveyedNativeLevel.Source source() {
+        if (Boolean.getBoolean(GUEST_BATH_PROPERTY)) return GuestBath.SOURCE;
         if (Boolean.getBoolean(TOWN_ROAD_PROPERTY)) return TownRoad.SOURCE;
         if (Boolean.getBoolean(WEST_ARRIVAL_PROPERTY)) return WestArrival.SOURCE;
         if (Boolean.getBoolean(CORNER_RETURNS_PROPERTY)) return CornerReturns.SOURCE;
@@ -79,6 +87,7 @@ final class PinesNativeLevel {
     }
 
     static boolean isTownRoad(NativeInvestigationScene scene) {
-        return scene == TownRoad.SOURCE.scene();
+        // The guest-bath fit retains the signed Town Road reception approach and leaf.
+        return scene == TownRoad.SOURCE.scene() || scene == GuestBath.SOURCE.scene();
     }
 }

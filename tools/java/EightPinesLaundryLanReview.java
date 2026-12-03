@@ -24,15 +24,17 @@ final class EightPinesLaundryLanReview {
             case "--corner-returns" -> PinesNativeLevel.CORNER_RETURNS_PROPERTY;
             case "--west-arrival" -> PinesNativeLevel.WEST_ARRIVAL_PROPERTY;
             case "--town-road" -> PinesNativeLevel.TOWN_ROAD_PROPERTY;
+            case "--guest-bath" -> PinesNativeLevel.GUEST_BATH_PROPERTY;
             default -> null;
         };
         if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
             throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> "
                     + "[--ordinary | <roadhead-revision> | --north-ridge <revision> <collision-sha256> "
                     + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256> "
-                    + "| --town-road <revision> <collision-sha256>]");
+                    + "| --town-road <revision> <collision-sha256> | --guest-bath <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
-        boolean townRoad = ordinary || mode.equals("--town-road");
+        boolean guestBath = mode.equals("--guest-bath");
+        boolean townRoad = ordinary || mode.equals("--town-road") || guestBath;
         boolean fittedWestApproach = mode.equals("--west-arrival") || townRoad;
         String expected;
         String expectedCollision=null;
@@ -90,8 +92,10 @@ final class EightPinesLaundryLanReview {
             if (townRoad) at = reviewTownRoadGate(host, live, hunter, witness, at, report);
             at=walk(hunter,at,new Vec(26,0,57));
             if (fittedWestApproach) at = reviewWestArrival(live, hunter, at, report);
-            if (ordinary) at = reviewClosedReceptionJumps(host, live, hunter, witness, at, report);
-            at=walk(hunter,at,new Vec(26,0,43),new Vec(26,0,31),new Vec(37.5,0,34),new Vec(37.5,0,43));
+            if (ordinary || guestBath) at = reviewClosedReceptionJumps(host, live, hunter, witness, at, report);
+            at=walk(hunter,at,new Vec(26,0,43),new Vec(26,0,31));
+            if (guestBath) at = reviewGuestBathrooms(live, replica, hunter, witness, at, report);
+            at=walk(hunter,at,new Vec(37.5,0,34),new Vec(37.5,0,43));
             at=NorthwatchDoorRuntime.open(live,replica,live.nativeInvestigation(),hunter,witness,at,1404);
             at=walk(hunter,at,new Vec(42.5,0,43),new Vec(43.7,0,42.38));
             require(live.roomAt(at.x(),at.y(),at.z())==10,"Authentic laundry route missed room 10");
@@ -186,6 +190,78 @@ final class EightPinesLaundryLanReview {
         hunter.await("POSTURE|0|0|");
         add(report, "west_arrival_approach", "Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.");
         return at;
+    }
+
+    private static Vec reviewGuestBathrooms(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
+                                            Vec at, List<String> report) throws Exception {
+        var court = new Vec(26, 0, 27.5);
+        for (boolean east : new boolean[]{false, true}) {
+            int guestDoor = east ? 1411 : 1407;
+            int bathDoor = east ? 1415 : 1414;
+            int owner = east ? 6 : 1;
+            String room = east ? "room6" : "room2";
+            String bathroom = room + "-bath";
+            var walkway = guestWingPoint(east, 14.4, 27.5);
+            var guestEntry = guestWingPoint(east, 11.95, 27.5);
+            var bedroom = guestWingPoint(east, 9.5, 27.5);
+            var bathApproach = guestWingPoint(east, 9.5, 28.88);
+            var bathThreshold = guestWingPoint(east, 10.55, 28.91);
+            var bathTurn = guestWingPoint(east, 10.55, 28.55);
+            var bathAisle = guestWingPoint(east, 11.35, 28.56);
+            at = walk(hunter, at, court, walkway);
+            at = NorthwatchDoorRuntime.open(map, replica, map.nativeInvestigation(), hunter, witness, at, guestDoor);
+            require(room.equals(map.architecturalRoomAt(at.x(), at.y(), at.z())),
+                    "Live guest entry missed " + room + " at " + at);
+            at = walk(hunter, at, guestEntry, bedroom, bathApproach);
+            openGuestBathroom(map, replica, hunter, witness, at, bathThreshold, bathDoor);
+            at = walk(hunter, at, bathThreshold, bathTurn, bathAisle);
+            require(bathroom.equals(map.architecturalRoomAt(at.x(), at.y(), at.z()))
+                            && map.roomAt(at.x(), at.y(), at.z()) == owner && map.traversable(at.x(), at.y(), at.z()),
+                    "Live bath entry missed the supported child room " + bathroom + " at " + at);
+            var standing = at;
+            witness.awaitMatching(frame -> {
+                if (!frame.startsWith("BODY|0|")) return false;
+                var seen = NativeSchoolInteriorReview.body(frame);
+                return Math.hypot(seen.x() - standing.x(), seen.z() - standing.z()) < .002
+                        && bathroom.equals(replica.architecturalRoomAt(seen.x(), seen.y(), seen.z()))
+                        && replica.roomAt(seen.x(), seen.y(), seen.z()) == owner;
+            }, "replicated guest at " + bathroom, 5000);
+            hunter.client.crouch(true);
+            hunter.await("POSTURE|0|1|");
+            witness.await("POSTURE|0|1|");
+            at = walk(hunter, at, bathTurn, bathThreshold, bathApproach, bedroom, guestEntry, walkway);
+            require(map.roomAt(at.x(), at.y(), at.z()) == 12, "Crouched bath exit missed the court walkway " + at);
+            hunter.client.crouch(false);
+            hunter.await("POSTURE|0|0|");
+            add(report, bathroom, "Operated and crossed both real doors while standing, replicated the hunter inside "
+                    + "the bathroom with its guest room ownership, and crouch-walked back to the court.");
+        }
+        return walk(hunter, at, court, new Vec(26, 0, 31));
+    }
+
+    private static void openGuestBathroom(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
+                                          Vec at, Vec across, int id) throws Exception {
+        var portal = map.level().portals().stream().filter(door -> door.id() == id).findFirst().orElseThrow();
+        require(!map.doorOpen(id) && map.resolveMove(at, across.x(), across.z()) == null,
+                "Closed bathroom leaf did not stop the standing approach " + id);
+        double yaw = Math.atan2(portal.x() - at.x(), portal.z() - at.z());
+        var eye = new LooseClutter.Observer(0, at.x(), at.y(), at.z(), yaw, -.10, true);
+        var target = InteractionFocus.pick(map, eye, List.of());
+        String doorId = Integer.toString(id);
+        require(target != null && target.kind() == InteractionFocus.Kind.DOOR && target.id().equals(doorId),
+                "Live guest bathroom aim missed leaf " + id + " at " + at + " / " + target);
+        hunter.client.turn(Math.floorMod((int)Math.round(Math.toDegrees(yaw)), 360));
+        hunter.client.interact(target, yaw, -.10);
+        hunter.awaitExact("ACCEPT|INTERACT|" + target.name());
+        var snapshot = witness.awaitMatching(frame -> frame.startsWith("DOORS|")
+                        && List.of(frame.substring(6).split(",")).contains(doorId),
+                "witness bathroom door snapshot for " + id, 5000);
+        replica.applyDoorSnapshot(snapshot.substring(6));
+        require(map.doorOpen(id) && replica.doorOpen(id), "Bathroom leaf open state was not replicated " + id);
+    }
+
+    private static Vec guestWingPoint(boolean east, double westX, double z) {
+        return new Vec(east ? 52 - westX : westX, 0, z);
     }
 
     private static Vec reviewClosedReceptionJumps(LanHost host, HouseMap map, Peer hunter, Peer witness,

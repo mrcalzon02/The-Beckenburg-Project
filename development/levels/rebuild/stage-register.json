@@ -6291,6 +6291,7 @@
             "development/levels/rebuild/furnishings/wld-16/placements.json",
             "development/levels/rebuild/eight-pines-laundry-pass/README.md",
             "development/levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/guest-room-entry-audit.tsv",
+            "development/levels/rebuild/eight-pines-guest-bath-pass/README.md",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -6302,9 +6303,11 @@
             "DEV-370",
             "DEV-371",
             "DEV-873",
-            "DEV-894"
+            "DEV-894",
+            "DEV-895",
+            "DEV-896"
           ],
-          "next_action": "Fit the first private sanitary compartments in mirrored guest Rooms 2 and 6. Preserve the signed entry routes, beds, cupboards and circuit access before extending the fit to the remaining guest and service rooms."
+          "next_action": "Extend the verified Rooms 2 and 6 bathroom fit to the remaining six guest rooms. Keep each signed bed, cupboard, circuit and entry route usable, then verify the remaining service rooms."
         },
         "S08": {
           "status": "NOT_AUDITED",

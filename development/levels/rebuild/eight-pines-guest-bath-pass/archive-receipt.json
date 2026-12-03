@@ -1,0 +1,31 @@
+{
+  "previous_commit": "cf4850870aada8282403dd4a505a584e7456eec3",
+  "reconciled_main_commit": "f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844",
+  "previous_windows_archive_sha256": "95e6f302bea610dac11c7807d8389767c36f6e0aad32e6cbf6acc007944f65ab",
+  "windows_archive_sha256": "0e371907dc021b870b52b4cbdd27a99f11026175192ad38d327b55c6e7314207",
+  "windows_archive_bytes": 650043161,
+  "identical_site_resources": 320,
+  "identical_model_resources": 1115,
+  "total_site_resources": 325,
+  "signed_guest_bath_revision": "7034e18ed8e4c70d2a0e3e862cd69141f940a5cbc8c582da9eec97ab23f541b5-41cc8ec15a806d5b",
+  "signed_guest_bath_members": {
+    "motor-lodge-guest-bath.glb": "c5f1d0a74fea67a2f862c929af4d43a750d925e798f6d46c1dde9f7cc69e2771",
+    "motor-lodge-guest-bath.hcs2": "688df1d546c640b673008d8f2181eaee4c92cf8fcfc184ebe78456cceef004e7",
+    "runtime-input.tsv": "a08872cc5029e865acc7401184d1f576cc45b59241ed9f5535fdc9b2c3a0b49b",
+    "door-schedule.tsv": "d4a0ea57637f540238aac2c166db8d3ead2c226e262777251bd35cb14e45612b"
+  },
+  "embedded_image_count": 63,
+  "reproduced_output_sha256": {
+    "guest-room-controls.tsv": "e11a63c111c0dc15103d71a7bff8bae42c61a2d82e3b7119f83eb2d55b54baab",
+    "guest-room-sweeps.tsv": "290372c5e2f1550f82bc6329ecd6ac1ed6dd03e4de97ab4228d70facafff9fb7",
+    "room-2-at-the-door-before.png": "9a524649b7536a85dffa100dbd2877990419d39dbcb802631f31af90d6680ebd",
+    "room-2-at-the-door-fitted.png": "fedbe094e7b39acd7690bf235582ab079e128b6271d5a48f74f9c3b69e72ca5e",
+    "room-6-at-the-door-before.png": "5d2bed096097cb91d94e742aeaa27ea5d730ba05a66697881ac28a9643d33f23",
+    "room-6-at-the-door-fitted.png": "a9c64a6e5df0cd1e76322a36a22848ccbe0148c9278ca45c362b65265049232e",
+    "room2-bath-fixture-fit.png": "c54bbb418e7ed40ae08926adbac860191511a69776523ff594a0c672c3bb658f",
+    "room2-bath-from-bedroom.png": "f9f1f6c448594473592791ccf9d252cc1ca9010cb6a155026322662e0e780dfb",
+    "room2-bath-inside.png": "9ad10819c76988d3d5f2ea5dba79870e21dd2a3db8451246aaeaba71ecf0863a",
+    "room6-bath-from-bedroom.png": "ca7b983b82aab1c8fd0aaa5df780f6099acd53f67927fd384e03334c930a19bd",
+    "room6-bath-inside.png": "ab6a31029ef856cae165797f42efc32c1306956f05ec1f7b64404e7fef70128b"
+  }
+}

@@ -1,5 +1,15 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines private bathrooms in Rooms 2 and 6
+
+The signed Guest Bath review fits the first mirrored private bathrooms. Both original toilets face the aisle, with their pedestals seated on tile and their stock cisterns and waste connections toward the south wall. The prior model and finish are bound in the Blender readback. Both showers have recessed trays, both full-height partitions screen the fixtures from the arcade, and the bath lights follow the parent room circuits. The two new doors and two guest entrances cleared 91 reimported swing poses each. Both postures reached and left the fixtures, and all 88 inherited open and closed route controls passed. [Guest Bath evidence](levels/rebuild/eight-pines-guest-bath-pass/README.md)
+
+Windows archive `0e371907dc021b870b52b4cbdd27a99f11026175192ad38d327b55c6e7314207` retains the 320 prior site resources and 1,115 model resources byte for byte and reproduces all eleven comparison outputs. The named selector is `beckenburg.review.eightPinesGuestBath`. The three-peer case verified both actual bathroom doorways, retained both closed reception recoveries and reached absolution for all peers. Each hunter received 534 credits and 154 XP. The regular Castle Solo picker dispatches the signed Town Road. [Archive receipt](levels/rebuild/eight-pines-guest-bath-pass/archive-receipt.json) · [Named case](levels/rebuild/eight-pines-guest-bath-pass/packaged-named-case.tsv)
+
+The reception recovery predecessor `cf4850870aada8282403dd4a505a584e7456eec3` passed hosted Windows multiplayer, desktop and portable executable launch. The gallery and Pages staging also passed. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47150956506/job/144412084596) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47150956309) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47150956246)
+
+Extend the private bathroom fit to the remaining six guest rooms with their actual bed, cupboard, entry and circuit clearances. The service rooms, encounters and clean-machine install remain part of the map acceptance work.
+
 ## 2026-12-03 — Eight Pines reception jump recovery
 
 Ordinary Town Road now recovers both diagonal reception jumps when the signed closed handle is the sole blocker. The full capsule moves 20–30 mm laterally through clear space and gravity brings it to the supported approach side. Both jumps landed in under half a second in an actual Solo session. The ordinary three-peer case replicated the supported landings, operated the door and reached absolution. The closed slab and open threshold controls passed. Windows archive `95e6f302bea610dac11c7807d8389767c36f6e0aad32e6cbf6acc007944f65ab` retains all 320 site and 1,115 model resources byte for byte and reproduces all 13 Town Road capture and movement outputs. [Reception acceptance](levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/README.md)

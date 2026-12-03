@@ -79,7 +79,7 @@ class GateAsset:
         doc['bufferViews'].append(row)
         self.binary.extend(payload)
         index = len(doc['accessors'])
-        count = len(values) // 3 if accessor_type == 'VEC3' else len(values)
+        count = len(values) // {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[accessor_type]
         row = {'bufferView': view, 'componentType': component, 'count': count, 'type': accessor_type}
         if bounds is not None:
             row['min'], row['max'] = bounds

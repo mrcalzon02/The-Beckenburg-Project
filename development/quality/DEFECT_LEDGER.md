@@ -16,17 +16,45 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-896 — The first fitted Eight Pines toilet faces the bathroom wall
+
+**Status:** FIXED_IN_GUEST_BATH_REVIEW · **Affected:** The original toilets in the mirrored Rooms 2 and 6 bathroom fit
+
+The preliminary placement exposed the rear connection toward the aisle and put the bowl on the wall side.
+
+Cause / uncertainty: The fitted asset's +Z bowl direction was read backward. The original asset geometry and finish are appropriate for the site.
+
+Fix / next action: Rotate the original asset 180 degrees, seat its pedestal on the finished floor and set its rear connection against the south wall. Verify clear circulation at both fixtures.
+
+Evidence and verification: [Placement and source check](../levels/rebuild/eight-pines-guest-bath-pass/reimport-summary.json) and [fixture close-up](../levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-fixture-fit.png)
+
+Older-map obligation: Inspect the actual source bowl, cistern, drain and support rather than inferring front and rear from the overall bounding box.
+
+### DEV-895 — The first Eight Pines shower curb blocks both capsule postures
+
+**Status:** FIXED_IN_GUEST_BATH_REVIEW · **Affected:** Both shower approaches in the mirrored bathroom fit
+
+The first pass has a supported tray behind a raised rigid rim. Standing and crouched sweeps stop before the rim and stop again on the way out.
+
+Cause / uncertainty: The exposed source rim meets the capsule before a foot support sample can reach the raised tray.
+
+Fix / next action: Recess the lower tray assembly into the existing slab, retain the rigid surround and verify the exact approach and return in both postures.
+
+Evidence and verification: [Rejected and fixed fits](../levels/rebuild/eight-pines-guest-bath-pass/rejected-fits.txt) and [fixture sweeps](../levels/rebuild/eight-pines-guest-bath-pass/guest-room-controls.tsv)
+
+Older-map obligation: Measure source shower rim and tray levels separately and verify entry and exit with the full body capsule.
+
 ### DEV-894 — Eight Pines guest rooms lack the planned private sanitary compartments
 
-**Status:** OPEN_SIGNED_GUEST_ROOM_FOOTPRINTS_SURVEYED · **Affected:** Eight Pines guest rooms 1 through 8 and the approaches from both arcades
+**Status:** FIRST_MIRRORED_PAIR_VERIFIED_IN_REVIEW · **Affected:** Eight Pines guest rooms 1 through 8 and the approaches from both arcades
 
 The signed runtime contains a bed in each guest room and the measured room remains a single volume. The eight private sanitary compartments required by the lodge brief are absent.
 
 Cause / uncertainty: The guest rooms retained their sleeping arrangements and door fits before the private child spaces were built.
 
-Fix / next action: Fit the first mirrored pair in Rooms 2 and 6. Verify private enclosure, fixture support, the full doorway swing and each route in both postures. Preserve the existing beds, cupboards and circuit access.
+Fix / next action: Rooms 2 and 6 passed the named bathroom fit, with supported fixtures, privacy, operable doors and retained bedroom routes. Fit and verify the remaining six guest bathrooms.
 
-Evidence and verification: [Lodge brief](../levels/rebuild/wld-16/brief.md) and [supported floor and protected routes](../levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/guest-room-entry-audit.tsv)
+Evidence and verification: [Lodge brief](../levels/rebuild/wld-16/brief.md) and [first mirrored bathroom fit](../levels/rebuild/eight-pines-guest-bath-pass/README.md)
 
 Older-map obligation: Audit lodging sites individually against their approved child-space programs and verify any shared fixture source against the actual room geometry.
 

@@ -707,15 +707,37 @@
   },
   "issues": [
     {
+      "id": "DEV-896",
+      "title": "The first fitted Eight Pines toilet faces the bathroom wall",
+      "status": "FIXED_IN_GUEST_BATH_REVIEW",
+      "affected": "The original toilets in the mirrored Rooms 2 and 6 bathroom fit",
+      "symptom": "The preliminary placement exposed the rear connection toward the aisle and put the bowl on the wall side.",
+      "cause": "The fitted asset's +Z bowl direction was read backward. The original asset geometry and finish are appropriate for the site.",
+      "action": "Rotate the original asset 180 degrees, seat its pedestal on the finished floor and set its rear connection against the south wall. Verify clear circulation at both fixtures.",
+      "older_maps": "Inspect the actual source bowl, cistern, drain and support rather than inferring front and rear from the overall bounding box.",
+      "evidence": "[Placement and source check](../levels/rebuild/eight-pines-guest-bath-pass/reimport-summary.json) and [fixture close-up](../levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-fixture-fit.png)"
+    },
+    {
+      "id": "DEV-895",
+      "title": "The first Eight Pines shower curb blocks both capsule postures",
+      "status": "FIXED_IN_GUEST_BATH_REVIEW",
+      "affected": "Both shower approaches in the mirrored bathroom fit",
+      "symptom": "The first pass has a supported tray behind a raised rigid rim. Standing and crouched sweeps stop before the rim and stop again on the way out.",
+      "cause": "The exposed source rim meets the capsule before a foot support sample can reach the raised tray.",
+      "action": "Recess the lower tray assembly into the existing slab, retain the rigid surround and verify the exact approach and return in both postures.",
+      "older_maps": "Measure source shower rim and tray levels separately and verify entry and exit with the full body capsule.",
+      "evidence": "[Rejected and fixed fits](../levels/rebuild/eight-pines-guest-bath-pass/rejected-fits.txt) and [fixture sweeps](../levels/rebuild/eight-pines-guest-bath-pass/guest-room-controls.tsv)"
+    },
+    {
       "id": "DEV-894",
       "title": "Eight Pines guest rooms lack the planned private sanitary compartments",
-      "status": "OPEN_SIGNED_GUEST_ROOM_FOOTPRINTS_SURVEYED",
+      "status": "FIRST_MIRRORED_PAIR_VERIFIED_IN_REVIEW",
       "affected": "Eight Pines guest rooms 1 through 8 and the approaches from both arcades",
       "symptom": "The signed runtime contains a bed in each guest room and the measured room remains a single volume. The eight private sanitary compartments required by the lodge brief are absent.",
       "cause": "The guest rooms retained their sleeping arrangements and door fits before the private child spaces were built.",
-      "action": "Fit the first mirrored pair in Rooms 2 and 6. Verify private enclosure, fixture support, the full doorway swing and each route in both postures. Preserve the existing beds, cupboards and circuit access.",
+      "action": "Rooms 2 and 6 passed the named bathroom fit, with supported fixtures, privacy, operable doors and retained bedroom routes. Fit and verify the remaining six guest bathrooms.",
       "older_maps": "Audit lodging sites individually against their approved child-space programs and verify any shared fixture source against the actual room geometry.",
-      "evidence": "[Lodge brief](../levels/rebuild/wld-16/brief.md) and [supported floor and protected routes](../levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/guest-room-entry-audit.tsv)"
+      "evidence": "[Lodge brief](../levels/rebuild/wld-16/brief.md) and [first mirrored bathroom fit](../levels/rebuild/eight-pines-guest-bath-pass/README.md)"
     },
     {
       "id": "DEV-893",

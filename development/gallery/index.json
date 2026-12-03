@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16625,
+  "count": 16634,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148507,6 +148507,105 @@
       "bytes": 151857,
       "sha256": "05fe0d700a4627d7d2a336c3ac06c795b87d356360e8babebc2827b6581d164d",
       "git_blob_sha": "7b2009a7e7304bc839818e475b97946f20d5266b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-2-at-the-door-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-2-at-the-door-before.png",
+      "title": "Room 2 at the door before",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 455203,
+      "sha256": "9a524649b7536a85dffa100dbd2877990419d39dbcb802631f31af90d6680ebd",
+      "git_blob_sha": "bb9ae4f3fc5fea991849638ad50f267767019e7f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-2-at-the-door-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-2-at-the-door-fitted.png",
+      "title": "Room 2 at the door fitted",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 352846,
+      "sha256": "fedbe094e7b39acd7690bf235582ab079e128b6271d5a48f74f9c3b69e72ca5e",
+      "git_blob_sha": "a7c1c4ff5c33312eb69b0f514029a66ec2a795ad"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-6-at-the-door-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-6-at-the-door-before.png",
+      "title": "Room 6 at the door before",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 441338,
+      "sha256": "5d2bed096097cb91d94e742aeaa27ea5d730ba05a66697881ac28a9643d33f23",
+      "git_blob_sha": "6dd8b6ac5ff5a351870818c36113218d18aed18d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-6-at-the-door-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room-6-at-the-door-fitted.png",
+      "title": "Room 6 at the door fitted",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 338336,
+      "sha256": "a9c64a6e5df0cd1e76322a36a22848ccbe0148c9278ca45c362b65265049232e",
+      "git_blob_sha": "01bbd551a22ae15473076433e4ffa315cd63f3ff"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-fixture-fit.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-fixture-fit.png",
+      "title": "Room2 bath fixture fit",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 514457,
+      "sha256": "c54bbb418e7ed40ae08926adbac860191511a69776523ff594a0c672c3bb658f",
+      "git_blob_sha": "ca7893ca059a2cbfb55a7e603b8174b56aa5d5dc"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-from-bedroom.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-from-bedroom.png",
+      "title": "Room2 bath from bedroom",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 544851,
+      "sha256": "f9f1f6c448594473592791ccf9d252cc1ca9010cb6a155026322662e0e780dfb",
+      "git_blob_sha": "3ade67808ea8da29ef484bb4d408f0523b1f4f43"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-inside.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-inside.png",
+      "title": "Room2 bath inside",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 575296,
+      "sha256": "9ad10819c76988d3d5f2ea5dba79870e21dd2a3db8451246aaeaba71ecf0863a",
+      "git_blob_sha": "56842f3d14923798155f255eff1eea52ce0e2cf8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room6-bath-from-bedroom.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room6-bath-from-bedroom.png",
+      "title": "Room6 bath from bedroom",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 561293,
+      "sha256": "ca7b983b82aab1c8fd0aaa5df780f6099acd53f67927fd384e03334c930a19bd",
+      "git_blob_sha": "200540f947f7f3813baeda8df66a0440898d3f2a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room6-bath-inside.png",
+      "url": "development/levels/rebuild/captures/eight-pines-guest-bath-pass/room6-bath-inside.png",
+      "title": "Room6 bath inside",
+      "kind": "Runtime Eight Pines private bathrooms and guest room approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 591628,
+      "sha256": "ab6a31029ef856cae165797f42efc32c1306956f05ec1f7b64404e7fef70128b",
+      "git_blob_sha": "4855a61c251b8d9f11b6dc3ab300868ba612cbb1"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/laundry-west-approach-before.png",
