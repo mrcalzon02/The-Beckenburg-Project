@@ -1,8 +1,8 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2209,
-  "unique_local_file_hashes": 2027,
+  "local_files": 2210,
+  "unique_local_file_hashes": 2028,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
@@ -12,7 +12,7 @@
     "additional_custom_model_sources": 231,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
-    "native_map_exports": 304
+    "native_map_exports": 305
   },
   "archive_index": {
     "path": "development/assets/local-library-manifest.json",
@@ -27572,6 +27572,20 @@
       "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
       "sha256": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
       "bytes": 14919856
+    },
+    {
+      "id": "motor-lodge-manager-toilet-fit",
+      "label": "motor-lodge-manager-toilet-fit",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-manager-toilet-fit/motor-lodge-manager-toilet-fit.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "268694524a91ea89805126bb94a1a07e78015d38325ce5e93fa8e4a37223ed0e",
+      "bytes": 14919860
     },
     {
       "id": "motor-lodge-north-ridge",

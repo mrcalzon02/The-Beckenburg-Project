@@ -1,0 +1,10 @@
+Current signed Manager Story bathroom fit from the packaged Windows JAR.
+PASS 14 manager bathroom aisle and body collision checks
+MANAGER STORY cb839bf13a9cfb16a43ca38a766d6235fd439a64574293cd7fe43840098af3da-2dca4f147f800dae -> 6a2e90851f10f49a143b57589120ef0f1f5e45bf8594f22f4dca9f9eb75d2b29-e6224c03b31e96e7
+COLLISION 12e0452c521aa4f9b7341c8d0cd01596c81bddd2a971f4e753e0a09817f863bb -> cdf69bde37d60545a1034075f0873dd404d2728533265221c6ce1c951925182a
+PASS 302 walk sweeps, 63 jump and landing controls, two signed tabletop objects
+
+Historical signed Manager Story from the same packaged Windows JAR.
+MANAGER STORY cb839bf13a9cfb16a43ca38a766d6235fd439a64574293cd7fe43840098af3da-2dca4f147f800dae -> e7a24ac90d4c57cbd60e93369801ebc22ba081b8e58e103b1e94efb6d1955f42-e6224c03b31e96e7
+COLLISION 12e0452c521aa4f9b7341c8d0cd01596c81bddd2a971f4e753e0a09817f863bb -> 41c438f82c533ac85a9c8a32bab954af998409532bad69a017efc4edf7a28071
+PASS 302 walk sweeps, 63 jump and landing controls, two signed tabletop objects

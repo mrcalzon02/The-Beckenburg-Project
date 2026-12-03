@@ -34,7 +34,9 @@ final class PinesNativeLevel {
     static final String HEATING_PLANT_PROPERTY = "beckenburg.review.eightPinesHeatingPlant";
     static final String HEATING_PLANT_DIRECTORY = "/org/beckenburg/sites/wld-16/heating-plant/";
     static final String MANAGER_STORY_PROPERTY = "beckenburg.review.eightPinesManagerStory";
+    static final String MANAGER_STORY_BASELINE_PROPERTY = "beckenburg.review.eightPinesManagerStoryBaseline";
     static final String MANAGER_STORY_DIRECTORY = "/org/beckenburg/sites/wld-16/manager-story/";
+    static final String MANAGER_TOILET_FIT_DIRECTORY = "/org/beckenburg/sites/wld-16/manager-toilet-fit/";
     private static final Set<NativeInvestigationScene> TOWN_ROAD_SCENES =
             Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
 
@@ -113,8 +115,13 @@ final class PinesNativeLevel {
         private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-manager-story", MANAGER_STORY_DIRECTORY);
     }
 
+    private static final class ManagerToiletFit {
+        private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-manager-toilet-fit", MANAGER_TOILET_FIT_DIRECTORY);
+    }
+
     private static SurveyedNativeLevel.Source source() {
-        if (Boolean.getBoolean(MANAGER_STORY_PROPERTY)) return ManagerStory.SOURCE;
+        if (Boolean.getBoolean(MANAGER_STORY_PROPERTY)) return ManagerToiletFit.SOURCE;
+        if (Boolean.getBoolean(MANAGER_STORY_BASELINE_PROPERTY)) return ManagerStory.SOURCE;
         if (Boolean.getBoolean(HEATING_PLANT_PROPERTY)) return HeatingPlant.SOURCE;
         if (Boolean.getBoolean(MANAGER_LIVING_PROPERTY)) return ManagerLiving.SOURCE;
         if (Boolean.getBoolean(MANAGER_BATH_PROPERTY)) return ManagerBath.SOURCE;

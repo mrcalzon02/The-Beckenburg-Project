@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-906 — The Eight Pines manager toilet stood off its finished wall
+
+**Status:** CORRECTED_IN_MANAGER_TOILET_FIT · **Affected:** The original toilet in the Eight Pines manager bathroom
+
+The cistern lid was 29.8 mm off the north tile and the bowl left 582 mm to the opposite partition.
+
+Cause / uncertainty: The original placement used the waste pipe's rear edge as the wall reference.
+
+Fix / next action: Seat the cistern lid at the finished tile. Center the original toilet between the basin and shower and register its collision at the same pose. Check the pedestal, the concealed waste connection and the approach in both postures.
+
+Evidence and verification: [Eight Pines placement correction](../levels/rebuild/eight-pines-manager-toilet-fit/README.md)
+
+Older-map obligation: Review the cistern and waste connection separately anywhere the same model has been placed against a wall.
+
 ### DEV-905 — The solo loose-object prompt can select the ledger while aiming at the mug
 
 **Status:** FIXED_IN_MANAGER_STORY_REVIEW · **Affected:** The solo prompt and direct pickup path for close authored loose objects on the Eight Pines manager's side table

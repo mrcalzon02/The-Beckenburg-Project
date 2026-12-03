@@ -1,0 +1,47 @@
+{
+  "blender": "5.0.0",
+  "checks": [
+    {
+      "stem": "motor-lodge-manager-story",
+      "compare_triangles": 750,
+      "max_position_error_m": 3.814697265625e-06,
+      "uv_layers": 1,
+      "materials": [
+        "toilet_mp_1"
+      ],
+      "bounds_m": [
+        [
+          11.018798828125,
+          -4.693865776062012e-06,
+          40.24100875854492
+        ],
+        [
+          11.581201553344727,
+          1.0063519477844238,
+          41.13777160644531
+        ]
+      ]
+    },
+    {
+      "stem": "motor-lodge-manager-toilet-fit",
+      "compare_triangles": 750,
+      "max_position_error_m": 3.814697265625e-06,
+      "uv_layers": 1,
+      "materials": [
+        "toilet_mp_1"
+      ],
+      "bounds_m": [
+        [
+          11.074548721313477,
+          -4.693865776062012e-06,
+          40.211509704589844
+        ],
+        [
+          11.636951446533203,
+          1.0063519477844238,
+          41.108272552490234
+        ]
+      ]
+    }
+  ]
+}

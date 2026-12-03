@@ -401,6 +401,10 @@ mkdir -p "$pines_resource/manager-story"
 for member in motor-lodge-manager-story.glb motor-lodge-manager-story.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/eight-pines-manager-story-pass/$member" "$pines_resource/manager-story/$member"
 done
+mkdir -p "$pines_resource/manager-toilet-fit"
+for member in motor-lodge-manager-toilet-fit.glb motor-lodge-manager-toilet-fit.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-manager-toilet-fit/$member" "$pines_resource/manager-toilet-fit/$member"
+done
 
 elara_packet=development/levels/rebuild/saint-elara
 elara_resource=build/classes/org/beckenburg/sites/wld-15

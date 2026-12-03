@@ -786,6 +786,7 @@ def classify_capture(path):
     elif '/rebuild/captures/eight-pines-manager-living-pass/' in path:kind='Runtime Eight Pines manager kitchenette and sitting area'
     elif '/rebuild/captures/eight-pines-heating-plant-pass/' in path:kind='Runtime Eight Pines heating room, pipework and roof flue'
     elif '/rebuild/captures/eight-pines-manager-story-pass/' in path:kind='Runtime Eight Pines manager register and mug interactions'
+    elif '/rebuild/captures/eight-pines-manager-toilet-fit/' in path:kind='Runtime Eight Pines manager bathroom placement and circulation'
     elif '/rebuild/captures/gallows-roadhead-pass/' in path:kind='Runtime Gallows rail cut, gate and road continuation'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'

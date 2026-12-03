@@ -13,7 +13,7 @@ PINES_NATIVE_DIRECTORIES = {
     'eight-pines-manager-bath-pass',
     'eight-pines-manager-living-pass',
     'eight-pines-heating-plant-pass',
-    'eight-pines-manager-story-pass',
+    'eight-pines-manager-story-pass', 'eight-pines-manager-toilet-fit',
 }
 
 def write_atomic(path,raw):

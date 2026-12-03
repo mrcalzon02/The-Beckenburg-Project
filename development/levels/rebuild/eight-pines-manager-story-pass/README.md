@@ -6,7 +6,7 @@ The manager's side table now holds the original clothbound register and chipped 
 
 The two actual tabletop triangles support loose objects. The walking and jump checks use the same player surfaces as the signed Heating Plant layout. The signed GLB, all 483 other native collision records and the door schedule remain exact. The site has 33 accessible spaces.
 
-Launch the packaged game with `-Dbeckenburg.review.eightPinesManagerStory=true` and select Eight Pines from Castle dispatch to review the fit. The regular Castle Solo picker loads signed Town Road.
+Launch the packaged game with `-Dbeckenburg.review.eightPinesManagerStory=true` and select Eight Pines from Castle dispatch. This opens the current [manager bathroom placement review](../eight-pines-manager-toilet-fit/README.md) with both belongings. In newer packages, use `-Dbeckenburg.review.eightPinesManagerStoryBaseline=true` to open the exact layout recorded below. The regular Castle Solo picker loads signed Town Road.
 
 ## Tabletop and interactions
 

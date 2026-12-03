@@ -21,12 +21,19 @@ import javax.imageio.ImageIO;
 import org.beckenburg.LevelDefinition.Vec;
 import org.beckenburg.editor.DefaultPlayerMotion;
 
-/** Reviews the signed Eight Pines tabletop belongings through actual player and loose-object physics. */
+/** Reviews the signed Eight Pines manager fit through actual player and loose-object physics. */
 final class EightPinesManagerStoryReview {
     private static final HouseMap.Site SITE = HouseMap.Site.PINES;
     private static final String PROPERTY = "beckenburg.review.eightPinesManagerStory";
+    private static final String BASELINE_PROPERTY = "beckenburg.review.eightPinesManagerStoryBaseline";
     private static final String RESOURCE = "/org/beckenburg/sites/wld-16/manager-story/";
     private static final String STEM = "motor-lodge-manager-story";
+    private static final String STORY_HCS = "41c438f82c533ac85a9c8a32bab954af998409532bad69a017efc4edf7a28071";
+    private static final String FIT_RESOURCE = "/org/beckenburg/sites/wld-16/manager-toilet-fit/";
+    private static final String FIT_STEM = "motor-lodge-manager-toilet-fit";
+    private static final String TOILET = "Eight Pines manager bath toilet";
+    private static final String BATH_FLOOR = "Eight Pines manager bath supported tile floor";
+    private static final double TOILET_X = .05575, TOILET_Z = -.0295;
     private static final String PRIOR_PROPERTY = "beckenburg.review.eightPinesHeatingPlant";
     private static final String PRIOR_RESOURCE = "/org/beckenburg/sites/wld-16/heating-plant/";
     private static final String PRIOR_STEM = "motor-lodge-heating-plant";
@@ -39,13 +46,13 @@ final class EightPinesManagerStoryReview {
     private static final int MANAGER = 9;
     private static final double TOP = .6400001645088196;
     private static final boolean[] BOTH = {false, true};
-    private static final List<String> MEMBERS = List.of(STEM + ".glb", STEM + ".hcs2", "runtime-input.tsv", "door-schedule.tsv");
     private static final List<String> MANAGER_MASKS = List.of("", "1402", "1422", "1402,1422");
 
     private record Belonging(String key, LooseClutter.Kind kind, double x, double z, double yaw, String hash, String note, String capture) {}
     private record Route(String name, boolean blocked, List<String> masks, List<Vec> points) {}
     private record Trace(Vec end, Vec blocked) { boolean complete() { return blocked == null; } }
     private record Jump(Vec feet, boolean airborne, int owner) {}
+    private record BathView(String name, Vec feet, Vec target, boolean crouched) {}
 
     private static final Belonging LEDGER = new Belonging("PINES_MANAGER_TRAVELLER_REGISTER", LooseClutter.Kind.BOOK, 10.57, 49.405, -.21,
             "cbeb20e3f7d0575e196cc3c14c6b16607a2c9d1623cb22301b62f523126a3bc8",
@@ -60,6 +67,9 @@ final class EightPinesManagerStoryReview {
                 "EightPinesManagerStoryReview <output> --isolated|--packaged <signed-packet>");
         Path out = Files.createDirectories(Path.of(args[0])), packet = Path.of(args[2]);
         boolean packaged = args[1].equals("--packaged");
+        boolean toiletFit = Files.isRegularFile(packet.resolve(FIT_STEM + ".glb"));
+        String property = !toiletFit && PinesNativeLevel.class.getResource(FIT_RESOURCE + "source-hashes.tsv") != null
+                ? BASELINE_PROPERTY : PROPERTY;
         System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
                 .forEach(System::clearProperty);
         var ordinary = new HouseMap(SITE);
@@ -71,15 +81,23 @@ final class EightPinesManagerStoryReview {
                         && HouseMap.forNetworkRevision(SITE, PRIOR_REVISION).nativeInvestigation() == prior.nativeInvestigation(),
                 "Wrong signed Heating Plant predecessor");
         System.clearProperty(PRIOR_PROPERTY);
-        var fitted = loadFitted(packet, packaged);
-        verifyAuthority(prior, fitted, packet);
+        var fitted = loadFitted(packet, packaged, toiletFit, property);
+        verifyAuthority(prior, fitted, packet, toiletFit);
         var routes = verifyRoutes(prior, fitted);
         var jumps = verifyJumps(prior, fitted, ordinary, packaged);
         var items = verifyBelongings(prior, fitted, out);
+        if (toiletFit) {
+            var baseline = loadToiletBaseline(packaged);
+            check(physics(baseline).sha256().equals(STORY_HCS), "Wrong historical Manager Story bathroom baseline");
+            var bath = verifyToiletAisle(baseline, fitted);
+            Files.write(out.resolve("manager-toilet-aisle.tsv"), bath);
+            captureToiletViews(baseline, fitted, out);
+            System.out.println("PASS " + (bath.size()-1) + " manager bathroom aisle and body collision checks");
+        }
         if (packaged) {
             System.setProperty(PRIOR_PROPERTY, "true");
             check(new HouseMap(SITE).nativeInvestigation() == fitted.nativeInvestigation(), "Heating Plant took precedence over Manager Story");
-            System.clearProperty(PROPERTY);
+            System.clearProperty(property);
             check(new HouseMap(SITE).nativeInvestigation() == prior.nativeInvestigation(), "Clearing Manager Story changed Heating Plant");
             rejectInactive(fitted.level().revision());
             System.clearProperty(PRIOR_PROPERTY);
@@ -94,16 +112,18 @@ final class EightPinesManagerStoryReview {
         System.out.println("PASS " + (routes.size()-1) + " walk sweeps, " + (jumps.size()-1) + " jump and landing controls, two signed tabletop objects");
     }
 
-    private static HouseMap loadFitted(Path packet, boolean packaged) throws Exception {
+    private static HouseMap loadFitted(Path packet, boolean packaged, boolean toiletFit, String property) throws Exception {
         var signatures = new LinkedHashMap<String, String>();
-        var folder = packaged ? RESOURCE : "/";
+        String stem = toiletFit ? FIT_STEM : STEM;
+        String folder = packaged ? (toiletFit ? FIT_RESOURCE : RESOURCE) : "/";
+        var members = List.of(stem + ".glb", stem + ".hcs2", "runtime-input.tsv", "door-schedule.tsv");
         for (String line : Files.readAllLines(packet.resolve("source-hashes.tsv"))) {
             String[] fields = line.split("\t", -1);
             check(fields.length == 2 && fields[1].matches("[0-9a-f]{64}") && signatures.put(fields[0], fields[1]) == null,
                     "Invalid Manager Story signature " + line);
         }
-        check(signatures.size() == MEMBERS.size() && signatures.keySet().containsAll(MEMBERS), "Incomplete story signatures");
-        var names = new ArrayList<>(MEMBERS);
+        check(signatures.size() == members.size() && signatures.keySet().containsAll(members), "Incomplete story signatures");
+        var names = new ArrayList<>(members);
         names.add("source-hashes.tsv");
         for (String name : names) {
             byte[] bytes = Files.readAllBytes(packet.resolve(name));
@@ -114,21 +134,37 @@ final class EightPinesManagerStoryReview {
         }
         HouseMap fitted;
         if (packaged) {
-            System.setProperty(PROPERTY, "true");
+            System.setProperty(property, "true");
             fitted = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, fitted.level().revision()).nativeInvestigation() == fitted.nativeInvestigation(),
                     "Manager Story does not serve the named network revision");
             rejectInactive(ORDINARY_REVISION);
             rejectInactive(PRIOR_REVISION);
         } else {
-            var source = SurveyedNativeLevel.load("wld-16", STEM, "pines", "domestic", folder);
+            var source = SurveyedNativeLevel.load("wld-16", stem, "pines", "domestic", folder);
             fitted = new HouseMap(SITE, source.level(), null, source.scene());
         }
-        check(physics(fitted).sha256().equals(signatures.get(STEM + ".hcs2")), "Runtime missed the signed Manager Story HCS");
+        check(physics(fitted).sha256().equals(signatures.get(stem + ".hcs2")), "Runtime missed the signed Manager Story HCS");
         return fitted;
     }
 
-    private static void verifyAuthority(HouseMap prior, HouseMap fitted, Path packet) throws Exception {
+    private static HouseMap loadToiletBaseline(boolean packaged) throws Exception {
+        if (!packaged) {
+            var original = SurveyedNativeLevel.load("wld-16", STEM, "pines", "domestic", RESOURCE);
+            return new HouseMap(SITE, original.level(), null, original.scene());
+        }
+        System.clearProperty(PROPERTY);
+        System.setProperty(BASELINE_PROPERTY, "true");
+        var baseline = new HouseMap(SITE);
+        check(HouseMap.forNetworkRevision(SITE, baseline.level().revision()).nativeInvestigation() == baseline.nativeInvestigation(),
+                "Historical Manager Story does not serve its named network revision");
+        System.clearProperty(BASELINE_PROPERTY);
+        System.setProperty(PROPERTY, "true");
+        rejectInactive(baseline.level().revision());
+        return baseline;
+    }
+
+    private static void verifyAuthority(HouseMap prior, HouseMap fitted, Path packet, boolean toiletFit) throws Exception {
         var a = prior.level();
         var b = fitted.level();
         var oldScene = prior.nativeInvestigation();
@@ -163,9 +199,95 @@ final class EightPinesManagerStoryReview {
                     "Wrong original loose GLB " + item.kind().mesh());
         }
         var oldModel = resourceBytes(PRIOR_RESOURCE + PRIOR_STEM + ".glb");
-        check(digest(oldModel).equals(PRIOR_GLB) && Arrays.equals(oldModel, Files.readAllBytes(packet.resolve(STEM + ".glb"))),
+        var storyModel = toiletFit ? resourceBytes(RESOURCE + STEM + ".glb") : Files.readAllBytes(packet.resolve(STEM + ".glb"));
+        var storyPhysics = toiletFit ? resourceBytes(RESOURCE + STEM + ".hcs2") : Files.readAllBytes(packet.resolve(STEM + ".hcs2"));
+        check(digest(oldModel).equals(PRIOR_GLB) && Arrays.equals(oldModel, storyModel),
                 "Manager Story changed the inherited static GLB");
-        verifyBearingBytes(resourceBytes(PRIOR_RESOURCE + PRIOR_STEM + ".hcs2"), Files.readAllBytes(packet.resolve(STEM + ".hcs2")));
+        verifyBearingBytes(resourceBytes(PRIOR_RESOURCE + PRIOR_STEM + ".hcs2"), storyPhysics);
+        if (toiletFit) {
+            check(digest(storyPhysics).equals(STORY_HCS), "Historical Manager Story HCS changed");
+            var storyLayout = new String(resourceBytes(RESOURCE + "runtime-input.tsv"), StandardCharsets.UTF_8).lines().toList();
+            check(storyLayout.subList(1, storyLayout.size()).equals(layout.subList(1, layout.size())),
+                    "Toilet placement changed the inherited Manager Story layout");
+            verifyToiletBytes(storyPhysics, Files.readAllBytes(packet.resolve(FIT_STEM + ".hcs2")));
+        }
+    }
+
+    private static void verifyToiletBytes(byte[] before, byte[] after) {
+        check(before.length == after.length && Arrays.equals(before, 0, 12, after, 0, 12), "Native collision layout changed shape");
+        var original = ByteBuffer.wrap(before);
+        var fitted = ByteBuffer.wrap(after);
+        original.position(12);
+        int moved = 0;
+        while (original.hasRemaining()) {
+            int component = original.position();
+            var name = new byte[Short.toUnsignedInt(original.getShort())];
+            original.get(name);
+            original.get();
+            int count = original.getInt();
+            int start = original.position(), end = start + count * 37;
+            if (new String(name, StandardCharsets.UTF_8).equals(TOILET)) {
+                moved++;
+                check(count == 750 && Arrays.equals(before, component, start, after, component, start), "Original toilet collision identity changed");
+                for (int i = start; i < end; i += 37) {
+                    check(before[i+36] == after[i+36], "Toilet collision flags changed");
+                    for (int v = i; v < i+36; v += 12) {
+                        check(Math.abs(fitted.getFloat(v) - original.getFloat(v) - TOILET_X) < .000002
+                                        && fitted.getInt(v+4) == original.getInt(v+4)
+                                        && Math.abs(fitted.getFloat(v+8) - original.getFloat(v+8) - TOILET_Z) < .000004,
+                                "Toilet triangle did not follow the fitted model placement");
+                    }
+                }
+            } else {
+                check(Arrays.equals(before, component, end, after, component, end), "Unrelated collision changed during toilet placement");
+            }
+            original.position(end);
+        }
+        check(moved == 1, "Expected one moved manager toilet collision component");
+    }
+
+    private static List<String> verifyToiletAisle(HouseMap baseline, HouseMap fitted) {
+        baseline.applyDoorSnapshot("1422");
+        fitted.applyDoorSnapshot("1422");
+        var rows = new ArrayList<>(List.of("route\tz_m\tcrouched\treversed\told_completed\tfitted_completed\tfitted_tile_samples"));
+        for (double z : new double[]{41.35, 41.42, 41.48}) for (boolean crouched : BOTH) for (boolean reversed : BOTH) {
+            Vec left = at(10.79, z), right = at(11.68, z);
+            var path = reversed ? List.of(right, left) : List.of(left, right);
+            var before = walk(baseline, path, crouched);
+            var after = walk(fitted, path, crouched);
+            check(after.complete() && before.complete() == (z > 41.35), "Unexpected transverse aisle clearance at " + z + " " + before + " " + after);
+            int samples = 0;
+            for (double x = left.x(); x <= right.x(); x += .04) {
+                Vec feet = supported(fitted, at(x, z), crouched);
+                var collision = physics(fitted);
+                var support = collision.support(x, z, feet.y(), .008);
+                var space = fitted.nativeInvestigation().spaceAt(x, feet.y(), z);
+                check(support != null && Math.abs(support.y() - .004) < .00001
+                                && collision.componentName(collision.triangle(support.triangle()).component()).equals(BATH_FLOOR)
+                                && space != null && space.id().equals("manager-bath"), "Aisle lost signed bath tile support at " + feet);
+                samples++;
+            }
+            rows.add("bath aisle\t" + z + "\t" + crouched + "\t" + reversed + "\t" + before.complete() + "\t" + after.complete() + "\t" + samples);
+        }
+        for (boolean crouched : BOTH) {
+            var path = List.of(at(11.35575, 41.42), at(11.35575, 41.03));
+            var before = walk(baseline, path, crouched);
+            var after = walk(fitted, path, crouched);
+            check(!before.complete() && !after.complete() && before.end().z() > after.end().z(), "A fitted toilet must still obstruct its bowl approach");
+            rows.add("bowl body contact\t41.03\t" + crouched + "\tfalse\tfalse\tfalse\t0");
+        }
+        return rows;
+    }
+
+    private static void captureToiletViews(HouseMap baseline, HouseMap fitted, Path out) throws Exception {
+        for (var view : List.of(new BathView("manager-bath-entry", at(9.33, 41.08), new Vec(11.12, 1.10, 41.02), false),
+                new BathView("manager-toilet-mount", at(11.92, 41.32), new Vec(11.33, .51, 40.80), false),
+                new BathView("manager-toilet-side", at(11.92, 41.32), new Vec(11.32, .46, 40.74), true))) {
+            capture(baseline, view.feet(), view.target(), out.resolve(view.name() + "-before.png"), null, view.crouched());
+            capture(fitted, view.feet(), view.target(), out.resolve(view.name() + "-after.png"), null, view.crouched());
+        }
+        baseline.applyDoorSnapshot("");
+        fitted.applyDoorSnapshot("");
     }
 
     private static void verifyBearingBytes(byte[] before, byte[] after) {
@@ -463,10 +585,15 @@ final class EightPinesManagerStoryReview {
     }
 
     private static void capture(HouseMap map, Vec point, Vec target, Path out, String note) throws Exception {
-        var feet = supported(map, point, false);
-        var pose = look(0, feet, target, false);
+        capture(map, point, target, out, note, false);
+    }
+
+    private static void capture(HouseMap map, Vec point, Vec target, Path out, String note, boolean crouched) throws Exception {
+        var feet = supported(map, point, crouched);
+        var pose = look(0, feet, target, crouched);
         var renderer = new SceneRenderer();
         renderer.setRenderSize(900, 600);
+        if (crouched) renderer.setFieldOfView(103);
         renderer.setPsxPreset(PsxPipeline.Preset.OFF);
         renderer.x = feet.x();
         renderer.z = feet.z();

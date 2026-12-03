@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16669,
+  "count": 16673,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -149079,6 +149079,50 @@
       "bytes": 314462,
       "sha256": "57178911d9735337b7ea0cdfb290744bfc72925dd1896cf8cd515459c16d3815",
       "git_blob_sha": "5db00a713011b818a0740e3a4d683e01669968ea"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-bath-entry-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-bath-entry-after.png",
+      "title": "Manager bath entry after",
+      "kind": "Runtime Eight Pines manager bathroom placement and circulation",
+      "width": 900,
+      "height": 600,
+      "bytes": 583001,
+      "sha256": "616d29539a57733ee7f593eb2e899d6c12d93d53e83f1443ffe25172806c98d1",
+      "git_blob_sha": "8fd4f39f02559e01bf674e39f89bef965f61a8a3"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-bath-entry-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-bath-entry-before.png",
+      "title": "Manager bath entry before",
+      "kind": "Runtime Eight Pines manager bathroom placement and circulation",
+      "width": 900,
+      "height": 600,
+      "bytes": 583055,
+      "sha256": "999a20eca4d01cfbdc597049e100a5d962d458b36ed968e80a7c1fedc65769a1",
+      "git_blob_sha": "73f08a2d28c943889a58e57bd19041aa452ba69d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-toilet-side-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-toilet-side-after.png",
+      "title": "Manager toilet side after",
+      "kind": "Runtime Eight Pines manager bathroom placement and circulation",
+      "width": 900,
+      "height": 600,
+      "bytes": 520901,
+      "sha256": "83baa397858d223a9dae9b34bc7b0ea9c205a2f3f04e70ce375dfb9b10fbafaa",
+      "git_blob_sha": "991da6d209727fa3436652abf43b8ad11161867f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-toilet-side-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-toilet-fit/manager-toilet-side-before.png",
+      "title": "Manager toilet side before",
+      "kind": "Runtime Eight Pines manager bathroom placement and circulation",
+      "width": 900,
+      "height": 600,
+      "bytes": 525544,
+      "sha256": "c3b585b08bc7047f327faadd383d6ef0b31b32f26d8526e26c27d3e1a9138169",
+      "git_blob_sha": "bba4c958fac7f9f66dad1a31edb1bed1a21c8dd3"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-before.png",
