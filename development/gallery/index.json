@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16614,
+  "count": 16622,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148815,6 +148815,94 @@
       "bytes": 144354,
       "sha256": "7f55508992251ab71bb85e75f8f5966125b1fe4610d4beb9ba727a19d01e7bf2",
       "git_blob_sha": "4c80b82bd3ac155acbea69f8fcfbd82271863b42"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-crouched-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-crouched-before.png",
+      "title": "Town road inside gate crouched before",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 179486,
+      "sha256": "683479d8ad76b0d5d173fd918ad12b3a66d74590744d67aadd2533d6b6d74e7e",
+      "git_blob_sha": "d2a9552359c78002a181be095938e2234b8c1f9e"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-crouched-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-crouched-fitted.png",
+      "title": "Town road inside gate crouched fitted",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 192812,
+      "sha256": "1adc4bbe8ce10d09bf7ab9da5aba4447308ddee5730cf5e3eac3c09f040926f3",
+      "git_blob_sha": "f7af3338f1a169e2465449f679e035fa8d7fa028"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-standing-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-standing-before.png",
+      "title": "Town road inside gate standing before",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 192185,
+      "sha256": "bf863cd10a431d090b271315b1df0238815796529ddfaefb741160f892d1fda4",
+      "git_blob_sha": "84d773fb55b0610a9046d9387b6ae7329934c3d2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-standing-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-inside-gate-standing-fitted.png",
+      "title": "Town road inside gate standing fitted",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 197554,
+      "sha256": "6300232b1311468efcc0cabc0c7d7b953ab9ac6930a0375691cc2b19e63806fb",
+      "git_blob_sha": "6482e92e8eb4ab55f1b8c9b3ba99f5fee557b245"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-crouched-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-crouched-before.png",
+      "title": "Town road right flank crouched before",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 130953,
+      "sha256": "ce55282fca619ca557cab164761a2b0335ee1bd2b3766da321f6d04c70960a2f",
+      "git_blob_sha": "06a9196c9851745e20ca8a5f656b0e0c88079bb6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-crouched-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-crouched-fitted.png",
+      "title": "Town road right flank crouched fitted",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 125306,
+      "sha256": "4a68849ec139e8e1a310b907624c9019b87af30db50758702de563548df28688",
+      "git_blob_sha": "777520e6ffaa77f129c54e9ef18686dd1fad1916"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-standing-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-standing-before.png",
+      "title": "Town road right flank standing before",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 128816,
+      "sha256": "8071eeb11f404e4f429784d83b5242ad554cac2031775fbc1b6e14068a875272",
+      "git_blob_sha": "468cca4c3481d310d6cc40faeb97cfbd8dfcc044"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-standing-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-town-road-pass/town-road-right-flank-standing-fitted.png",
+      "title": "Town road right flank standing fitted",
+      "kind": "Runtime Eight Pines road toward town and south closure",
+      "width": 880,
+      "height": 580,
+      "bytes": 125183,
+      "sha256": "aaaf948972c76c1ac8629065ff8110d57f9b8680f1659880beb752fa79971323",
+      "git_blob_sha": "40d69c418246ddab7b1e7d7e675eff3ce069b390"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-before.png",

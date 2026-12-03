@@ -23,13 +23,17 @@ final class EightPinesLaundryLanReview {
             case "--north-ridge" -> PinesNativeLevel.NORTH_RIDGE_PROPERTY;
             case "--corner-returns" -> PinesNativeLevel.CORNER_RETURNS_PROPERTY;
             case "--west-arrival" -> PinesNativeLevel.WEST_ARRIVAL_PROPERTY;
+            case "--town-road" -> PinesNativeLevel.TOWN_ROAD_PROPERTY;
             default -> null;
         };
         if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
             throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> "
                     + "[--ordinary | <roadhead-revision> | --north-ridge <revision> <collision-sha256> "
-                    + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256>]");
+                    + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256> "
+                    + "| --town-road <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
+        boolean townRoad = mode.equals("--town-road");
+        boolean fittedWestApproach = mode.equals("--west-arrival") || townRoad;
         String expected;
         String expectedCollision=null;
         if(ordinary) {
@@ -81,8 +85,10 @@ final class EightPinesLaundryLanReview {
             var at=NativeSchoolInteriorReview.body(hunter.await("BODY|0|"));
             require(live.roomAt(at.x(),at.y(),at.z())==14,"Case did not start on the ordinary van cargo floor");
             for(int i=0;i<15;i++)at=NativeSchoolInteriorReview.step(hunter,0,0,-100);
-            at=walk(hunter,at,new Vec(26,0,64.372),new Vec(26,0,57));
-            if (mode.equals("--west-arrival")) at = reviewWestArrival(live, hunter, at, report);
+            at=walk(hunter,at,new Vec(26,0,64.372));
+            if (townRoad) at = reviewTownRoadGate(host, live, hunter, witness, at, report);
+            at=walk(hunter,at,new Vec(26,0,57));
+            if (fittedWestApproach) at = reviewWestArrival(live, hunter, at, report);
             at=walk(hunter,at,new Vec(26,0,43),new Vec(26,0,31),new Vec(37.5,0,34),new Vec(37.5,0,43));
             at=NorthwatchDoorRuntime.open(live,replica,live.nativeInvestigation(),hunter,witness,at,1404);
             at=walk(hunter,at,new Vec(42.5,0,43),new Vec(43.7,0,42.38));
@@ -91,7 +97,7 @@ final class EightPinesLaundryLanReview {
                     +" map replicated to all three peers. Van, court, east walk and fitted laundry door passed.");
             var device=live.fixtures().nativeDevice(WASHER);
             require(device!=null&&device.equals(replica.fixtures().nativeDevice(WASHER)),"Washer fixture identity changed");
-            if (mode.equals("--west-arrival")) at = reviewWestArrivalPower(host, live, replica, hunter, witness, at, report);
+            if (fittedWestApproach) at = reviewWestArrivalPower(host, live, replica, hunter, witness, at, report);
             for(boolean crouched:new boolean[]{false,true}){
                 if(crouched){
                     hunter.client.crouch(true);
@@ -115,6 +121,50 @@ final class EightPinesLaundryLanReview {
             if (ordinary || signedSelector != null) completeCase(host,live,replica,hunter,witness,ghost,at,report);
         }
         Files.write(Path.of(args[0]),report);
+    }
+
+    private static Vec reviewTownRoadGate(LanHost host, HouseMap map, Peer hunter, Peer witness,
+                                          Vec at, List<String> report) throws Exception {
+        var rampApron = new Vec(26, 0, 63.8);
+        var eastFlank = new Vec(29, 0, 63.8);
+        at = walk(hunter, at, rampApron, eastFlank, new Vec(29, 0, 72.8));
+        double gateNearFace = 73.39;
+        double standingStep = .31;
+        String blocked = "REJECT|blocked by world collision";
+        for (int attempt = 0; attempt < 5; attempt++) {
+            Thread.sleep(125);
+            hunter.client.step(0, 100);
+            String response = hunter.awaitMatching(frame -> frame.equals("ACCEPT|STEP") || frame.equals(blocked)
+                    || frame.equals("REJECT|movement rate exceeded"), "Town Road gate movement response", 5000);
+            if (response.equals("ACCEPT|STEP")) {
+                at = NativeSchoolInteriorReview.body(hunter.await("BODY|0|"));
+                require(at.z() < gateNearFace, "Live movement crossed the Town Road gate " + at);
+            }
+            if (!response.equals(blocked)) continue;
+
+            var stopped = host.devAdminSnapshot().hunters().get(0).body();
+            require(Math.hypot(stopped.x() - at.x(), stopped.z() - at.z()) < .002,
+                    "The rejected step moved the authoritative hunter toward Town Road");
+            require(stopped.room() == 13 && stopped.z() > 72.55 && stopped.z() < gateNearFace
+                            && map.traversable(stopped.x(), stopped.y(), stopped.z()),
+                    "The gate must stop the hunter on owned, traversable approach terrain " + stopped);
+            var attempted = new Vec(stopped.x(), stopped.y(), stopped.z() + standingStep);
+            var blockers = map.nativeInvestigation().physics().diagnosticBodyBlockers(attempted,
+                    HunterPosture.STANDING_HEIGHT, .22);
+            require(blockers.stream().anyMatch(name -> name.startsWith("Eight Pines town gate ")),
+                    "The blocked live step missed the authored Town Road gate " + attempted + " " + blockers);
+            witness.awaitMatching(frame -> {
+                if (!frame.startsWith("BODY|0|")) return false;
+                var seen = NativeSchoolInteriorReview.body(frame);
+                return Math.hypot(seen.x() - stopped.x(), seen.z() - stopped.z()) < .002;
+            }, "replicated hunter at the Town Road gate", 5000);
+            at = walk(hunter, at, eastFlank, rampApron);
+            require(map.roomAt(at.x(), at.y(), at.z()) == 13, "Gate return missed the owned van apron " + at);
+            add(report, "town_road_gate", "Walked the east van flank to the gate. The host blocked a step toward the road, "
+                    + "the witness received the hunter on owned ground, and the hunter returned to the apron.");
+            return at;
+        }
+        throw new AssertionError("Town Road gate did not block a step from the east van flank " + at);
     }
 
     private static Vec reviewWestArrival(HouseMap map, Peer hunter, Vec at, List<String> report) throws Exception {

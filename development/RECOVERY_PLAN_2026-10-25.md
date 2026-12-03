@@ -1,5 +1,15 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines town road
+
+The signed Town Road revision opens a gravel view toward town from both supported eye heights beside the van and near the grille. The grille retains physical closure. Recessing its sill and widening the west landing shelf brought all 48 new gate jumps and 444 inherited south jumps through supported landings. Both spectral approaches, 272 inherited west checks, 42 north and east controls, and 4,518 route posture samples passed. The office door and van cargo route retain their verified approaches. [Town Road evidence](levels/rebuild/eight-pines-town-road-pass/README.md)
+
+Windows archive `ecfc854b475fb53bae82626d104cac5bf0f5f794b8d536f099642cceb289d73c` retains all 315 prior site resources and reproduces the eight comparison images. The ordinary Castle Solo picker still loads East Verge. The independent packaged multiplayer round passed. In the named Eight Pines case, the host rejected crossing the gate, the witness received the stopped position, and all three peers reached absolution. Each hunter received 534 credits and 154 XP. [Archive receipt](levels/rebuild/eight-pines-town-road-pass/archive-receipt.json) · [Ordinary Solo](levels/rebuild/eight-pines-town-road-pass/ordinary-desktop.txt) · [Independent multiplayer round](levels/rebuild/eight-pines-town-road-pass/packaged-full-round.txt) · [Named case](levels/rebuild/eight-pines-town-road-pass/packaged-named-case.tsv)
+
+The exact West Arrival review `ceedcc02d3b60ea55526643de3522644b7fb53c0` passed hosted Windows multiplayer and the portable EXE, the gallery, and Pages staging. [Windows job](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47139902840/job/144372331397) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47139902734) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47139903034)
+
+Qualify the combined named Eight Pines perimeter and Town Road in ordinary Castle Solo and LAN. Continue room and encounter checks, the separate closed reception jamb issue, and clean-machine installed play.
+
 ## 2026-12-03 — Eight Pines west arrival
 
 Windows archive `40efcae524683cf18aba91dbe1f9c3ade8fb8fecede68022a43a24c1dea478b1` contains the fitted west bank from the office pier to the south roadhead. The fit keeps the exact X18 and Z57 turn, the working reception door and the van cargo route. The named review passed 38 walk and sightline checks, 228 jump trials and six host spectral approaches. All 4,518 inherited route posture samples, 444 south jumps and 42 corner controls passed. The package retains all 310 earlier site resources and reproduces ten captures. Ordinary Castle Solo and the independent packaged multiplayer round passed. The named case verified both postures on the west turn, both replicated plant controls and the washer. It reached absolution with 534 credits and 154 XP per hunter. [West arrival evidence](levels/rebuild/eight-pines-west-arrival-pass/README.md)

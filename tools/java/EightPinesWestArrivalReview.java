@@ -359,25 +359,81 @@ final class EightPinesWestArrivalReview {
         return samples;
     }
 
+    record InheritedControls(int routeSamples, int cornerControls, int westControls, int southJumps) {}
+
+    static InheritedControls verifyInheritedApproaches(HouseMap parent, HouseMap fitted, Path layout,
+                                                       Path out, List<String> failures) throws Exception {
+        int routeSamples = inheritedRoutes(parent, fitted, layout, failures);
+        int corners = retainedCorners(parent, fitted, failures);
+        int west = 0;
+        for (var probe : WEST) {
+            for (boolean crouch : POSTURES) {
+                if (!walk(parent, probe, crouch, STAGING).equals(walk(fitted, probe, crouch, STAGING)))
+                    failures.add("Changed inherited west walk " + probe.name() + " crouch=" + crouch);
+                west++;
+            }
+            for (double angle : new double[]{-.16, 0, .16}) for (double speed : SPEEDS) for (boolean raw : POSTURES) {
+                var angled = probe.turned(angle);
+                var before = jump(parent, angled, speed, raw, STAGING, .01);
+                var after = jump(fitted, angled, speed, raw, STAGING, .01);
+                if (!before.equals(after)) failures.add("Changed inherited west jump " + angled + " " + before + " -> " + after);
+                west++;
+            }
+        }
+        for (String name : List.of("office-drive", "crossover-north", "crossover-south", "west-stage", "west-van-flank", "south-toe-approach")) {
+            var probe = aim(name);
+            if (!spectral(parent, probe).equals(spectral(fitted, probe))) failures.add("Changed inherited west ghost approach " + name);
+            west++;
+        }
+        protectedRoutes(parent, fitted, out, failures);
+        return new InheritedControls(routeSamples, corners, west, retainedSouth(parent, fitted, failures, true));
+    }
+
     private static int retainedSouth(HouseMap parent, HouseMap fitted, List<String> failures) {
+        return retainedSouth(parent, fitted, failures, false);
+    }
+
+    private static int retainedSouth(HouseMap parent, HouseMap fitted, List<String> failures, boolean townRoad) {
         int count = 0;
         for (double x : new double[]{20.8, 21.6, 22.7, 24, 26, 28, 29, 30, 30.8, 32.4, 33.1}) {
             for (double z : new double[]{70.8, 71.5, 72.15, 72.45}) {
                 var before = standing(parent, x, z, false);
                 if (before == null || parent.roomAt(x, before.y(), z) != STAGING
                         || !parent.airborneClear(x, before.y() + DefaultPlayerMotion.TUCK, z, HunterPosture.CROUCH_HEIGHT)) continue;
-                if (!Objects.equals(before, standing(fitted, x, z, false))) failures.add("Changed south launch support " + x + ", " + z);
+                if (!townRoad && !Objects.equals(before, standing(fitted, x, z, false)))
+                    failures.add("Changed south launch support " + x + ", " + z);
                 for (double heading : new double[]{Math.PI / 2 - .20, Math.PI / 2, Math.PI / 2 + .20}) for (double speed : SPEEDS) for (boolean raw : POSTURES) {
                     var probe = new Aim("retained-south", x, z, Math.cos(heading), Math.sin(heading), false);
                     var a = jump(parent, probe, speed, raw, STAGING, .1);
                     var b = jump(fitted, probe, speed, raw, STAGING, .1);
-                    if (!a.equals(b) || !b.landed() || b.room() != STAGING) failures.add("Changed south jump " + probe + " " + a + " -> " + b);
+                    boolean unchangedShoulder = x >= 32.4 || x == 20.8 && probe.dx() <= 1e-6;
+                    boolean same = townRoad ? !unchangedShoulder || sameSouthLanding(a, b) : a.equals(b);
+                    boolean safe = !townRoad || !b.leftRoom()
+                            && fitted.traversable(b.end().x(), b.end().y(), b.end().z(), HunterPosture.CROUCH_HEIGHT);
+                    if (!same || !safe || !b.landed() || b.room() != STAGING) {
+                        String contact = townRoad ? southLandingSurface(fitted, b.end()) : "";
+                        failures.add("Changed south jump " + probe + " " + a + " -> " + b + contact);
+                    }
                     count++;
                 }
             }
         }
         check(count == 444, "Expected 444 retained roadhead jumps; got " + count);
         return count;
+    }
+
+    private static boolean sameSouthLanding(Jump a, Jump b) {
+        return a.room() == b.room() && a.leftRoom() == b.leftRoom() && a.landed() == b.landed()
+                && Math.abs(a.end().x() - b.end().x()) < .001 && Math.abs(a.end().y() - b.end().y()) < .001
+                && Math.abs(a.end().z() - b.end().z()) < .001 && Math.abs(a.leftmost() - b.leftmost()) < .001;
+    }
+
+    private static String southLandingSurface(HouseMap map, Vec end) {
+        var ground = physics(map).support(end.x(), end.z(), 0, .45);
+        if (ground == null) return " ground support missing";
+        var feet = new Vec(end.x(), ground.y(), end.z());
+        var blockers = physics(map).diagnosticBodyBlockers(feet, HunterPosture.CROUCH_HEIGHT, RADIUS);
+        return " ground support=" + ground + " blockers=" + blockers;
     }
 
     private static int retainedCorners(HouseMap parent, HouseMap fitted, List<String> failures) {

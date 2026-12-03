@@ -369,6 +369,10 @@ mkdir -p "$pines_resource/west-arrival"
 for member in motor-lodge-west-arrival.glb motor-lodge-west-arrival.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/eight-pines-west-arrival-pass/$member" "$pines_resource/west-arrival/$member"
 done
+mkdir -p "$pines_resource/town-road"
+for member in motor-lodge-town-road.glb motor-lodge-town-road.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-town-road-pass/$member" "$pines_resource/town-road/$member"
+done
 
 elara_packet=development/levels/rebuild/saint-elara
 elara_resource=build/classes/org/beckenburg/sites/wld-15

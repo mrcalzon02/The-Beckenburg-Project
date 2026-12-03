@@ -1,0 +1,17 @@
+route	crouch	parent_complete	parent_rooms	parent_min_y	parent_max_y	fitted_complete	fitted_rooms	fitted_min_y	fitted_max_y
+office-leaf-closed	false	false	[13]	-0.0000	0.0000	false	[13]	-0.0000	0.0000
+office-door-open	false	true	[13, 4]	-0.0000	0.0000	true	[13, 4]	-0.0000	0.0000
+office-door-open-return	false	true	[4, 13]	-0.0000	0.0000	true	[4, 13]	-0.0000	0.0000
+cargo-ramp	false	true	[14, 13]	-0.0000	0.5000	true	[14, 13]	-0.0000	0.5000
+cargo-ramp-return	false	true	[13, 14]	-0.0000	0.5000	true	[13, 14]	-0.0000	0.5000
+cargo-shutter-closed	false	false	[13]	-0.0000	0.4245	false	[13]	-0.0000	0.4245
+west-apron	false	true	[13]	0.0000	0.0000	true	[13]	0.0000	0.0000
+west-apron-return	false	true	[13]	0.0000	0.0000	true	[13]	0.0000	0.0000
+office-leaf-closed	true	false	[13]	-0.0000	0.0000	false	[13]	-0.0000	0.0000
+office-door-open	true	true	[13, 4]	-0.0000	0.0000	true	[13, 4]	-0.0000	0.0000
+office-door-open-return	true	true	[4, 13]	-0.0000	0.0000	true	[4, 13]	-0.0000	0.0000
+cargo-ramp	true	true	[14, 13]	-0.0000	0.5000	true	[14, 13]	-0.0000	0.5000
+cargo-ramp-return	true	true	[13, 14]	-0.0000	0.5000	true	[13, 14]	-0.0000	0.5000
+cargo-shutter-closed	true	false	[13]	-0.0000	0.4245	false	[13]	-0.0000	0.4245
+west-apron	true	true	[13]	0.0000	0.0000	true	[13]	0.0000	0.0000
+west-apron-return	true	true	[13]	0.0000	0.0000	true	[13]	0.0000	0.0000

@@ -707,6 +707,28 @@
   },
   "issues": [
     {
+      "id": "DEV-892",
+      "title": "An early Eight Pines town gate can stall a descending hunter",
+      "status": "NAMED_GATE_AND_WEST_LANDING_SHELF_RECHECKED",
+      "affected": "Eight Pines south apron, grille, and approach to the west pier",
+      "symptom": "Players stop at the grille but some jumps hang above the road. After the grille fix, 24 inherited trial runs near X22.7 still hang or leave staging ownership while descending next to the west pier.",
+      "cause": "The low sill and trim project past the bars. The old shoulder also leaves the capsule partly unsupported on the inside of the west pier.",
+      "action": "Bury the sill, extend the bars to grade, recess the lower trim, and widen the paved landing shelf beside the west pier. Replay the inherited roadhead and new gate jumps with game motion and real collision.",
+      "older_maps": "Check the whole footprint at the bottom of tall barriers when the airborne and grounded capsules meet different surfaces.",
+      "evidence": "[Rejected gate and west landing test](../levels/rebuild/eight-pines-town-road-pass/rejected-fits.txt) and [final closure probes](../levels/rebuild/eight-pines-town-road-pass/town-road-closure.tsv)"
+    },
+    {
+      "id": "DEV-891",
+      "title": "The Eight Pines south bank obscures the road toward town",
+      "status": "NAMED_TOWN_ROAD_SIGHT_AND_CLOSURE_VERIFIED",
+      "affected": "Eight Pines south roadhead viewed from beside the van",
+      "symptom": "The signed West Arrival terrain blocks standing and crouched sightlines close to the roadhead. The first grille fit still blocks the low view from beside the van.",
+      "cause": "The original cross-bank spans the reserved road line. The initial grille's high lower plate intercepts crouched sightlines.",
+      "action": "Cut a graded road beyond the gate and let eyes see the road through physical gaps in the grille. Retain body containment, foot support, and the staging routes.",
+      "older_maps": "Test visibility from both playable eye heights when grading beyond a physical road closure.",
+      "evidence": "[Before and after road sightlines](../levels/rebuild/eight-pines-town-road-pass/town-road-optical.tsv) and [runtime views](../levels/rebuild/eight-pines-town-road-pass/README.md)"
+    },
+    {
       "id": "DEV-890",
       "title": "The named West Arrival washer witness assumes mains supply",
       "status": "NAMED_LIVE_POWER_CONTROLS_AND_WASHER_RECHECKED",

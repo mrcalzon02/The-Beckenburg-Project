@@ -776,6 +776,7 @@ def classify_capture(path):
     elif '/rebuild/captures/eight-pines-north-ridge-pass/' in path:kind='Runtime Eight Pines north walk and pine ridge'
     elif '/rebuild/captures/eight-pines-corner-returns-pass/' in path:kind='Runtime Eight Pines northwest and northeast terrain joins'
     elif '/rebuild/captures/eight-pines-west-arrival-pass/' in path:kind='Runtime Eight Pines west arrival from office to south bank'
+    elif '/rebuild/captures/eight-pines-town-road-pass/' in path:kind='Runtime Eight Pines road toward town and south closure'
     elif '/rebuild/captures/gallows-roadhead-pass/' in path:kind='Runtime Gallows rail cut, gate and road continuation'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'

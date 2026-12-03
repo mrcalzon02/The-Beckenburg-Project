@@ -6230,6 +6230,7 @@
             "development/levels/rebuild/eight-pines-north-ridge-pass/README.md",
             "development/levels/rebuild/eight-pines-corner-returns-pass/README.md",
             "development/levels/rebuild/eight-pines-west-arrival-pass/README.md",
+            "development/levels/rebuild/eight-pines-town-road-pass/README.md",
             "development/levels/rebuild/verification/eight-pines-default-2026-12-03/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
@@ -6246,6 +6247,8 @@
             "development/levels/rebuild/deck-fit-pass/verification/stair-movement.json"
           ],
           "defects": [
+            "DEV-891",
+            "DEV-892",
             "DEV-882",
             "DEV-883",
             "DEV-884",
@@ -6262,7 +6265,7 @@
             "DEV-405",
             "DEV-406"
           ],
-          "next_action": "The named west arrival joins the office and south bank while preserving the cargo route. Fit the visible road toward town through the existing south bank and retain physical closure."
+          "next_action": "Qualify the named north, west and town road fits together for ordinary Castle Solo and LAN. Finish the remaining room and encounter checks and verify the exact install on a clean machine."
         },
         "S05": {
           "status": "NOT_AUDITED",
