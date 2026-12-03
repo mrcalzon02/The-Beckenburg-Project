@@ -88,7 +88,7 @@ Older-map obligation: Use exact default collisions when checking whether a previ
 
 ### DEV-876 — Eight Pines roadhead and service verge run beyond owned play space
 
-**Status:** CUMULATIVE_NAMED_SOUTH_AND_EAST_CUTS_VERIFIED · **Affected:** Eight Pines Motor Lodge ordinary exterior and named laundry exterior
+**Status:** ORDINARY_SOUTH_AND_EAST_CUTS_VERIFIED · **Affected:** Eight Pines Motor Lodge ordinary exterior and named laundry exterior
 
 At X29, both postures move six metres beyond the southern staging edge into unowned terrain. The east service run reaches 6.1 metres past its surveyed start. Both ends have clear native sightlines and unsupported outer rims.
 
@@ -96,7 +96,7 @@ Cause / uncertainty: The signed exterior terrain retains a rectangular edge with
 
 Fix / next action: Shape the signed terrain and fit grounded returns near the usable road and service area. Preserve the van and cargo approach. Verify movement, jumping, supported recovery and real player-height views.
 
-Evidence and verification: [Cumulative east service verge and signed south roadhead](../levels/rebuild/eight-pines-east-verge-pass/README.md)
+Evidence and verification: [Ordinary east verge and south roadhead verification](../levels/rebuild/verification/eight-pines-default-2026-12-03/README.md)
 
 Older-map obligation: Check that model visibility and the real native capsule agree at each authored perimeter, including corners and landings.
 
@@ -130,7 +130,7 @@ Older-map obligation: Use the authoritative configured duration in local case wi
 
 ### DEV-873 — Eight Pines washer controls face across the intended working approach
 
-**Status:** NAMED_LAUNDRY_FIT_VERIFIED · **Affected:** Eight Pines Motor Lodge laundry washer and folding aisle
+**Status:** ORDINARY_LAUNDRY_FIT_VERIFIED · **Affected:** Eight Pines Motor Lodge laundry washer and folding aisle
 
 The washer drum and controls face across the room, perpendicular to the existing interaction point in the working aisle. The first rotated fit also occupied part of the cleansing approach.
 
@@ -138,7 +138,7 @@ Cause / uncertainty: The rough aperture check hit the cabinet side. Rotation aro
 
 Fix / next action: Point the actual drum and controls toward the aisle and shift the rotated cabinet 140 mm back. Verify the existing socket, actual powered use, cleanse envelope and supports for the reused folding counter and towel stock.
 
-Evidence and verification: [Eight Pines laundry fitting and package checks](../levels/rebuild/eight-pines-laundry-pass/README.md)
+Evidence and verification: [Eight Pines laundry fitting](../levels/rebuild/eight-pines-laundry-pass/README.md) and [ordinary TCP washer and folding approach](../levels/rebuild/verification/eight-pines-default-2026-12-03/case.tsv)
 
 Older-map obligation: Verify visible controls and working faces independently from coarse cabinet rays. Sweep ritual and work stances in both postures after rotation.
 

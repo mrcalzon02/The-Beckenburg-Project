@@ -1,5 +1,7 @@
 # Eight Pines east service verge
 
+The cumulative east verge, south roadhead and laundry are now the ordinary Eight Pines map. The explicit `eightPinesEastVerge`, `eightPinesRoadhead`, `eightPinesLaundry` and `eightPinesBaseline` review options select their signed revisions. [Ordinary play verification](../verification/eight-pines-default-2026-12-03/README.md)
+
 In this named checkpoint, launch the cumulative view with `-Dbeckenburg.review.eightPinesEastVerge=true` before `-jar`. It includes the south roadhead, washer and folding station. The east flag takes precedence over the roadhead flag, which takes precedence over the laundry flag. Ordinary play in the checkpoint archive loads the preceding revision when all three flags are clear.
 
 The original service verge let hunters cross the X56 room edge, stand on unowned ground and see straight past the terrain. The fitted grading begins east of X53.5, leaving the 18–56 m service loop and the route to the plant room inside the existing facility. Exposed shale, a shallow gravel margin, earth-backed returns and a planted crest screen the outside. The projecting lip keeps a colliding jump over usable ground. The two turns were fitted to the existing margins north and south of the service loop.

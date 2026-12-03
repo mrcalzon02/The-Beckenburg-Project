@@ -1,5 +1,11 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines in ordinary play
+
+The reconciled Windows archive `4dbab2aa856653ea00ec3ea01a9998ecb2644ba64c68b9021e7f2adeb9b125c7` from source `4d9cb0bf7165dcada2ce7329734614f6d787f9a2` opened the fitted lodge from Castle's regular Solo picker. Four selector variants retained their signed revisions. The package retained all 19 Eight Pines site resources and reproduced all 14 review images. Movement probes retained the south roadhead, both east returns and the existing routes. The no-override three-peer TCP investigation reached absolution through the fitted laundry and reception. Both hunters received 534 credits and 154 XP. The independent packaged multiplayer round also passed. [Ordinary Eight Pines evidence](levels/rebuild/verification/eight-pines-default-2026-12-03/README.md)
+
+Continue measuring the north and west perimeter and the townward road view, then verify the remaining room, encounter and clean-machine installed play gates.
+
 ## 2026-12-03 — Reconcile the map review with main
 
 The local map branch includes the 20 commits from GitHub `main` at `f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844` alongside the roster work through the named Eight Pines checkpoint `6f06fc8e066de1f9080efa3a31ce0e484e24b15f`. Main's packaged multiplayer and Windows installer jobs passed. The map inspection and gallery workflows also passed. [Main multiplayer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935203) · [Map inspection](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935301) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935360) · [Installer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935439)
