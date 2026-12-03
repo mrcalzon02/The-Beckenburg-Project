@@ -1,5 +1,11 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Packaged furnishing acceptance
+
+The hosted Windows job for draft review `31efa9b0a22b012f5810c639d854312bdf47acb5` passed the packaged multiplayer round and then failed `FurnishedPackageReview` at `CHURCH preserves both existing sources`. The existing witness treated ordinary Parish dispatch as the legacy scene. The failed step prevented the hosted desktop and EXE checks from running. [Hosted Windows job](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47126476512/job/144324151723)
+
+The original assertion reproduced locally on Windows archive `4dbab2aa856653ea00ec3ea01a9998ecb2644ba64c68b9021e7f2adeb9b125c7`. The corrected witness uses `beckenburg.review.parishLegacy=true` for the Parish comparison and `beckenburg.review.asylumNative=false` for the Hospital legacy seating check. It restores each selector after loading that source. On the same archive, the Java 17 headless acceptance command passed all seven named fittings and all three legacy seating and sightline checks, and rendered three comparison views. [Packaged witness](../tools/java/FurnishedPackageReview.java)
+
 ## 2026-12-03 — Eight Pines in ordinary play
 
 The reconciled Windows archive `4dbab2aa856653ea00ec3ea01a9998ecb2644ba64c68b9021e7f2adeb9b125c7` from source `4d9cb0bf7165dcada2ce7329734614f6d787f9a2` opened the fitted lodge from Castle's regular Solo picker. Four selector variants retained their signed revisions. The package retained all 19 Eight Pines site resources and reproduced all 14 review images. Movement probes retained the south roadhead, both east returns and the existing routes. The no-override three-peer TCP investigation reached absolution through the fitted laundry and reception. Both hunters received 534 credits and 154 XP. The independent packaged multiplayer round also passed. [Ordinary Eight Pines evidence](levels/rebuild/verification/eight-pines-default-2026-12-03/README.md)

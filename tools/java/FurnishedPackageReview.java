@@ -25,12 +25,28 @@ public final class FurnishedPackageReview {
         if (!value) throw new AssertionError(message);
     }
 
+    private static HouseMap selectReview(Site site, String property, boolean enabled) {
+        String previous = System.setProperty(property, Boolean.toString(enabled));
+        try {
+            return new HouseMap(site);
+        } finally {
+            if (previous == null) System.clearProperty(property);
+            else System.setProperty(property, previous);
+        }
+    }
+
+    private static HouseMap legacyMap(Site site) {
+        return switch (site) {
+            case CHURCH -> selectReview(site, ParishNativeLevel.LEGACY_PROPERTY, true);
+            case ASYLUM -> selectReview(site, AsylumNativeLevel.REVIEW_PROPERTY, false);
+            default -> new HouseMap(site);
+        };
+    }
+
     private static void fittedRoom(RoomReview review) {
         String prefix = "beckenburg.review.";
-        var legacy = new HouseMap(review.site());
-        System.setProperty(prefix + review.foundation(), "true");
-        var foundation = new HouseMap(review.site());
-        System.clearProperty(prefix + review.foundation());
+        var legacy = legacyMap(review.site());
+        var foundation = selectReview(review.site(), prefix + review.foundation(), true);
         System.setProperty(prefix + review.fitted(), "true");
         try {
             var fitted = new HouseMap(review.site());
@@ -58,7 +74,8 @@ public final class FurnishedPackageReview {
     }
 
     private static void mediaRoom(Site site, Path output, boolean baseline) throws Exception {
-        var map = new HouseMap(site);
+        var map = legacyMap(site);
+        check(map.nativeInvestigation() == null, site + " retains the legacy media source");
         var level = map.level();
         var prop = level.props().stream().filter(p -> p.mesh().equals("armchair_1")).findFirst().orElseThrow();
         var tv = level.props().stream().filter(p -> p.room() == prop.room() && p.mesh().equals("tv_mp_1"))
