@@ -6226,6 +6226,7 @@
           "source_sha": "790b3cc4a9ac4fef6ad66bc54c4f6f22ece6a93d",
           "evidence": [
             "development/levels/rebuild/eight-pines-roadhead-pass/README.md",
+            "development/levels/rebuild/eight-pines-east-verge-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/BATCH.md",
@@ -6250,7 +6251,7 @@
             "DEV-405",
             "DEV-406"
           ],
-          "next_action": "The named south cut passed real walking, airborne and cargo-route checks. Fit the east service verge and a visible roadside continuation toward town."
+          "next_action": "The cumulative east and south cuts passed the named movement review. Fit the remaining west and north sectors and the visible roadside continuation toward town."
         },
         "S05": {
           "status": "NOT_AUDITED",
@@ -6310,9 +6311,12 @@
         "S11": {
           "status": "IN_PROGRESS",
           "source_sha": "e0222281b16e52fe582a4c93fa36cb325960db28",
-          "evidence": ["development/levels/rebuild/eight-pines-laundry-pass/README.md"],
-          "defects": ["DEV-873"],
-          "next_action": "Verify the remaining site rooms, ordinary default dispatch and clean-machine installed gameplay."
+          "evidence": [
+            "development/levels/rebuild/eight-pines-laundry-pass/README.md",
+            "development/levels/rebuild/eight-pines-east-verge-pass/standard-package-receipt.json"
+          ],
+          "defects": ["DEV-873", "DEV-876"],
+          "next_action": "Qualify the cumulative map through ordinary Castle dispatch and full case settlement. Continue remaining room and installed gameplay checks."
         }
       },
       "arrival_bearing_pass": {

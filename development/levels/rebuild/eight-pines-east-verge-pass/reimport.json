@@ -1,0 +1,10 @@
+{
+  "native_terrain_triangle_agreement": 6332,
+  "native_grounded_rock_triangle_agreement": 154,
+  "rooted_fern_count": 6,
+  "scarp_albedo_dimensions": [
+    1536,
+    768
+  ],
+  "terrain_material": "Beckenburg site finish / Eight Pines / service-cut red shale and gravel"
+}

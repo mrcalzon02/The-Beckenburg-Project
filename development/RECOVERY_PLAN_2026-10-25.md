@@ -1,5 +1,11 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-12-03 — Eight Pines east service verge named package
+
+The standard Windows archive `34359125b8b86690aef8d9856e77ae0c1da0dd588fcff1e2db55817e6932d8f5` follows Gallows ordinary-roadhead commit `17a0bc9d023190443e43c5f3d7eebcf1e2577776`. It retains all 295 prior site resources and adds the five exact signed Eight Pines east-verge resources. The 14 comparison captures reproduced, and the named map passed the east and return walk, sightline and jump checks while retaining the south roadhead and its earlier route controls. [East verge checkpoint](levels/rebuild/eight-pines-east-verge-pass/README.md) · [Archive receipt](levels/rebuild/eight-pines-east-verge-pass/standard-package-receipt.json)
+
+Three TCP peers verified the named van-to-laundry route, washer controls in both postures and access to the folding table. The independent packaged LAN round and TCP truck rescue passed. The archive's ordinary Castle selector still loaded the preceding Eight Pines revision during these checks. Next, qualify the fitted revision through ordinary Castle selection and complete an Eight Pines case through settlement. North and west perimeter work, the townward view, clean-machine installation and hosted acceptance remain open. [Named TCP route](levels/rebuild/eight-pines-east-verge-pass/standard-named-tcp.tsv) · [Independent round](levels/rebuild/eight-pines-east-verge-pass/standard-full-round.txt) · [Truck rescue](levels/rebuild/eight-pines-east-verge-pass/standard-truck-rescue.txt)
+
 ## 2026-11-30 — Gallows Pass ordinary roadhead
 
 The exact Windows archive `aea23f084662af6b85f79ed35734766f2b4598ee52cc426f05f7a5b6d52b84a8` opened the fitted roadhead from Castle's regular Solo picker. Standing, crouched, running jump and spectral boundary checks passed. Three peers completed the no-flag Gallows case with equal signed source, package and runtime collision. Both hunters received 534 credits and 154 XP. All eight map comparison captures and 295 site resources match the signed review. The independent packaged multiplayer round passed. [Gallows release-candidate proofs](levels/rebuild/verification/gallows-roadhead-default-2026-11-30/README.md)

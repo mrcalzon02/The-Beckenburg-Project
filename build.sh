@@ -349,6 +349,10 @@ mkdir -p "$pines_resource/roadhead"
 for member in motor-lodge-south-bank.glb motor-lodge-south-bank.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/eight-pines-roadhead-pass/$member" "$pines_resource/roadhead/$member"
 done
+mkdir -p "$pines_resource/east-verge"
+for member in motor-lodge-east-verge.glb motor-lodge-east-verge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-east-verge-pass/$member" "$pines_resource/east-verge/$member"
+done
 
 elara_packet=development/levels/rebuild/saint-elara
 elara_resource=build/classes/org/beckenburg/sites/wld-15

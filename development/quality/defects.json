@@ -764,13 +764,13 @@
     {
       "id": "DEV-876",
       "title": "Eight Pines roadhead and service verge run beyond owned play space",
-      "status": "NAMED_SOUTH_ROADHEAD_VERIFIED_EAST_OPEN",
+      "status": "CUMULATIVE_NAMED_SOUTH_AND_EAST_CUTS_VERIFIED",
       "affected": "Eight Pines Motor Lodge ordinary exterior and named laundry exterior",
       "symptom": "At X29, both postures move six metres beyond the southern staging edge into unowned terrain. The east service run reaches 6.1 metres past its surveyed start. Both ends have clear native sightlines and unsupported outer rims.",
       "cause": "The signed exterior terrain retains a rectangular edge with no fitted physical return at these two sectors.",
       "action": "Shape the signed terrain and fit grounded returns near the usable road and service area. Preserve the van and cargo approach. Verify movement, jumping, supported recovery and real player-height views.",
       "older_maps": "Check that model visibility and the real native capsule agree at each authored perimeter, including corners and landings.",
-      "evidence": "[Measured movement and signed south roadhead](../levels/rebuild/verification/roadheads-2026-11-30/README.md)"
+      "evidence": "[Cumulative east service verge and signed south roadhead](../levels/rebuild/eight-pines-east-verge-pass/README.md)"
     },
     {
       "id": "DEV-875",

@@ -1,0 +1,29 @@
+{
+  "scope": "Isolated candidate selector/resource JAR over the exact 70d7bf18 standard parent",
+  "parent_archive_sha256": "57301f2460585eab18e033362733e01b800844df8c697a302291fe4d84895388",
+  "candidate_overlay_sha256": "afb9f8b18efe7a2d7e6ddaa733dfa1c7355d0ff07734839b356f2a4585d50c3e",
+  "named_revision": "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284",
+  "named_selector": "beckenburg.review.eightPinesEastVerge",
+  "matched_signed_jar_members": 5,
+  "matched_render_captures": 14,
+  "chooser_and_network_checks": "named-dispatch.tsv",
+  "native_checks": "native-review.txt",
+  "isolated_three_peer_named_case": "isolated-named-tcp.tsv",
+  "unchanged_route_posture_samples": 4518,
+  "retained_south_jump_trajectories": 444,
+  "retained_west_south_controls": 24,
+  "east_walk_and_optical_controls": 22,
+  "return_walk_and_optical_controls": 8,
+  "east_jump_trajectories": 744,
+  "return_jump_trajectories": 32,
+  "reimport_matching_terrain_triangles": 6332,
+  "reimport_matching_rock_triangles": 154,
+  "deterministic_rebuild_signed_members": 5,
+  "source_hashes": {
+    "motor-lodge-east-verge.glb": "28b2d7231d343db51df2843ce27ed8df4ca79544cee4b3418e86b85056282ee7",
+    "motor-lodge-east-verge.hcs2": "133272714c9449d343298f56dc4abd43b9a32db81750585e2c9b15c385bd0e1b",
+    "runtime-input.tsv": "7df6991a24d0e4fcd97f4fe991f96cab24d452b301bbb0154bdf6d7d89847208",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  },
+  "pending": "Normal archive rebuild and repeat verification; no ordinary selector change is proposed."
+}

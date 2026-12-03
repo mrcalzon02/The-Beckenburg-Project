@@ -772,6 +772,7 @@ def classify_capture(path):
     elif '/rebuild/captures/wharf-sorter-fit-pass/' in path:kind='Runtime Wharf sorter, Crossing Sheet and labeled returns crates'
     elif '/rebuild/captures/eight-pines-laundry-pass/' in path:kind='Runtime Eight Pines washer and folding aisle fit'
     elif '/rebuild/captures/eight-pines-roadhead-pass/' in path:kind='Runtime Eight Pines south bank and van approach'
+    elif '/rebuild/captures/eight-pines-east-verge-pass/' in path:kind='Runtime Eight Pines east service cut and returns'
     elif '/rebuild/captures/gallows-roadhead-pass/' in path:kind='Runtime Gallows rail cut, gate and road continuation'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'

@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16228,
+  "count": 16242,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -144525,6 +144525,160 @@
       "bytes": 319657,
       "sha256": "c1cd9bb200f25f4070c6f8996a50778da9d0dd33b805bdb45d87becdab549769",
       "git_blob_sha": "b1d28e1e06ee0c39317210ad746867e0b9faf3c0"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/center-lamp-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/center-lamp-before.png",
+      "title": "Center lamp before",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 25091,
+      "sha256": "2305e5c94a7057a192e6cdd2f04bfce4f1816ab0d22f031cc1f162555b777516",
+      "git_blob_sha": "92b89ab8adba2285dcc152ce5e471107de1988c1"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/center-lamp-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/center-lamp-fitted.png",
+      "title": "Center lamp fitted",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 229767,
+      "sha256": "cebadeebd899b745fb9b4fe042a0ef7657b2f3b7d16eb0d99724a1e67382aa7d",
+      "git_blob_sha": "17fffbd994d119efcb09e545ca7fd792292d0aea"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-before.png",
+      "title": "Service center before",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 4548,
+      "sha256": "05f1b4042730676c6c9e4d01aaac6cce1c1b8e9a20e6e27fbd6af4a5a4a0038c",
+      "git_blob_sha": "da38c0f391ab77d1c66666dea0aaa1aab9216a31"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-crouched-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-crouched-before.png",
+      "title": "Service center crouched before",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 3931,
+      "sha256": "160618d5ec90f9fd8992d4932f84f0364a70e98a26bbef560bb4609c09ce71d2",
+      "git_blob_sha": "0865cceaafd54912797ef9d15ac09b318b4d08f0"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-crouched-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-crouched-fitted.png",
+      "title": "Service center crouched fitted",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 105781,
+      "sha256": "bc97c2967d1e83cc2e4a8f72df84051109fd73549ef50f4c2bcc88a803525cd1",
+      "git_blob_sha": "c6a60f95ba37595a4e2174515d1f140bb6b090be"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-center-fitted.png",
+      "title": "Service center fitted",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 104095,
+      "sha256": "1125fb1be1ab6208af2c9b3779e06425197ac3f8986a99062aa504b7d67a9d70",
+      "git_blob_sha": "0a23746370ae7f002db8224881603e5333205f3c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-loop-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-loop-before.png",
+      "title": "Service loop before",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 46944,
+      "sha256": "a2c9750cefda2d89dc16de73bce5b5a3c7e24247fa64f89e91f8ce881e681a2c",
+      "git_blob_sha": "5461f3b6e17def495da2473307903c36255af3b0"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-loop-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-loop-fitted.png",
+      "title": "Service loop fitted",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 142723,
+      "sha256": "c34e031f18d8709088fd262a2a173fd7f2689af9aa920f19de0c82dd0e1ec850",
+      "git_blob_sha": "ae6478507dc835224fa7bee75e240976ea06d285"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-north-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-north-before.png",
+      "title": "Service north before",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 5962,
+      "sha256": "72f3b4f975d09a9b3f763a673572e135a3a4c66f0c15a1448f216875cedd1ae2",
+      "git_blob_sha": "edeb45ed902782766413c85a5a0347d442742352"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-north-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-north-fitted.png",
+      "title": "Service north fitted",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 153601,
+      "sha256": "bf2cc25565e0c1832e8379be9f49a20fea9b9baec0fb33b5eaa4bb993e52e859",
+      "git_blob_sha": "830d77d8bc591157589f39dab1d01b25d1ac862c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-before.png",
+      "title": "Service south before",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 6014,
+      "sha256": "37aaba44bf2a924a227c127247a12f925385e33b04a1c970866a9cf04b9cd784",
+      "git_blob_sha": "3aa9cf0794d2477dd1295bd36f5d5e9e2d4b54ea"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-crouched-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-crouched-before.png",
+      "title": "Service south crouched before",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 4930,
+      "sha256": "685208ce8da4c1305d784dcb9b2121a87eb737e6d4524c3da6d453f14a43f0e6",
+      "git_blob_sha": "964a290b8ae48501e896a95f5ef016de0ac3c607"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-crouched-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-crouched-fitted.png",
+      "title": "Service south crouched fitted",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 147319,
+      "sha256": "e7b8e728933fb6fa81470f13293b1994b4495f597379e267db04fc915bc9a011",
+      "git_blob_sha": "e73cc196104e949060109be277407c91decbc106"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-east-verge-pass/service-south-fitted.png",
+      "title": "Service south fitted",
+      "kind": "Runtime Eight Pines east service cut and returns",
+      "width": 880,
+      "height": 580,
+      "bytes": 151857,
+      "sha256": "05fe0d700a4627d7d2a336c3ac06c795b87d356360e8babebc2827b6581d164d",
+      "git_blob_sha": "7b2009a7e7304bc839818e475b97946f20d5266b"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/laundry-west-approach-before.png",
