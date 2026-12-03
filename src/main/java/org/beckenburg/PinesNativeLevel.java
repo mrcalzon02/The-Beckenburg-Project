@@ -2,6 +2,7 @@ package org.beckenburg;
 
 /** Packaged scene of Eight Pines Motor Lodge. */
 final class PinesNativeLevel {
+    static final String BASELINE_PROPERTY = "beckenburg.review.eightPinesBaseline";
     static final String LAUNDRY_PROPERTY = "beckenburg.review.eightPinesLaundry";
     static final String LAUNDRY_DIRECTORY = "/org/beckenburg/sites/wld-16/laundry/";
     static final String ROADHEAD_PROPERTY = "beckenburg.review.eightPinesRoadhead";
@@ -33,7 +34,8 @@ final class PinesNativeLevel {
     private static SurveyedNativeLevel.Source source() {
         if (Boolean.getBoolean(EAST_VERGE_PROPERTY)) return EastVerge.SOURCE;
         if (Boolean.getBoolean(ROADHEAD_PROPERTY)) return Roadhead.SOURCE;
-        return Boolean.getBoolean(LAUNDRY_PROPERTY) ? Laundry.SOURCE : Packaged.SOURCE;
+        if (Boolean.getBoolean(LAUNDRY_PROPERTY)) return Laundry.SOURCE;
+        return Boolean.getBoolean(BASELINE_PROPERTY) ? Packaged.SOURCE : EastVerge.SOURCE;
     }
 
     static LevelDefinition definition() {

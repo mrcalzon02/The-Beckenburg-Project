@@ -13,7 +13,7 @@ final class EightPinesLaundryReview {
     private static final HouseMap.Site SITE=HouseMap.Site.PINES;
     private static final String WASHER="Eight Pines laundry washer 01";
     private static final String PROPERTY=PinesNativeLevel.LAUNDRY_PROPERTY;
-    private static final String DEFAULT_REVISION="6b9b7ac6b6c083b01dad190929170a36e10ebae5914c0cf61e83bcb370d7593b-9397893568f4d284";
+    private static final String BASELINE_REVISION="6b9b7ac6b6c083b01dad190929170a36e10ebae5914c0cf61e83bcb370d7593b-9397893568f4d284";
     private static final String FIT_REVISION="d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284";
     private static final int LAUNDRY=10;
     private static final double[] POSTURES={HunterPosture.STANDING_HEIGHT,HunterPosture.CROUCH_HEIGHT};
@@ -26,10 +26,11 @@ final class EightPinesLaundryReview {
         var sourcePacket=Path.of(args[3]);
         verifyBundledPacket(sourcePacket);
         System.clearProperty(PROPERTY);
+        System.setProperty(PinesNativeLevel.BASELINE_PROPERTY,"true");
         var prior=new HouseMap(SITE);
-        require(prior.level().revision().equals(DEFAULT_REVISION)
-                && HouseMap.forNetworkRevision(SITE,DEFAULT_REVISION).nativeInvestigation()==prior.nativeInvestigation(),
-                "Ordinary Eight Pines default changed");
+        require(prior.level().revision().equals(BASELINE_REVISION)
+                && HouseMap.forNetworkRevision(SITE,BASELINE_REVISION).nativeInvestigation()==prior.nativeInvestigation(),
+                "Original Eight Pines review changed");
         rejectInactive(FIT_REVISION);
         System.setProperty(PROPERTY,"true");
         HouseMap fitted;
@@ -38,12 +39,13 @@ final class EightPinesLaundryReview {
             require(fitted.level().revision().equals(FIT_REVISION)
                     && HouseMap.forNetworkRevision(SITE,FIT_REVISION).nativeInvestigation()==fitted.nativeInvestigation(),
                     "Named Eight Pines laundry dispatch changed");
-            rejectInactive(DEFAULT_REVISION);
+            rejectInactive(BASELINE_REVISION);
         } finally {
             System.clearProperty(PROPERTY);
         }
-        require(HouseMap.forNetworkRevision(SITE,DEFAULT_REVISION).nativeInvestigation()==prior.nativeInvestigation(),
-                "Ordinary Eight Pines default changed after named review");
+        require(HouseMap.forNetworkRevision(SITE,BASELINE_REVISION).nativeInvestigation()==prior.nativeInvestigation(),
+                "Original Eight Pines review changed after laundry selection");
+        System.clearProperty(PinesNativeLevel.BASELINE_PROPERTY);
         var old=prior.nativeInvestigation();
         var current=fitted.nativeInvestigation();
         require(prior.valid() && fitted.valid() && RitualSites.valid(prior) && RitualSites.valid(fitted)

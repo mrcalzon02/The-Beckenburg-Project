@@ -1,6 +1,6 @@
 # Eight Pines south roadhead
 
-Launch with `-Dbeckenburg.review.eightPinesRoadhead=true` before `-jar`. This review carries forward the fitted washer and folding station. With both flags set, the roadhead loads. The laundry flag alone and ordinary dispatch retain their earlier revisions.
+Launch this signed intermediate revision with `-Dbeckenburg.review.eightPinesRoadhead=true` before `-jar`. It carries forward the fitted washer and folding station. The roadhead flag takes precedence over the laundry flag. Ordinary play loads the cumulative [east service verge](../eight-pines-east-verge-pass/README.md).
 
 At the south end of the van apron, the original ground let a hunter travel 8.9 m from X29, Z70.8 to an unowned exterior edge. The new terrain joins the original mesh at Z72. The gravel shoulder bends toward the low end of a cut into the bank, with exposed shale below the uneven grass crest. The upper cut projects slightly toward the road so the jumping capsule stops over a full footprint of walkable soil. The canonical dock at X26, Z68 and the cargo approach remain in place.
 

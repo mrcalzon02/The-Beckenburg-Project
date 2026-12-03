@@ -12,7 +12,7 @@ import org.beckenburg.editor.DefaultPlayerMotion;
 
 final class EightPinesEastVergeReview {
     private static final HouseMap.Site SITE=HouseMap.Site.PINES;
-    private static final String ORDINARY="6b9b7ac6b6c083b01dad190929170a36e10ebae5914c0cf61e83bcb370d7593b-9397893568f4d284";
+    private static final String BASELINE="6b9b7ac6b6c083b01dad190929170a36e10ebae5914c0cf61e83bcb370d7593b-9397893568f4d284";
     private static final String LAUNDRY="d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284";
     private static final String ROADHEAD="dfb323b9608562707cbbfda116292c3da5c1794203c0f741dd3f691c424f7803-9397893568f4d284";
     private static final String EAST="2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
@@ -33,19 +33,24 @@ final class EightPinesEastVergeReview {
             System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
             System.clearProperty(PinesNativeLevel.ROADHEAD_PROPERTY);
             System.clearProperty(PinesNativeLevel.LAUNDRY_PROPERTY);
+            System.clearProperty(PinesNativeLevel.BASELINE_PROPERTY);
             var choices=new ArrayList<>(List.of("selector\trevision\tcollision\tchooser"));
-            verifyDispatch(ORDINARY,"ordinary",choices);
+            map=verifyDispatch(EAST,"ordinary",choices);
+            System.setProperty(PinesNativeLevel.BASELINE_PROPERTY,"true");
+            verifyDispatch(BASELINE,"original motor lodge",choices);
             System.setProperty(PinesNativeLevel.LAUNDRY_PROPERTY,"true");
-            verifyDispatch(LAUNDRY,"laundry",choices);
+            verifyDispatch(LAUNDRY,"laundry over baseline",choices);
             System.setProperty(PinesNativeLevel.ROADHEAD_PROPERTY,"true");
             parent=verifyDispatch(ROADHEAD,"south-roadhead over laundry",choices);
             System.setProperty(PinesNativeLevel.EAST_VERGE_PROPERTY,"true");
-            verifyDispatch(EAST,"east-verge over south-roadhead and laundry",choices);
+            verifyDispatch(EAST,"east-verge over all earlier reviews",choices);
             System.clearProperty(PinesNativeLevel.ROADHEAD_PROPERTY);
             System.clearProperty(PinesNativeLevel.LAUNDRY_PROPERTY);
-            map=verifyDispatch(EAST,"east-verge alone",choices);
+            System.clearProperty(PinesNativeLevel.BASELINE_PROPERTY);
+            var named=verifyDispatch(EAST,"east-verge alone",choices);
+            check(named.nativeInvestigation()==map.nativeInvestigation(),"Ordinary and explicit east verge did not share the native scene");
             System.clearProperty(PinesNativeLevel.EAST_VERGE_PROPERTY);
-            verifyDispatch(ORDINARY,"ordinary after named reviews",choices);
+            verifyDispatch(EAST,"ordinary after named reviews",choices);
             Files.write(out.resolve("choosers.tsv"),choices);
         } else {
             System.setProperty(PinesNativeLevel.ROADHEAD_PROPERTY,"true");
@@ -150,7 +155,7 @@ final class EightPinesEastVergeReview {
         check(map.valid() && map.level().revision().equals(revision)
                 && HouseMap.forNetworkRevision(SITE,revision).nativeInvestigation()==map.nativeInvestigation(),
                 "Incorrect active revision for "+label+" "+map.level().revision());
-        for(String known:List.of(ORDINARY,LAUNDRY,ROADHEAD,EAST)) {
+        for(String known:List.of(BASELINE,LAUNDRY,ROADHEAD,EAST)) {
             if(known.equals(revision))continue;
             try {
                 HouseMap.forNetworkRevision(SITE,known);

@@ -1,6 +1,6 @@
 # Eight Pines laundry
 
-Launch the named laundry layout with `-Dbeckenburg.review.eightPinesLaundry=true` before `-jar`. The original motor lodge remains the ordinary dispatch. The new layout has its own network revision.
+Launch the signed laundry-only revision with `-Dbeckenburg.review.eightPinesLaundry=true` before `-jar`. Use `-Dbeckenburg.review.eightPinesBaseline=true` for the original lodge. Ordinary play loads the cumulative [east service verge](../eight-pines-east-verge-pass/README.md), which includes this fit.
 
 The original washer had its drum and control knob on the east side of the appliance. Its device record pointed into the aisle on the +Z side. The washer now faces that aisle and rests on all four feet. The native device retains the original identity, position, room and power behavior. A narrow folding table and folded towels fit against the east wall. The table uses the lodge's reception table model and the towels use the existing laundry shelf stock. Its west edge has a clear working approach.
 

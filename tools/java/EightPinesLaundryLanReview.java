@@ -7,31 +7,43 @@ import java.util.List;
 import org.beckenburg.LevelDefinition.Vec;
 import org.beckenburg.NativeSchoolInteriorReview.Peer;
 
-/** Exercises the named Eight Pines laundry through normal TCP hunter interaction. */
+/** Exercises the fitted laundry and the ordinary Eight Pines investigation over TCP. */
 final class EightPinesLaundryLanReview {
     private static final HouseMap.Site SITE=HouseMap.Site.PINES;
     private static final String WASHER="Eight Pines laundry washer 01";
     private static final String REVISION="d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284";
+    private static final String EAST_VERGE_REVISION="2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
+    private static final String EAST_VERGE_COLLISION="133272714c9449d343298f56dc4abd43b9a32db81750585e2c9b15c385bd0e1b";
+    private static final GhostIdentity.Type SPIRIT=GhostIdentity.Type.SPIRIT;
+    private static final int RECEPTION=4;
 
     public static void main(String[] args) throws Exception {
         if(args.length<1 || args.length>2)
-            throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> [roadhead-revision]");
-        boolean roadhead=args.length==2;
-        String selector=roadhead?PinesNativeLevel.ROADHEAD_PROPERTY:PinesNativeLevel.LAUNDRY_PROPERTY;
-        String expected=roadhead?args[1]:REVISION;
-        require(Boolean.getBoolean(selector),"Select the named Eight Pines scene in the Java launch");
-        var named=new HouseMap(SITE);
-        require(named.level().revision().equals(expected),"Unexpected Eight Pines signed revision");
-        var replica=HouseMap.forNetworkRevision(SITE,named.level().revision());
-        var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
-            "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
+            throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> [--ordinary|roadhead-revision]");
+        boolean ordinary=args.length==2&&args[1].equals("--ordinary");
+        String expected=ordinary?EAST_VERGE_REVISION:args.length==2?args[1]:REVISION;
+        if(ordinary) {
+            require(System.getProperties().stringPropertyNames().stream().noneMatch(name->name.startsWith("beckenburg.review.eightPines")),
+                    "Launch the ordinary investigation without an Eight Pines review property");
+            require(SiteCatalog.playable(SITE),"Eight Pines is absent from ordinary site selection");
+        } else {
+            String selector=args.length==2?PinesNativeLevel.ROADHEAD_PROPERTY:PinesNativeLevel.LAUNDRY_PROPERTY;
+            require(Boolean.getBoolean(selector),"Select the named Eight Pines scene in the Java launch");
+        }
+        var selected=new HouseMap(SITE);
+        require(selected.level().revision().equals(expected),"Unexpected Eight Pines signed revision "+selected.level().revision());
+        var replica=HouseMap.forNetworkRevision(SITE,expected);
+        String collision=selected.nativeInvestigation().physics().sha256();
+        if(ordinary)require(EAST_VERGE_COLLISION.equals(collision),"Ordinary play loaded the wrong collision source");
+        String revisionKey=ordinary?"ordinary_revision":"named_revision";
+        var report=new ArrayList<>(List.of("check\tresult",revisionKey+"\t"+expected,"collision_sha256\t"+collision));
         var contract=new CustomContract(2,100,150,100,100,100,100,100,CustomContract.Sprint.LIMITED,100,true,true);
-        try(var host=new LanHost("127.0.0.1",0,GhostIdentity.Type.SPIRIT,contract,false,false,SITE);
+        try(var host=new LanHost("127.0.0.1",0,SPIRIT,contract,false,false,SITE);
             var hunter=new Peer(host,false,"Laundry investigator");
             var witness=new Peer(host,false,"Laundry witness");
             var ghost=new Peer(host,true,"Lodge spirit")) {
             var live=(HouseMap)NativeSchoolInteriorReview.field(host,"map");
-            require(live.nativeInvestigation()==named.nativeInvestigation(),"Host loaded another Eight Pines scene");
+            require(live.nativeInvestigation()==selected.nativeInvestigation(),"Host loaded another Eight Pines scene");
             for(var peer:List.of(hunter,witness,ghost)){
                 peer.awaitExact("SITE|"+SITE+"|"+expected);
                 peer.client.ready();
@@ -51,7 +63,8 @@ final class EightPinesLaundryLanReview {
             at=NorthwatchDoorRuntime.open(live,replica,live.nativeInvestigation(),hunter,witness,at,1404);
             at=walk(hunter,at,new Vec(42.5,0,43),new Vec(43.7,0,42.38));
             require(live.roomAt(at.x(),at.y(),at.z())==10,"Authentic laundry route missed room 10");
-            add(report,"served_laundry_route","Named map replicated to all three peers. Van, court, east walk and fitted laundry door passed.");
+            add(report,"served_laundry_route",(ordinary?"Ordinary":"Named")
+                    +" map replicated to all three peers. Van, court, east walk and fitted laundry door passed.");
             var device=live.fixtures().nativeDevice(WASHER);
             require(device!=null&&device.equals(replica.fixtures().nativeDevice(WASHER)),"Washer fixture identity changed");
             for(boolean crouched:new boolean[]{false,true}){
@@ -74,8 +87,63 @@ final class EightPinesLaundryLanReview {
             at=walk(hunter,at,new Vec(43.7,0,43.6),new Vec(44.31,0,43.99));
             require(live.roomAt(at.x(),at.y(),at.z())==10,"Folding approach missed the laundry");
             add(report,"folding_approach","Traversed from washer to open side of the supported folding table.");
+            if(ordinary)completeCase(host,live,replica,hunter,witness,ghost,at,report);
         }
         Files.write(Path.of(args[0]),report);
+    }
+
+    private static void completeCase(LanHost host,HouseMap map,HouseMap replica,Peer hunter,Peer witness,Peer ghost,
+                                     Vec at,List<String> report) throws Exception {
+        at=walk(hunter,at,new Vec(43.7,0,43.6),new Vec(43.7,0,43),new Vec(37.5,0,43),
+                new Vec(26,0,43),new Vec(26,0,53),new Vec(18,0,53));
+        at=NorthwatchDoorRuntime.open(map,replica,map.nativeInvestigation(),hunter,witness,at,1401);
+        at=walk(hunter,at,new Vec(18,0,46));
+        require(map.roomAt(at.x(),at.y(),at.z())==RECEPTION,"Investigation route missed the reception floor");
+        add(report,"reception_arrival","Returned through the fitted laundry doorway and operated the south reception leaf from the drive.");
+
+        ghost.client.viewGhost3D();
+        ghost.awaitExact("ACCEPT|GVIEW3D");
+        ghost.await("GPOSE|");
+        var pose=((LanGhostSpatial)NativeSchoolInteriorReview.field(host,"ghostPose")).pose();
+        require(pose.room()==RECEPTION&&map.traversable(pose.x(),pose.y(),pose.z()),"No supported Spirit spawn in reception");
+        ghost.client.ghost(GhostDomain.Action.WHISPER,RECEPTION);
+        ghost.await("ACCEPT|GHOST|WHISPER|");
+        hunter.client.scan(LanCase.Tool.EMF);
+        hunter.await("ACCEPT|SCAN|READING EMF in "+RECEPTION);
+        var evidence=witness.awaitMatching(frame->frame.startsWith("CASEFILE|")&&frame.contains("|EMF|"),
+                "reception EMF evidence",5000);
+        var observation=LanEvidenceJournal.Entry.decode(evidence);
+        require(observation.room()==RECEPTION&&observation.finding()==LanEvidenceJournal.Finding.OBSERVED,
+                "The witness received no observed reception evidence");
+        hunter.client.identify(SPIRIT);
+        hunter.awaitExact("ACCEPT|IDENTIFY|ENTITY HYPOTHESIS RECORDED SPIRIT");
+        witness.awaitExact("IDENTIFIED|SPIRIT|ABSOLUTION");
+        hunter.client.ward();
+        hunter.awaitExact("ACCEPT|WARD|ANCHOR WARD PREPARED");
+        add(report,"reception_anchor","The supported Spirit produced observed EMF that replicated to the witness. The host accepted the hypothesis and anchor ward.");
+
+        require(RitualSites.site(map,SPIRIT.rite()).near(new LanWorld.Body(at.x(),at.y(),at.z(),0,RECEPTION)),
+                "The walked route missed the authored reception rite");
+        hunter.client.absolve();
+        hunter.await("ACCEPT|ABSOLVE|RITUAL STARTED");
+        witness.awaitExact("RITUAL|STARTED|ABSOLUTION");
+        int ticks=NativeSchoolInteriorReview.awaitRiteResult(host,hunter,LanCase.Outcome.ABSOLVED);
+        witness.awaitExact("RESULT|ABSOLVED");
+        ghost.awaitExact("RESULT|ABSOLVED");
+        var investigatorPayout=payout(hunter);
+        var witnessPayout=payout(witness);
+        require(investigatorPayout.equals(witnessPayout),"The hunters received different case settlements");
+        add(report,"reception_rite","All three peers received ABSOLVED after "+ticks+" configured host ticks. Investigator received "
+                +investigatorPayout.credits()+" credits and "+investigatorPayout.xp()+" XP. Witness received "
+                +witnessPayout.credits()+" credits and "+witnessPayout.xp()+" XP.");
+    }
+
+    private static ContractRewards.Settlement payout(Peer hunter) throws Exception {
+        var result=ContractRewards.Settlement.decode(hunter.await("PAYOUT|"));
+        require(result.outcome()==LanCase.Outcome.ABSOLVED&&result.identified()&&result.victory()
+                        &&result.credits()>0&&result.xp()>0,
+                "The host did not deliver a winning hunter settlement");
+        return result;
     }
 
     private static Vec walk(Peer mover,Vec at,Vec... waypoints) throws Exception {

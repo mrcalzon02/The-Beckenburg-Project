@@ -12,7 +12,7 @@ import org.beckenburg.editor.DefaultPlayerMotion;
 /** Exercises grounded approaches and stock jump trajectories against the visible south cut. */
 public final class EightPinesRoadheadJumpReview {
     private static final HouseMap.Site SITE=HouseMap.Site.PINES;
-    private static final String ORDINARY="6b9b7ac6b6c083b01dad190929170a36e10ebae5914c0cf61e83bcb370d7593b-9397893568f4d284";
+    private static final String ORDINARY="2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284";
     private static final String LAUNDRY="d420030207fa1263ef6184138a5668acd83b4fb4f3cf1a34a45b038ceaca6728-9397893568f4d284";
     private static final String ROADHEAD="dfb323b9608562707cbbfda116292c3da5c1794203c0f741dd3f691c424f7803-9397893568f4d284";
     private record Result(double far, double x, double y, double z, boolean landed, int room) {}
