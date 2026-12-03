@@ -1,5 +1,23 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines manager register and mug
+
+The signed Manager Story review places the original clothbound register and chipped mug on the manager's side table. The two actual top triangles bear loose objects. Using walking support in the trial changed five of 54 local jump outcomes, while the object-only support classification reproduced every original trace. The signed render asset and all 483 other collision components carry through byte for byte. The LAN hunter view now presents the held item's local authored description. The solo prompt and F5 pickup both select the exact aimed model. [Manager Story evidence](levels/rebuild/eight-pines-manager-story-pass/README.md)
+
+Windows archive `e6e86010f78831a7d920aa354d195a81485a4f344e88586abfb0ee593f76caf3` preserves all 350 previous site resources and 1,115 model resources. It reproduced seven Manager Story and seven historical Heating Plant outputs. Ordinary Castle Solo played signed Town Road. The exact three-peer case verified both authored belongings in live play and reached absolution. The existing loose-object network regression also passed. The named selector is `beckenburg.review.eightPinesManagerStory`. [Archive receipt](levels/rebuild/eight-pines-manager-story-pass/archive-receipt.json) · [Named case](levels/rebuild/eight-pines-manager-story-pass/packaged-named-case.tsv)
+
+The Heating Plant predecessor `f535b232092e9eef577a6c835e204fc79a10dae0` passed required hosted Windows multiplayer, desktop launch and portable executable acceptance, along with gallery verification and Pages staging. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47173570357/job/144493310729) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47173570379) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47173570340)
+
+The next optional encounter study uses the original reception register and the project's page-turn audio. A scratch host run verified the signed reading stance, retreat route, acoustic boundary and one-shot playback through a reconnect. Production encounter wiring and clean-machine site acceptance continue.
+
+## 2026-12-03 — Eight Pines manager register and mug
+
+The signed Manager Story review places the original clothbound register and chipped mug on the manager's side table. The two actual top triangles bear loose objects. Standard tabletop support changed five of 54 trial jumps, and the loose-object classification reproduced all 54 Heating Plant traces. The signed render asset and all 483 other collision components carry through byte for byte. The LAN hunter view now presents the held item's local authored description. [Manager Story evidence](levels/rebuild/eight-pines-manager-story-pass/README.md)
+
+Windows archive `aeb73a7a115ff2ab8fbca1233f4b19995980af3fcaf6283cf7ac30053e04f1f7` preserves all 350 previous site resources and 1,115 model resources. It reproduced the historical Heating Plant outputs, and ordinary Castle Solo played signed Town Road. The independent packaged TCP match and the loose-clutter network regression passed. The named selector is `beckenburg.review.eightPinesManagerStory`. [Archive receipt](levels/rebuild/eight-pines-manager-story-pass/archive-receipt.json)
+
+The next encounter study uses the original reception guest register as its physical anchor. The optional sound and its ownership, reset, physical eligibility and scoring rules remain part of the authored encounter work. Clean-machine acceptance stays open.
+
 ## 2026-12-03 — Eight Pines heating plant
 
 The signed Heating Plant review installs the indexed boiler on the west slab, routes both branches into supported floor connections, and fits the flue through the actual roof cap. The rebuilt cap supports sealed flashing and the flue bore remains clear below its hood. The fit retains 475 original collision records and clears 364 existing service-door poses. Fifty-six native sweeps passed for the service routes, power controls and boiler aisle in both postures. [Heating Plant evidence](levels/rebuild/eight-pines-heating-plant-pass/README.md)

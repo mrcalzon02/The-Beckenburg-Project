@@ -1,0 +1,69 @@
+{
+  "predecessor_archive_sha256": "18dc2fc898b2374a621210648559cdea6292ac3639e8deac6ce17dcfd44d0a73",
+  "predecessor_files": {
+    "motor-lodge-heating-plant.glb": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+    "motor-lodge-heating-plant.hcs2": "12e0452c521aa4f9b7341c8d0cd01596c81bddd2a971f4e753e0a09817f863bb",
+    "runtime-input.tsv": "5821a5f4cb8d1fea74cf1af4890dd0eadb4d0f642b7ccd3d818ef7357ec71e74",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "active_images": 64,
+  "tabletop": {
+    "component": "Eight Pines manager side table 01",
+    "faces": 470,
+    "added_loose_bearing_faces": [
+      120,
+      121
+    ],
+    "flags_before_after": [
+      6,
+      14
+    ],
+    "bounds_m": [
+      [
+        10.400001525878906,
+        0.6400001645088196,
+        49.21999740600586
+      ],
+      [
+        10.960001945495605,
+        0.6400001645088196,
+        49.71999740600586
+      ]
+    ],
+    "unchanged_collision_components": 483
+  },
+  "loose_belongings": [
+    {
+      "id": "PINES_MANAGER_TRAVELLER_REGISTER",
+      "kind": "BOOK",
+      "owner": 9,
+      "source_asset": "level_loose_book_worn.glb",
+      "source_sha256": "cbeb20e3f7d0575e196cc3c14c6b16607a2c9d1623cb22301b62f523126a3bc8",
+      "pivot_m": [
+        10.57,
+        0.6400001645088196,
+        49.405
+      ],
+      "yaw_radians": -0.21
+    },
+    {
+      "id": "PINES_MANAGER_SHIFT_MUG",
+      "kind": "MUG",
+      "owner": 9,
+      "source_asset": "level_loose_mug_worn.glb",
+      "source_sha256": "449cdc544ed7304630ad63a128acabb03d8fb3b85182abdb04d7b50c90d3320a",
+      "pivot_m": [
+        10.815,
+        0.6400001645088196,
+        49.57
+      ],
+      "yaw_radians": -0.48
+    }
+  ],
+  "signed": {
+    "motor-lodge-manager-story.glb": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+    "motor-lodge-manager-story.hcs2": "41c438f82c533ac85a9c8a32bab954af998409532bad69a017efc4edf7a28071",
+    "runtime-input.tsv": "0818b7c811dfe0f3f28c7f3b0bd1f8f6b34f905607eb35237d0abeba6c7e4ff2",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  }
+}

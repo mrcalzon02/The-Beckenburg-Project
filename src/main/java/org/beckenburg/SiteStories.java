@@ -125,6 +125,11 @@ public final class SiteStories {
   case "BOOTS"->new Document(id,"Work boots by the laundry",List.of(place.address(),"Mud-darkened leather, worn soles and re-laced eyelets. Left beside the washing area to dry before the next day's work."));
   default->throw new IllegalArgumentException("Unknown readable object");};}
  static String nativeBelonging(String site,String id){
+  if(site.equals("wld-16"))return switch(id){
+   case "PINES_MANAGER_TRAVELLER_REGISTER" -> "The manager kept this clothbound register when road traffic stopped in late 2022. Room numbers stand beside the names of travellers who could not continue.";
+   case "PINES_MANAGER_SHIFT_MUG" -> "A chipped mug left beside the manager's register. A line of dried tea marks the inside.";
+   default -> throw new IllegalArgumentException("Unknown native belonging "+id);
+  };
   if(site.equals("wld-13"))return switch(id){
    case "GREYWATER_SEAMER_REJECT_TIN_A" -> "The seamer crimped this can off-centre. Rust has eaten through the lid.";
    case "GREYWATER_SEAMER_REJECT_TIN_B" -> "A rejected fish tin. The inked lot number has worn down to a few black marks.";

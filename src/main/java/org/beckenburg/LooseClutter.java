@@ -65,7 +65,7 @@ public final class LooseClutter {
         private static void requireBearing(NativeInvestigationScene scene,Placement placement,double x,double z)
             throws IOException{
             var physics=scene.physics();
-            var bearing=physics.support(x,z,placement.socket().y(),.006);
+            var bearing=physics.supportForLooseObject(x,z,placement.socket().y(),.006);
             if(bearing==null||!physics.componentName(physics.triangle(bearing.triangle()).component()).equals(placement.bearing()))
                 throw new IOException("Missing physical support for "+placement.socket().id());
         }
@@ -198,6 +198,11 @@ public final class LooseClutter {
             if(blocked!=null&&clearSight(o.x,o.eyeY(),o.z,o.x+dx*(best-.001),o.eyeY()+dy*(best-.001),o.z+dz*(best-.001)))result=blocked;
             return result;
         }
+        if(nativeContacts){
+            var target=InteractionFocus.pick(map,o,List.of());
+            return target!=null&&target.kind()==InteractionFocus.Kind.CLUTTER
+                ?item(Integer.parseInt(target.id())).state():null;
+        }
         double best=2.0;State result=null;
         for(Item i:items)if(i.holder==-1){
             double dx=i.x-o.x,dy=i.y-o.eyeY(),dz=i.z-o.z,d=Math.sqrt(dx*dx+dy*dy+dz*dz);
@@ -278,7 +283,7 @@ public final class LooseClutter {
     private double nativeSupport(double x,double z,double before,double after){
         double top=before+.003, bottom=after-.003;
         var deck=map.van().supportHeight(x,z);
-        var bearing=map.nativeInvestigation().physics().support(x,z,(top+bottom)*.5,(top-bottom)*.5);
+        var bearing=map.nativeInvestigation().physics().supportForLooseObject(x,z,(top+bottom)*.5,(top-bottom)*.5);
         double surface=bearing==null?-100:bearing.y();
         return deck!=null&&deck>=bottom&&deck<=top?Math.max(surface,deck):surface;
     }
@@ -408,4 +413,5 @@ public final class LooseClutter {
     }
     public synchronized String hint(Observer o){int id=held(o.seat);State s=id>=0?item(id).state():aimed(o);
         return s==null?"F5 pick up clutter / F12 throw":authoredDescriptions.getOrDefault(s.id,s.kind.description)+"  [F5 "+(id>=0?"drop / ] rotate / F12 throw":"pick up")+"]";}
+    synchronized String authoredDescription(int id){return authoredDescriptions.get(id);}
 }

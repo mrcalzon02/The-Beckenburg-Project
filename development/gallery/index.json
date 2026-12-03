@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16665,
+  "count": 16669,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -149035,6 +149035,50 @@
       "bytes": 302537,
       "sha256": "8915d5a8389c29ec8ed37e6db23cd89de7b3869bbe4ee2b2b50e0a7ae1f7c882",
       "git_blob_sha": "c49914d2b2a2fa2be970c1b71debb42b7d931eb2"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-register-examined.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-register-examined.png",
+      "title": "Manager register examined",
+      "kind": "Runtime Eight Pines manager register and mug interactions",
+      "width": 900,
+      "height": 600,
+      "bytes": 265416,
+      "sha256": "5d1b516cb93ea0b37b5197b433eb4a50e356de5b874bc374f3778022407bb248",
+      "git_blob_sha": "53b210a1e38248c5c9e587357d7f5b0096528495"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-shift-mug-examined.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-shift-mug-examined.png",
+      "title": "Manager shift mug examined",
+      "kind": "Runtime Eight Pines manager register and mug interactions",
+      "width": 900,
+      "height": 600,
+      "bytes": 228250,
+      "sha256": "6e8130d28df50f8a3151cf0fe7cef4461ced8aedf5c3b78c2e4890ef207d8277",
+      "git_blob_sha": "8ec3b2abdc7cb6ed01921ece9c62042cf772535c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-side-table-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-side-table-after.png",
+      "title": "Manager side table after",
+      "kind": "Runtime Eight Pines manager register and mug interactions",
+      "width": 900,
+      "height": 600,
+      "bytes": 320377,
+      "sha256": "8086d9d41768c33187b5f5491d8b32d7f3331d8c6ced3acdee0d35224058acc2",
+      "git_blob_sha": "d99ce89efaf56bf8c87651300c34aa621f6f3327"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-side-table-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-story-pass/manager-side-table-before.png",
+      "title": "Manager side table before",
+      "kind": "Runtime Eight Pines manager register and mug interactions",
+      "width": 900,
+      "height": 600,
+      "bytes": 314462,
+      "sha256": "57178911d9735337b7ea0cdfb290744bfc72925dd1896cf8cd515459c16d3815",
+      "git_blob_sha": "5db00a713011b818a0740e3a4d683e01669968ea"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-before.png",

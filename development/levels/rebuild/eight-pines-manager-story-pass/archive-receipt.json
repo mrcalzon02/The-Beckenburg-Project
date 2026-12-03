@@ -1,0 +1,35 @@
+{
+  "previous_commit": "f535b232092e9eef577a6c835e204fc79a10dae0",
+  "reconciled_main_commit": "f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844",
+  "previous_windows_archive_sha256": "18dc2fc898b2374a621210648559cdea6292ac3639e8deac6ce17dcfd44d0a73",
+  "windows_archive_sha256": "e6e86010f78831a7d920aa354d195a81485a4f344e88586abfb0ee593f76caf3",
+  "windows_archive_bytes": 719072498,
+  "identical_site_resources": 350,
+  "identical_model_resources": 1115,
+  "total_site_resources": 355,
+  "signed_manager_story_revision": "e7a24ac90d4c57cbd60e93369801ebc22ba081b8e58e103b1e94efb6d1955f42-e6224c03b31e96e7",
+  "signed_manager_story_members": {
+    "motor-lodge-manager-story.glb": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+    "motor-lodge-manager-story.hcs2": "41c438f82c533ac85a9c8a32bab954af998409532bad69a017efc4edf7a28071",
+    "runtime-input.tsv": "0818b7c811dfe0f3f28c7f3b0bd1f8f6b34f905607eb35237d0abeba6c7e4ff2",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "reproduced_manager_story_output_sha256": {
+    "manager-register-examined.png": "5d1b516cb93ea0b37b5197b433eb4a50e356de5b874bc374f3778022407bb248",
+    "manager-shift-mug-examined.png": "6e8130d28df50f8a3151cf0fe7cef4461ced8aedf5c3b78c2e4890ef207d8277",
+    "manager-side-table-after.png": "8086d9d41768c33187b5f5491d8b32d7f3331d8c6ced3acdee0d35224058acc2",
+    "manager-side-table-before.png": "57178911d9735337b7ea0cdfb290744bfc72925dd1896cf8cd515459c16d3815",
+    "manager-story-items.tsv": "4653b6d2fb92d132a080e17623ca95264ac699aa39d6dea395e5ab04de89f4cb",
+    "manager-story-jumps.tsv": "d9b54f6e04da69b83e46a4d0341f40989d78fd3f465b0faa7a4c8eadfd424ce6",
+    "manager-story-routes.tsv": "aa209ee4c0f15e821249b510c897f51815fa184a195556f7b86fd74e2ad5f33c"
+  },
+  "reproduced_historical_heating_plant_output_sha256": {
+    "heating-plant-geometry.tsv": "eefa0e406f6d0b9f7f33a6d762e170904b68e2c178312cee123f68236e49bf5a",
+    "heating-plant-movement.tsv": "62e55f404ef99587f17e32e622a662eab5acc8904c1ae61b2299888f95f87bf0",
+    "plant-couplings-and-flue.png": "47c8db6077d24fa789f6e708e217bc58bd5364fddb21b96557c277f3f1d1ee0b",
+    "plant-interior-after.png": "f3f08e3e70c852e4e5ab4ac4a0e25ec0fad63a8045b9e03cde2353d7deffac59",
+    "plant-interior-before.png": "12e83eacd240c91ee64aa7541cd43d43b3ad16c26a20bc7cacd9e8b322af21c5",
+    "plant-roof-after.png": "36b2fe4a7770245d7dc5a2744ffff5ba9b2da7550eb3d5d10b6f04c1af6891e4",
+    "plant-roof-before.png": "a2d1c107c086fdcaad6a63bfc8984c944941724495997eb373a693ea66944c06"
+  }
+}

@@ -1,0 +1,64 @@
+control	x	z	velocity_z_or_leaf	steps	last_pose	prior_equal
+tabletop landing excluded	10.68	49.47	-	0	NaN	true
+tabletop adjacent	10.56	48.65	1.15	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.28249999999989], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	1.2	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.310000000000024], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	1.25	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.337500000000155], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	1.37	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.4035], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	1.44	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.44200000000011], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	1.48	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.464000000000055], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	1.51	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.48049999999982], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	1.6	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.5299999999999], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.65	3.0	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.52000000000003], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.15	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.452499999999894], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.2	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.480000000000025], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.25	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.50750000000016], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.37	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.5324], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.44	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.5400000000001], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.48	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.53040000000005], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.51	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.544799999999846], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	1.6	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.53999999999992], airborne=true, owner=9]	true
+tabletop adjacent	10.56	48.82	3.0	24	Jump[feet=Vec[x=10.56, y=0.6489999999999997, z=49.54000000000003], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.15	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.28249999999989], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.2	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.310000000000024], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.25	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.337500000000155], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.37	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.4035], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.44	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.44200000000011], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.48	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.464000000000055], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.51	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.48049999999982], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	1.6	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.5299999999999], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.65	3.0	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.52000000000003], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.15	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.452499999999894], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.2	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.480000000000025], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.25	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.50750000000016], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.37	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.5324], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.44	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.5400000000001], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.48	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.53040000000005], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.51	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.544799999999846], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	1.6	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.53999999999992], airborne=true, owner=9]	true
+tabletop adjacent	10.68	48.82	3.0	24	Jump[feet=Vec[x=10.68, y=0.6489999999999997, z=49.54000000000003], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.15	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.28249999999989], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.2	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.310000000000024], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.25	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.337500000000155], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.37	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.4035], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.44	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.44200000000011], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.48	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.464000000000055], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.51	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.48049999999982], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	1.6	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.5299999999999], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.65	3.0	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.52000000000003], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.15	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.452499999999894], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.2	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.480000000000025], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.25	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.50750000000016], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.37	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.5324], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.44	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.5400000000001], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.48	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.53040000000005], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.51	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.544799999999846], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	1.6	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.53999999999992], airborne=true, owner=9]	true
+tabletop adjacent	10.8	48.82	3.0	24	Jump[feet=Vec[x=10.8, y=0.6489999999999997, z=49.54000000000003], airborne=true, owner=9]	true
+reception geometry control	18.65	50.35	false	250	Jump[feet=Vec[x=17.73500098360706, y=0.9406000059500005, z=50.14204567809255], airborne=true, owner=13]	true
+ordinary reception support	18.65	50.35	false	58	Jump[feet=Vec[x=17.762717369582397, y=6.539421553794433E-9, z=50.153526181063505], airborne=false, owner=13]	true
+reception geometry control	18.65	50.4	false	250	Jump[feet=Vec[x=17.610228390462566, y=0.9220000061250003, z=50.1712502459018], airborne=true, owner=13]	true
+ordinary reception support	18.65	50.4	false	59	Jump[feet=Vec[x=17.6243705260863, y=6.44382294449849E-9, z=50.18539238152553], airborne=false, owner=13]	true
+reception geometry control	18.65	50.35	true	58	Jump[feet=Vec[x=17.69341011922556, y=6.6362493672911E-9, z=50.121250245901805], airborne=false, owner=13]	true
+ordinary reception support	18.65	50.35	true	58	Jump[feet=Vec[x=17.69341011922556, y=6.6362493672911E-9, z=50.121250245901805], airborne=false, owner=13]	true
+reception geometry control	18.65	50.4	true	59	Jump[feet=Vec[x=17.610228390462566, y=6.486249354880052E-9, z=50.1712502459018], airborne=false, owner=13]	true
+ordinary reception support	18.65	50.4	true	59	Jump[feet=Vec[x=17.610228390462566, y=6.486249354880052E-9, z=50.1712502459018], airborne=false, owner=13]	true

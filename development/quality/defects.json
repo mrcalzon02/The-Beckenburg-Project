@@ -707,6 +707,39 @@
   },
   "issues": [
     {
+      "id": "DEV-905",
+      "title": "The solo loose-object prompt can select the ledger while aiming at the mug",
+      "status": "FIXED_IN_MANAGER_STORY_REVIEW",
+      "affected": "The solo prompt and direct pickup path for close authored loose objects on the Eight Pines manager's side table",
+      "symptom": "The old cone test could choose the nearer ledger's centre when the player's view intersected the adjacent mug.",
+      "cause": "The native solo prompt and direct pickup path used a broad centre-point test. The contextual interaction already used exact visible meshes.",
+      "action": "Use the exact native interaction target for the loose-object prompt and direct pickup. Verify the selected mug and ledger in both postures at their signed adjacent placements.",
+      "older_maps": "Check neighbouring loose objects in other authored native sites for matching prompt, visible geometry and pickup identity.",
+      "evidence": "[Manager Story runtime review](../levels/rebuild/eight-pines-manager-story-pass/README.md)"
+    },
+    {
+      "id": "DEV-904",
+      "title": "LAN can hold authored belongings but omits their examination text",
+      "status": "FIXED_IN_MANAGER_STORY_REVIEW",
+      "affected": "The local hunter's held-belonging overlay in a networked investigation",
+      "symptom": "The actor could hold a named story object while the LAN overlay displayed only the drop, throw and turn controls.",
+      "cause": "Solo examination reads the map's signed description while the replicated hunter viewport skipped that local lookup.",
+      "action": "Show the held object's local authored description in the hunter viewport and wrap it to the available card width. Keep ownership and transforms in the existing individual object snapshots.",
+      "older_maps": "Check the held view for other sites with authored belongings and verify the description belongs to the actor's current object ID.",
+      "evidence": "[Manager Story runtime review](../levels/rebuild/eight-pines-manager-story-pass/README.md)"
+    },
+    {
+      "id": "DEV-903",
+      "title": "Using player support for the manager tabletop changes jump landings",
+      "status": "FIXED_IN_MANAGER_STORY_REVIEW",
+      "affected": "The two tabletop faces under the original manager's ledger and mug in Eight Pines",
+      "symptom": "The stock table had a visible solid top but no loose-object bearing. Reusing the walking support flag changed five of 54 approaching jump outcomes in the trial.",
+      "cause": "Player footing and loose-object settlement originally used the same support classification.",
+      "action": "Classify the two actual table faces as loose-object bearings. Keep the body and optical flags and use the same bearing classification for validating placed items and settling them after release. Compare the original jumps, routes and held-object controls.",
+      "older_maps": "Read the original support flags before adding loose objects. Compare player landings independently when a furniture top receives an authored bearing.",
+      "evidence": "[Manager Story fit and movement controls](../levels/rebuild/eight-pines-manager-story-pass/README.md)"
+    },
+    {
       "id": "DEV-902",
       "title": "Eight Pines heating room lacks its boiler and connections",
       "status": "FIXED_IN_HEATING_PLANT_REVIEW",

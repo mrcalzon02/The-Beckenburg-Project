@@ -3,7 +3,11 @@ package org.beckenburg;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.font.LineBreakMeasurer;
+import java.awt.font.TextAttribute;
+import java.awt.font.TextLayout;
 import java.io.IOException;
+import java.text.AttributedString;
 import java.util.*;
 import java.util.List;
 
@@ -1670,12 +1674,18 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
             String held=equippedGear[activeGearSlot];
             String visual=held.equals("EMF_READER")?"EMF":held;
             boolean placedPortable=renderer.portablePositions.containsKey(seat+":"+held);
-            if(map.clutter().held(seat)<0&&!placedPortable&&!FieldEquipment.EMPTY.equals(held))HeldToolView.draw(g,getWidth(),h,visual,tick,
+            int heldBelonging=map.clutter().held(seat);
+            if(heldBelonging<0&&!placedPortable&&!FieldEquipment.EMPTY.equals(held))HeldToolView.draw(g,getWidth(),h,visual,tick,
                 toolGrip.held(),renderer.lamp,deviceReading.get(held),
                 equipmentTier.getOrDefault(held,EquipmentTiers.Tier.I),toolGrip.amount(),
                 ToolBeltHud.cameraView(held)?liveCameraView:null);
             drawHunterNameplates(g,h);
-            g.setColor(new Color(224,218,197));g.drawString(map.clutter().held(seat)>=0?"R DROP / LMB THROW / WHEEL TURN":"",12,h-96);
+            if(heldBelonging>=0){
+                if(!casefileOpen&&interfaceOpen.isEmpty()&&!helpVisible&&!chatInput.isVisible())
+                    drawBelongingDescription(g,getWidth(),h,map.clutter().authoredDescription(heldBelonging));
+                g.setColor(new Color(224,218,197));
+                g.drawString("R DROP / LMB THROW / WHEEL TURN",12,h-96);
+            }
             SprintHud.draw(g,12,h-76,Math.min(248,getWidth()-24),
                 "SPRINT",sprintRemaining,sprintMax,sprinting);
 
@@ -1774,6 +1784,24 @@ public final class LanWorldPanel extends JPanel implements KeyListener, FocusLis
             drawAccessibilitySignals(g);
             perfHud.draw(g,getWidth(),getHeight());
         }finally{g.dispose();}
+    }
+    static void drawBelongingDescription(Graphics2D g,int viewWidth,int viewHeight,String description){
+        int width=Math.min(448,viewWidth-24);
+        if(description==null||description.isBlank()||width<100)return;
+        Font font=new Font(Font.SANS_SERIF,Font.PLAIN,13);
+        var text=new AttributedString(description);
+        text.addAttribute(TextAttribute.FONT,font);
+        var reader=new LineBreakMeasurer(text.getIterator(),g.getFontRenderContext());
+        var lines=new ArrayList<TextLayout>();
+        while(reader.getPosition()<description.length())lines.add(reader.nextLayout(width-20));
+        int row=g.getFontMetrics(font).getHeight(),height=lines.size()*row+14;
+        int top=Math.max(12,viewHeight-104-height);
+        g.setColor(new Color(10,17,25,225));g.fillRoundRect(12,top,width,height,8,8);
+        g.setColor(new Color(224,218,197));
+        for(int i=0;i<lines.size();i++){
+            var line=lines.get(i);
+            line.draw(g,22,top+7+i*row+line.getAscent());
+        }
     }
     /** These host-authored transient cues remain readable even when audio is
      * muted, a journal is open, or the skippable arrival is still displayed. */

@@ -1,0 +1,5 @@
+object	crouched	mesh_reach_m	sole_points	table_release_y	floor_release_y	pre_pickup_exam_matches	F5_matches	examination
+PINES_MANAGER_TRAVELLER_REGISTER	false	1.1176455935523513	8	0.6630001652048076	0.023000000011700522	true	true	The manager kept this clothbound register when road traffic stopped in late 2022. Room numbers stand beside the names of travellers who could not continue.
+PINES_MANAGER_TRAVELLER_REGISTER	true	0.6215364204350968	8	0.6630001645088196	0.023	true	true	The manager kept this clothbound register when road traffic stopped in late 2022. Room numbers stand beside the names of travellers who could not continue.
+PINES_MANAGER_SHIFT_MUG	false	1.1552710331065588	16	0.6970001648649631	0.05700000000598727	true	true	A chipped mug left beside the manager's register. A line of dried tea marks the inside.
+PINES_MANAGER_SHIFT_MUG	true	0.6078591851570077	16	0.6970001645088196	0.057	true	true	A chipped mug left beside the manager's register. A line of dried tea marks the inside.

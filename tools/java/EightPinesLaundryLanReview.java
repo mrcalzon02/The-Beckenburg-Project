@@ -20,8 +20,16 @@ final class EightPinesLaundryLanReview {
             HauntedFixtures.Kind.SINK_KITCHEN, new Vec(12.435, .92, 42.45), new Vec(12.475, 1.13, 42.45));
     private static final ManagerWaterFixture BATH_BASIN = new ManagerWaterFixture("Eight Pines manager bath basin",
             HauntedFixtures.Kind.SINK_BATH, new Vec(10.53, .86, 40.491), new Vec(10.53, 1.07, 40.461));
+    private static final String MANAGER_SIDE_TABLE = "Eight Pines manager side table 01";
+    private static final double TABLETOP_Y = .6400001645088196;
+    private static final StoryProp TRAVELLER_REGISTER = new StoryProp("manager_traveller_register",
+            "PINES_MANAGER_TRAVELLER_REGISTER", LooseClutter.Kind.BOOK, 10.57, 49.405, .023, "late 2022");
+    private static final StoryProp SHIFT_MUG = new StoryProp("manager_shift_mug", "PINES_MANAGER_SHIFT_MUG",
+            LooseClutter.Kind.MUG, 10.815, 49.57, .057, "dried tea");
 
     private record ManagerWaterFixture(String component, HauntedFixtures.Kind kind, Vec anchor, Vec tap) { }
+    private record StoryProp(String receipt, String placement, LooseClutter.Kind kind, double x, double z,
+                             double centerAboveTable, String examineCue) { }
 
     public static void main(String[] args) throws Exception {
         String mode = args.length > 1 ? args[1] : "";
@@ -36,6 +44,7 @@ final class EightPinesLaundryLanReview {
             case "--manager-bath" -> PinesNativeLevel.MANAGER_BATH_PROPERTY;
             case "--manager-living" -> PinesNativeLevel.MANAGER_LIVING_PROPERTY;
             case "--heating-plant" -> PinesNativeLevel.HEATING_PLANT_PROPERTY;
+            case "--manager-story" -> PinesNativeLevel.MANAGER_STORY_PROPERTY;
             default -> null;
         };
         if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
@@ -45,9 +54,10 @@ final class EightPinesLaundryLanReview {
                     + "| --town-road <revision> <collision-sha256> | --guest-bath <revision> <collision-sha256> "
                     + "| --guest-bath-roster <revision> <collision-sha256> | --housekeeping <revision> <collision-sha256> "
                     + "| --manager-bath <revision> <collision-sha256> | --manager-living <revision> <collision-sha256> "
-                    + "| --heating-plant <revision> <collision-sha256>]");
+                    + "| --heating-plant <revision> <collision-sha256> | --manager-story <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
-        boolean heatingPlant = mode.equals("--heating-plant");
+        boolean managerStory = mode.equals("--manager-story");
+        boolean heatingPlant = mode.equals("--heating-plant") || managerStory;
         boolean managerLiving = mode.equals("--manager-living") || heatingPlant;
         boolean managerBath = mode.equals("--manager-bath") || managerLiving;
         boolean housekeeping = mode.equals("--housekeeping") || managerBath;
@@ -146,7 +156,7 @@ final class EightPinesLaundryLanReview {
             add(report,"folding_approach","Traversed from washer to open side of the supported folding table.");
             if (housekeeping) at = reviewHousekeepingShelf(live, hunter, witness, at, report);
             if (ordinary || signedSelector != null)
-                completeCase(host,live,replica,hunter,witness,ghost,at,report,managerBath,managerLiving);
+                completeCase(host,live,replica,hunter,witness,ghost,at,report,managerBath,managerLiving,managerStory);
         }
         Files.write(Path.of(args[0]),report);
     }
@@ -478,14 +488,15 @@ final class EightPinesLaundryLanReview {
     }
 
     private static void completeCase(LanHost host,HouseMap map,HouseMap replica,Peer hunter,Peer witness,Peer ghost,
-                                     Vec at,List<String> report,boolean managerBath,boolean managerLiving) throws Exception {
+                                     Vec at,List<String> report,boolean managerBath,boolean managerLiving,
+                                     boolean managerStory) throws Exception {
         at=walk(hunter,at,new Vec(43.7,0,43.6),new Vec(43.7,0,43),new Vec(37.5,0,43),
                 new Vec(26,0,43),new Vec(26,0,53),new Vec(18,0,53));
         at=NorthwatchDoorRuntime.open(map,replica,map.nativeInvestigation(),hunter,witness,at,1401);
         at=walk(hunter,at,new Vec(18,0,46));
         require(map.roomAt(at.x(),at.y(),at.z())==RECEPTION,"Investigation route missed the reception floor");
         add(report,"reception_arrival","Returned through the fitted laundry doorway and operated the south reception leaf from the drive.");
-        if (managerBath) at = reviewManagerBathroom(map, replica, hunter, witness, at, report, managerLiving);
+        if (managerBath) at = reviewManagerBathroom(map, replica, hunter, witness, at, report, managerLiving, managerStory);
 
         ghost.client.viewGhost3D();
         ghost.awaitExact("ACCEPT|GVIEW3D");
@@ -525,7 +536,8 @@ final class EightPinesLaundryLanReview {
     }
 
     private static Vec reviewManagerBathroom(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
-                                             Vec at, List<String> report, boolean managerLiving) throws Exception {
+                                             Vec at, List<String> report, boolean managerLiving,
+                                             boolean managerStory) throws Exception {
         int owner = 9;
         var bathDoor = map.nativeInvestigation().doors().stream().map(NativeInvestigationDoor::spec)
                 .filter(spec -> spec.portal().id() == 1422 && spec.roomA().equals("manager")
@@ -587,11 +599,123 @@ final class EightPinesLaundryLanReview {
         }
         hunter.client.crouch(false);
         hunter.await("POSTURE|0|0|");
-        at = walk(hunter, at, hall, landing, managerEntry, office, new Vec(18, 0, 46));
+        at = walk(hunter, at, hall, landing);
+        if (managerStory) at = reviewManagerStory(map, replica, hunter, witness, at, landing, report);
+        at = walk(hunter, at, managerEntry, office, new Vec(18, 0, 46));
         require(map.roomAt(at.x(), at.y(), at.z()) == RECEPTION, "Manager bath return missed reception " + at);
         add(report, "manager_bath_routes", "Opened the fitted manager and bath doors. Entered the bathroom and "
                 + "returned in both postures, with the witness receiving the child space under owner 9. Rejoined reception.");
         return at;
+    }
+
+    private static Vec reviewManagerStory(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
+                                          Vec at, Vec landing, List<String> report) throws Exception {
+        var sittingAisle = new Vec(10.85, 0, 47.8);
+        var approach = new Vec(10.85, 0, 48.89);
+        at = walk(hunter, at, sittingAisle, approach);
+        require(HunterPosture.fits(map, at, false) && HunterPosture.fits(map, at, true),
+                "No supported standing and crouched approach to the manager side table at " + at);
+        awaitOwnedBody(witness, replica, at, "manager", 9);
+        for (StoryProp prop : List.of(TRAVELLER_REGISTER, SHIFT_MUG)) {
+            var seed = map.clutter().authoredItem(prop.placement());
+            require(seed != null && seed.kind() == prop.kind() && seed.holder() == -1
+                            && Math.hypot(seed.x() - prop.x(), seed.z() - prop.z()) < .002
+                            && Math.abs(seed.y() - TABLETOP_Y - prop.centerAboveTable()) < .003,
+                    "Expected exact supported story prop " + prop.placement() + " / " + seed);
+            hunter.client.crouch(true);
+            hunter.await("POSTURE|0|1|");
+            witness.await("POSTURE|0|1|");
+            var crouched = storyAim(at, seed, true);
+            storyFocus(replica, crouched, seed.id());
+            hunter.client.crouch(false);
+            hunter.await("POSTURE|0|0|");
+            witness.await("POSTURE|0|0|");
+
+            var stood = storyAim(at, seed, false);
+            var focused = storyFocus(replica, stood, seed.id());
+            hunter.client.turn(Math.floorMod((int) Math.round(Math.toDegrees(stood.yaw())), 360));
+            hunter.client.interact(focused, stood.yaw(), stood.pitch());
+            hunter.awaitExact("ACCEPT|INTERACT|" + focused.name());
+            awaitStoryProp(hunter, seed.id(), 0, null);
+            var taken = awaitStoryProp(witness, seed.id(), 0, null);
+            replica.clutter().acceptOne(taken);
+            require(map.clutter().held(0) == seed.id() && replica.clutter().held(0) == seed.id()
+                            && replica.clutter().hint(stood).contains(prop.examineCue())
+                            && replica.clutter().authoredDescription(seed.id()) != null
+                            && replica.clutter().authoredDescription(seed.id()).contains(prop.examineCue()),
+                    "The replicated held prop did not resolve its signed examine cue " + prop.placement());
+
+            int dropHeading = storyDropHeading(map, at, seed);
+            hunter.client.turn(dropHeading);
+            Thread.sleep(145);
+            hunter.client.clutter("DROP", seed.id(), 0);
+            hunter.awaitExact("ACCEPT|OBJECT");
+            double restingHeight = TABLETOP_Y + prop.centerAboveTable();
+            awaitStoryProp(hunter, seed.id(), -1, restingHeight);
+            var settled = awaitStoryProp(witness, seed.id(), -1, restingHeight);
+            replica.clutter().acceptOne(settled);
+            var hostProp = map.clutter().authoredItem(prop.placement());
+            var observed = replica.clutter().authoredItem(prop.placement());
+            require(hostProp.holder() == -1 && observed.holder() == -1
+                            && Math.hypot(hostProp.x() - observed.x(), hostProp.z() - observed.z()) < .002
+                            && Math.abs(hostProp.y() - observed.y()) < .003
+                            && storyTableBears(map, observed.x(), observed.z()),
+                    "Host and witness did not retain the prop on its own tabletop " + observed);
+            add(report, prop.receipt(), "Both postures could focus the authored mesh. Standing pickup resolved the signed "
+                    + "examine cue and the supported tabletop setdown replicated to actor and witness at "
+                    + new Vec(observed.x(), observed.y(), observed.z()) + ".");
+        }
+        return walk(hunter, at, sittingAisle, landing);
+    }
+
+    private static LooseClutter.Observer storyAim(Vec feet, LooseClutter.State item, boolean crouched) {
+        double dx = item.x() - feet.x(), dz = item.z() - feet.z(), eye = HunterPosture.eye(crouched);
+        double pitch = Math.atan2(item.y() - feet.y() - eye, Math.hypot(dx, dz));
+        return new LooseClutter.Observer(0, feet.x(), feet.y(), feet.z(), Math.atan2(dx, dz), pitch, true, eye);
+    }
+
+    private static InteractionFocus.Target storyFocus(HouseMap map, LooseClutter.Observer aim, int id) {
+        var target = InteractionFocus.pick(map, aim, List.of());
+        require(target != null && target.kind() == InteractionFocus.Kind.CLUTTER && target.id().equals(Integer.toString(id)),
+                "Aimed story prop missed its visible mesh " + id + " at " + aim + " / " + target);
+        var soloTarget = map.clutter().aimed(aim);
+        require(soloTarget != null && soloTarget.id() == id,
+                "Solo prop aim disagreed with the exact rendered mesh " + id + " at " + aim + " / " + soloTarget);
+        return target;
+    }
+
+    private static int storyDropHeading(HouseMap map, Vec feet, LooseClutter.State item) {
+        int heading = -1;
+        double best = .23;
+        for (int degrees = 0; degrees < 360; degrees++) {
+            double radians = Math.toRadians(degrees);
+            double x = feet.x() + Math.sin(radians) * .62;
+            double z = feet.z() + Math.cos(radians) * .62;
+            double error = Math.hypot(x - item.x(), z - item.z());
+            if (error < best && storyTableBears(map, x, z)) {
+                best = error;
+                heading = degrees;
+            }
+        }
+        require(heading != -1, "No supported tabletop setdown near " + item + " from " + feet);
+        return heading;
+    }
+
+    private static boolean storyTableBears(HouseMap map, double x, double z) {
+        var physics = map.nativeInvestigation().physics();
+        var bearing = physics.supportForLooseObject(x, z, TABLETOP_Y, .006);
+        return bearing != null && MANAGER_SIDE_TABLE.equals(physics.componentName(physics.triangle(bearing.triangle()).component()));
+    }
+
+    private static String awaitStoryProp(Peer peer, int id, int holder, Double settledHeight) throws Exception {
+        String prefix = "CLUTTER|" + id + ",";
+        String frame = peer.awaitMatching(row -> {
+            if (!row.startsWith(prefix)) return false;
+            var fields = row.split(",");
+            return fields.length == 8 && Integer.parseInt(fields[7]) == holder
+                    && (settledHeight == null || Math.abs(Integer.parseInt(fields[3]) / 1000.0 - settledHeight) < .003);
+        }, "story prop " + id + " holder " + holder + " at height " + settledHeight, 5000);
+        return frame.substring("CLUTTER|".length());
     }
 
     private static void reviewManagerWater(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
