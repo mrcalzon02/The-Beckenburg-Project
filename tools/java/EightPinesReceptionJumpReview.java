@@ -36,17 +36,24 @@ final class EightPinesReceptionJumpReview {
             new Vec(17.693410119, 0, 50.121250246), new Vec(17.610228390, 0, 50.171250246));
 
     public static void main(String[] args) throws Exception {
-        check(args.length == 1 || args.length == 2 && args[1].equals("--before"),
-                "EightPinesReceptionJumpReview <output> [--before]");
+        check(args.length == 1 || args.length == 2 && List.of("--before", "--town-road").contains(args[1]),
+                "EightPinesReceptionJumpReview <output> [--before|--town-road]");
         check(System.getProperties().stringPropertyNames().stream().noneMatch(key -> key.startsWith("beckenburg.review.")),
                 "Use ordinary dispatch without review overrides");
-        boolean before = args.length == 2;
+        boolean before = args.length == 2 && args[1].equals("--before");
+        boolean townRoad = args.length == 2 && args[1].equals("--town-road");
         Path out = Files.createDirectories(Path.of(args[0]));
         if (before) verifyBeforeArchive();
+        if (townRoad) System.setProperty(PinesNativeLevel.TOWN_ROAD_PROPERTY, "true");
 
         var map = new HouseMap(HouseMap.Site.PINES);
-        check(map.valid() && map.level().revision().equals(REVISION) && map.nativeInvestigation().physics().sha256().equals(COLLISION),
-                "Ordinary dispatch did not open the signed Eight Pines map");
+        check(map.valid() && map.level().id().equals("wld-16") && map.nativeInvestigation() != null
+                        && HouseMap.forNetworkRevision(HouseMap.Site.PINES, map.level().revision()).nativeInvestigation() == map.nativeInvestigation(),
+                "Dispatch did not open a signed Eight Pines scene");
+        if (before || townRoad) {
+            check(map.level().revision().equals(REVISION) && map.nativeInvestigation().physics().sha256().equals(COLLISION),
+                    "Historical controls require exact signed Town Road");
+        }
         var door = map.nativeInvestigation().doors().stream().filter(candidate -> candidate.spec().portal().id() == DOOR)
                 .findFirst().orElseThrow();
         check(door.spec().leafSourceSha256().equals(LEAF) && !map.doorOpen(DOOR), "Reception leaf or initial state changed");
@@ -66,7 +73,7 @@ final class EightPinesReceptionJumpReview {
         capture(map, out.resolve("reception-jamb-open.png"));
 
         Files.write(out.resolve("reception-jumps.tsv"), rows);
-        System.out.println("PINES " + REVISION + " collision=" + COLLISION);
+        System.out.println("PINES " + map.level().revision() + " collision=" + map.nativeInvestigation().physics().sha256());
         System.out.println("DEV-889 " + (before ? "original closed stalls reproduced" : "both closed jumps land")
                 + ", open jump and walking controls pass, " + (rows.size() - 1) + " probes");
     }

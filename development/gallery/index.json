@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16673,
+  "count": 16674,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -149277,6 +149277,17 @@
       "bytes": 137436,
       "sha256": "21381813aa2c99e06f5012c6a28c564b9c6151265ea290bb667197a63dd8513f",
       "git_blob_sha": "4104dd8ca3837c39776213e7535170bb4adda645"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-ordinary-gameplay/reception-register-witness-caption.png",
+      "url": "development/levels/rebuild/captures/eight-pines-ordinary-gameplay/reception-register-witness-caption.png",
+      "title": "Reception register witness caption",
+      "kind": "Runtime Eight Pines reception register encounter and witness caption",
+      "width": 1000,
+      "height": 650,
+      "bytes": 333872,
+      "sha256": "48483074fa5aa3e6862f7f1d57641c3276cd76465e14b6a0acb42b3a8188a0f2",
+      "git_blob_sha": "b3d70152582d6ae8b765f336d82e32211b23d86b"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-reception-jump/reception-jamb-closed.png",

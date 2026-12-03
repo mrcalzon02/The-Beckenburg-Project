@@ -403,6 +403,7 @@ SourceImageSharingTest
 HouseEncounterTest
 HouseEncounterSessionTest
 HouseEncounterNetworkTest
+PinesRegisterEncounterTest
 LevelAuthoringRecoveryTest
 CastleWorldTerrainTest
 CastleCellarConstructionTest

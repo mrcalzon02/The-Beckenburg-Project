@@ -6286,12 +6286,15 @@
         },
         "S07": {
           "status": "IN_PROGRESS",
-          "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
+          "source_sha": "a671ad77bd94db6b1f1a82f1a7c8219c952e1a7f",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-16/placements.json",
             "development/levels/rebuild/eight-pines-laundry-pass/README.md",
             "development/levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/guest-room-entry-audit.tsv",
             "development/levels/rebuild/eight-pines-guest-bath-pass/README.md",
+            "development/levels/rebuild/eight-pines-guest-bath-roster-pass/README.md",
+            "development/levels/rebuild/eight-pines-manager-toilet-fit/README.md",
+            "development/levels/rebuild/verification/eight-pines-ordinary-gameplay-2026-12-03/ordinary-lan.tsv",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -6305,9 +6308,10 @@
             "DEV-873",
             "DEV-894",
             "DEV-895",
-            "DEV-896"
+            "DEV-896",
+            "DEV-906"
           ],
-          "next_action": "Extend the verified Rooms 2 and 6 bathroom fit to the remaining six guest rooms. Keep each signed bed, cupboard, circuit and entry route usable, then verify the remaining service rooms."
+          "next_action": "Review the remaining individual furnishing supports, doorway light and circulation on the ordinary fitted interior. All eight guest bathrooms and the manager service routes have a cumulative ordinary LAN receipt."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -6336,10 +6340,11 @@
           "evidence": [
             "development/levels/rebuild/eight-pines-laundry-pass/README.md",
             "development/levels/rebuild/eight-pines-east-verge-pass/standard-package-receipt.json",
-            "development/levels/rebuild/verification/eight-pines-default-2026-12-03/README.md"
+            "development/levels/rebuild/verification/eight-pines-default-2026-12-03/README.md",
+            "development/levels/rebuild/verification/eight-pines-ordinary-gameplay-2026-12-03/README.md"
           ],
           "defects": ["DEV-873", "DEV-876"],
-          "next_action": "Continue the remaining room and encounter checks and verify clean-machine installed gameplay."
+          "next_action": "Complete the room-by-room visual, lighting, and native editor review. Verify clean-machine installed gameplay on the exact promoted package."
         }
       },
       "arrival_bearing_pass": {

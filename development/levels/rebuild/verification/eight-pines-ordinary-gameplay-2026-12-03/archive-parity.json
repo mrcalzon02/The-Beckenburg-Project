@@ -1,0 +1,12 @@
+{
+  "pre_promotion_archive_sha256": "0267b9d30618262b5b80fc7a460d92b18c41938294b8fed125669eb19df03eb6",
+  "promoted_archive_sha256": "7f27a46dd382b2ac7ed64eb9cff042cbbb755ba20a4a24e75d5a6b30937be230",
+  "promoted_archive_bytes": 730740454,
+  "identical_packaged_members": {
+    "site": 360,
+    "model": 1115
+  },
+  "identical_book_wavs": [
+    "org/beckenburg/sfx/book.wav"
+  ]
+}

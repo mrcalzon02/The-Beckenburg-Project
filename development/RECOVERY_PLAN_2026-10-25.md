@@ -1,5 +1,13 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Ordinary fitted Eight Pines and the reception register
+
+Castle Solo and the ordinary network case now dispatch the signed fitted lodge with all eight guest bathrooms, the mounted laundry shelf, live plant controls, and the manager rooms. The historical Town Road and Manager Story selectors reproduce their original archive revisions. The ordinary case verified both closed-handle landings, the full 21-door snapshot, both manager sinks, the widened toilet aisle, and the two manager belongings. [Ordinary case and dispatch](levels/rebuild/verification/eight-pines-ordinary-gameplay-2026-12-03/README.md)
+
+The host now owns a one-shot reception cue at the real guest register. The reader must retreat and look away before other nearby hunters hear the positional page rustle and receive its directional caption. The live case exercised the normal host clock, reader and witness audio projection, repeat reads, and actual reconnects. [Encounter receipt](levels/rebuild/verification/eight-pines-ordinary-gameplay-2026-12-03/register-lan.tsv)
+
+Windows archive `7f27a46dd382b2ac7ed64eb9cff042cbbb755ba20a4a24e75d5a6b30937be230` retains all 360 site members, 1,115 model members and the original page-turn recording. The independent packaged match, focused regressions, historical road replays, ordinary reception controls, and all 101 Eight Pines hiding settings passed. Bathroom source `a671ad77bd94db6b1f1a82f1a7c8219c952e1a7f` passed hosted gallery and Pages staging. The next review covers room-by-room circulation, doorway light, and exact clean-machine play. [Archive parity](levels/rebuild/verification/eight-pines-ordinary-gameplay-2026-12-03/archive-parity.json) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47184956215) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47184956259)
+
 ## 2026-12-03 — Eight Pines manager toilet fit
 
 The fitted cistern sits against the finished tile, with 215 mm to both neighboring fixtures and 612 mm between bowl and partition. The signed package preserves 483 other collision components, all 21 doors, the two manager belongings, and the retained service controls. Its 750 moved triangles reimported within 0.004 mm. Signed TSV bytes are pinned in Git across Windows and Linux. [Fit and measured movement](levels/rebuild/eight-pines-manager-toilet-fit/README.md)

@@ -25,8 +25,6 @@ final class EightPinesManagerBathReview {
     private static final String PRIOR_REVISION = "ef9e9dc44766041612ffa3132ca8dd4b7764e993cda1fc970d4ed40c7ff7da15-4af0fa6190ab895b";
     private static final String PRIOR_COLLISION = "8ec9284eea119a37be1f4e81de626c40daab596abaf6cac5be7c0a72618c6059";
     private static final String PRIOR_RENDER = "f9362dd7277dd9432afae0dc2b63b9394d11b4bcc908621d1973bf340d437d23";
-    private static final String ORDINARY_REVISION = "c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284";
-    private static final String ORDINARY_COLLISION = "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a";
     private static final String PREFIX = "Eight Pines manager bath ";
     private static final String BATH_SPACE = "manager-bath", BATH_LIGHT = "pines-manager-bath-light";
     private static final int MANAGER = 9, OFFICE_LEAF = 1402, BATH_LEAF = 1422;
@@ -48,8 +46,7 @@ final class EightPinesManagerBathReview {
         System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
                 .forEach(System::clearProperty);
         var ordinary = new HouseMap(SITE);
-        check(ordinary.level().revision().equals(ORDINARY_REVISION) && physics(ordinary).sha256().equals(ORDINARY_COLLISION),
-                "Ordinary Eight Pines must still load signed Town Road");
+        check(ordinary.valid() && ordinary.nativeInvestigation() != null, "Ordinary Eight Pines did not load a native scene");
         System.setProperty(PRIOR_PROPERTY, "true");
         var prior = new HouseMap(SITE);
         check(prior.level().revision().equals(PRIOR_REVISION) && physics(prior).sha256().equals(PRIOR_COLLISION)
@@ -65,13 +62,14 @@ final class EightPinesManagerBathReview {
         verifyPower(prior, fitted, rows);
         captureViews(prior, fitted, out);
         if (packaged) {
+            rejectInactive(ordinary.level().revision());
             System.setProperty(PRIOR_PROPERTY, "true");
             check(new HouseMap(SITE).nativeInvestigation() == fitted.nativeInvestigation(), "Housekeeping took precedence over manager bath");
             System.clearProperty(PROPERTY);
             check(new HouseMap(SITE).nativeInvestigation() == prior.nativeInvestigation(), "Clearing manager bath changed Housekeeping");
             rejectInactive(fitted.level().revision());
             System.clearProperty(PRIOR_PROPERTY);
-            check(HouseMap.forNetworkRevision(SITE, ORDINARY_REVISION).nativeInvestigation() == ordinary.nativeInvestigation(),
+            check(HouseMap.forNetworkRevision(SITE, ordinary.level().revision()).nativeInvestigation() == ordinary.nativeInvestigation(),
                     "Named manager bath displaced ordinary network dispatch");
         }
         Files.write(out.resolve("manager-bath-runtime.tsv"), rows);
@@ -103,7 +101,6 @@ final class EightPinesManagerBathReview {
             map = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, map.level().revision()).nativeInvestigation() == map.nativeInvestigation(),
                     "Manager bath does not serve its named network revision");
-            rejectInactive(ORDINARY_REVISION);
             rejectInactive(PRIOR_REVISION);
         } else {
             var nativeLevel = SurveyedNativeLevel.load("wld-16", STEM, "pines", "domestic", folder);

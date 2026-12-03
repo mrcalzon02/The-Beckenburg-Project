@@ -25,8 +25,6 @@ final class EightPinesHousekeepingReview {
     private static final String PRIOR_RESOURCE = "/org/beckenburg/sites/wld-16/guest-bath-roster/";
     private static final String PRIOR_REVISION = "832fee9b73ae5b828c7ed59fa92d1bf93da8e9810f80f8751490dcae3f5e70e9-4af0fa6190ab895b";
     private static final String PRIOR_COLLISION = "7586bc65497aa84f6d8950f9ff87905d6d3ec9474e3cc8054b63d088dd34048d";
-    private static final String ORDINARY_REVISION = "c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284";
-    private static final String ORDINARY_COLLISION = "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a";
     private static final String SHELF = "Eight Pines laundry linen shelf 01";
     private static final int LAUNDRY = 10;
     private static final double STEP = .045, RADIUS = .22;
@@ -60,9 +58,7 @@ final class EightPinesHousekeepingReview {
         System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
                 .forEach(System::clearProperty);
         var ordinary = new HouseMap(SITE);
-        check(ordinary.level().revision().equals(ORDINARY_REVISION) && physics(ordinary).sha256().equals(ORDINARY_COLLISION)
-                        && HouseMap.forNetworkRevision(SITE, ORDINARY_REVISION).nativeInvestigation() == ordinary.nativeInvestigation(),
-                "Ordinary Eight Pines must still serve signed Town Road");
+        check(ordinary.valid() && ordinary.nativeInvestigation() != null, "Ordinary Eight Pines did not load a native scene");
         System.setProperty(PRIOR_PROPERTY, "true");
         var before = new HouseMap(SITE);
         check(before.level().revision().equals(PRIOR_REVISION) && physics(before).sha256().equals(PRIOR_COLLISION)
@@ -89,8 +85,11 @@ final class EightPinesHousekeepingReview {
         verifyWorkingApproach(before, fitted, rows);
         for (var view : VIEWS) capture(fitted, out.resolve(view.name() + "-fitted.png"), view);
         if (packaged) {
+            rejectInactive(ordinary.level().revision());
             System.clearProperty(PROPERTY);
-            check(new HouseMap(SITE).nativeInvestigation() == ordinary.nativeInvestigation(), "Clearing housekeeping changed ordinary dispatch");
+            check(new HouseMap(SITE).nativeInvestigation() == ordinary.nativeInvestigation()
+                            && HouseMap.forNetworkRevision(SITE, ordinary.level().revision()).nativeInvestigation() == ordinary.nativeInvestigation(),
+                    "Clearing housekeeping changed ordinary dispatch");
             rejectInactive(fitted.level().revision());
             System.setProperty(PRIOR_PROPERTY, "true");
             check(new HouseMap(SITE).nativeInvestigation() == before.nativeInvestigation(), "Clearing housekeeping changed roster dispatch");
@@ -125,7 +124,6 @@ final class EightPinesHousekeepingReview {
             fitted = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, fitted.level().revision()).nativeInvestigation() == fitted.nativeInvestigation(),
                     "The housekeeping selector did not serve its own network revision");
-            rejectInactive(ORDINARY_REVISION);
             rejectInactive(PRIOR_REVISION);
             System.setProperty(PRIOR_PROPERTY, "true");
             check(new HouseMap(SITE).nativeInvestigation() == fitted.nativeInvestigation(), "The predecessor took precedence over housekeeping");

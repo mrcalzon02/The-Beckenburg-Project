@@ -81,10 +81,13 @@ final class EightPinesGuestBathReview {
         System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
                 .forEach(System::clearProperty);
 
+        var ordinary = new HouseMap(SITE);
+        System.setProperty(PinesNativeLevel.TOWN_ROAD_PROPERTY, "true");
         var parent = new HouseMap(SITE);
         check(parent.level().revision().equals(TOWN_REVISION) && physics(parent).sha256().equals(TOWN_COLLISION)
                         && SiteCatalog.playable(SITE) && HouseMap.forNetworkRevision(SITE, TOWN_REVISION).nativeInvestigation() == parent.nativeInvestigation(),
-                "Ordinary Eight Pines must serve exact signed Town Road");
+                "The historical guest bath reference must serve exact signed Town Road");
+        System.clearProperty(PinesNativeLevel.TOWN_ROAD_PROPERTY);
         var oldLayout = resourceText(TOWN + "runtime-input.tsv");
         var checks = new ArrayList<>(List.of("map\troute\tdoor_open\tcrouch\treturn\tcomplete\tx\ty\tz\towners\tfirst_blocked_target"));
         var parentSweeps = inheritedSweeps(parent, oldLayout, "ordinary", checks);
@@ -111,10 +114,12 @@ final class EightPinesGuestBathReview {
             verifyBathrooms(fitted, bathrooms, out, controls);
             guestCaptures(fitted, out, "fitted", bathrooms);
             if (packaged) {
+                rejectInactive(ordinary.level().revision());
                 System.clearProperty(selection.property());
                 var restored = new HouseMap(SITE);
-                check(restored.nativeInvestigation() == parent.nativeInvestigation(),
-                        "Clearing the guest bath override did not restore ordinary Town Road");
+                check(restored.nativeInvestigation() == ordinary.nativeInvestigation()
+                                && HouseMap.forNetworkRevision(SITE, ordinary.level().revision()).nativeInvestigation() == ordinary.nativeInvestigation(),
+                        "Clearing the guest bath override did not restore ordinary dispatch");
                 rejectInactive(fitted.level().revision());
                 System.setProperty(PinesNativeLevel.TOWN_ROAD_PROPERTY, "true");
                 check(new HouseMap(SITE).nativeInvestigation() == parent.nativeInvestigation(),
@@ -129,7 +134,8 @@ final class EightPinesGuestBathReview {
         }
         Files.write(out.resolve("guest-room-sweeps.tsv"), checks);
         Files.write(out.resolve("guest-room-controls.tsv"), controls);
-        System.out.println("ORDINARY " + parent.level().revision() + " collision=" + physics(parent).sha256());
+        String reference = ordinary.nativeInvestigation() == parent.nativeInvestigation() ? "ORDINARY" : "HISTORICAL TOWN ROAD";
+        System.out.println(reference + " " + parent.level().revision() + " collision=" + physics(parent).sha256());
         System.out.println("GUEST ROOMS 44 open-door sweeps, 44 closed-door sweeps, " + (controls.size() - 1) + " other controls");
     }
 

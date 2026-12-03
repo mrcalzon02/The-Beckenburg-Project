@@ -33,6 +33,8 @@ final class EightPinesLaundryLanReview {
 
     public static void main(String[] args) throws Exception {
         String mode = args.length > 1 ? args[1] : "";
+        boolean ordinary = mode.equals("--ordinary");
+        boolean fittedOrdinary = ordinary && args.length == 4;
         String signedSelector = switch (mode) {
             case "--north-ridge" -> PinesNativeLevel.NORTH_RIDGE_PROPERTY;
             case "--corner-returns" -> PinesNativeLevel.CORNER_RETURNS_PROPERTY;
@@ -47,16 +49,17 @@ final class EightPinesLaundryLanReview {
             case "--manager-story" -> PinesNativeLevel.MANAGER_STORY_PROPERTY;
             default -> null;
         };
-        if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
+        boolean signed = signedSelector != null || fittedOrdinary;
+        if (args.length < 1 || (signed ? args.length != 4 : args.length > 2))
             throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> "
-                    + "[--ordinary | <roadhead-revision> | --north-ridge <revision> <collision-sha256> "
+                    + "[--ordinary [<revision> <collision-sha256>] | <roadhead-revision> "
+                    + "| --north-ridge <revision> <collision-sha256> "
                     + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256> "
                     + "| --town-road <revision> <collision-sha256> | --guest-bath <revision> <collision-sha256> "
                     + "| --guest-bath-roster <revision> <collision-sha256> | --housekeeping <revision> <collision-sha256> "
                     + "| --manager-bath <revision> <collision-sha256> | --manager-living <revision> <collision-sha256> "
                     + "| --heating-plant <revision> <collision-sha256> | --manager-story <revision> <collision-sha256>]");
-        boolean ordinary = mode.equals("--ordinary");
-        boolean managerStory = mode.equals("--manager-story");
+        boolean managerStory = fittedOrdinary || mode.equals("--manager-story");
         boolean heatingPlant = mode.equals("--heating-plant") || managerStory;
         boolean managerLiving = mode.equals("--manager-living") || heatingPlant;
         boolean managerBath = mode.equals("--manager-bath") || managerLiving;
@@ -71,20 +74,20 @@ final class EightPinesLaundryLanReview {
             require(System.getProperties().stringPropertyNames().stream().noneMatch(name->name.startsWith("beckenburg.review.")),
                     "Launch the ordinary investigation without review properties");
             require(SiteCatalog.playable(SITE),"Eight Pines is absent from ordinary site selection");
-            expected=TOWN_ROAD_REVISION;
-            expectedCollision=TOWN_ROAD_COLLISION;
+            expected=fittedOrdinary?args[2]:TOWN_ROAD_REVISION;
+            expectedCollision=fittedOrdinary?args[3]:TOWN_ROAD_COLLISION;
         } else if (signedSelector != null) {
             require(Boolean.getBoolean(signedSelector), "Launch the named review with -D" + signedSelector + "=true");
             expected = args[2];
             expectedCollision = args[3];
-            require(expected.matches("[0-9a-f]{64}-[0-9a-f]{16}") && expectedCollision.matches("[0-9a-f]{64}"),
-                    "Supply the signed review revision and collision SHA-256");
         } else {
             boolean roadhead=args.length==2;
             String selector=roadhead?PinesNativeLevel.ROADHEAD_PROPERTY:PinesNativeLevel.LAUNDRY_PROPERTY;
             require(Boolean.getBoolean(selector),"Select the named Eight Pines scene in the Java launch");
             expected=roadhead?args[1]:REVISION;
         }
+        if (signed) require(expected.matches("[0-9a-f]{64}-[0-9a-f]{16}") && expectedCollision.matches("[0-9a-f]{64}"),
+                "Supply the signed review revision and collision SHA-256");
         var selected=new HouseMap(SITE);
         require(selected.level().revision().equals(expected),"Unexpected Eight Pines signed revision "+selected.level().revision());
         var replica=HouseMap.forNetworkRevision(SITE,expected);
@@ -156,7 +159,8 @@ final class EightPinesLaundryLanReview {
             add(report,"folding_approach","Traversed from washer to open side of the supported folding table.");
             if (housekeeping) at = reviewHousekeepingShelf(live, hunter, witness, at, report);
             if (ordinary || signedSelector != null)
-                completeCase(host,live,replica,hunter,witness,ghost,at,report,managerBath,managerLiving,managerStory);
+                completeCase(host,live,replica,hunter,witness,ghost,at,report,
+                        managerBath,managerLiving,managerStory,fittedOrdinary);
         }
         Files.write(Path.of(args[0]),report);
     }
@@ -489,14 +493,15 @@ final class EightPinesLaundryLanReview {
 
     private static void completeCase(LanHost host,HouseMap map,HouseMap replica,Peer hunter,Peer witness,Peer ghost,
                                      Vec at,List<String> report,boolean managerBath,boolean managerLiving,
-                                     boolean managerStory) throws Exception {
+                                     boolean managerStory,boolean managerToiletFit) throws Exception {
         at=walk(hunter,at,new Vec(43.7,0,43.6),new Vec(43.7,0,43),new Vec(37.5,0,43),
                 new Vec(26,0,43),new Vec(26,0,53),new Vec(18,0,53));
         at=NorthwatchDoorRuntime.open(map,replica,map.nativeInvestigation(),hunter,witness,at,1401);
         at=walk(hunter,at,new Vec(18,0,46));
         require(map.roomAt(at.x(),at.y(),at.z())==RECEPTION,"Investigation route missed the reception floor");
         add(report,"reception_arrival","Returned through the fitted laundry doorway and operated the south reception leaf from the drive.");
-        if (managerBath) at = reviewManagerBathroom(map, replica, hunter, witness, at, report, managerLiving, managerStory);
+        if (managerBath) at = reviewManagerBathroom(map, replica, hunter, witness, at, report,
+                managerLiving, managerStory, managerToiletFit);
 
         ghost.client.viewGhost3D();
         ghost.awaitExact("ACCEPT|GVIEW3D");
@@ -537,7 +542,7 @@ final class EightPinesLaundryLanReview {
 
     private static Vec reviewManagerBathroom(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
                                              Vec at, List<String> report, boolean managerLiving,
-                                             boolean managerStory) throws Exception {
+                                             boolean managerStory, boolean managerToiletFit) throws Exception {
         int owner = 9;
         var bathDoor = map.nativeInvestigation().doors().stream().map(NativeInvestigationDoor::spec)
                 .filter(spec -> spec.portal().id() == 1422 && spec.roomA().equals("manager")
@@ -574,6 +579,7 @@ final class EightPinesLaundryLanReview {
                 "The witness did not retain the full open-door snapshot " + openDoors);
         add(report, "manager_bath_door_snapshot", "Host and witness retained all " + openCount
                 + " open door IDs in the same " + openDoors.length() + "-character snapshot payload.");
+        if (managerToiletFit) reviewManagerToiletFit(map, report);
         for (boolean crouched : new boolean[]{false,true}) {
             if (crouched) {
                 hunter.client.crouch(true);
@@ -606,6 +612,20 @@ final class EightPinesLaundryLanReview {
         add(report, "manager_bath_routes", "Opened the fitted manager and bath doors. Entered the bathroom and "
                 + "returned in both postures, with the witness receiving the child space under owner 9. Rejoined reception.");
         return at;
+    }
+
+    private static void reviewManagerToiletFit(HouseMap map, List<String> report) {
+        var west = new Vec(10.79, .004, 41.35);
+        var east = new Vec(11.68, .004, 41.35);
+        var bowl = new Vec(11.35575, .004, 41.03);
+        for (boolean crouched : new boolean[]{false, true}) {
+            double height = HunterPosture.height(crouched);
+            NativeSchoolInteriorReview.walk(map, List.of(west, east), height, "manager toilet aisle eastbound");
+            NativeSchoolInteriorReview.walk(map, List.of(east, west), height, "manager toilet aisle westbound");
+            require(!HunterPosture.fits(map, bowl, crouched), "The signed manager toilet bowl lost body collision");
+        }
+        add(report, "manager_toilet_fit", "Swept the widened aisle in the host's native collision in both directions "
+                + "and both postures. The bowl still blocked a hunter body.");
     }
 
     private static Vec reviewManagerStory(HouseMap map, HouseMap replica, Peer hunter, Peer witness,
