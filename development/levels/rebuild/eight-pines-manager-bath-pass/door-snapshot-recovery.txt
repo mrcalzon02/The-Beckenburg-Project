@@ -1,0 +1,18 @@
+Manager Bath named TCP stopped while opening 1402 on exact Windows archive 79313315e18c312a7562841f25d5922b69acb8743ab964ca6a1204136420a34a.
+All eight guest bathrooms, the housekeeping shelf, and reception entry had passed first.
+Host threw IllegalArgumentException: field too large at LanProtocol.parts → LanOutboundQueue.offer → LanHost.broadcastWorld.
+The initiating client got REJECT|field too large while the case awaited the 1402 open snapshot.
+The prior 19 registered open IDs included 16 guest/bath leaves, laundry 1404, plant 1403, and reception 1401.
+This probe reconstructs the same real door ownership on the signed manager scene, without needing sockets.
+Original parser
+19 live door IDs, 94-character payload: parsed and fully applied
+20 live door IDs, 99-character payload: field too large
+21 live door IDs, 104-character payload: field too large
+Corrected parser overlay with the same signed map
+19 live door IDs, 94-character payload: parsed and fully applied
+20 live door IDs, 99-character payload: parsed and fully applied
+21 live door IDs, 104-character payload: parsed and fully applied
+PASS existing HouseMap duplicate and door-membership validation
+PASS: bounded LAN line protocol, input validation, error and EOF handling
+Accepted Windows JAR 2e04c199524f619a2f9cb180aa82294beca215a7e4a8e0a1989e9ccbbece7db5
+PASS LanProtocolTest and LanWorldTest with the accepted package as runtime authority.

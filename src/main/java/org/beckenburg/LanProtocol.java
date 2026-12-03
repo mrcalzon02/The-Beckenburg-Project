@@ -15,6 +15,11 @@ public final class LanProtocol {
         if (frame==null || frame.length()>MAX_FRAME || frame.indexOf('\r')>=0 || frame.indexOf('\n')>=0)
             throw new IllegalArgumentException("invalid frame");
         String[] raw=frame.split("\\|",-1);
+        // A door snapshot carries all open IDs in one field under the overall frame limit.
+        if (raw[0].equals("DOORS")) {
+            if (raw.length!=2) throw new IllegalArgumentException("invalid door snapshot frame");
+            return List.of(raw[0],raw[1]);
+        }
         // Extended optical frames include the witnessed room and its live occupancy.
         if(raw.length>11&&(raw.length!=MAX_FIELDS
                 ||!(raw[0].equals("CAMGHOST")||raw[0].equals("LENSGHOST")||raw[0].equals("SHUTTERGHOST"))))

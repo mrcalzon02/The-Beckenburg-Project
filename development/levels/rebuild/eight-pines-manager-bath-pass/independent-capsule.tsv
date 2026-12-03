@@ -1,0 +1,42 @@
+route	meters_high	reverse	held_closed	clear	end	blocked	blocking_leaf
+original office-manager	1.78	false	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+original office-manager	1.78	false	1402	false	Vec[x=13.261194029850746, y=0.0, z=45.0]	Vec[x=13.216417910447761, y=0.0, z=45.0]	1402
+original office-manager	1.78	true	0	true	Vec[x=15.5, y=0.0, z=45.0]	null	0
+original office-manager	1.78	true	1402	false	Vec[x=12.723880597014926, y=0.0, z=45.0]	Vec[x=12.768656716417912, y=0.0, z=45.0]	1402
+original office-manager	1.05	false	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+original office-manager	1.05	false	1402	false	Vec[x=13.261194029850746, y=0.0, z=45.0]	Vec[x=13.216417910447761, y=0.0, z=45.0]	1402
+original office-manager	1.05	true	0	true	Vec[x=15.5, y=0.0, z=45.0]	null	0
+original office-manager	1.05	true	1402	false	Vec[x=12.723880597014926, y=0.0, z=45.0]	Vec[x=12.768656716417912, y=0.0, z=45.0]	1402
+original bed working side	1.78	false	0	true	Vec[x=9.3, y=0.0, z=42.86]	null	0
+original bed working side	1.78	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+original bed working side	1.05	false	0	true	Vec[x=9.3, y=0.0, z=42.86]	null	0
+original bed working side	1.05	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+original cupboard	1.78	false	0	true	Vec[x=8.54, y=0.0, z=47.9]	null	0
+original cupboard	1.78	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+original cupboard	1.05	false	0	true	Vec[x=8.54, y=0.0, z=47.9]	null	0
+original cupboard	1.05	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+original linen press	1.78	false	0	true	Vec[x=11.65, y=0.0, z=47.95]	null	0
+original linen press	1.78	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+original linen press	1.05	false	0	true	Vec[x=11.65, y=0.0, z=47.95]	null	0
+original linen press	1.05	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+new bath entry	1.78	false	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+new bath entry	1.78	false	1422	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	1422
+new bath entry	1.78	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+new bath entry	1.78	true	1422	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	1422
+new bath entry	1.05	false	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+new bath entry	1.05	false	1422	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	1422
+new bath entry	1.05	true	0	true	Vec[x=9.5, y=0.0, z=45.0]	null	0
+new bath entry	1.05	true	1422	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	1422
+basin	1.78	false	0	true	Vec[x=10.54, y=0.004000000189989805, z=41.09]	null	0
+basin	1.78	true	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+basin	1.05	false	0	true	Vec[x=10.54, y=0.004000000189989805, z=41.09]	null	0
+basin	1.05	true	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+toilet	1.78	false	0	true	Vec[x=11.24, y=0.004000000189989805, z=41.42]	null	0
+toilet	1.78	true	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+toilet	1.05	false	0	true	Vec[x=11.24, y=0.004000000189989805, z=41.42]	null	0
+toilet	1.05	true	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+recessed shower	1.78	false	0	true	Vec[x=12.26, y=0.006187499966472387, z=41.18]	null	0
+recessed shower	1.78	true	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+recessed shower	1.05	false	0	true	Vec[x=12.26, y=0.006187499966472387, z=41.18]	null	0
+recessed shower	1.05	true	0	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	0
+Sweep count	40	failures	0

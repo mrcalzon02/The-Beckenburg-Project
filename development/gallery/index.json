@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16647,
+  "count": 16652,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148837,6 +148837,61 @@
       "bytes": 381497,
       "sha256": "48af4ceb7618d7098c90ace5e72f7398f433b738aba91ab219b69baf0b5b594d",
       "git_blob_sha": "2450dae7c6aab2bfeeb2e6a0d9a6dfc0953bd54a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-bath-entry.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-bath-entry.png",
+      "title": "Manager bath entry",
+      "kind": "Runtime Eight Pines manager bathroom and lodging approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 556387,
+      "sha256": "c93787635e4c34604d0c2ba54e39fc63c787d06e00daa929d005ac31773e9132",
+      "git_blob_sha": "e31d82f930428837bb927877cb1a824fc2c2a1c7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-bedroom-after.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-bedroom-after.png",
+      "title": "Manager bedroom after",
+      "kind": "Runtime Eight Pines manager bathroom and lodging approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 431215,
+      "sha256": "7fdface59fdff40b1e679db37f1a2ee57e04c87d5b3614585986afab1f63b5ff",
+      "git_blob_sha": "1f7296c0d4b7a1ad9adc57da075c7f4624e5685f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-bedroom-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-bedroom-before.png",
+      "title": "Manager bedroom before",
+      "kind": "Runtime Eight Pines manager bathroom and lodging approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 507712,
+      "sha256": "9ec91360121bc6395c426303a15c5c7ca998e4ccfe48e91358f562214ef8da57",
+      "git_blob_sha": "c98960f707d29733d8f7280a075ab2c4544b637a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-shower.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-shower.png",
+      "title": "Manager shower",
+      "kind": "Runtime Eight Pines manager bathroom and lodging approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 495566,
+      "sha256": "2a7d25d9c83d6a3fc533a45bff8de33332f103e401de34c72120993f8ed0be93",
+      "git_blob_sha": "50796f1e03250d0b7b7f42c43085f87c7a00f4ee"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-toilet-mount.png",
+      "url": "development/levels/rebuild/captures/eight-pines-manager-bath-pass/manager-toilet-mount.png",
+      "title": "Manager toilet mount",
+      "kind": "Runtime Eight Pines manager bathroom and lodging approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 581834,
+      "sha256": "f172a24b2dda37a26eed13db151701c6b1e70194496badba21351a228e5f02aa",
+      "git_blob_sha": "237e79cf629ef4468d7667164ad5d6f38f445b05"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-north-ridge-pass/north-bank-lamp-before.png",

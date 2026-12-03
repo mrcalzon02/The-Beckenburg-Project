@@ -1,5 +1,9 @@
 package org.beckenburg;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+
 /** Packaged scene of Eight Pines Motor Lodge. */
 final class PinesNativeLevel {
     static final String BASELINE_PROPERTY = "beckenburg.review.eightPinesBaseline";
@@ -23,8 +27,18 @@ final class PinesNativeLevel {
     static final String GUEST_BATH_ROSTER_DIRECTORY = "/org/beckenburg/sites/wld-16/guest-bath-roster/";
     static final String HOUSEKEEPING_PROPERTY = "beckenburg.review.eightPinesHousekeeping";
     static final String HOUSEKEEPING_DIRECTORY = "/org/beckenburg/sites/wld-16/housekeeping/";
+    static final String MANAGER_BATH_PROPERTY = "beckenburg.review.eightPinesManagerBath";
+    static final String MANAGER_BATH_DIRECTORY = "/org/beckenburg/sites/wld-16/manager-bath/";
+    private static final Set<NativeInvestigationScene> TOWN_ROAD_SCENES =
+            Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
 
     private PinesNativeLevel() {}
+
+    private static SurveyedNativeLevel.Source loadTownRoad(String stem, String directory) {
+        var source = SurveyedNativeLevel.load("wld-16", stem, "pines", "domestic", directory);
+        TOWN_ROAD_SCENES.add(source.scene());
+        return source;
+    }
 
     private static final class Packaged {
         private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-16", "motor-lodge", "pines", "domestic");
@@ -61,26 +75,28 @@ final class PinesNativeLevel {
     }
 
     private static final class TownRoad {
-        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-16", "motor-lodge-town-road",
-                "pines", "domestic", TOWN_ROAD_DIRECTORY);
+        private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-town-road", TOWN_ROAD_DIRECTORY);
     }
 
     private static final class GuestBath {
-        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-16", "motor-lodge-guest-bath",
-                "pines", "domestic", GUEST_BATH_DIRECTORY);
+        private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-guest-bath", GUEST_BATH_DIRECTORY);
     }
 
     private static final class GuestBathRoster {
-        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-16", "motor-lodge-guest-bath-roster",
-                "pines", "domestic", GUEST_BATH_ROSTER_DIRECTORY);
+        private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-guest-bath-roster",
+                GUEST_BATH_ROSTER_DIRECTORY);
     }
 
     private static final class Housekeeping {
-        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-16", "motor-lodge-housekeeping",
-                "pines", "domestic", HOUSEKEEPING_DIRECTORY);
+        private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-housekeeping", HOUSEKEEPING_DIRECTORY);
+    }
+
+    private static final class ManagerBath {
+        private static final SurveyedNativeLevel.Source SOURCE = loadTownRoad("motor-lodge-manager-bath", MANAGER_BATH_DIRECTORY);
     }
 
     private static SurveyedNativeLevel.Source source() {
+        if (Boolean.getBoolean(MANAGER_BATH_PROPERTY)) return ManagerBath.SOURCE;
         if (Boolean.getBoolean(HOUSEKEEPING_PROPERTY)) return Housekeeping.SOURCE;
         if (Boolean.getBoolean(GUEST_BATH_ROSTER_PROPERTY)) return GuestBathRoster.SOURCE;
         if (Boolean.getBoolean(GUEST_BATH_PROPERTY)) return GuestBath.SOURCE;
@@ -103,8 +119,7 @@ final class PinesNativeLevel {
     }
 
     static boolean isTownRoad(NativeInvestigationScene scene) {
-        // These signed successors retain the Town Road reception approach and leaf.
-        return scene == TownRoad.SOURCE.scene() || scene == GuestBath.SOURCE.scene()
-                || scene == GuestBathRoster.SOURCE.scene() || scene == Housekeeping.SOURCE.scene();
+        // Only loaded signed scenes are registered, so a contact never initializes another variant.
+        return TOWN_ROAD_SCENES.contains(scene);
     }
 }

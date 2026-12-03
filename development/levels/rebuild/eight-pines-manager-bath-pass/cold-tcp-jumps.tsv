@@ -1,0 +1,8 @@
+check	result
+named_revision	e8d402dd6c1c258670b5b68cbf7217d1f980064f857b860f5ba3a9f49814cbcd-0912fc16dbd98392
+collision_sha256	5b68221b8e063bc44fb37fe47d09cf036a3b038d5f1bff9fae5e65aa0d8ea485
+review_selector	beckenburg.review.eightPinesManagerBath
+town_road_gate	PASS Walked the east van flank to the gate. The host blocked a step toward the road, the witness received the hunter on owned ground, and the hunter returned to the apron.
+west_arrival_approach	PASS Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.
+reception_closed_jump_50.35	PASS Sprint-jumped to the closed south reception jamb from Vec[x=18.65, y=0.0, z=50.349]. The host and witness received the same supported outdoor landing Vec[x=17.763, y=0.0, z=50.153].
+reception_closed_jump_50.4	PASS Sprint-jumped to the closed south reception jamb from Vec[x=18.65, y=0.0, z=50.4]. The host and witness received the same supported outdoor landing Vec[x=17.624, y=0.0, z=50.186].

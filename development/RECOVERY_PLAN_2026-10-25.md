@@ -1,5 +1,19 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines manager bathroom
+
+The signed Manager Bath review fits a private sanitary compartment in the northeast bay. The original toilet faces the aisle and seats against the north wall. A recessed shower tray, basin and manager-circuit lamp complete the bath. The 13 added render and collision components retain all 459 predecessor collision records. Both the office and bathroom leaves cleared 182 reimported poses. Forty standing and crouched capsule sweeps passed across the new bath and the original office and furnishing routes. [Manager Bath evidence](levels/rebuild/eight-pines-manager-bath-pass/README.md)
+
+The initial named TCP case exposed a cold-load pause on the reception jump. The host initialized other signed map variants during the first closed-handle recovery check. The recovery predicate now recognizes the approved scene instance registered by its loader. [Cold reception jump diagnosis](levels/rebuild/eight-pines-manager-bath-pass/cold-reception-recovery.txt)
+
+The subsequent case reached the manager entry with 19 doors already open. The twentieth open door took the shared list past the 96-character field limit. The two-field snapshot now carries the validated list within the existing 512-character frame. Protocol and world tests passed on the accepted JAR. [Door snapshot reproduction](levels/rebuild/eight-pines-manager-bath-pass/door-snapshot-recovery.txt)
+
+Windows archive `2e04c199524f619a2f9cb180aa82294beca215a7e4a8e0a1989e9ccbbece7db5` preserves all 335 previous site resources and 1,115 model resources. It reproduced six Manager Bath outputs and seven historical Housekeeping outputs. Ordinary Castle Solo dispatched signed Town Road. The named three-peer case retained 21 open doors on both peers, verified the new bathroom visits and completed absolution. The selector is `beckenburg.review.eightPinesManagerBath`. [Archive receipt](levels/rebuild/eight-pines-manager-bath-pass/archive-receipt.json) · [Named case](levels/rebuild/eight-pines-manager-bath-pass/packaged-named-case.tsv)
+
+The Housekeeping predecessor `f4041091b500a3ad084ba1836ec0dfdff7ecac25` passed required hosted Windows multiplayer, desktop startup and portable executable launch. Its gallery and Pages staging also passed. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47162841457/job/144454933594) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47162840726) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47162840816)
+
+The existing manager accommodations also have a measured east-wall kitchenette and south sitting fit. A scratch repack renders all three original furniture assets at 14,665,132 bytes with exact active texture and geometry data. The dry fit cleared 246 movement checks. A separate sink trial showed visible water after opening two hidden cabinet faces beneath the bowl. The plant trial fits an indexed boiler against the west wall with access to the existing generator and breaker. The supply, return and flue still need connections. The remaining service-room work, encounters and clean-machine acceptance stay open.
+
 ## 2026-12-03 — Eight Pines laundry linen shelf
 
 The signed Housekeeping review mounts the original linen shelf on the south masonry of the laundry. Both iron brackets seat in the wall. The bottles and linen clear it, and the folding station now connects to the shelf's working position in both postures. The shelf's 512 collision faces match its render pose. The other 458 collision components remain byte for byte. Independent Blender reimport cleared 364 double-door poses, and 32 inherited capsule sweeps retained their endpoints and collision decisions. [Housekeeping evidence](levels/rebuild/eight-pines-housekeeping-pass/README.md)

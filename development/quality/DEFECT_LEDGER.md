@@ -16,6 +16,48 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-900 — Eight Pines door state stops replicating at the twentieth open door
+
+**Status:** FIXED_IN_MANAGER_BATH_REVIEW · **Affected:** The authoritative door snapshot on the multi-peer Eight Pines manager route
+
+With 19 doors open, operating the manager's entry door succeeded on the host but the peers received a field-size rejection instead of the complete list of open doors.
+
+Cause / uncertainty: All protocol fields shared a 96-character limit. Twenty four-digit open-door IDs need 99 characters in one snapshot, although the full message fits inside the 512-character frame.
+
+Fix / next action: Allow the payload of an exact two-field door snapshot to use the existing frame budget. Keep the ordinary field limit and the receiving map's door-ID validation. Verify the full route with earlier doors still open.
+
+Evidence and verification: [Door snapshot reproduction](../levels/rebuild/eight-pines-manager-bath-pass/door-snapshot-recovery.txt) and [named multiplayer case](../levels/rebuild/eight-pines-manager-bath-pass/packaged-named-case.tsv)
+
+Older-map obligation: Check the complete door lists in other native locations against the bounded wire frame and exercise their full open-door states in live multiplayer.
+
+### DEV-899 — Eight Pines reception recovery loads other map variants on the host tick
+
+**Status:** FIXED_IN_MANAGER_BATH_REVIEW · **Affected:** The first closed-handle reception jump in a fresh named Eight Pines case with multiple signed maps installed
+
+The initial Manager Bath package reached the expected horizontal recovery position but the hunter remained airborne at the 2.3-second deadline. The witness received only two door broadcasts during that interval.
+
+Cause / uncertainty: The identity predicate initialized historical signed scenes in sequence before it reached the selected map. The first collision check paid for those GLB decodes on the live host tick.
+
+Fix / next action: Register the actual scene instance when its approved signed loader opens it. Use an identity lookup during recovery, with the existing collision and signed source checks. Re-run the cold first jump, both supported landings and rejection on other revisions.
+
+Evidence and verification: [Cold reception jump diagnosis](../levels/rebuild/eight-pines-manager-bath-pass/cold-reception-recovery.txt) and [named multiplayer case](../levels/rebuild/eight-pines-manager-bath-pass/packaged-named-case.tsv)
+
+Older-map obligation: Check lazy scene review selectors where a normal movement callback compares against a list of resource holders. Keep eligibility tied to the already loaded scene and preserve inactive revision rejection.
+
+### DEV-898 — Eight Pines manager lodging lacks private sanitation
+
+**Status:** FIXED_IN_MANAGER_BATH_REVIEW · **Affected:** The manager's quarters north of the reception office
+
+The signed lodging provides a bed, cupboard and linen press but the northeast bay has no bathroom.
+
+Cause / uncertainty: The manager room used the inherited one-volume layout after private facilities were added to the guest wings.
+
+Fix / next action: Build a full-height private bay with a fitted door, supported fixtures and a lamp served by circuit EP-09. Preserve the working reception entry and the existing bed, cupboard and linen routes. Keep both spaces under the existing manager gameplay owner.
+
+Evidence and verification: [Location brief](../levels/rebuild/wld-16/brief.md) and [manager bath fit](../levels/rebuild/eight-pines-manager-bath-pass/README.md)
+
+Older-map obligation: Check staff and resident accommodation against the individual location brief. Verify physical privacy and the office or service approach with the authored leaves in both positions.
+
 ### DEV-897 — Eight Pines laundry wall shelf rests on the floor
 
 **Status:** FIXED_IN_HOUSEKEEPING_REVIEW · **Affected:** The linen shelf between the folding position and the south wall of the Eight Pines laundry
