@@ -13,7 +13,9 @@ import org.beckenburg.LevelDefinition.Room;
 import org.beckenburg.LevelDefinition.Socket;
 import org.beckenburg.LevelDefinition.Vec;
 
-/** Binds the surveyed Prison case to its exact structural, mechanical and service exports. */
+/** Binds the shipped Prison reconstruction to its exact structural, mechanical and service exports.
+ * Fresh named dispatch uses the native source; historical editor documents keep their legacy geometry.
+ */
 final class PrisonNativeLevel {
     static final String REVIEW_PROPERTY="beckenburg.review.prisonNative";
     private static final String BINDING="prison-scene-hash";
@@ -26,7 +28,7 @@ final class PrisonNativeLevel {
     private PrisonNativeLevel(){}
 
     static boolean reviewEnabled(){
-        return Boolean.getBoolean(REVIEW_PROPERTY);
+        return Boolean.parseBoolean(System.getProperty(REVIEW_PROPERTY,"true"));
     }
 
     static LevelDefinition definition(){
@@ -59,8 +61,10 @@ final class PrisonNativeLevel {
                 var gates=List.of(new GateSource(rows(gate),leaf),new GateSource(rows(vehicle),vehicleLeaf));
                 var source=read(rows(arrival),rows(doors),rows(mission),gates,rows(services),model,collision);
                 var level=source.definition();
-                if(source.scene().doors().size()!=4||level.portals().size()!=15
-                    ||level.socket("breaker",11)==null||HidingBudget.candidates(level).size()!=3)
+                if(source.scene().doors().size()!=6||source.swingingDoors().size()!=4||level.portals().size()!=16
+                    ||level.socket("breaker",11)==null||HidingBudget.candidates(level).size()!=3
+                    ||level.portals().stream().noneMatch(p->p.id()==458&&p.door()&&p.joins(1,0))
+                    ||level.portals().stream().noneMatch(p->p.id()==465&&p.door()&&p.joins(1,1)))
                     throw new IOException("Incomplete Prison review packet");
                 return source;
             }catch(IOException failure){

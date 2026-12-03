@@ -1,4 +1,10 @@
-# Beckenburg recovery program â€” authoritative active development contract
+# Beckenburg recovery program — authoritative active development contract
+
+## 2026-12-03 — Reconcile the map review with main
+
+The local map branch includes the 20 commits from GitHub `main` at `f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844` alongside the roster work through the named Eight Pines checkpoint `6f06fc8e066de1f9080efa3a31ce0e484e24b15f`. Main's packaged multiplayer and Windows installer jobs passed. The map inspection and gallery workflows also passed. [Main multiplayer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935203) · [Map inspection](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935301) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935360) · [Installer](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935439)
+
+The fetched map review head was `d95b34de147670d2b492bcc29ec136c9445a4172`. Its required packaged round and launcher job passed. The advisory suite passed 426 of 427 before the local companion chat fix. The next local gate is the combined package, followed by the ordinary Eight Pines case and its desktop dispatch. [Prior review checks](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46548600477)
 
 ## 2026-12-03 — Eight Pines east service verge named package
 

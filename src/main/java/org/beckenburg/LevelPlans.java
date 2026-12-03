@@ -44,6 +44,9 @@ public final class LevelPlans {
         if(site==HouseMap.Site.SEACLIFF||site==HouseMap.Site.BLACKPINE||site==HouseMap.Site.LOOKOUT||site==HouseMap.Site.MINE||site==HouseMap.Site.WHARF
             ||site==HouseMap.Site.CEMETERY||site==HouseMap.Site.MORTUARY||site==HouseMap.Site.NORTHWATCH||site==HouseMap.Site.BLACKWATER
             ||site==HouseMap.Site.MONASTERY||site==HouseMap.Site.RED_MESA||site==HouseMap.Site.MOURNING_MARSH||site==HouseMap.Site.GREYWATER||site==HouseMap.Site.GALLOWS||site==HouseMap.Site.ELARA||site==HouseMap.Site.PINES||site==HouseMap.Site.CINDER)return source;
+        // The supplier is called only for a genuinely fresh built-in site.
+        // Saved legacy Hospital and Prison props/partition edits keep their original
+        // coordinates; never compose them onto the baked surveyed packet.
         if(site==HouseMap.Site.ASYLUM&&AsylumNativeLevel.reviewEnabled())
             return LevelAuthoringSession.apply(site,source,AsylumNativeLevel::definition);
         if(site==HouseMap.Site.PRISON&&PrisonNativeLevel.reviewEnabled())
@@ -75,7 +78,8 @@ public final class LevelPlans {
         return site==HouseMap.Site.MORROW || editableTemplate(site);
     }
 
-    /** Unmodified shipped authoring source; shared by editor and gameplay. */
+    /** Unmodified shipped authoring scaffold. Baked native default dispatch
+     * may intentionally select a separate immutable construction packet. */
     static LevelDefinition buildSource(HouseMap.Site site) {
         return switch(site.name()) {
             case "USER" -> UserLevelLibrary.source();

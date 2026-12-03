@@ -41,6 +41,24 @@ public final class SiteCaseFiles {
                 "ACCESS: Ground classrooms, cafeteria, nurse room and gym; upper library and assembly rooms; basement plant. Corridors are the main withdrawal routes.",
                 "SERVICES: Old coal and oil plant retained out of service beside a modern boiler. Radiators heat occupied rooms; no underfloor heat. Toilets and washbasins show later repairs.",
                 "TRACES: Coursework beneath relief registers, meal records, medical supplies and caretaker isolation notes. Children's belongings are human history, never automatic evidence of a child ghost."));
+            case "college" -> {
+                var thread=WorldLore.site(id);
+                yield new File("BB / COLLEGE",identity.title(),identity.address(),
+                    List.of(identity.history(),thread.emergence(),thread.survival(),thread.trace()),
+                    List.of("OBJECTIVE: Identify the present threat, carry out the appropriate rite, and prepare the campus for a return inspection.",
+                        "ACCESS: Use the loaded building's floor plan and keep a known route back to the van.",
+                        "SERVICES: Check the electrical controls before relying on the building's lights.",
+                        "HISTORY: Coursework and relief records describe former occupants, not the present entity."));
+            }
+            case "prison","asylum" -> {
+                var thread=WorldLore.site(id);
+                yield new File(id.equals("prison")?"BB / PRISON":"BB / ASYLUM",identity.title(),identity.address(),
+                    List.of(identity.history(),thread.survival(),thread.trace()),
+                    List.of("OBJECTIVE: Identify the present threat, perform the appropriate rite, and prepare the institution for a return inspection.",
+                        "ACCESS: Follow the loaded site's marked approaches and floor plan. Do not infer an open route from a historical record.",
+                        "SERVICES: Locate the fitted electrical controls before relying on lighting.",
+                        "HISTORY: These accounts concern the people who used the building, not the identity of the present entity."));
+            }
             case "wld-04" -> new File("BB / WLD-04",identity.title(),identity.address(),List.of(
                 "The ranger station recorded wind and smoke bearings from the tower. A roadhead supply shelter serves the lower approach.",
                 "Late 2022: The lookout relayed interrupted calls from the forest road. A radio keeper maintained the signal for travellers.",
@@ -85,8 +103,66 @@ public final class SiteCaseFiles {
                      :"RECORDS: Read the memorial register in the lower archive. Collect current evidence with your instruments."));
     }
 
-    public static List<String> page(HouseMap map,int page,List<String> status){
+    /** Public assignment adapted to the actual loaded architecture, never to a
+     * review flag or a newer reconstruction that is not being played.
+     */
+    static File forMap(HouseMap map){
         var f=forSite(map.level().id());
+        if(map.nativeInvestigation()==null)return f;
+        var conditions=new ArrayList<String>();
+        if(map.site()==HouseMap.Site.PRISON&&map.level().id().equals("prison")){
+            conditions.add(f.conditions().get(0));
+            conditions.add("ACCESS: From the forecourt, pass reception and intake to reach the west cellhouse. The rear cross-passage connects the ground-floor wings and the service/medical range.");
+            conditions.add("CUSTODY: The vehicle sally and exercise-yard gates have independent manual release handles. Power loss does not make a manual gate inoperable. Hatched rooms on the plan are sealed, not a promised search route.");
+            conditions.add("LEVELS: Upper galleries at +3.4 m; the plant is below the ground floor at -3 m. Keep a known return route through the staffed entrance.");
+            conditions.add("HISTORY: The joint evacuation headcount remains unresolved. Do not infer the present entity from custody records.");
+        }else if(map.site()==HouseMap.Site.ASYLUM&&map.level().id().equals("asylum")){
+            conditions.add(f.conditions().get(0));
+            conditions.add("ACCESS: The admission and interview rooms lead to records and the central ward corridor. The day room opens toward the patient court.");
+            conditions.add("LEVELS: The main flight reaches the upper ward at +3.4 m. The service stair at the east end descends to the -3 m plant. Follow the service corridor rather than assuming every stair reaches the cellar.");
+            conditions.add("HISTORY: A protected ward and later rescue annotations describe care during evacuation. They do not identify the current entity.");
+        }else if(map.site()==HouseMap.Site.SCHOOL&&map.level().id().equals("school")){
+            conditions.add(f.conditions().get(0));
+            conditions.add("ACCESS: The foyer leads to the main school corridor. Classrooms and science rooms lie west; the dining, kitchen and health range lies east beside the gym.");
+            conditions.add("LEVELS: The main stair reaches the upper corridor, library and assembly room at +3.6 m. The separate service stair descends to the -3 m plant.");
+            conditions.add("SERVICES: Keep the plant access clear. The fitted main breaker is indexed below; lighting state must be checked in the field.");
+            conditions.add("HISTORY: The evacuation register records arrivals and departures, not a confirmed list of deaths or the identity of the present entity.");
+        }else if(map.site()==HouseMap.Site.COLLEGE&&map.level().id().equals("college")){
+            conditions.add(f.conditions().get(0));
+            conditions.add("ACCESS: Cross the campus green to the teaching lobby, library issue area or residence and union range. The open green is an alternative to indoor circulation.");
+            conditions.add("LEVELS: Upper teaching and library circulation links toward the residence corridor via the bridge at +3.6 m. The west and east cellar stairs connect the -3 m service tunnels.");
+            conditions.add("BOUNDARIES: Hatched rooms on the plan are sealed survey context, including restricted teaching, library and residence spaces. Do not assume a route through them.");
+            conditions.add("HISTORY: Aid-station records and the volunteers' repaired receiver describe the evacuation and return work, not the present entity.");
+        }else conditions.addAll(f.conditions());
+
+        // Static authored fixtures are public planning information. This index
+        // contains every rite, never a selected rite, ghost anchor, occupancy,
+        // active hiding pocket, current evidence, or power/door state.
+        var plan=map.sitePlan();
+        conditions.add("SURVEYED FLOOR PAGES: "+java.util.stream.IntStream.range(0,plan.floors().size())
+            .mapToObj(plan::floorLabel).collect(java.util.stream.Collectors.joining(" / ")));
+        for(var s:map.level().sockets())if(s.type().equals("breaker")||s.type().equals("generator")){
+            conditions.add((s.type().equals("breaker")?"MAIN BREAKER":"GENERATOR")+": "+
+                installationLocation(map,s.room(),s.x(),s.y(),s.z()));
+        }
+        for(var rite:RitualSites.all(map))
+            conditions.add(rite.name()+": "+installationLocation(map,rite.room(),rite.x(),rite.y(),rite.z()));
+        conditions.add("The installations are survey references only. Determine the correct rite from live evidence and check actual access and power in the field.");
+        return new File(f.reference(),f.name(),f.address(),f.history(),List.copyOf(conditions));
+    }
+    private static String installationLocation(HouseMap map,int owner,double x,double y,double z){
+        var plan=map.sitePlan();
+        int page=plan.positionPage(map,owner,x,y,z);
+        // Use the same measured ownership rule as the handheld/van markers.
+        // A legacy owner anchor can be on an entirely different floor.
+        if(page<0)return "Survey location unresolved; confirm in the field";
+        var space=map.nativeInvestigation().spaceAt(x,y,z);
+        String name=space!=null&&space.owner()==owner?space.id():map.roomName(owner);
+        return name.replace('-', ' ')+" / "+plan.floorLabel(page);
+    }
+
+    public static List<String> page(HouseMap map,int page,List<String> status){
+        var f=forMap(map);
         return switch(Math.floorMod(page,3)){
             case 0 -> List.of(f.reference(),f.name(),f.address(),"ASSIGNMENT / RECLAMATION",f.conditions().get(0),"HISTORY: "+f.history().get(0),"Turn to the history and field-condition sheets. Observe, record, remove the threat, then return for inspection.");
             case 1 -> f.history();
@@ -109,7 +185,7 @@ public final class SiteCaseFiles {
             }
         }finally{g.dispose();}return image;
     }
-    public static int material(HouseMap map){return GlbProps.surfaceMaterial("Site case sheet v1 / "+map.level().id(),paper(map.level().id()));}
+    public static int material(HouseMap map){return GlbProps.surfaceMaterial("Site case sheet v2 / "+map.level().id(),paper(map.level().id()));}
     static List<String> wrap(Graphics2D g,String paragraph,int width){
         var result=new ArrayList<String>();String row="";
         for(String word:paragraph.split(" ")){String next=row.isEmpty()?word:row+" "+word;if(!row.isEmpty()&&g.getFontMetrics().stringWidth(next)>width){result.add(row);row=word;}else row=next;}

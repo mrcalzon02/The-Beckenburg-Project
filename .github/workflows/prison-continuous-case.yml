@@ -1,0 +1,81 @@
+name: Native Prison continuous investigation and surveyed briefings
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main/java/org/beckenburg/PrisonNativeLevel.java'
+      - 'src/main/java/org/beckenburg/SiteStories.java'
+      - 'src/main/java/org/beckenburg/SiteCaseFiles.java'
+      - 'src/test/map-cases/PrisonContinuousReview.java'
+      - 'src/test/java/org/beckenburg/SurveyedSiteBriefingTest.java'
+      - 'src/test/java/org/beckenburg/PrisonDefaultPromotionTest.java'
+      - 'src/test/map-cases/PrisonUpperGalleryReview.java'
+      - '.github/workflows/prison-continuous-case.yml'
+permissions:
+  contents: read
+concurrency:
+  group: prison-continuous-case
+  cancel-in-progress: false
+jobs:
+  case:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Package the actual game
+        shell: cmd
+        run: call build.cmd package
+      - name: Compile production briefing and continuous case probes
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/prison-continuous,build/prison-continuous-classes,build/prison-continuous-tools/org/beckenburg,build/prison-continuous-home | Out-Null
+          Copy-Item tools/java/*.java build/prison-continuous-tools/org/beckenburg/
+          Copy-Item src/test/map-cases/PrisonContinuousReview.java build/prison-continuous-tools/org/beckenburg/
+          Copy-Item src/test/map-cases/PrisonUpperGalleryReview.java build/prison-continuous-tools/org/beckenburg/
+          & javac --release 17 -encoding UTF-8 -cp build/beckenburg-game.jar -sourcepath 'build/prison-continuous-tools;src/test/java' -d build/prison-continuous-classes build/prison-continuous-tools/org/beckenburg/PrisonContinuousReview.java src/test/java/org/beckenburg/SurveyedSiteBriefingTest.java src/test/java/org/beckenburg/PrisonDefaultPromotionTest.java build/prison-continuous-tools/org/beckenburg/PrisonUpperGalleryReview.java 2>&1 | Tee-Object build/prison-continuous/compile.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify normal Prison dispatch and legacy document isolation
+        shell: pwsh
+        run: |
+          & java -ea '-Xmx2g' '-Djava.awt.headless=true' -cp 'build/beckenburg-game.jar;build/prison-continuous-classes' org.beckenburg.PrisonDefaultPromotionTest 2>&1 | Tee-Object build/prison-continuous/default-dispatch.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify and capture loaded native and retained legacy field briefings
+        shell: pwsh
+        run: |
+          $homeDir=Join-Path $PWD 'build/prison-continuous-home'
+          & java -ea '-Xmx2g' '-Djava.awt.headless=false' "-Duser.home=$homeDir" -cp 'build/beckenburg-game.jar;build/prison-continuous-classes' org.beckenburg.SurveyedSiteBriefingTest build/prison-continuous 2>&1 | Tee-Object build/prison-continuous/briefings.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Walk and settle the actual native Prison case with three TCP peers
+        if: always()
+        shell: pwsh
+        run: |
+          if (!(Test-Path build/prison-continuous-classes/org/beckenburg/PrisonContinuousReview.class)) { throw 'Case test not compiled' }
+          $homeDir=Join-Path $PWD 'build/prison-continuous-home'
+          & java -ea '-Xmx2g' '-Djava.awt.headless=true' "-Duser.home=$homeDir" -cp 'build/beckenburg-game.jar;build/prison-continuous-classes' org.beckenburg.PrisonContinuousReview build/prison-continuous/case.tsv 2>&1 | Tee-Object build/prison-continuous/case.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $expected=(Get-FileHash development/levels/rebuild/prison-vehicle-sally-pass/prison-vehicle-sally.hcs2 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if (!(Select-String -Quiet -SimpleMatch -Path build/prison-continuous/case.tsv -Pattern "collision_sha256`t$expected")) { throw 'Wrong Prison collision authority' }
+          if (!(Select-String -Quiet -SimpleMatch -Path build/prison-continuous/case.tsv -Pattern "chapel_rite`tPASS ABSOLVED reported to all three peers;")) { throw 'No verified settlement' }
+      - name: Check both measured upper galleries and normal solo launch
+        if: always()
+        shell: pwsh
+        run: |
+          if (!(Test-Path build/prison-continuous-classes/org/beckenburg/PrisonUpperGalleryReview.class)) { throw 'Upper gallery test not compiled' }
+          $homeDir=Join-Path $PWD 'build/prison-continuous-home'
+          & java -ea '-Xmx2g' '-Djava.awt.headless=true' "-Duser.home=$homeDir" -cp 'build/beckenburg-game.jar;build/prison-continuous-classes' org.beckenburg.PrisonUpperGalleryReview build/prison-continuous/galleries.tsv 2>&1 | Tee-Object build/prison-continuous/galleries.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve actual briefing screenshots and investigation receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prison-continuous-case
+          path: build/prison-continuous/
+          if-no-files-found: warn
+          retention-days: 21

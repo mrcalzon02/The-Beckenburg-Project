@@ -65,9 +65,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--jar", type=Path, default=ROOT / "build/beckenburg-game.jar")
-    parser.add_argument("--site", action="append", choices=[site for site, _, _ in CASES],
-                        help="Replay only this site. Repeat to select multiple sites.")
+    parser.add_argument("--site", choices=[case[0] for case in CASES], action="append",
+                        help="Replay selected site(s); omit to run all six.")
     args = parser.parse_args()
+    selected = tuple(case for case in CASES if not args.site or case[0] in args.site)
     output = args.output.resolve()
     if output.exists():
         raise SystemExit("Use a fresh output directory; never overwrite a prior receipt.")
@@ -79,7 +80,7 @@ def main():
     changes = subprocess.check_output(["git", "diff", "--name-only", "HEAD"], cwd=ROOT, text=True).splitlines()
     summary = {"source_commit": revision, "tracked_worktree_changes": changes,
                "jar_sha256": sha(jar), "scope": "packaged TCP case replay only",
-               "cases": []}
+               "selected_sites": [case[0] for case in selected], "cases": []}
     summary_path = output / "summary.json"
     write_summary(summary_path, summary)
 
@@ -103,9 +104,7 @@ def main():
     # Each case is compiled independently. One obsolete harness must not
     # suppress the remaining cases or hide its own failure.
     with zipfile.ZipFile(jar) as archive:
-        for site, entrypoint, outcome in CASES:
-            if args.site and site not in args.site:
-                continue
+        for site, entrypoint, outcome in selected:
             folder = output / site
             folder.mkdir()
             row = {"site": site, "entrypoint": entrypoint, "expected_outcome": outcome,
@@ -142,11 +141,15 @@ def main():
                           "org.beckenburg." + entrypoint, str(receipt)],
                          folder / "case.log", 480)
                 row["replay_exit"] = rc
-                if rc:
-                    raise ValueError("case replay failed; inspect case.log")
-                checks = read_receipt(receipt)
+                # Failed cases retain partial progress and the actual runtime collision
+                # digest. They are not settlement receipts.
+                checks = read_receipt(receipt) if receipt.exists() else {}
                 row["runtime_collision_sha256"] = checks.get("collision_sha256")
                 row["named_revision"] = checks.get("named_revision")
+                row["completed_checks"] = [key for key, value in checks.items()
+                                           if value.startswith("PASS ")]
+                if rc:
+                    raise ValueError("case replay failed; inspect case.log")
                 if row["runtime_collision_sha256"] != row["source_sha256"]:
                     raise ValueError("case did not exercise the packaged committed collision")
                 if not row["named_revision"]:
@@ -161,6 +164,12 @@ def main():
             finally:
                 write_summary(summary_path, summary)
                 print(site, row["status"], row.get("reason", ""), flush=True)
+                if row["status"] == "FAIL":
+                    # Surface bounded exception context in Actions as well as the artifact.
+                    for log in (folder / "compile.log", folder / "case.log"):
+                        if log.exists():
+                            print(log.name + ":\n" + "\n".join(log.read_text(
+                                encoding="utf-8", errors="replace").splitlines()[-18:]), flush=True)
     return 0 if all(row["status"] == "PASS" for row in summary["cases"]) else 1
 
 if __name__ == "__main__":

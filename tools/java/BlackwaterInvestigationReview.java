@@ -26,8 +26,8 @@ final class BlackwaterInvestigationReview {
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        review(named,report,office);
-        Files.write(output,report);
+        try { review(named,report,office); }
+        finally { Files.write(output,report); }
     }
 
     private static void review(HouseMap named,List<String> report,OfficeTraversal office)throws Exception{
@@ -118,9 +118,7 @@ final class BlackwaterInvestigationReview {
             scout.client.cleanse();
             scout.await("ACCEPT|CLEANSE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|CLEANSING");
-            NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.CLEANSED);
-            witness.awaitExact("RESULT|CLEANSED");
-            ghost.awaitExact("RESULT|CLEANSED");
+            NativeSchoolInteriorReview.awaitCaseSettlement(host,scout,witness,ghost,"CLEANSED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));
             require(result.outcome()==LanCase.Outcome.CLEANSED&&result.credits()>0&&result.xp()>0,
                 "The host did not settle the cleansing investigation");

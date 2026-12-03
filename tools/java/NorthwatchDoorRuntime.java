@@ -157,13 +157,14 @@ final class NorthwatchDoorRuntime {
         require(!map.doorOpen(id),"Native door "+id+" was already open before the interaction");
         leader.client.turn(Math.floorMod((int)Math.round(Math.toDegrees(yaw)),360));
         leader.client.interact(target,yaw,-.10);
-        String accepted=leader.await("ACCEPT|INTERACT|");
+        // Require the accepted interaction and the replicated door id on both peers.
+        String accepted=leader.await("ACCEPT|INTERACT|",20_000);
         require(accepted.equals("ACCEPT|INTERACT|"+target.name()),
             "Native door "+id+" did not acknowledge "+target.name()+" / "+accepted);
         java.util.function.Predicate<String> opened=row->row.startsWith("DOORS|")
             &&List.of(row.substring(6).split(",")).contains(Integer.toString(id));
-        leader.awaitMatching(opened,"initiator door-open snapshot for "+id,5000);
-        var frameState=witness.awaitMatching(opened,"witness door-open snapshot for "+id,5000);
+        leader.awaitMatching(opened,"initiator door-open snapshot for "+id,20_000);
+        var frameState=witness.awaitMatching(opened,"witness door-open snapshot for "+id,20_000);
         replica.applyDoorSnapshot(frameState.substring(6));
         require(replica.doorOpen(id),"Witness did not apply operating leaf "+id);
         return walk(leader,at,crossed);

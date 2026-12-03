@@ -249,8 +249,12 @@ prison_packet=development/levels/rebuild/prison-vehicle-sally-pass
 for extension in glb hcs2; do
     cp "$prison_packet/prison-vehicle-sally.$extension" "build/classes/org/beckenburg/sites/prison-vehicle-sally.$extension"
 done
-for table in arrival door-survey mission gate vehicle-gate services; do
+for table in arrival gate vehicle-gate services; do
     cp "$prison_packet/$table.tsv" "build/classes/org/beckenburg/sites/prison-$table.tsv"
+done
+# Fit the two retained custody frames; preserve the earlier packet.
+for table in door-survey mission; do
+    cp "development/levels/rebuild/prison-custody-pass/$table.tsv" "build/classes/org/beckenburg/sites/prison-$table.tsv"
 done
 cp development/levels/rebuild/prison-sally-gate-pass/sally-moving-panel.glb build/classes/org/beckenburg/sites/prison-sally-moving-panel.glb
 cp development/levels/rebuild/prison-vehicle-sally-pass/vehicle-moving-panel.glb build/classes/org/beckenburg/sites/prison-vehicle-moving-panel.glb

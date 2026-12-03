@@ -14,7 +14,10 @@ import org.beckenburg.LevelDefinition.Room;
 import org.beckenburg.LevelDefinition.Socket;
 import org.beckenburg.LevelDefinition.Vec;
 
-/** Binds exact native Asylum geometry, physical thresholds and mounted services for review. */
+/** Binds the shipped St. Dymphna reconstruction, its fitted thresholds and services.
+ * Fresh built-in dispatch selects this packet; historical editor documents retain
+ * the legacy layout through LevelAuthoringSession. */
+
 final class AsylumNativeLevel {
     static final String REVIEW_PROPERTY="beckenburg.review.asylumNative";
     private static final String BINDING="asylum-scene-hash";
@@ -24,7 +27,9 @@ final class AsylumNativeLevel {
     private AsylumNativeLevel(){}
 
     static boolean reviewEnabled(){
-        return Boolean.getBoolean(REVIEW_PROPERTY);
+        // Retain the explicit false compatibility override used by development
+        // tools. No property is required for a fresh normal investigation.
+        return Boolean.parseBoolean(System.getProperty(REVIEW_PROPERTY,"true"));
     }
 
     static LevelDefinition definition(){

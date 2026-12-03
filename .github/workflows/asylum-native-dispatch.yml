@@ -1,0 +1,64 @@
+name: St. Dymphna native dispatch acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main/java/org/beckenburg/AsylumNativeLevel.java'
+      - 'src/main/java/org/beckenburg/LevelPlans.java'
+      - 'src/test/java/org/beckenburg/AsylumDefaultPromotionTest.java'
+      - 'tools/java/AsylumContinuousReview.java'
+      - '.github/workflows/asylum-native-dispatch.yml'
+permissions:
+  contents: read
+concurrency:
+  group: asylum-native-dispatch
+  cancel-in-progress: false
+jobs:
+  packaged-hospital:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build the actual packaged game
+        shell: cmd
+        run: call build.cmd package
+      - name: Verify fresh and retained Hospital dispatch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force build/asylum-acceptance,build/asylum-classes | Out-Null
+          & javac --release 17 -encoding UTF-8 -cp build/beckenburg-game.jar -d build/asylum-classes src/test/java/org/beckenburg/AsylumDefaultPromotionTest.java
+          if ($LASTEXITCODE -ne 0) { throw 'Hospital dispatch test compilation failed' }
+          & java -ea '-Xmx2g' '-Djava.awt.headless=true' -cp 'build/beckenburg-game.jar;build/asylum-classes' org.beckenburg.AsylumDefaultPromotionTest 2>&1 | Tee-Object build/asylum-acceptance/dispatch.log
+          if ($LASTEXITCODE -ne 0) { throw 'Hospital dispatch or saved-scene isolation failed' }
+      - name: Replay the physical Hospital investigation from normal dispatch
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!(Test-Path build/beckenburg-game.jar)) { throw 'Packaged game missing' }
+          New-Item -ItemType Directory -Force build/asylum-acceptance,build/asylum-classes,build/asylum-tools/org/beckenburg,build/asylum-fresh-home | Out-Null
+          Copy-Item tools/java/*.java build/asylum-tools/org/beckenburg/
+          & javac --release 17 -encoding UTF-8 -cp build/beckenburg-game.jar -sourcepath 'build/asylum-tools;src/test/java' -d build/asylum-classes build/asylum-tools/org/beckenburg/AsylumContinuousReview.java 2>&1 | Tee-Object build/asylum-acceptance/compile.log
+          if ($LASTEXITCODE -ne 0) { throw 'Hospital case review compilation failed' }
+          $freshHome = Join-Path $PWD 'build/asylum-fresh-home'
+          & java -ea '-Xmx2g' '-Djava.awt.headless=true' "-Duser.home=$freshHome" -cp 'build/beckenburg-game.jar;build/asylum-classes' org.beckenburg.AsylumContinuousReview build/asylum-acceptance/case.tsv 2>&1 | Tee-Object build/asylum-acceptance/case.log
+          if ($LASTEXITCODE -ne 0) { throw 'Physical Hospital investigation failed' }
+          $expected = (Get-FileHash 'development/levels/rebuild/asylum-enclosure-pass/asylum-stair.hcs2' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if (!(Select-String -Quiet -SimpleMatch -Path build/asylum-acceptance/case.tsv -Pattern "collision_sha256`t$expected")) { throw 'Case collision differs from committed Hospital source' }
+          if (!(Select-String -Quiet -SimpleMatch -Path build/asylum-acceptance/case.tsv -Pattern 'ward_and_absolution')) { throw 'Case did not reach settlement' }
+      - name: Preserve actual receipts and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asylum-native-dispatch
+          path: build/asylum-acceptance/
+          if-no-files-found: warn
+          retention-days: 21

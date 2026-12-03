@@ -179,7 +179,9 @@ for %%S in (surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv) 
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\school-electrical-pass\school-electrical.%%S build\classes\org\beckenburg\sites\school-electrical.%%S >nul || exit /b 1
 for %%S in (circulation door-schedule mission) do copy /Y development\levels\rebuild\school-electrical-pass\%%S.tsv build\classes\org\beckenburg\sites\school-%%S.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\prison-vehicle-sally-pass\prison-vehicle-sally.%%S build\classes\org\beckenburg\sites\prison-vehicle-sally.%%S >nul || exit /b 1
-for %%S in (arrival door-survey mission gate vehicle-gate services) do copy /Y development\levels\rebuild\prison-vehicle-sally-pass\%%S.tsv build\classes\org\beckenburg\sites\prison-%%S.tsv >nul || exit /b 1
+for %%S in (arrival gate vehicle-gate services) do copy /Y development\levels\rebuild\prison-vehicle-sally-pass\%%S.tsv build\classes\org\beckenburg\sites\prison-%%S.tsv >nul || exit /b 1
+rem The new custody leaves use the retained surveyed frames and collision export.
+for %%S in (door-survey mission) do copy /Y development\levels\rebuild\prison-custody-pass\%%S.tsv build\classes\org\beckenburg\sites\prison-%%S.tsv >nul || exit /b 1
 copy /Y development\levels\rebuild\prison-sally-gate-pass\sally-moving-panel.glb build\classes\org\beckenburg\sites\prison-sally-moving-panel.glb >nul || exit /b 1
 copy /Y development\levels\rebuild\prison-vehicle-sally-pass\vehicle-moving-panel.glb build\classes\org\beckenburg\sites\prison-vehicle-moving-panel.glb >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\lookout-case-pass\lookout-case.%%S build\classes\org\beckenburg\sites\lookout-case.%%S >nul || exit /b 1

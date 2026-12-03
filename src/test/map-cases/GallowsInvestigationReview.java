@@ -19,8 +19,8 @@ final class GallowsInvestigationReview {
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        review(named,report);
-        Files.write(Path.of(args[0]),report);
+        try { review(named,report); }
+        finally { Files.write(Path.of(args[0]),report); }
     }
 
     private static void review(HouseMap named,List<String> report)throws Exception{
@@ -97,13 +97,11 @@ final class GallowsInvestigationReview {
             Thread.sleep(400);
             WharfPowerChecks.use(map,scout,at,generator);
             witness.awaitExact("SOURCE|1");
-            require(lights.supplied(),"The generator restart did not restore power");
+            require(lights.sourceRunning(),"The generator failed to restart");
+            // A legitimate electrical haunt can leave the separate breaker tripped.
+            // Verify and restore that panel at its actual operating position.
             at=walk(scout,at,new Vec(26.1,0,71.8),new Vec(breaker.x(),0,breaker.z()-1.18));
-            WharfPowerChecks.use(map,scout,at,breaker);
-            require(!lights.breaker()&&!lights.supplied(),"The breaker did not disconnect the supply");
-            Thread.sleep(400);
-            WharfPowerChecks.use(map,scout,at,breaker);
-            require(lights.supplied(),"The signal breaker did not reconnect the supply");
+            NativeSchoolInteriorReview.verifyBreakerCycle(map,host,scout,witness,at,breaker);
             pass(report,"signal_controls","Operated the generator and breaker at their physical panels and witnessed source replication");
 
             // The fitted refuge opens toward +X; approach from inside the signal hut.
@@ -115,9 +113,7 @@ final class GallowsInvestigationReview {
             scout.client.absolve();
             scout.await("ACCEPT|ABSOLVE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|ABSOLUTION");
-            NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.ABSOLVED);
-            witness.awaitExact("RESULT|ABSOLVED");
-            ghost.awaitExact("RESULT|ABSOLVED");
+            NativeSchoolInteriorReview.awaitCaseSettlement(host,scout,witness,ghost,"ABSOLVED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));
             require(result.outcome()==LanCase.Outcome.ABSOLVED&&result.credits()>0&&result.xp()>0,
                 "The host did not settle the signal hut investigation");

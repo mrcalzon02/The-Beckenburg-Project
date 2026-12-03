@@ -28,8 +28,8 @@ final class GreywaterInvestigationReview {
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        review(named,report,traversal);
-        Files.write(output,report);
+        try { review(named,report,traversal); }
+        finally { Files.write(output,report); }
     }
 
     private static void review(HouseMap named,List<String> report,ProcessingTraversal traversal)throws Exception{
@@ -89,8 +89,9 @@ final class GreywaterInvestigationReview {
                 pass(report,"processing_route_check","Completed the live check at the signed processing work aisle");
                 return;
             }
-            ghost.client.ghost(GhostDomain.Action.WHISPER,4);
-            ghost.await("ACCEPT|GHOST|WHISPER|");
+            // The live cadence may already have spent energy or started a cooldown.
+            // Request an actual legal whisper from the ghost's own current action menu.
+            whisperWhenReady(ghost,4);
             scout.client.scan(LanCase.Tool.EMF);
             scout.await("ACCEPT|SCAN|READING EMF in 4");
             var observation=witness.awaitMatching(frame->frame.startsWith("CASEFILE|")&&frame.contains("|EMF|"),
@@ -134,14 +135,9 @@ final class GreywaterInvestigationReview {
             Thread.sleep(400);
             WharfPowerChecks.use(map,scout,at,generator);
             witness.awaitExact("SOURCE|1");
-            require(lights.supplied(),"The generator restart did not restore power: running="
-                +lights.sourceRunning()+", breaker="+lights.breaker());
+            require(lights.sourceRunning(),"The generator failed to restart");
             at=walk(scout,at,breakerApproach);
-            WharfPowerChecks.use(map,scout,at,breaker);
-            require(!lights.breaker()&&!lights.supplied(),"The breaker did not disconnect the supply");
-            Thread.sleep(400);
-            WharfPowerChecks.use(map,scout,at,breaker);
-            require(lights.supplied(),"The boiler breaker did not reconnect the supply");
+            NativeSchoolInteriorReview.verifyBreakerCycle(map,host,scout,witness,at,breaker);
             pass(report,"boiler_controls","Operated the generator and breaker at their physical panels and witnessed source replication");
 
             at=walk(scout,at,new Vec(16,0,35),new Vec(16,0,42.7));
@@ -160,14 +156,42 @@ final class GreywaterInvestigationReview {
             scout.client.absolve();
             scout.await("ACCEPT|ABSOLVE|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|ABSOLUTION");
-            NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.ABSOLVED);
-            witness.awaitExact("RESULT|ABSOLVED");
-            ghost.awaitExact("RESULT|ABSOLVED");
+            NativeSchoolInteriorReview.awaitCaseSettlement(host,scout,witness,ghost,"ABSOLVED");
             var result=ContractRewards.Settlement.decode(scout.await("PAYOUT|"));
             require(result.outcome()==LanCase.Outcome.ABSOLVED&&result.credits()>0&&result.xp()>0,
                 "The host did not settle the mess hall investigation");
             pass(report,"mess_rite","ABSOLVED reported to all three peers; "+result.credits()+" credits and "+result.xp()+" XP");
         }
+    }
+
+    private static void whisperWhenReady(Peer ghost,int owner)throws Exception{
+        long deadline=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(45);
+        int lastTick=-1;
+        for(int attempt=0;attempt<8&&System.nanoTime()<deadline;attempt++){
+            final int afterTick=lastTick;
+            long remaining=Math.max(1,java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(deadline-System.nanoTime()));
+            String prompt=ghost.awaitMatching(frame->{
+                if(!frame.startsWith("GPROMPT|"))return false;
+                var fields=LanProtocol.parts(frame);
+                return fields.size()>4&&Integer.parseInt(fields.get(1))>afterTick
+                    &&Integer.parseInt(fields.get(3))==owner
+                    &&fields.subList(4,fields.size()).contains("WHISPER");
+            },"fresh legal WHISPER prompt in owner "+owner,remaining);
+            lastTick=Integer.parseInt(LanProtocol.parts(prompt).get(1));
+            ghost.client.ghost(GhostDomain.Action.WHISPER,owner);
+            String result=ghost.awaitMatching(frame->frame.startsWith("ACCEPT|GHOST|WHISPER|")
+                    ||frame.equals("REJECT|insufficient energy cooldown or invalid targetstate")
+                    ||frame.equals("REJECT|use frenzy abilities while the major state is active"),
+                "accepted whisper or transient host action-state rejection",5000);
+            if(result.startsWith("ACCEPT|GHOST|WHISPER|")){
+                System.out.println("Actual legal whisper accepted after prompt tick "+lastTick+" in owner "+owner);
+                return;
+            }
+            // A deadline action can race the prompt. Consume that rejection and
+            // wait for a newer prompt; never mutate the ghost, clock or evidence.
+            System.out.println("Ghost action state changed after prompt tick "+lastTick+": "+result);
+        }
+        throw new AssertionError("No accepted legal whisper in owner "+owner+" within bounded live review");
     }
 
     private static Vec refuge(HouseMap map,Peer scout,Vec at,int owner,List<String> report)throws Exception{

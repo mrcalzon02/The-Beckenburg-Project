@@ -13,6 +13,12 @@ public final class SiteStories {
   case "farmhouse"->new Identity("Hollowmere Farm","4 Mill Road, Beckenburg","Farmhouse dated 1798. Repaired after the 1947 winter; the landing washroom and shed laundry were later additions. The orchard and drying yard remain in use.");
   case "blackpine"->new Identity("Blackpine Logging Camp","North Forest logging road","A shuttered working camp. Payroll records and a shipping manifest disagree about the final crews. This fictional history does not identify the current haunting.");
   case "school"->new Identity("Ravenshade School","8 School Road, Beckenburg","Founded in 1894. The infant department opened in 1911 and a secondary extension followed in 1956. Successive coal, oil and modern boilers survive below the school.");
+  case "college"->new Identity("Beckenburg College","Beckenburg district",
+   "Teaching, library and residence buildings served the campus. In late 2022 student buildings became temporary aid stations; engineering and radio volunteers helped form Meridian field crews.");
+  case "prison"->new Identity("Beckenburg Penitentiary","Beckenburg district",
+   "Staff and prisoners faced the same supernatural assault in late 2022. An improvised evacuation crossed former security boundaries; missing names remain unresolved.");
+  case "asylum"->new Identity("St. Dymphna Hospital","Beckenburg district",
+   "When care and transport failed during Emergence Day, patients and staff made a protected ward before evacuating. A survivor's illness is never the cause of a haunting.");
   case "wld-04"->new Identity("Widow's Peak Fire Lookout","North Forest service road, Widow's Peak",
    "The station logged weather, wind and smoke bearings. It became an emergency relay in late 2022. A radio keeper later maintained the road signal for travellers.");
   case "wld-05"->new Identity("Dead Man's Claim","Highland Frontier mine service road",

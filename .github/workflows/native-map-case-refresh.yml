@@ -1,12 +1,29 @@
 name: Native map case receipt refresh
 on:
   workflow_dispatch:
+    inputs:
+      site:
+        description: Exact case to replay (all retains full six-map scope)
+        type: choice
+        required: false
+        default: all
+        options:
+          - all
+          - WLD-03
+          - WLD-08
+          - WLD-09
+          - WLD-11
+          - WLD-12
+          - WLD-13
   push:
     branches: [main]
     paths:
       - '.github/workflows/native-map-case-refresh.yml'
       - 'src/test/map-cases/**'
       - 'tools/java/*InvestigationReview.java'
+      - 'tools/java/NativeSchoolInteriorReview.java'
+      - 'tools/java/NorthwatchDoorRuntime.java'
+      - 'tools/java/WharfPowerChecks.java'
       - 'development/levels/rebuild/red-mesa-native-pass/**'
       - 'development/levels/rebuild/northwatch-furnishing-pass/**'
       - 'development/levels/rebuild/dam-ventilation-pass/**'
@@ -23,7 +40,7 @@ concurrency:
 
 jobs:
   cases:
-    name: Six exact packaged TCP cases (development diagnostic)
+    name: Selected exact packaged TCP cases (development diagnostic)
     runs-on: windows-latest
     timeout-minutes: 80
     steps:
@@ -42,7 +59,13 @@ jobs:
         run: call build.cmd package
       - name: Replay and verify collision provenance
         shell: pwsh
-        run: python src/test/map-cases/refresh_cases.py --output build/map-case-refresh
+        env:
+          CASE_SITE: ${{ inputs.site || (contains(github.event.head_commit.message, '[map-case:WLD-13]') && 'WLD-13') || 'all' }}
+        run: |
+          $replayArgs = @('src/test/map-cases/refresh_cases.py','--output','build/map-case-refresh')
+          if ($env:CASE_SITE -ne 'all') { $replayArgs += @('--site',$env:CASE_SITE) }
+          & python @replayArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Preserve new receipts, provenance and failure logs
         if: always()
         uses: actions/upload-artifact@v4

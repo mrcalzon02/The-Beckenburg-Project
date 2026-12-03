@@ -20,6 +20,16 @@ public final class HouseMap {
     private final NativePropCollision nativePropCollision;
     NativeInvestigationScene nativeInvestigation(){return nativeInvestigation;}
     boolean hasNativePropOverlay(){return nativePropCollision!=null;}
+    // Immutable authored plan; door snapshots and sensor readings stay live.
+    private volatile SitePlanLayout sitePlan;
+    SitePlanLayout sitePlan(){
+        var current=sitePlan;
+        if(current==null)synchronized(this){
+            if(sitePlan==null)sitePlan=SitePlanLayout.from(this);
+            current=sitePlan;
+        }
+        return current;
+    }
     private final List<List<Portal>> wallPortals;
     /** Immutable owner-only portal index for repeated cold architectural
      * shadow rays. Unlike wallPortals, this must not inherit child-room
@@ -32,6 +42,7 @@ public final class HouseMap {
     HouseRebuildEnvelope.Geometry envelope(){return envelope;}
     AuthoredSitePhysics worldSurface(){return worldSurface;}
     public boolean nativeSite(){return nativeSite!=null;}
+    AuthoredSitePhysics siteMapPhysics(){return nativeSite;}
     /** Electrical source capability follows authored controls, independent of terrain format. */
     public boolean hasGenerator(){return level.sockets().stream().anyMatch(s->s.type().equals("generator"));}
     public SiteTerrain terrain(){return terrain;}

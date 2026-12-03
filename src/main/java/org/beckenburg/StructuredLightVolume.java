@@ -16,7 +16,8 @@ public final class StructuredLightVolume {
         return Math.sqrt(Math.max(0,RADIUS*RADIUS-cap*cap));
     }
     public static List<Beam> beams(HouseMap map,VanSensorStations.Station station){
-        double floor=map.groundHeight(station.x(),station.z(),station.room()),range=EquipmentTiers.stage("LASER_GRID",station.tier()).reachCm()/100.0;
+        double floor=station.floor(map);if(!Double.isFinite(floor))return List.of();
+        double range=EquipmentTiers.stage("LASER_GRID",station.tier()).reachCm()/100.0;
         int count=station.tier()==EquipmentTiers.Tier.I?3:station.tier()==EquipmentTiers.Tier.II?5:7;
         int layers=station.tier()==EquipmentTiers.Tier.I?1:station.tier()==EquipmentTiers.Tier.II?3:5;
         var out=new ArrayList<Beam>();

@@ -2,207 +2,208 @@ package org.beckenburg;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-/** Large, readable, floor-accurate van map. The host supplies every station and reading. */
+/** Large readable site plan and live, host-authorized sensor data. */
 public final class VanSiteMapScreen {
     private VanSiteMapScreen(){}
-    // Authoritative footprints are stable between placements/door changes.
-    // Cache their tested screen cells instead of repeating thousands of raycasts
-    // on every Swing repaint or CRT update.
+    // Retain tested screen cells between genuine changes in placement,
+    // projection, door/window state or source revision.
     private static final java.util.Map<String,List<java.awt.Point>> MASKS=
         new java.util.LinkedHashMap<>(48,.75f,true){
             @Override protected boolean removeEldestEntry(
-                    java.util.Map.Entry<String,List<java.awt.Point>> eldest){
-                return size()>48;
-            }
+                    java.util.Map.Entry<String,List<java.awt.Point>> eldest){return size()>48;}
         };
-    private static synchronized List<java.awt.Point> footprint(
-            HouseMap map,VanSensorStations.Station station,
-            int dx,int dz,double minX,double minZ,double scale){
-        String key=map.level().revision()+":"+map.doorSnapshot()+":"+
-            station.id()+":"+station.tool()+":"+station.tier()+":"+
-            station.x()+":"+station.z()+":"+dx+":"+dz+":"+
-            minX+":"+minZ+":"+scale;
+    private static synchronized List<java.awt.Point> footprint(HouseMap map,
+            SitePlanLayout plan,int page,VanSensorStations.Station station,SitePlanLayout.Projection p){
+        Rectangle clip=p.clip();
+        String key=map.level().revision()+":"+map.doorSnapshot()+":"+map.windowSnapshot()+":"+page+":"+
+            station.id()+":"+station.room()+":"+station.tool()+":"+station.tier()+":"+station.x()+":"+station.y()+":"+station.z()+":"+p;
         List<java.awt.Point> cached=MASKS.get(key);
         if(cached!=null)return cached;
-        int radius=(int)Math.ceil(SensorCoverage.radius(station)*scale);
-        int cx=dx+(int)Math.round((station.x()-minX)*scale);
-        int cy=dz+(int)Math.round((station.z()-minZ)*scale);
-        java.util.ArrayList<java.awt.Point> points=new java.util.ArrayList<>();
+        int radius=(int)Math.ceil(SensorCoverage.radius(station)*p.scale());
+        int cx=p.x(station.x()),cy=p.z(station.z());
+        var points=new ArrayList<java.awt.Point>();
         int step=4;
-        for(int sy=Math.max(dz,cy-radius);sy<=cy+radius;sy+=step)
-            for(int sx=Math.max(dx,cx-radius);sx<=cx+radius;sx+=step){
-                double wx=minX+(sx-dx+step/2d)/scale;
-                double wz=minZ+(sy-dz+step/2d)/scale;
+        // Bound iteration by the actual plot, not a fixed minimum zoom.
+        for(int sy=Math.max(clip.y,cy-radius);sy<Math.min(clip.y+clip.height,cy+radius+1);sy+=step)
+            for(int sx=Math.max(clip.x,cx-radius);sx<Math.min(clip.x+clip.width,cx+radius+1);sx+=step){
+                double wx=p.worldX(sx+step/2d),wz=p.worldZ(sy+step/2d);
                 if(SensorCoverage.contains(map,station,station.room(),wx,wz))
                     points.add(new java.awt.Point(sx,sy));
             }
-        cached=List.copyOf(points);MASKS.put(key,cached);
-        return cached;
+        cached=List.copyOf(points);MASKS.put(key,cached);return cached;
     }
     public record Reading(int tick,String text){
         public Reading {
-            if(tick<0||text==null||text.isBlank()||text.length()>150
-                    ||text.indexOf('|')>=0)
+            if(tick<0||text==null||text.isBlank()||text.length()>150||text.indexOf('|')>=0)
                 throw new IllegalArgumentException("bad sensor reading");
         }
     }
-    public static List<Double> floors(HouseMap map){
-        return map.level().rooms().stream().filter(r->!r.outside())
-            .map(LevelDefinition.Room::y).distinct().sorted().toList();
+    public static List<Double> floors(HouseMap map){return map.sitePlan().floors();}
+    static Rectangle panelBounds(int width,int height){
+        int margin=width<600?10:20,top=height<340?36:64;
+        return new Rectangle(margin,top,Math.max(0,width-margin*2),Math.max(0,height-top-14));
     }
-    private static String fit(FontMetrics fm,String input,int pixels){
-        if(fm.stringWidth(input)<=pixels)return input;
-        String text=input;
-        while(!text.isEmpty()&&fm.stringWidth(text+"...")>pixels)
-            text=text.substring(0,text.length()-1);
-        return text+"...";
+    static int floorAt(int width,int height,HouseMap map,int current,int x,int y){
+        var plan=map.sitePlan();
+        return plan.floorControlPage(panelBounds(width,height),current,plan.vanPage(),x,y);
+    }
+    static Rectangle plotBounds(int width,int height,boolean expanded){
+        var panel=panelBounds(width,height);
+        int sidebar=Math.min(272,Math.max(100,panel.width/3));
+        int toolbar=expanded?SiteMapViewport.toolbarHeight(panel):0;
+        return new Rectangle(panel.x+10,panel.y+52+toolbar,Math.max(1,panel.width-sidebar-28),
+            Math.max(1,panel.height-87-toolbar));
     }
     public static void draw(Graphics2D g,int width,int height,HouseMap map,
             List<VanSensorStations.Station> source,Map<Integer,Reading> readings,
             int requestedFloor,int requestedScroll,int tick){
-        draw(g,width,height,map,source,readings,Map.of(),List.of(),Map.of(),
-            requestedFloor,requestedScroll,tick);
+        draw(g,width,height,map,source,readings,Map.of(),List.of(),Map.of(),requestedFloor,requestedScroll,tick);
     }
-    public static void draw(Graphics2D g,int width,int height,HouseMap map,
+    public static void draw(Graphics2D graphics,int width,int height,HouseMap map,
             List<VanSensorStations.Station> source,Map<Integer,Reading> readings,
             Map<Integer,FieldSensorDetection.Pulse> alerts,
             List<LanVideoCameras.Camera> cameras,Map<Integer,Boolean> cameraPower,
             int requestedFloor,int requestedScroll,int tick){
-        List<Double> levels=floors(map);
-        if(levels.isEmpty())return;
-        int floor=Math.floorMod(requestedFloor,levels.size());
-        double elevation=levels.get(floor);
-        int x=20,y=64,w=Math.max(360,width-40),h=Math.max(250,height-86);
-        int sidebar=Math.min(272,Math.max(180,w/3));
-        int plotLeft=x+14,plotTop=y+55,plotWidth=w-sidebar-42,plotHeight=h-75;
-        g.setColor(new Color(7,14,20,248));g.fillRoundRect(x,y,w,h,10,10);
-        g.setColor(new Color(153,209,188));g.drawRoundRect(x,y,w,h,10,10);
-        g.setFont(new Font(Font.MONOSPACED,Font.BOLD,15));
-        g.drawString("SITE MAP / LIVE SENSOR NETWORK",x+15,y+25);
-        g.setFont(new Font(Font.MONOSPACED,Font.PLAIN,12));
-        g.drawString("M / ESC close    PAGE / LEFT-RIGHT floor    UP-DOWN probes",x+15,y+42);
-        g.setFont(new Font(Font.MONOSPACED,Font.BOLD,12));
-        g.drawString("FLOOR "+(floor+1)+"/"+levels.size()+"  ("+elevation+"m)",plotLeft,plotTop+10);
-        List<LevelDefinition.Room> rooms=new ArrayList<>();
-        for(var r:map.level().rooms())if(!r.outside()&&Math.abs(r.y()-elevation)<.01)
-            rooms.add(r);
-        if(rooms.isEmpty())return;
-        double minX=rooms.stream().mapToDouble(LevelDefinition.Room::x0).min().orElse(0);
-        double maxX=rooms.stream().mapToDouble(LevelDefinition.Room::x1).max().orElse(1);
-        double minZ=rooms.stream().mapToDouble(LevelDefinition.Room::z0).min().orElse(0);
-        double maxZ=rooms.stream().mapToDouble(LevelDefinition.Room::z1).max().orElse(1);
-        double scale=Math.min((plotWidth-12.0)/Math.max(1,maxX-minX),
-            (plotHeight-42.0)/Math.max(1,maxZ-minZ));
-        int dx=plotLeft+6+(int)Math.max(0,(plotWidth-(maxX-minX)*scale)/2);
-        int dz=plotTop+24+(int)Math.max(0,(plotHeight-35-(maxZ-minZ)*scale)/2);
-        g.setFont(new Font(Font.MONOSPACED,Font.PLAIN,11));
-        for(var room:rooms){
-            int px=dx+(int)Math.round((room.x0()-minX)*scale);
-            int pz=dz+(int)Math.round((room.z0()-minZ)*scale);
-            int rw=Math.max(2,(int)Math.round((room.x1()-room.x0())*scale));
-            int rh=Math.max(2,(int)Math.round((room.z1()-room.z0())*scale));
-            g.setColor(new Color(32,50,55));g.fillRect(px,pz,rw,rh);
-            g.setColor(new Color(135,164,169));g.drawRect(px,pz,rw,rh);
-            g.setColor(new Color(218,226,216));
-            String name=fit(g.getFontMetrics(),room.name(),Math.max(10,rw-8));
-            if(rw>35&&rh>17)g.drawString(name,px+4,pz+14);
-        }
-        // Coverage is sampled through the identical room/LOS query used by the
-        // host. A circle near a corner cannot bleed through walls, across floors,
-        // or into neighboring rooms. Four-pixel cells preserve PSX readability.
-        for(var station:source){
-            if(!station.tool().equals("MOTION_SENSOR")
-                    &&!station.tool().equals("SOUND_SENSOR"))continue;
-            if(rooms.stream().noneMatch(r->r.id()==station.room()))continue;
-            boolean motion=station.tool().equals("MOTION_SENSOR");
-            var alert=alerts.get(station.id());
-            boolean flashing=alert!=null&&tick>=alert.tick()&&tick-alert.tick()<=20
-                &&(tick/3)%2==0;
-            Color fill=motion?new Color(120,219,154,flashing?105:47)
-                :new Color(119,176,237,flashing?107:48);
-            g.setColor(fill);
-            for(java.awt.Point pixel:footprint(map,station,dx,dz,minX,minZ,scale))
-                g.fillRect(pixel.x,pixel.y,4,4);
-        }
-        // Show the actual authored door/window portals so this is a navigable floor
-        // plan, not a box of room names. Do not infer missing architectural openings.
-        for(var portal:map.level().portals()){
-            if(Math.abs(portal.y()-elevation)>.15)continue;
-            int px=dx+(int)Math.round((portal.x()-minX)*scale);
-            int pz=dz+(int)Math.round((portal.z()-minZ)*scale);
-            int half=Math.max(2,(int)Math.round(portal.width()*scale/2));
-            g.setColor(portal.kind().equals("window")?new Color(107,180,224)
-                :portal.door()&&!map.doorOpen(portal.id())
-                ?new Color(237,166,100):new Color(153,221,160));
-            if(portal.alongX())g.fillRect(px-half,pz-3,half*2,6);
-            else g.fillRect(px-3,pz-half,6,half*2);
-        }
-        var stations=source.stream().filter(s->rooms.stream().anyMatch(r->r.id()==s.room()))
-            .sorted(Comparator.comparingInt(VanSensorStations.Station::id)).toList();
-        for(var s:stations){
-            int px=dx+(int)Math.round((s.x()-minX)*scale);
-            int py=dz+(int)Math.round((s.z()-minZ)*scale);
-            boolean thermal=s.tool().equals("THERMAL_BEACON");
-            boolean motion=s.tool().equals("MOTION_SENSOR");
-            boolean microphone=s.tool().equals("SOUND_SENSOR");
-            var last=alerts.get(s.id());
-            boolean blink=last!=null&&tick>=last.tick()&&tick-last.tick()<=20
-                &&(tick/3)%2==0;
-            g.setColor(blink?new Color(255,241,141):
-                thermal?new Color(249,180,111):
-                microphone?new Color(118,184,240):
-                motion?new Color(164,243,157):new Color(122,223,182));
-            g.fillOval(px-6,py-6,12,12);
-            g.setColor(Color.BLACK);g.drawOval(px-6,py-6,12,12);
-            g.setColor(new Color(244,244,232));
-            g.drawString((thermal?"T":motion?"M":microphone?"S":"E")+s.id(),px+8,py-5);
-        }
-        for(var camera:cameras){
-            if(rooms.stream().noneMatch(r->r.id()==camera.room()))continue;
-            int px=dx+(int)Math.round((camera.x()-minX)*scale);
-            int py=dz+(int)Math.round((camera.z()-minZ)*scale);
-            g.setColor(cameraPower.getOrDefault(camera.owner(),false)
-                ?new Color(243,208,132):new Color(114,124,129));
-            g.fillRect(px-5,py-5,10,10);
-            g.drawString("C"+(camera.owner()+1),px+8,py-6);
-        }
-        int right=plotLeft+plotWidth+12;
-        g.setColor(new Color(126,168,165));g.drawLine(right-6,plotTop,right-6,y+h-15);
-        g.setColor(new Color(214,225,217));g.setFont(new Font(Font.MONOSPACED,Font.BOLD,12));
-        g.drawString("DEPLOYED / FLOOR "+(floor+1),right,plotTop+10);
-        g.setFont(new Font(Font.MONOSPACED,Font.PLAIN,12));
-        int maxRows=Math.max(1,(h-114-(cameras.isEmpty()?0:44))/46);
-        int start=Math.max(0,Math.min(requestedScroll,Math.max(0,stations.size()-maxRows)));
-        if(stations.isEmpty())g.drawString("No probes on this floor",right,plotTop+38);
-        for(int i=start;i<Math.min(stations.size(),start+maxRows);i++){
-            var s=stations.get(i);Reading reading=readings.get(s.id());
-            int yy=plotTop+37+(i-start)*46;
-            g.setColor(s.tool().equals("THERMAL_BEACON")?new Color(248,186,116)
-                :s.tool().equals("SOUND_SENSOR")?new Color(128,188,240)
-                :new Color(124,224,176));
-            String prefix=switch(s.tool()){
-                case "THERMAL_BEACON"->"T";case "MOTION_SENSOR"->"M";
-                case "SOUND_SENSOR"->"S";case "LASER_GRID"->"L";default->"E";
-            };
-            g.drawString(prefix+s.id()
-                +"  "+fit(g.getFontMetrics(),map.roomName(s.room()),sidebar-70),right,yy);
-            g.setColor(new Color(218,227,219));
-            String value=reading==null?"Awaiting first sample"
-                :tick-reading.tick()>35?"Signal stale / no recent sample":reading.text();
-            g.drawString(fit(g.getFontMetrics(),value,sidebar-12),right,yy+17);
-        }
-        g.setColor(new Color(142,173,171));
-        if(!cameras.isEmpty()){
-            long connected=cameras.stream().filter(c->cameraPower.getOrDefault(c.owner(),false)).count();
-            g.drawString("CAMERAS "+connected+"/"+cameras.size()+" LIVE / C cycle",right,y+h-35);
-        }
-        g.drawString(stations.size()+" probes on floor",right,y+h-16);
+        draw(graphics,width,height,map,source,readings,alerts,cameras,cameraPower,
+            requestedFloor,requestedScroll,tick,null);
+    }
+    static void draw(Graphics2D graphics,int width,int height,HouseMap map,
+            List<VanSensorStations.Station> source,Map<Integer,Reading> readings,
+            Map<Integer,FieldSensorDetection.Pulse> alerts,
+            List<LanVideoCameras.Camera> cameras,Map<Integer,Boolean> cameraPower,
+            int requestedFloor,int requestedScroll,int tick,SiteMapViewport viewport){
+        Rectangle panel=panelBounds(width,height);
+        if(panel.width<180||panel.height<95)return;
+        var g=(Graphics2D)graphics.create();
+        try{
+            g.clip(panel);
+            var plan=map.sitePlan();int page=plan.page(requestedFloor);
+            int x=panel.x,y=panel.y,w=panel.width,h=panel.height;
+            int sidebar=Math.min(272,Math.max(100,w/3));
+            var plot=plotBounds(width,height,viewport!=null);
+            int left=x+10,right=x+w-sidebar-8,top=plot.y;
+            int landmarkRows=13;
+            var projection=plan.fit(page,plot,viewport);
+            g.setColor(new Color(7,14,20,248));g.fillRoundRect(x,y,w,h,10,10);
+            g.setColor(new Color(153,209,188));g.drawRoundRect(x,y,w-1,h-1,10,10);
+            g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,14));
+            g.drawString(SitePlanLayout.fitLabel(g.getFontMetrics(),
+                "SITE MAP / "+plan.floorLabel(page)+"   M close / ↑↓ probes",
+                SitePlanLayout.homeFloorBounds(panel).x-left-6),left,y+17);
+            plan.drawHomeFloor(g,panel,page,plan.vanPage(),"VAN");
+            plan.drawFloorControls(g,panel,page);
+            if(viewport!=null)viewport.drawControls(g,panel);
+            var placed=new ArrayList<VanSensorStations.Station>();
+            var unresolved=new ArrayList<VanSensorStations.Station>();
+            for(var s:source){
+                int location=plan.sensorPage(map,s);
+                if(location==page)placed.add(s);
+                else if(location<0)unresolved.add(s);
+            }
+            if(projection!=null){
+                plan.drawBase(g,page,projection);
+                var overlay=(Graphics2D)g.create();
+                try{
+                    overlay.clip(plot);
+                    for(var station:placed){
+                        if(!station.tool().equals("MOTION_SENSOR")&&!station.tool().equals("SOUND_SENSOR"))continue;
+                        boolean motion=station.tool().equals("MOTION_SENSOR");
+                        boolean flashing=flashing(alerts,station.id(),tick);
+                        overlay.setColor(motion?new Color(120,219,154,flashing?105:47):
+                            new Color(119,176,237,flashing?107:48));
+                        for(var pixel:footprint(map,plan,page,station,projection))
+                            overlay.fillRect(pixel.x,pixel.y,4,4);
+                    }
+                }finally{overlay.dispose();}
+                plan.drawPortals(g,map,page,projection);
+                plan.drawLandmarks(g,page,projection);
+                var marks=(Graphics2D)g.create();
+                try{
+                    marks.clip(plot);
+                    marks.setFont(new Font(Font.SANS_SERIF,Font.BOLD,11));
+                    for(var s:placed){
+                        if(!projection.visible(s.x(),s.z()))continue;
+                        int px=projection.x(s.x()),pz=projection.z(s.z());
+                        marks.setColor(flashing(alerts,s.id(),tick)?new Color(255,241,141):toolColor(s.tool()));
+                        marks.fillOval(px-5,pz-5,10,10);marks.setColor(Color.BLACK);marks.drawOval(px-5,pz-5,10,10);
+                        marks.setColor(new Color(244,244,232));marks.drawString(prefix(s.tool())+s.id(),px+7,pz-4);
+                    }
+                    for(var camera:cameras){
+                        if(plan.positionPage(map,camera.room(),camera.x(),camera.y(),camera.z())!=page||
+                                !projection.visible(camera.x(),camera.z()))continue;
+                        int px=projection.x(camera.x()),pz=projection.z(camera.z());
+                        marks.setColor(cameraPower.getOrDefault(camera.owner(),false)?new Color(243,208,132):new Color(114,124,129));
+                        marks.fillRect(px-4,pz-4,9,9);marks.drawString("C"+(camera.owner()+1),px+7,pz-5);
+                    }
+                }finally{marks.dispose();}
+            }
+            SitePlanLayout.legend(g,left,y+h-7-landmarkRows,Math.max(0,right-left-12),plan.surveyed());
+            plan.landmarkLegend(g,left,y+h-6,Math.max(0,right-left-12),page,false);
+            // A sensor whose elevation is absent/ambiguous is not removed from
+            // the operator's readings; show it without a fabricated map marker.
+            var rows=new ArrayList<VanSensorStations.Station>(placed);
+            rows.sort(Comparator.comparingInt(VanSensorStations.Station::id));
+            unresolved.sort(Comparator.comparingInt(VanSensorStations.Station::id));rows.addAll(unresolved);
+            var side=(Graphics2D)g.create();
+            try{
+                int sideTop=top-6;
+                side.clipRect(right,sideTop,sidebar+2,Math.max(1,y+h-sideTop-2));
+                side.setColor(new Color(126,168,165));side.drawLine(right,sideTop,right,y+h-8);
+                int sx=right+8,available=sidebar-10;
+                side.setFont(new Font(Font.SANS_SERIF,Font.BOLD,12));
+                side.setColor(new Color(214,225,217));
+                side.drawString(SitePlanLayout.fitLabel(side.getFontMetrics(),"DEPLOYED / FLOOR "+(page+1),available),sx,top+11);
+                side.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));
+                int rowHeight=36;
+                int footer=cameras.isEmpty()?22:39;
+                int maxRows=Math.max(0,(y+h-footer-(top+28))/rowHeight);
+                int start=Math.max(0,Math.min(requestedScroll,Math.max(0,rows.size()-maxRows)));
+                if(rows.isEmpty())side.drawString(SitePlanLayout.fitLabel(side.getFontMetrics(),"No probes on this floor",available),sx,top+28);
+                for(int i=start;i<Math.min(rows.size(),start+maxRows);i++){
+                    var s=rows.get(i);Reading reading=readings.get(s.id());
+                    int yy=top+28+(i-start)*rowHeight;
+                    boolean unknown=i>=placed.size();
+                    String location=unknown?"? elevation":map.roomName(s.room());
+                    side.setColor(toolColor(s.tool()));
+                    side.drawString(SitePlanLayout.fitLabel(side.getFontMetrics(),prefix(s.tool())+s.id()+"  "+location,available),sx,yy);
+                    side.setColor(new Color(218,227,219));
+                    String value=reading==null?"Awaiting first sample":
+                        tick-reading.tick()>35?"Signal stale / no recent sample":reading.text();
+                    side.drawString(SitePlanLayout.fitLabel(side.getFontMetrics(),value,available),sx,yy+15);
+                }
+                side.setColor(new Color(142,173,171));
+                if(!cameras.isEmpty()){
+                    long connected=cameras.stream().filter(c->cameraPower.getOrDefault(c.owner(),false)).count();
+                    side.drawString(SitePlanLayout.fitLabel(side.getFontMetrics(),"CAMERAS "+connected+"/"+cameras.size()+" LIVE",available),sx,y+h-26);
+                }
+                side.drawString(SitePlanLayout.fitLabel(side.getFontMetrics(),
+                    placed.size()+" on floor"+(unresolved.isEmpty()?"":" / "+unresolved.size()+" unresolved"),available),sx,y+h-10);
+            }finally{side.dispose();}
+        }finally{g.dispose();}
+    }
+    private static boolean flashing(Map<Integer,FieldSensorDetection.Pulse> alerts,int id,int tick){
+        var alert=alerts.get(id);
+        return alert!=null&&tick>=alert.tick()&&tick-alert.tick()<=20&&(tick/3)%2==0;
+    }
+    private static Color toolColor(String tool){
+        return switch(tool){
+            case "THERMAL_BEACON" -> new Color(249,180,111);
+            case "MOTION_SENSOR" -> new Color(164,243,157);
+            case "SOUND_SENSOR" -> new Color(118,184,240);
+            default -> new Color(122,223,182);
+        };
+    }
+    private static String prefix(String tool){
+        return switch(tool){
+            case "THERMAL_BEACON"->"T";case "MOTION_SENSOR"->"M";case "SOUND_SENSOR"->"S";
+            case "LASER_GRID"->"L";default->"E";
+        };
     }
 }

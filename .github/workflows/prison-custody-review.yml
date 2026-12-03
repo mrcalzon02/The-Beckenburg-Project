@@ -1,0 +1,50 @@
+name: Prison custody frame fit and live review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'development/levels/rebuild/prison-custody-pass/**'
+      - 'src/main/java/org/beckenburg/PrisonNativeLevel.java'
+      - 'src/test/map-cases/PrisonCustodyReview.java'
+      - '.github/workflows/prison-custody-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: prison-custody-review
+  cancel-in-progress: false
+jobs:
+  custody:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build actual game with retained native geometry and new fitted doors
+        shell: cmd
+        run: call build.cmd package
+      - name: Compile and exercise measured custody leaves and TCP route
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force build/prison-custody,build/prison-custody-classes,build/prison-custody-tools/org/beckenburg,build/prison-custody-home | Out-Null
+          Copy-Item tools/java/*.java build/prison-custody-tools/org/beckenburg/
+          Copy-Item src/test/map-cases/PrisonCustodyReview.java build/prison-custody-tools/org/beckenburg/
+          & javac --release 17 -encoding UTF-8 -cp build/beckenburg-game.jar -sourcepath 'build/prison-custody-tools;src/test/java' -d build/prison-custody-classes build/prison-custody-tools/org/beckenburg/PrisonCustodyReview.java 2>&1 | Tee-Object build/prison-custody/compile.log
+          if ($LASTEXITCODE -ne 0) { throw 'Custody review compilation failed' }
+          $isolatedHome = Join-Path $PWD 'build/prison-custody-home'
+          & java -ea '-Xmx2g' '-Djava.awt.headless=false' "-Duser.home=$isolatedHome" -cp 'build/beckenburg-game.jar;build/prison-custody-classes' org.beckenburg.PrisonCustodyReview build/prison-custody 2>&1 | Tee-Object build/prison-custody/case.log
+          if ($LASTEXITCODE -ne 0) { throw 'Custody source or live route review failed' }
+      - name: Preserve renderer frames and partial or successful physical receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prison-custody-review
+          path: build/prison-custody/
+          if-no-files-found: warn
+          retention-days: 21

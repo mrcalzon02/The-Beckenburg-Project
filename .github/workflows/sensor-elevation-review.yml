@@ -1,0 +1,61 @@
+name: Elevation-aware investigation sensors
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main/java/org/beckenburg/VanSensorStations.java'
+      - 'src/main/java/org/beckenburg/SensorCoverage.java'
+      - 'src/main/java/org/beckenburg/FieldSensorDetection.java'
+      - 'src/test/java/org/beckenburg/SensorElevationTest.java'
+      - '.github/workflows/sensor-elevation-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: sensor-elevation-review
+  cancel-in-progress: false
+jobs:
+  sensor:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Package the actual game
+        shell: cmd
+        run: call build.cmd package
+      - name: Compile focused production and loopback tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/sensor-elevation,build/sensor-elevation-classes,build/sensor-elevation-home | Out-Null
+          $tests=@('SensorElevationTest','VanSensorStationsTest','FieldSensorDetectionTest','LanFieldSensorNetworkTest','VanSensorMapVisualTest','SitePlanLayoutTest')
+          $sources=@($tests | ForEach-Object { "src/test/java/org/beckenburg/$_.java" })
+          & javac --release 17 -encoding UTF-8 -cp build/beckenburg-game.jar -sourcepath src/test/java -d build/sensor-elevation-classes @sources 2>&1 | Tee-Object build/sensor-elevation/compile.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify native floors, existing hardware behavior, actual TCP and map coverage
+        shell: pwsh
+        run: |
+          $tests=@('SensorElevationTest','VanSensorStationsTest','FieldSensorDetectionTest','LanFieldSensorNetworkTest','VanSensorMapVisualTest','SitePlanLayoutTest')
+          $failed=@()
+          foreach ($test in $tests) {
+            $homeDir=Join-Path $PWD "build/sensor-elevation-home/$test"
+            New-Item -ItemType Directory -Force $homeDir | Out-Null
+            $params=@()
+            if ($test -eq 'SitePlanLayoutTest') { $params=@('PRISON') }
+            & java -ea '-Xmx2g' '-Djava.awt.headless=true' "-Duser.home=$homeDir" -cp 'build/beckenburg-game.jar;build/sensor-elevation-classes' "org.beckenburg.$test" @params 2>&1 | Tee-Object "build/sensor-elevation/$test.log"
+            if ($LASTEXITCODE -ne 0) { $failed += $test }
+          }
+          if ($failed.Count -gt 0) { throw "Failed sensor checks: $($failed -join ', ')" }
+      - name: Preserve diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensor-elevation-review
+          path: build/sensor-elevation/
+          if-no-files-found: warn
+          retention-days: 21

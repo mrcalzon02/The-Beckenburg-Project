@@ -103,7 +103,9 @@ public final class DeveloperLevelEditor extends JPanel {
         names.add("CASTLE BECKENBURG");
         for(var site:HouseMap.Site.values())
             if(LevelPlans.editableMission(site))
-                names.add(site.name());
+                names.add(editableLevelLabel(site));
+        for(var site:NativeMapReview.sites())
+            names.add("NATIVE INSPECT: "+site.name());
         try{
             for(String id:UserLevelLibrary.names())names.add("USER: "+id);
         }catch(IOException problem){
@@ -111,11 +113,20 @@ public final class DeveloperLevelEditor extends JPanel {
                 "Cannot enumerate user levels",JOptionPane.ERROR_MESSAGE);return;
         }
         String before=missionSite==null?"CASTLE BECKENBURG":
-            missionSite==HouseMap.Site.USER?"USER: "+UserLevelLibrary.activeId():missionSite.name();
+            missionSite==HouseMap.Site.USER?"USER: "+UserLevelLibrary.activeId():editableLevelLabel(missionSite);
         String choice=(String)JOptionPane.showInputDialog(window,
-            "Open an existing game level (including saved custom levels).",
+            "Open an editable level or inspect the exact packaged native reconstruction (read-only).",
             "OPEN LEVEL",JOptionPane.PLAIN_MESSAGE,null,names.toArray(),before);
-        if(choice==null||choice.equals(before)||!confirmSceneSwitch())return;
+        if(choice==null||choice.equals(before))return;
+        if(choice.startsWith("NATIVE INSPECT: ")){
+            var site=HouseMap.Site.valueOf(choice.substring("NATIVE INSPECT: ".length()));
+            // Review is a separate, isolated scene. Never save/discard the active edit.
+            boolean running=timer.isRunning();timer.stop();keys.clear();
+            try{NativeMapInspector.show(window,site);}
+            finally{if(running&&!editorClosed)timer.start();viewport.requestFocusInWindow();}
+            return;
+        }
+        if(!confirmSceneSwitch())return;
         String previousUser=UserLevelLibrary.activeId();
         try{
             if(choice.equals("CASTLE BECKENBURG")){
@@ -127,7 +138,7 @@ public final class DeveloperLevelEditor extends JPanel {
             }else if(choice.startsWith("USER: ")){
                 UserLevelLibrary.activate(choice.substring(6));
                 openMission(HouseMap.Site.USER);
-            }else openMission(HouseMap.Site.valueOf(choice));
+            }else openMission(HouseMap.Site.valueOf(choice.split(" — ",2)[0]));
             finishSceneOpen();
         }catch(Exception failure){
             try{
@@ -136,6 +147,9 @@ public final class DeveloperLevelEditor extends JPanel {
             JOptionPane.showMessageDialog(window,failure.toString(),
                 "Could not open level",JOptionPane.ERROR_MESSAGE);
         }
+    }
+    private static String editableLevelLabel(HouseMap.Site site){
+        return site.name()+(NativeMapReview.institutional(site)?" — legacy editable":"");
     }
     private void newLevel(){
         if(!confirmSceneSwitch())return;
@@ -148,7 +162,7 @@ public final class DeveloperLevelEditor extends JPanel {
         for(var site:HouseMap.Site.values())
             if(LevelPlans.editableTemplate(site))sources.add(site);
         HouseMap.Site template=(HouseMap.Site)JOptionPane.showInputDialog(window,
-            "Choose an existing level as the initial architecture and gameplay scaffold.",
+            "Choose an editable scaffold. Hospital, Prison, School and College use their legacy editable architecture; baked native reconstructions are inspected separately.",
             "NEW LEVEL",JOptionPane.PLAIN_MESSAGE,null,sources.toArray(),
             HouseMap.Site.HOUSE);
         if(template==null)return;
@@ -462,7 +476,7 @@ public final class DeveloperLevelEditor extends JPanel {
         JButton save=button("SAVE"),export=button("EXPORT"),reset=button("RESET");
         JButton undoButton=button("UNDO"),redoButton=button("REDO");
         JButton openLevel=button("OPEN LEVEL"),newLevel=button("NEW LEVEL");
-        openLevel.setToolTipText("Open any existing Castle, investigation or saved user level");
+        openLevel.setToolTipText("Open editable Castle/custom levels or inspect exact native investigation maps");
         openLevel.addActionListener(e->selectLevel());
         newLevel.setToolTipText("Create a named playable level from an existing map scaffold");
         newLevel.addActionListener(e->newLevel());
