@@ -1,8 +1,8 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2203,
-  "unique_local_file_hashes": 2022,
+  "local_files": 2204,
+  "unique_local_file_hashes": 2023,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
@@ -12,7 +12,7 @@
     "additional_custom_model_sources": 231,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
-    "native_map_exports": 298
+    "native_map_exports": 299
   },
   "archive_index": {
     "path": "development/assets/local-library-manifest.json",
@@ -27474,6 +27474,20 @@
       "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
       "sha256": "c5f1d0a74fea67a2f862c929af4d43a750d925e798f6d46c1dde9f7cc69e2771",
       "bytes": 15985668
+    },
+    {
+      "id": "motor-lodge-guest-bath-roster",
+      "label": "motor-lodge-guest-bath-roster",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-guest-bath-roster-pass/motor-lodge-guest-bath-roster.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "bcddbc20bab1bca2c503142e90adb7f08211bec9f9a739c5f8a95ff32edd6339",
+      "bytes": 15995792
     },
     {
       "id": "motor-lodge-laundry",

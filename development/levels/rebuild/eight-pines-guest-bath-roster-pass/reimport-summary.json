@@ -1,0 +1,96 @@
+{
+  "signed": {
+    "motor-lodge-guest-bath-roster.glb": "bcddbc20bab1bca2c503142e90adb7f08211bec9f9a739c5f8a95ff32edd6339",
+    "motor-lodge-guest-bath-roster.hcs2": "7586bc65497aa84f6d8950f9ff87905d6d3ec9474e3cc8054b63d088dd34048d",
+    "runtime-input.tsv": "54f3bd9114edc794e6672bf2c9d180702f275b0341e7e7563064ffc37f6e6d71",
+    "door-schedule.tsv": "041c815a9f010478f2366bf2c419460d941c38a1dad48f1fec19b72cd6a3a1d0"
+  },
+  "blender_version": "5.0.0",
+  "unchanged_prior_native_components": 381,
+  "wire_coordinate_exact_components": 78,
+  "wire_coordinate_exact_new_faces": 20232,
+  "blender_coordinate_exact_components": 54,
+  "blender_transform_tolerance_components": 24,
+  "packed_images": 57,
+  "unchanged_pilot_binary_buffer": true,
+  "accessible_space_rows": 32,
+  "distinct_door_arc_pose_tests": 1092,
+  "privacy_rays_intercepted": 36,
+  "original_stock_toilet_faces_per_room": [
+    750
+  ],
+  "rooms": [
+    {
+      "guest_room": 1,
+      "stable_owner": 0,
+      "room_circuit": "EP-00",
+      "signed_primary_door": 1406,
+      "signed_bath_door": 1416,
+      "signed_template_and_z_shift": [
+        2,
+        -5
+      ],
+      "bath_light_wall_rear_z": 24.7593
+    },
+    {
+      "guest_room": 3,
+      "stable_owner": 2,
+      "room_circuit": "EP-02",
+      "signed_primary_door": 1408,
+      "signed_bath_door": 1417,
+      "signed_template_and_z_shift": [
+        2,
+        5
+      ],
+      "bath_light_wall_rear_z": 34.7593
+    },
+    {
+      "guest_room": 4,
+      "stable_owner": 3,
+      "room_circuit": "EP-03",
+      "signed_primary_door": 1409,
+      "signed_bath_door": 1418,
+      "signed_template_and_z_shift": [
+        2,
+        10
+      ],
+      "bath_light_wall_rear_z": 39.7593
+    },
+    {
+      "guest_room": 5,
+      "stable_owner": 5,
+      "room_circuit": "EP-05",
+      "signed_primary_door": 1410,
+      "signed_bath_door": 1419,
+      "signed_template_and_z_shift": [
+        6,
+        -5
+      ],
+      "bath_light_wall_rear_z": 24.7593
+    },
+    {
+      "guest_room": 7,
+      "stable_owner": 7,
+      "room_circuit": "EP-07",
+      "signed_primary_door": 1412,
+      "signed_bath_door": 1420,
+      "signed_template_and_z_shift": [
+        6,
+        5
+      ],
+      "bath_light_wall_rear_z": 34.7593
+    },
+    {
+      "guest_room": 8,
+      "stable_owner": 8,
+      "room_circuit": "EP-08",
+      "signed_primary_door": 1413,
+      "signed_bath_door": 1421,
+      "signed_template_and_z_shift": [
+        6,
+        10
+      ],
+      "bath_light_wall_rear_z": 39.7593
+    }
+  ]
+}

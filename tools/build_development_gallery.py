@@ -780,6 +780,7 @@ def classify_capture(path):
     elif '/rebuild/captures/eight-pines-town-road-default/' in path:kind='Runtime Eight Pines town road in ordinary play'
     elif '/rebuild/captures/eight-pines-reception-jump/' in path:kind='Runtime Eight Pines reception door and approach'
     elif '/rebuild/captures/eight-pines-guest-bath-pass/' in path:kind='Runtime Eight Pines private bathrooms and guest room approaches'
+    elif '/rebuild/captures/eight-pines-guest-bath-roster-pass/' in path:kind='Runtime Eight Pines bathrooms across both guest wings'
     elif '/rebuild/captures/gallows-roadhead-pass/' in path:kind='Runtime Gallows rail cut, gate and road continuation'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'

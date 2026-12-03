@@ -498,3 +498,6 @@ development/levels/rebuild/eight-pines-town-road-pass/source-hashes.tsv -text wh
 development/levels/rebuild/eight-pines-guest-bath-pass/runtime-input.tsv -text whitespace=cr-at-eol
 development/levels/rebuild/eight-pines-guest-bath-pass/door-schedule.tsv -text whitespace=cr-at-eol
 development/levels/rebuild/eight-pines-guest-bath-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-roster-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-roster-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-roster-pass/source-hashes.tsv -text whitespace=cr-at-eol

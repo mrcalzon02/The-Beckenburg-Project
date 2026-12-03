@@ -46,15 +46,15 @@ Older-map obligation: Measure source shower rim and tray levels separately and v
 
 ### DEV-894 — Eight Pines guest rooms lack the planned private sanitary compartments
 
-**Status:** FIRST_MIRRORED_PAIR_VERIFIED_IN_REVIEW · **Affected:** Eight Pines guest rooms 1 through 8 and the approaches from both arcades
+**Status:** ALL_EIGHT_VERIFIED_IN_NAMED_REVIEW · **Affected:** Eight Pines guest rooms 1 through 8 and the approaches from both arcades
 
-The signed runtime contains a bed in each guest room and the measured room remains a single volume. The eight private sanitary compartments required by the lodge brief are absent.
+The signed Town Road scene includes eight arranged bedrooms with a single volume per room. The lodge brief calls for a private sanitary compartment in each room.
 
 Cause / uncertainty: The guest rooms retained their sleeping arrangements and door fits before the private child spaces were built.
 
-Fix / next action: Rooms 2 and 6 passed the named bathroom fit, with supported fixtures, privacy, operable doors and retained bedroom routes. Fit and verify the remaining six guest bathrooms.
+Fix / next action: The named Guest Bath Roster fits all eight rooms with supported fixtures, full-height privacy, operable leaves, room circuits and clear inherited routes. The ordinary Castle picker still selects Town Road.
 
-Evidence and verification: [Lodge brief](../levels/rebuild/wld-16/brief.md) and [first mirrored bathroom fit](../levels/rebuild/eight-pines-guest-bath-pass/README.md)
+Evidence and verification: [Lodge brief](../levels/rebuild/wld-16/brief.md) and [all eight private bathroom fits](../levels/rebuild/eight-pines-guest-bath-roster-pass/README.md)
 
 Older-map obligation: Audit lodging sites individually against their approved child-space programs and verify any shared fixture source against the actual room geometry.
 

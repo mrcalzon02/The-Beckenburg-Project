@@ -1,5 +1,15 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Private bathrooms across both Eight Pines guest wings
+
+The signed Guest Bath Roster fits Rooms 1, 3, 4, 5, 7 and 8 using the verified installation from the same wing. All eight original toilets face the aisle with their cisterns toward the south wall and pedestals supported on tile. Across the six new rooms Blender cleared 1,092 door poses and confirmed 36 blocked arcade sightlines. The packet adds 78 matched render and collision components, keeps the 381 previous collision records byte for byte and contains 32 accessible spaces within the site's 40-space budget. [Guest Bath Roster evidence](levels/rebuild/eight-pines-guest-bath-roster-pass/README.md)
+
+Windows archive `517b47f26a06fc2b482927344aa00dd05a053a289fe8ef8a052e1bea39e26f10` preserves all 325 previous site resources and 1,115 model resources. It reproduces 36 roster and 11 historical Rooms 2 and 6 outputs. Ordinary Castle Solo played signed Town Road. The independent packaged TCP match and the named three-peer case both reached absolution. The named case verified live access and crouched return for all eight bathrooms. The selector is `beckenburg.review.eightPinesGuestBathRoster`. [Archive receipt](levels/rebuild/eight-pines-guest-bath-roster-pass/archive-receipt.json) · [Named case](levels/rebuild/eight-pines-guest-bath-roster-pass/packaged-named-case.tsv)
+
+The Rooms 2 and 6 predecessor `cd8cfe6c33390b8a12db1ebdb4da93d5f96c2548` passed required hosted Windows multiplayer, desktop startup and portable executable launch. Gallery verification and Pages staging also passed. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47156669841/job/144432613806) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47156670006) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47156669780)
+
+The housekeeping survey found the existing wall shelf at floor level. Its trial south-wall mount cleared the plant leaves, the folding approach and the washer route. Continue that placement and the manager lodging fit, then the site's encounters and clean-machine installation checks. The whole-site construction gate remains in progress.
+
 ## 2026-12-03 — Eight Pines private bathrooms in Rooms 2 and 6
 
 The signed Guest Bath review fits the first mirrored private bathrooms. Both original toilets face the aisle, with their pedestals seated on tile and their stock cisterns and waste connections toward the south wall. The prior model and finish are bound in the Blender readback. Both showers have recessed trays, both full-height partitions screen the fixtures from the arcade, and the bath lights follow the parent room circuits. The two new doors and two guest entrances cleared 91 reimported swing poses each. Both postures reached and left the fixtures, and all 88 inherited open and closed route controls passed. [Guest Bath evidence](levels/rebuild/eight-pines-guest-bath-pass/README.md)

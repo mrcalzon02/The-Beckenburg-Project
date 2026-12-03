@@ -1,6 +1,8 @@
 package org.beckenburg;
 
 import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
@@ -22,14 +24,28 @@ final class EightPinesGuestBathReview {
     private static final String TOWN = "/org/beckenburg/sites/wld-16/town-road/";
     private static final String TOWN_REVISION = "c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284";
     private static final String TOWN_COLLISION = "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a";
-    private static final String STEM = "motor-lodge-guest-bath";
-    private static final String PROPERTY = "beckenburg.review.eightPinesGuestBath";
-    private static final String RESOURCE = "/org/beckenburg/sites/wld-16/guest-bath/";
+    private static final String PAIR_REVISION = "7034e18ed8e4c70d2a0e3e862cd69141f940a5cbc8c582da9eec97ab23f541b5-41cc8ec15a806d5b";
+    private static final String PAIR_COLLISION = "688df1d546c640b673008d8f2181eaee4c92cf8fcfc184ebe78456cceef004e7";
+    private static final BathPacket PAIR = new BathPacket("motor-lodge-guest-bath", "beckenburg.review.eightPinesGuestBath",
+            "/org/beckenburg/sites/wld-16/guest-bath/", List.of(new Bath(2, 1414), new Bath(6, 1415)));
+    private static final BathPacket ALL = new BathPacket("motor-lodge-guest-bath-roster", "beckenburg.review.eightPinesGuestBathRoster",
+            "/org/beckenburg/sites/wld-16/guest-bath-roster/", List.of(new Bath(1, 1416), new Bath(3, 1417), new Bath(4, 1418),
+            new Bath(5, 1419), new Bath(7, 1420), new Bath(8, 1421)));
     private static final double STEP = .045;
     private static final double RADIUS = .22;
     private static final boolean[] POSTURES = {false, true};
 
     private record Route(String id, int leaf, int from, int to) {}
+    private record BathPacket(String stem, String property, String resource, List<Bath> added) {}
+    private record Bath(int guest, int leaf) {
+        int owner() { return guest < 5 ? guest - 1 : guest; }
+        String bedroom() { return "room" + guest; }
+        String space() { return bedroom() + "-bath"; }
+        String component() { return "Eight Pines " + bedroom() + " bath"; }
+        double reflect(double x) { return guest < 5 ? x : 52 - x; }
+        double shiftZ(double z) { return z + ((guest - 1) % 4 - 1) * 5; }
+        Vec point(double x, double y, double z) { return new Vec(reflect(x), y, shiftZ(z)); }
+    }
     private record Sweep(Vec end, Vec rejected, List<Integer> owners, List<String> spaces) {
         boolean complete() { return rejected == null; }
     }
@@ -48,18 +64,20 @@ final class EightPinesGuestBathReview {
             new Route("route-20", 1411, 12, 6),
             new Route("route-21", 1412, 12, 7),
             new Route("route-22", 1413, 12, 8));
-    private static final List<View> GUEST_VIEWS = List.of(
-            new View("room-2-at-the-door", 1, 12.32, 27.5, new Vec(9.32, 1.12, 27.8), false),
-            new View("room-6-at-the-door", 6, 39.68, 27.5, new Vec(42.68, 1.12, 27.8), false));
-
     public static void main(String[] args) throws Exception {
         if (!(args.length == 2 && args[1].equals("--baseline"))
-                && !(args.length == 3 && List.of("--isolated", "--packaged").contains(args[1]))) {
-            throw new IllegalArgumentException("EightPinesGuestBathReview <output> --baseline | --isolated|--packaged <signed-packet>");
+                && !(args.length == 3 && List.of("--isolated", "--packaged", "--all-baths-isolated", "--all-baths").contains(args[1]))) {
+            throw new IllegalArgumentException("EightPinesGuestBathReview <output> --baseline or "
+                    + "--isolated|--packaged|--all-baths-isolated|--all-baths <signed-packet>");
         }
         var out = Files.createDirectories(Path.of(args[0]));
         boolean baseline = args[1].equals("--baseline");
-        boolean packaged = args[1].equals("--packaged");
+        boolean all = args[1].startsWith("--all-baths");
+        boolean packaged = args[1].equals("--packaged") || args[1].equals("--all-baths");
+        BathPacket selection = all ? ALL : PAIR;
+        var bathrooms = new ArrayList<>(PAIR.added());
+        if (all) bathrooms.addAll(ALL.added());
+        bathrooms.sort(Comparator.comparingInt(Bath::guest));
         System.getProperties().stringPropertyNames().stream().filter(key -> key.startsWith("beckenburg.review.eightPines"))
                 .forEach(System::clearProperty);
 
@@ -71,23 +89,29 @@ final class EightPinesGuestBathReview {
         var checks = new ArrayList<>(List.of("map\troute\tdoor_open\tcrouch\treturn\tcomplete\tx\ty\tz\towners\tfirst_blocked_target"));
         var parentSweeps = inheritedSweeps(parent, oldLayout, "ordinary", checks);
         var controls = new ArrayList<>(List.of("map\tcontrol\tname\tsetting\tcrouch\tresult"));
-        verifyFurnishings(parent, "ordinary", controls);
-        guestCaptures(parent, out, "before");
+        verifyFurnishings(parent, "ordinary", bathrooms, controls);
+        guestCaptures(parent, out, "before", bathrooms);
 
         if (!baseline) {
             var packet = Path.of(args[2]);
-            var fitted = loadFitted(packet, packaged);
-            var addedSpaces = verifyAuthority(parent, fitted, oldLayout, packet);
-            verifyRetainedGeometry(parent, fitted);
+            var reference = all ? signedPair() : parent;
+            var fitted = loadFitted(packet, selection, packaged);
+            var inheritedDirectory = all ? PAIR.resource() : TOWN;
+            verifyAuthority(reference, fitted, inheritedDirectory, packet, selection.added());
+            verifyRetainedGeometry(reference, fitted, selection.added());
+            if (all) {
+                verifyInheritedPacketBytes(packet);
+                verifyToiletOrientation(reference, fitted, bathrooms, controls);
+            }
             var fittedSweeps = inheritedSweeps(fitted, oldLayout, "fitted", checks);
             for (int i = 0; i < parentSweeps.size(); i++) {
                 check(sameSweep(parentSweeps.get(i), fittedSweeps.get(i)), "Changed inherited sweep " + checks.get(1 + i + parentSweeps.size()));
             }
-            verifyFurnishings(fitted, "fitted", controls);
-            verifyBathrooms(fitted, addedSpaces, out, controls);
-            guestCaptures(fitted, out, "fitted");
+            verifyFurnishings(fitted, "fitted", bathrooms, controls);
+            verifyBathrooms(fitted, bathrooms, out, controls);
+            guestCaptures(fitted, out, "fitted", bathrooms);
             if (packaged) {
-                System.clearProperty(PROPERTY);
+                System.clearProperty(selection.property());
                 var restored = new HouseMap(SITE);
                 check(restored.nativeInvestigation() == parent.nativeInvestigation(),
                         "Clearing the guest bath override did not restore ordinary Town Road");
@@ -96,6 +120,10 @@ final class EightPinesGuestBathReview {
                 check(new HouseMap(SITE).nativeInvestigation() == parent.nativeInvestigation(),
                         "The existing explicit Town Road selector changed");
                 System.clearProperty(PinesNativeLevel.TOWN_ROAD_PROPERTY);
+                if (all) {
+                    check(signedPair().nativeInvestigation() == reference.nativeInvestigation(),
+                            "Clearing all-eight review did not restore the signed two-room review when requested");
+                }
             }
             System.out.println("FITTED " + fitted.level().revision() + " collision=" + physics(fitted).sha256());
         }
@@ -105,15 +133,26 @@ final class EightPinesGuestBathReview {
         System.out.println("GUEST ROOMS 44 open-door sweeps, 44 closed-door sweeps, " + (controls.size() - 1) + " other controls");
     }
 
-    private static HouseMap loadFitted(Path packet, boolean packaged) throws Exception {
-        String source = packaged ? RESOURCE : "/";
+    private static HouseMap signedPair() {
+        System.setProperty(PAIR.property(), "true");
+        var map = new HouseMap(SITE);
+        check(map.level().revision().equals(PAIR_REVISION) && physics(map).sha256().equals(PAIR_COLLISION)
+                        && HouseMap.forNetworkRevision(SITE, PAIR_REVISION).nativeInvestigation() == map.nativeInvestigation(),
+                "Expected the exact signed two-room guest-bath scene");
+        System.clearProperty(PAIR.property());
+        return map;
+    }
+
+    private static HouseMap loadFitted(Path packet, BathPacket selection, boolean packaged) throws Exception {
+        String stem = selection.stem();
+        String source = packaged ? selection.resource() : "/";
         var signed = new LinkedHashMap<String, String>();
         for (String line : Files.readAllLines(packet.resolve("source-hashes.tsv"))) {
             var fields = line.split("\t", -1);
             check(fields.length == 2 && fields[1].matches("[0-9a-f]{64}") && signed.put(fields[0], fields[1]) == null,
                     "Invalid packet signature declaration " + line);
         }
-        for (String name : List.of(STEM + ".glb", STEM + ".hcs2", "runtime-input.tsv", "door-schedule.tsv", "source-hashes.tsv")) {
+        for (String name : List.of(stem + ".glb", stem + ".hcs2", "runtime-input.tsv", "door-schedule.tsv", "source-hashes.tsv")) {
             var resource = PinesNativeLevel.class.getResource(source + name);
             check(resource != null && (!packaged || resource.getProtocol().equals("jar")), "Missing loaded packet member " + name);
             var bytes = Files.readAllBytes(packet.resolve(name));
@@ -127,35 +166,43 @@ final class EightPinesGuestBathReview {
 
         HouseMap fitted;
         if (packaged) {
-            System.setProperty(PROPERTY, "true");
+            System.setProperty(selection.property(), "true");
             fitted = new HouseMap(SITE);
             check(HouseMap.forNetworkRevision(SITE, fitted.level().revision()).nativeInvestigation() == fitted.nativeInvestigation(),
                     "Named review did not serve its own network revision");
             rejectInactive(TOWN_REVISION);
             System.setProperty(PinesNativeLevel.TOWN_ROAD_PROPERTY, "true");
+            if (selection == ALL) System.setProperty(PAIR.property(), "true");
             check(new HouseMap(SITE).nativeInvestigation() == fitted.nativeInvestigation(),
                     "The explicit predecessor took precedence over the new review");
+            if (selection == ALL) {
+                rejectInactive(PAIR_REVISION);
+                System.clearProperty(PAIR.property());
+            }
             System.clearProperty(PinesNativeLevel.TOWN_ROAD_PROPERTY);
         } else {
-            var level = SurveyedNativeLevel.load("wld-16", STEM, "pines", "domestic", source);
+            var level = SurveyedNativeLevel.load("wld-16", stem, "pines", "domestic", source);
             fitted = new HouseMap(SITE, level.level(), null, level.scene());
         }
-        check(!fitted.level().revision().equals(TOWN_REVISION) && physics(fitted).sha256().equals(signed.get(STEM + ".hcs2")),
+        check(!fitted.level().revision().equals(TOWN_REVISION) && physics(fitted).sha256().equals(signed.get(stem + ".hcs2")),
                 "The fitted map did not load the signed collision");
         return fitted;
     }
 
-    private static List<NativeInvestigationScene.Space> verifyAuthority(HouseMap parent, HouseMap fitted,
-                                                                        String oldLayout, Path packet) throws Exception {
+    private static void verifyAuthority(HouseMap parent, HouseMap fitted, String inheritedDirectory,
+                                        Path packet, List<Bath> baths) throws Exception {
+        int count = baths.size();
+        var oldLayout = resourceText(inheritedDirectory + "runtime-input.tsv");
         var layout = Files.readString(packet.resolve("runtime-input.tsv"));
         var newLines = additions(oldLayout.lines().skip(1).toList(), layout.lines().skip(1).toList(), "layout declaration");
-        check(newLines.size() == 4 && newLines.stream().filter(line -> line.startsWith("SPACE\t")).count() == 2
-                        && newLines.stream().filter(line -> line.startsWith("SERVICE\t")).count() == 2,
-                "The signed layout must add exactly two child spaces and their two lamps " + newLines);
-        var doorRows = additions(resourceText(TOWN + "door-schedule.tsv").lines().toList(),
+        check(newLines.size() == 2 * count && newLines.stream().filter(line -> line.startsWith("SPACE\t")).count() == count
+                        && newLines.stream().filter(line -> line.startsWith("SERVICE\t")).count() == count,
+                "The signed layout must add only the new owned bath spaces and their lamps " + newLines);
+        var doorRows = additions(resourceText(inheritedDirectory + "door-schedule.tsv").lines().toList(),
                 Files.readAllLines(packet.resolve("door-schedule.tsv")), "door schedule row");
-        check(doorRows.size() == 2 && doorRows.get(0).startsWith("1414\t") && doorRows.get(1).startsWith("1415\t"),
-                "Expected only the two fitted bath leaves " + doorRows);
+        check(doorRows.stream().map(row -> Integer.parseInt(row.substring(0, row.indexOf('\t')))).sorted().toList()
+                        .equals(baths.stream().map(Bath::leaf).sorted().toList()),
+                "Expected only the new fitted bath leaves " + doorRows);
         var before = parent.level();
         var after = fitted.level();
         check(parent.valid() && fitted.valid() && RitualSites.valid(parent) && RitualSites.valid(fitted)
@@ -168,26 +215,24 @@ final class EightPinesGuestBathReview {
         var extraDoors = additions(parent.nativeInvestigation().doors().stream().map(NativeInvestigationDoor::spec).toList(),
                 fitted.nativeInvestigation().doors().stream().map(NativeInvestigationDoor::spec).toList(), "door specification");
         var spaces = additions(parent.nativeInvestigation().spaces(), fitted.nativeInvestigation().spaces(), "owned space");
-        check(extraPortals.size() == 2 && extraDoors.size() == 2 && extraSockets.size() == 2 && spaces.size() == 2,
-                "The fitted bathrooms changed more than two child spaces, doors or lamps");
-        for (int room : new int[]{1, 6}) {
-            String id = room == 1 ? "room2" : "room6";
-            int portalId = room == 1 ? 1414 : 1415;
-            var space = spaces.stream().filter(child -> child.id().equals(id + "-bath")).findFirst().orElseThrow();
+        check(extraPortals.size() == count && extraDoors.size() == count && extraSockets.size() == count && spaces.size() == count,
+                "The signed review does not have one new child space, leaf and lamp per fitted bath");
+        for (var bath : baths) {
+            int room = bath.owner();
+            var space = spaces.stream().filter(child -> child.id().equals(bath.space())).findFirst().orElseThrow();
             var host = before.room(room);
             check(space.owner() == room && space.accessible() && !space.outside() && space.floor() == host.y()
                             && space.x0() >= host.x0() && space.x1() <= host.x1() && space.z0() >= host.z0() && space.z1() <= host.z1(),
-                    "The child bathroom is not wholly inside " + id + " " + space);
-            var door = extraDoors.stream().filter(child -> child.portal().id() == portalId).findFirst().orElseThrow();
+                    "The child bathroom is not wholly inside " + bath.bedroom() + " " + space);
+            var door = extraDoors.stream().filter(child -> child.portal().id() == bath.leaf()).findFirst().orElseThrow();
             var portal = door.portal();
             check(extraPortals.contains(portal) && portal.a() == room && portal.b() == room && portal.door()
-                            && List.of(door.roomA(), door.roomB()).containsAll(List.of(id, space.id())),
+                            && List.of(door.roomA(), door.roomB()).containsAll(List.of(bath.bedroom(), space.id())),
                     "Bath leaf changed the public room graph " + door);
             check(extraSockets.stream().anyMatch(lamp -> lamp.type().equals("light") && lamp.room() == room
                             && space.contains(lamp.x(), lamp.y(), lamp.z())),
                     "Missing signed light inside " + space.id());
         }
-        return spaces;
     }
 
     private static <T> List<T> additions(List<T> inherited, List<T> fitted, String label) {
@@ -196,7 +241,7 @@ final class EightPinesGuestBathReview {
         return extra;
     }
 
-    private static void verifyRetainedGeometry(HouseMap parent, HouseMap fitted) {
+    private static void verifyRetainedGeometry(HouseMap parent, HouseMap fitted, List<Bath> baths) {
         var a = physics(parent);
         var b = physics(fitted);
         check(b.triangleCount() > a.triangleCount() && b.componentCount() > a.componentCount(), "Missing new physical geometry");
@@ -225,12 +270,74 @@ final class EightPinesGuestBathReview {
         for (int i = a.triangleCount(); i < b.triangleCount(); i++) {
             var face = b.triangle(i);
             String name = b.componentName(face.component());
-            check(name.startsWith("Eight Pines room2 bath") || name.startsWith("Eight Pines room6 bath"),
+            check(baths.stream().anyMatch(bath -> name.startsWith(bath.component() + " ")),
                     "New collision geometry outside the guest bath assemblies " + name);
             var triangle = List.of(face.a(), face.b(), face.c());
             check(rendered.contains(faceKey(triangle)) || addedRender.stream().anyMatch(render -> sameTriangle(triangle, render)),
                     "Bath collision face missing from the GLB " + name + " " + face);
         }
+    }
+
+    private static void verifyInheritedPacketBytes(Path packet) throws Exception {
+        var pairHcs = resourceBytes(PAIR.resource() + PAIR.stem() + ".hcs2");
+        var allHcs = Files.readAllBytes(packet.resolve(ALL.stem() + ".hcs2"));
+        check(allHcs.length > pairHcs.length && Arrays.equals(pairHcs, 12, pairHcs.length, allHcs, 12, pairHcs.length),
+                "The eight-room HCS changed signed two-room component bytes after its header");
+        var pairGlb = resourceBytes(PAIR.resource() + PAIR.stem() + ".glb");
+        var allGlb = Files.readAllBytes(packet.resolve(ALL.stem() + ".glb"));
+        int oldStart = glbBinaryStart(pairGlb), newStart = glbBinaryStart(allGlb);
+        int length = ByteBuffer.wrap(pairGlb).order(ByteOrder.LITTLE_ENDIAN).getInt(oldStart - 8);
+        int newLength = ByteBuffer.wrap(allGlb).order(ByteOrder.LITTLE_ENDIAN).getInt(newStart - 8);
+        check(newLength >= length && Arrays.equals(pairGlb, oldStart, oldStart + length, allGlb, newStart, newStart + length),
+                "The eight-room GLB changed the signed two-room binary payload");
+    }
+
+    private static int glbBinaryStart(byte[] glb) {
+        var header = ByteBuffer.wrap(glb).order(ByteOrder.LITTLE_ENDIAN);
+        check(header.getInt(0) == 0x46546c67 && header.getInt(16) == 0x4e4f534a, "Invalid signed GLB header");
+        int offset = 28 + header.getInt(12);
+        check(header.getInt(offset - 4) == 0x004e4942, "Invalid signed GLB binary chunk");
+        return offset;
+    }
+
+    private static void verifyToiletOrientation(HouseMap pair, HouseMap fitted, List<Bath> baths, List<String> rows) {
+        for (var bath : baths) {
+            var template = PAIR.added().get(bath.guest() < 5 ? 0 : 1);
+            var original = componentTriangles(physics(pair), template.component() + " toilet");
+            var installed = componentTriangles(physics(fitted), bath.component() + " toilet");
+            check(original.size() == installed.size() && !original.isEmpty(),
+                    "Toilet source faces changed in " + bath.bedroom());
+            var first = original.get(0).a();
+            var counterpart = installed.get(0).a();
+            double dx = counterpart.x() - first.x(), dz = counterpart.z() - first.z();
+            check(Math.abs(dx) < .00001 && Math.abs(dz - bath.shiftZ(0)) < .00001,
+                    "Toilet geometry is not at its signed room-relative position in " + bath.bedroom());
+            for (int i = 0; i < original.size(); i++) {
+                var before = original.get(i);
+                var after = installed.get(i);
+                check(before.flags() == after.flags() && translatedVertex(before.a(), after.a(), dx, dz)
+                                && translatedVertex(before.b(), after.b(), dx, dz) && translatedVertex(before.c(), after.c(), dx, dz),
+                        "Toilet no longer matches the installed C7 model and orientation in " + bath.bedroom() + " at face " + i);
+            }
+            rows.add(String.format(Locale.ROOT, "fitted\ttoilet orientation\t%s\tC7 placement\t-\t%d unchanged faces, Z shift %.3f",
+                    bath.bedroom(), installed.size(), dz));
+        }
+    }
+
+    private static List<AuthoredSitePhysics.Triangle> componentTriangles(AuthoredSitePhysics physics, String name) {
+        int part = -1;
+        for (int i = 0; i < physics.componentCount(); i++) if (physics.componentName(i).equals(name)) part = i;
+        check(part >= 0, "Missing authored component " + name);
+        var result = new ArrayList<AuthoredSitePhysics.Triangle>();
+        for (int i = 0; i < physics.triangleCount(); i++) {
+            var face = physics.triangle(i);
+            if (face.component() == part) result.add(face);
+        }
+        return result;
+    }
+
+    private static boolean translatedVertex(Vec before, Vec after, double dx, double dz) {
+        return distance(new Vec(before.x() + dx, before.y(), before.z() + dz), after) <= .00001;
     }
 
     private static Vec vertex(GlbProps.Vertex point) { return new Vec(point.x(), point.y(), point.z()); }
@@ -312,7 +419,7 @@ final class EightPinesGuestBathReview {
                 && (parent.complete() || distance(parent.rejected(), fitted.rejected()) < .001);
     }
 
-    private static void verifyFurnishings(HouseMap map, String name, List<String> rows) {
+    private static void verifyFurnishings(HouseMap map, String name, List<Bath> baths, List<String> rows) {
         for (int room : new int[]{1, 6, 9}) {
             var cover = map.level().socket("hide", room);
             check(LevelClosets.cupboard(cover), "Missing signed cupboard in " + room);
@@ -330,12 +437,13 @@ final class EightPinesGuestBathReview {
         check(HidingBudget.candidates(map.level()).size() == HidingBudget.MAXIMUM, "Eight Pines changed its hiding allowance");
         var lighting = new RoomLighting();
         var fixtures = new FixtureLighting(map);
-        for (int room : new int[]{1, 6}) {
+        for (var bath : baths) {
+            int room = bath.owner();
             var plate = map.level().socket("switch", room);
             var light = map.level().socket("light", room);
-            check(plate.style().equals(room == 1 ? "EP-01" : "EP-06"), "Changed guest circuit " + plate);
+            check(plate.style().equals(String.format(Locale.ROOT, "EP-%02d", room)), "Changed guest circuit " + plate);
             for (boolean crouch : POSTURES) {
-                double x = plate.x() + (room == 1 ? .48 : -.48);
+                double x = plate.x() + (bath.guest() < 5 ? .48 : -.48);
                 var feet = supported(map, x, plate.z(), room, crouch);
                 double yaw = Math.atan2(plate.x() - feet.x(), 0);
                 check(lighting.aimed(map, feet.x(), feet.y(), feet.z(), yaw) == room, "Lost working aim to " + plate.id());
@@ -343,7 +451,7 @@ final class EightPinesGuestBathReview {
             }
             fixtures.frame(lighting, 0);
             double lit = fixtures.sample(room, light.x(), light.y() - .62, light.z()).energy();
-            check(!lighting.toggle(room) && lighting.on(room == 1 ? 6 : 1) && lighting.supplied(), "Guest branches stopped being independent");
+            check(!lighting.toggle(room) && otherBranchesOn(lighting, room) && lighting.supplied(), "Guest branches stopped being independent");
             fixtures.frame(lighting, 1);
             double dark = fixtures.sample(room, light.x(), light.y() - .62, light.z()).energy();
             check(lit > dark && lighting.toggle(room), "Fitted guest light did not respond to its switch " + light.id());
@@ -351,11 +459,18 @@ final class EightPinesGuestBathReview {
         }
     }
 
-    private static void verifyBathrooms(HouseMap map, List<NativeInvestigationScene.Space> spaces, Path out, List<String> rows) throws Exception {
+    private static boolean otherBranchesOn(RoomLighting lighting, int owner) {
+        for (int room = 0; room < HouseMap.INDOOR_ROOMS; room++) if (room != owner && !lighting.on(room)) return false;
+        return true;
+    }
+
+    private static void verifyBathrooms(HouseMap map, List<Bath> baths, Path out, List<String> rows) throws Exception {
         var fixtureFailures = new ArrayList<String>();
-        for (var space : spaces) {
-            int owner = space.owner();
-            int leaf = owner == 1 ? 1414 : 1415;
+        for (var bath : baths) {
+            var space = map.nativeInvestigation().spaces().stream().filter(child -> child.id().equals(bath.space()))
+                    .findFirst().orElseThrow();
+            int owner = bath.owner();
+            int leaf = bath.leaf();
             var door = map.nativeInvestigation().doors().stream().filter(candidate -> candidate.spec().portal().id() == leaf)
                     .findFirst().orElseThrow();
             var portal = door.spec().portal();
@@ -384,18 +499,19 @@ final class EightPinesGuestBathReview {
                     }
                 }
             }
-            String prefix = owner == 1 ? "Eight Pines room2 bath" : "Eight Pines room6 bath";
+            String prefix = bath.component();
             verifyPartition(map, space, door, dx, dz, prefix, rows);
             verifyBathroomPower(map, space, rows);
             var target = new Vec(x, space.floor() + 1.2, z);
             capture(map, out.resolve(space.id() + "-from-bedroom.png"), new View(space.id(), owner, entry.x(), entry.z(), target, false));
             capture(map, out.resolve(space.id() + "-inside.png"), new View(space.id(), owner, interior.x(), interior.z(), target, false));
-            if (owner == 1) {
-                capture(map, out.resolve("room2-bath-fixture-fit.png"),
-                        new View("room2-bath-fixture-fit", owner, 11.80, 28.71, new Vec(11.28, .66, 29.46), false));
+            if (bath.guest() == 1 || bath.guest() == 2) {
+                var name = bath.space() + "-fixture-fit";
+                capture(map, out.resolve(name + ".png"),
+                        new View(name, owner, 11.80, bath.shiftZ(28.71), bath.point(11.28, .66, 29.46), false));
             }
             try {
-                verifyFixtureAccess(map, space, interior, prefix, rows);
+                verifyFixtureAccess(map, bath, interior, rows);
             } catch (AssertionError failure) {
                 fixtureFailures.add(failure.getMessage());
             }
@@ -404,16 +520,16 @@ final class EightPinesGuestBathReview {
         check(fixtureFailures.isEmpty(), String.join(System.lineSeparator(), fixtureFailures));
     }
 
-    private static void verifyFixtureAccess(HouseMap map, NativeInvestigationScene.Space space, Vec entry,
-                                            String prefix, List<String> rows) {
-        int room = space.owner();
+    private static void verifyFixtureAccess(HouseMap map, Bath bath, Vec entry, List<String> rows) {
+        int room = bath.owner();
+        String prefix = bath.component();
         checkFixtureBearing(map, prefix + " basin");
         checkFixtureBearing(map, prefix + " toilet");
         checkFixtureBearing(map, prefix + " shower");
-        var basin = bathPoint(room, 10.54, 28.91);
-        var aisle = bathPoint(room, 10.60, 28.58);
-        var toilet = bathPoint(room, 11.24, 28.58);
-        var shower = bathPoint(room, 12.26, 28.82);
+        var basin = bath.point(10.54, 0, 28.91);
+        var aisle = bath.point(10.60, 0, 28.58);
+        var toilet = bath.point(11.24, 0, 28.58);
+        var shower = bath.point(12.26, 0, 28.82);
         var sites = List.of("basin", "toilet", "shower");
         var approaches = List.of(List.of(entry, basin), List.of(entry, aisle, toilet), List.of(entry, aisle, toilet, shower));
         for (int i = 0; i < sites.size(); i++) for (boolean crouch : POSTURES) {
@@ -421,15 +537,13 @@ final class EightPinesGuestBathReview {
             var outward = walk(map, route, crouch, room);
             java.util.Collections.reverse(route);
             var back = walk(map, route, crouch, room);
-            check(outward.complete() && back.complete() && outward.spaces().equals(List.of(space.id()))
-                            && back.spaces().equals(List.of(space.id())),
+            check(outward.complete() && back.complete() && outward.spaces().equals(List.of(bath.space()))
+                            && back.spaces().equals(List.of(bath.space())),
                     "No continuous supported bath fixture approach " + prefix + " " + sites.get(i) + " crouch=" + crouch
                             + " " + outward + " " + back);
             rows.add("fitted\tfixture approach\t" + prefix + " " + sites.get(i) + "\treturn\t" + crouch + "\t" + outward.end());
         }
     }
-
-    private static Vec bathPoint(int room, double x, double z) { return new Vec(room == 1 ? x : 52 - x, 0, z); }
 
     private static void checkFixtureBearing(HouseMap map, String component) {
         var physics = physics(map);
@@ -488,19 +602,21 @@ final class EightPinesGuestBathReview {
                 "Bathroom lamp did not become a physical light source " + lamp.id());
         lights.frame(circuits, 0);
         double lit = lights.sample(room, lamp.x(), lamp.y() - .48, lamp.z()).energy();
-        check(!circuits.toggle(room) && circuits.on(room == 1 ? 6 : 1), "Bath load did not follow its parent switch");
+        check(!circuits.toggle(room) && otherBranchesOn(circuits, room), "Bath load did not follow its parent switch");
         lights.frame(circuits, 1);
         double dark = lights.sample(room, lamp.x(), lamp.y() - .48, lamp.z()).energy();
         check(lit > dark, "Bathroom light did not respond to the signed parent circuit " + lamp.id());
         rows.add(String.format(Locale.ROOT, "fitted\tbath light energy\t%s\t%d\t-\t%.6f -> %.6f", lamp.id(), room, lit, dark));
     }
 
-    private static void guestCaptures(HouseMap map, Path out, String suffix) throws Exception {
-        setDoor(map, 1407);
-        setDoor(map, 1411);
-        for (var view : GUEST_VIEWS) capture(map, out.resolve(view.name() + "-" + suffix + ".png"), view);
-        setDoor(map, 1411);
-        setDoor(map, 1407);
+    private static void guestCaptures(HouseMap map, Path out, String suffix, List<Bath> baths) throws Exception {
+        for (var bath : baths) setDoor(map, 1405 + bath.guest());
+        for (var bath : baths) {
+            String name = "room-" + bath.guest() + "-at-the-door";
+            var view = new View(name, bath.owner(), bath.reflect(12.32), bath.shiftZ(27.5), bath.point(9.32, 1.12, 27.8), false);
+            capture(map, out.resolve(view.name() + "-" + suffix + ".png"), view);
+        }
+        for (var bath : baths) setDoor(map, 1405 + bath.guest());
     }
 
     private static void capture(HouseMap map, Path dest, View view) throws Exception {
