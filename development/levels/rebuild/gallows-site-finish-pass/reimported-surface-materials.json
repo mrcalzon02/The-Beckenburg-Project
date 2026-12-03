@@ -1,0 +1,42 @@
+{
+  "signal blue verdigris matchboarding and cream distemper": {
+    "texture_size": [
+      528,
+      300
+    ],
+    "albedo_color_space": "sRGB",
+    "normal_color_space": "Non-Color",
+    "normal_x_sd": 0.012967224232852459,
+    "normal_y_sd": 0.007478842046111822
+  },
+  "signal hut tarred pitch pine": {
+    "texture_size": [
+      768,
+      672
+    ],
+    "albedo_color_space": "sRGB",
+    "normal_color_space": "Non-Color",
+    "normal_x_sd": 0.02249988168478012,
+    "normal_y_sd": 0.005471427459269762
+  },
+  "track stores aggregate service slab": {
+    "texture_size": [
+      576,
+      672
+    ],
+    "albedo_color_space": "sRGB",
+    "normal_color_space": "Non-Color",
+    "normal_x_sd": 0.0141801992431283,
+    "normal_y_sd": 0.014203275553882122
+  },
+  "track stores red stock brick and lime skim": {
+    "texture_size": [
+      528,
+      300
+    ],
+    "albedo_color_space": "sRGB",
+    "normal_color_space": "Non-Color",
+    "normal_x_sd": 0.019483087584376335,
+    "normal_y_sd": 0.032942648977041245
+  }
+}

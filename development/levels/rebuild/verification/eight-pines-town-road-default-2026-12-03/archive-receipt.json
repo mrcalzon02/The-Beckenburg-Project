@@ -1,0 +1,34 @@
+{
+  "named_review_commit": "63d463526bd2e3593fa28cb2a6513f7d958262bb",
+  "reconciled_main_commit": "f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844",
+  "named_review_archive_sha256": "ecfc854b475fb53bae82626d104cac5bf0f5f794b8d536f099642cceb289d73c",
+  "windows_archive_sha256": "9dd61916d1d1692c877de387960b8e2807570aee45402536fd5c9c97cfe62262",
+  "windows_archive_bytes": 638771153,
+  "identical_site_resources": 320,
+  "identical_eight_pines_resources": 39,
+  "loaded_named_revision": "c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284",
+  "collision_sha256": "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a",
+  "signed_members": {
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6",
+    "motor-lodge-town-road.glb": "2ccef00b4612974d4c268beae9cb38940671e2f3ad803fb38cd7c19298ee33f8",
+    "motor-lodge-town-road.hcs2": "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a",
+    "runtime-input.tsv": "dfcd76cdb729b0f1e755594c44012c9063413378e92aa8f4c4df6b6202e6c5a8",
+    "source-hashes.tsv": "d0ba85a6b4e8e9ac6e388db9a703405e5060c67b7aa684737f6c4686cb5881dc"
+  },
+  "reproduced_capture_sha256": {
+    "town-road-inside-gate-crouched-before.png": "683479d8ad76b0d5d173fd918ad12b3a66d74590744d67aadd2533d6b6d74e7e",
+    "town-road-inside-gate-crouched-fitted.png": "1adc4bbe8ce10d09bf7ab9da5aba4447308ddee5730cf5e3eac3c09f040926f3",
+    "town-road-inside-gate-standing-before.png": "bf863cd10a431d090b271315b1df0238815796529ddfaefb741160f892d1fda4",
+    "town-road-inside-gate-standing-fitted.png": "6300232b1311468efcc0cabc0c7d7b953ab9ac6930a0375691cc2b19e63806fb",
+    "town-road-right-flank-crouched-before.png": "ce55282fca619ca557cab164761a2b0335ee1bd2b3766da321f6d04c70960a2f",
+    "town-road-right-flank-crouched-fitted.png": "4a68849ec139e8e1a310b907624c9019b87af30db50758702de563548df28688",
+    "town-road-right-flank-standing-before.png": "8071eeb11f404e4f429784d83b5242ad554cac2031775fbc1b6e14068a875272",
+    "town-road-right-flank-standing-fitted.png": "aaaf948972c76c1ac8629065ff8110d57f9b8680f1659880beb752fa79971323"
+  },
+  "reproduced_control_tables": [
+    "town-road-optical.tsv",
+    "town-road-closure.tsv",
+    "west-protected-routes.tsv"
+  ],
+  "ordinary_approach_capture_sha256": "4f018d15f5692323e7716f2597757f30cfc6f57a1c40167d4b6e459305692aa2"
+}

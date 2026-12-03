@@ -1,0 +1,20 @@
+# Eight Pines town road
+
+Launch the named review with `java -Dbeckenburg.review.eightPinesTownRoad=true -jar build/beckenburg-game.jar`. Select Eight Pines Motor Lodge from Castle. The gravel road continues toward town beyond the closed grille at Z73.48. The new cut starts at the parking apron and follows the reserved road line at X26 and Z83.9593 before curving west. The banks meet the masonry piers, and the original lodge sign stands on the west shoulder.
+
+The 67 closed gate components match the 804 independently imported render triangles. The grille leaves real 0.154 m gaps between the bars. A recessed lower plate keeps the sightlines open at crouched eye height. Both piers bear into the older bank and both sign posts are embedded in the signed ground. The road fits the existing terrain seam and preserves all 287 inherited nonterrain collision components and 546 render nodes. [Construction](construction.json) · [Blender readback](reimport.json) · [Editable scene](motor-lodge-town-road-editable.blend)
+
+| View | West Arrival | Town Road |
+| --- | --- | --- |
+| Right of the van, standing | [Before](../captures/eight-pines-town-road-pass/town-road-right-flank-standing-before.png) | [Fitted](../captures/eight-pines-town-road-pass/town-road-right-flank-standing-fitted.png) |
+| Right of the van, crouched | [Before](../captures/eight-pines-town-road-pass/town-road-right-flank-crouched-before.png) | [Fitted](../captures/eight-pines-town-road-pass/town-road-right-flank-crouched-fitted.png) |
+| Near the gate, standing | [Before](../captures/eight-pines-town-road-pass/town-road-inside-gate-standing-before.png) | [Fitted](../captures/eight-pines-town-road-pass/town-road-inside-gate-standing-fitted.png) |
+| Near the gate, crouched | [Before](../captures/eight-pines-town-road-pass/town-road-inside-gate-crouched-before.png) | [Fitted](../captures/eight-pines-town-road-pass/town-road-inside-gate-crouched-fitted.png) |
+
+Both eye heights at the right van flank and near the grille can see the actual road surface. At the flank, 73 rays reach the nearer gravel and 61 reach the road near the reserved line at each eye height. Both spectral approaches stop at the gate piers. The final fit passed 16 standing and crouched gate walks, 48 gate jumps, 444 inherited south jumps, 272 west checks, 42 north, east and corner checks, and 4,518 inherited route posture samples. The office door and van cargo routes remain usable. [Road sightlines](town-road-optical.tsv) · [Closure and landings](town-road-closure.tsv) · [Office and van routes](west-protected-routes.tsv) · [Rejected fits](rejected-fits.txt)
+
+The Windows package retains all 315 earlier site resources and reproduces the eight comparison images and three movement tables byte for byte. The normal Castle Solo picker loaded the signed East Verge revision and advanced the live view. The independent packaged multiplayer round passed from dispatch through settlement. [Archive receipt](archive-receipt.json) · [Packaged movement](packaged-movement.txt) · [Ordinary Solo](ordinary-desktop.txt) · [Independent multiplayer round](packaged-full-round.txt)
+
+In the named three-peer case, the host stopped the hunter at the grille and the witness received the same position. The hunter returned to the apron, walked the retained west turn in both postures, and operated the generator, breaker and washer. All three peers reached `ABSOLVED` and each hunter received 534 credits and 154 XP. [Named multiplayer case](packaged-named-case.tsv)
+
+Build the signed packet with `python tools/build_eight_pines_town_road.py --output <packet> --archive <West Arrival JAR>` using Python 3.11 and NumPy. Reimport with `blender --factory-startup --background --python-exit-code 2 --python tools/verify_eight_pines_town_road_export.py -- <packet> <output>`. Compile `tools/java/EightPinesTownRoadReview.java` and `tools/java/EightPinesWestArrivalReview.java` against the game JAR. Run `org.beckenburg.EightPinesTownRoadReview <output> --packaged <packet>` with the test preferences factory for reproducible software captures.

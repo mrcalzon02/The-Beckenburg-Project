@@ -11,19 +11,26 @@ import org.beckenburg.NativeSchoolInteriorReview.Peer;
 final class BlackwaterInvestigationReview {
     private static final HouseMap.Site SITE=HouseMap.Site.BLACKWATER;
     private static final GhostIdentity.Type TYPE=GhostIdentity.Type.SHADE;
+    interface OfficeTraversal {
+        void measure(HouseMap map,Peer scout,RoomLighting lighting,Vec feet)throws Exception;
+    }
 
     private BlackwaterInvestigationReview(){}
 
     public static void main(String[] args)throws Exception{
+        run(Path.of(args[0]),null);
+    }
+
+    static void run(Path output,OfficeTraversal office)throws Exception{
         System.setProperty(BlackwaterNativeLevel.REVIEW_PROPERTY,"true");
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        try { review(named,report); }
-        finally { Files.write(Path.of(args[0]),report); }
+        try { review(named,report,office); }
+        finally { Files.write(output,report); }
     }
 
-    private static void review(HouseMap named,List<String> report)throws Exception{
+    private static void review(HouseMap named,List<String> report,OfficeTraversal office)throws Exception{
         var replica=HouseMap.forNetworkRevision(SITE,named.level().revision());
         var contract=new CustomContract(2,100,150,100,100,100,100,100,CustomContract.Sprint.LIMITED,100,true,true);
         try(var host=new LanHost("127.0.0.1",0,TYPE,contract,false,false,SITE);
@@ -49,6 +56,14 @@ final class BlackwaterInvestigationReview {
             at=walk(scout,at,new Vec(17,0,41));
             at=open(map,replica,scout,witness,at,871);
             at=walk(scout,at,new Vec(17,0,28),new Vec(12.3,0,30.8));
+            if(office!=null){
+                var lighting=(RoomLighting)NativeSchoolInteriorReview.field(host,"lights");
+                at=walk(scout,at,new Vec(15,0,29),new Vec(14.2,0,27),new Vec(12.43,0,26.50));
+                require(room(map,at)==1,"Records work aisle is unreachable "+at);
+                office.measure(map,scout,lighting,at);
+                pass(report,"records_approach","Three TCP peers loaded the named dam, replicated both office doors and reached the records table");
+                return;
+            }
             at=refuge(map,scout,at,1,report);
 
             at=walk(scout,at,new Vec(12.3,0,30.8),new Vec(17,0,28),new Vec(17,0,41),new Vec(17,0,52),

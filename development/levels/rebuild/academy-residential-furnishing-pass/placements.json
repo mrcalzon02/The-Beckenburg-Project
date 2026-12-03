@@ -1,0 +1,1722 @@
+{
+  "rooms": [
+    "visitor-wc",
+    "student-wc",
+    "student-change",
+    "student-shower",
+    "study",
+    "dorm-3"
+  ],
+  "baseline": {
+    "surveyed-thresholds.blend": "03113aae677a0defc826c798c963e6cb16113b76aa29b51723386e27776f7f01",
+    "surveyed-thresholds.glb": "0c6d163893f3f3c2a38cd7ac02b77cbd921b13f58c107ae406d5eec0e7715de5",
+    "surveyed-thresholds.hcs2": "2d5822a796abd873683a896379115e30e77ab5265778aac80b2dd3afa544719a"
+  },
+  "runtime_glb_append": {
+    "original_binary_bytes_preserved": 4646504,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  },
+  "retained_collision_records": 737,
+  "appended_collision_records": 22,
+  "output_sha256": {
+    "surveyed-thresholds.glb": "ea7ac1987ade50c89f69433ad2be986973b948e30246b7457379caf9a5945bd1",
+    "surveyed-thresholds.hcs2": "e2f0624598d8fac0a09c60ea8d34821835a63796872ab01fbb6ccf1182e56bb7",
+    "runtime-input.tsv": "f2c53ff7ee5e3e293d669b159a70ff0e346a6daaeb0a7deda90e16097459a443",
+    "door-schedule.tsv": "2c2c85c2599fcde98e5b3f4b4065df89ce2a874862c43ee10e2f9fb409be31c8",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "surveyed-thresholds.blend": "8ed6a3d9e97679395f43b94ff853c036a2e4eb0ac3ef35cf4c25ba1a35bec9ee"
+  },
+  "placements": {
+    "visitor toilet": {
+      "node": "Academy visitor toilet",
+      "room": "visitor-wc",
+      "owner": 1,
+      "at": [
+        34.5,
+        0,
+        45.64
+      ],
+      "route_clearance_m": 0.711617,
+      "nearest_route": "visitor toilet: bowl rim",
+      "asset": "toilet_mp_1",
+      "sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+      "bounds": [
+        [
+          34.2188,
+          0.0,
+          45.19162
+        ],
+        [
+          34.7812,
+          1.006357,
+          46.088383
+        ]
+      ],
+      "pivot": [
+        34.5,
+        0.23454469442367554,
+        45.793861389160156
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "visitor basin": {
+      "node": "Academy visitor basin",
+      "room": "visitor-wc",
+      "owner": 1,
+      "at": [
+        35.13,
+        0,
+        48.51
+      ],
+      "route_clearance_m": 0.669998,
+      "nearest_route": "visitor basin: faucet",
+      "asset": "level_bath_basin",
+      "sha256": "d73a6dbc5349adb329f8019ee153199b3dfc7c65e89423d9390068f865388aaf",
+      "bounds": [
+        [
+          34.799999,
+          0.0,
+          48.259998
+        ],
+        [
+          35.460003,
+          1.136,
+          48.759998
+        ]
+      ],
+      "pivot": [
+        35.130001068115234,
+        0.0,
+        48.5099983215332
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "student west toilet": {
+      "node": "Academy student west toilet",
+      "room": "student-wc",
+      "owner": 7,
+      "at": [
+        8.44,
+        3.6,
+        9.64
+      ],
+      "route_clearance_m": 0.771619,
+      "nearest_route": "student west toilet: bowl rim",
+      "asset": "toilet_mp_1",
+      "sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+      "bounds": [
+        [
+          8.158798,
+          3.6,
+          9.19162
+        ],
+        [
+          8.721201,
+          4.606357,
+          10.088381
+        ]
+      ],
+      "pivot": [
+        8.4399995803833,
+        3.8345446586608887,
+        9.793861389160156
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "student east toilet": {
+      "node": "Academy student east toilet",
+      "room": "student-wc",
+      "owner": 7,
+      "at": [
+        11.56,
+        3.6,
+        9.64
+      ],
+      "route_clearance_m": 0.771619,
+      "nearest_route": "student east toilet: bowl rim",
+      "asset": "toilet_mp_1",
+      "sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+      "bounds": [
+        [
+          11.278799,
+          3.6,
+          9.19162
+        ],
+        [
+          11.841202,
+          4.606357,
+          10.088381
+        ]
+      ],
+      "pivot": [
+        11.5600004196167,
+        3.8345446586608887,
+        9.793861389160156
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "student toilet privacy screen": {
+      "node": "Academy student toilet privacy screen",
+      "room": "student-wc",
+      "owner": 7,
+      "at": [
+        10,
+        3.6,
+        10.1
+      ],
+      "route_clearance_m": 0.4944,
+      "nearest_route": "L48",
+      "asset": "level_stall",
+      "sha256": "810f48e1ac30dcb4f86afa219396848112c2a8a2894fac0f7b64248a3d6afd77",
+      "bounds": [
+        [
+          9.905,
+          3.6,
+          9.194401
+        ],
+        [
+          10.095,
+          5.4876,
+          11.0056
+        ]
+      ],
+      "pivot": [
+        10.0,
+        3.5999999046325684,
+        10.100000381469727
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 0.64,
+      "support": "measured existing slab",
+      "installed_xyz_scale": [
+        1.5625,
+        1,
+        2.234375
+      ],
+      "fitting_detail": "continuous inset privacy board between retained posts"
+    },
+    "student double wash trough": {
+      "node": "Academy student double wash trough",
+      "room": "student-wc",
+      "owner": 7,
+      "at": [
+        7.53,
+        3.6,
+        12.48
+      ],
+      "route_clearance_m": 0.626144,
+      "nearest_route": "student west toilet: bowl rim",
+      "asset": "level_trace_wash_trough",
+      "sha256": "3e3d1a03206fd3724a17f6d258951bf0a7d0a710ed94f21813c6e1793b0865bb",
+      "bounds": [
+        [
+          7.2325,
+          3.6,
+          11.629999
+        ],
+        [
+          7.8275,
+          4.753856,
+          13.33
+        ]
+      ],
+      "pivot": [
+        7.53000020980835,
+        3.5999999046325684,
+        12.479999542236328
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "student west lockers": {
+      "node": "Academy student west lockers",
+      "room": "student-change",
+      "owner": 7,
+      "at": [
+        9.18,
+        3.6,
+        18.52
+      ],
+      "route_clearance_m": 0.83875,
+      "nearest_route": "student west lockers: door pull",
+      "asset": "level_blockout_school_locker_bank",
+      "sha256": "4411c6991bf39cd0b30fea5585068e1bdaf3d47d74835f4ac8378cc9c44ed1d9",
+      "bounds": [
+        [
+          8.06,
+          3.6,
+          18.21875
+        ],
+        [
+          10.3,
+          5.68,
+          18.821251
+        ]
+      ],
+      "pivot": [
+        9.180000305175781,
+        3.5999999046325684,
+        18.561250686645508
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "student east lockers": {
+      "node": "Academy student east lockers",
+      "room": "student-change",
+      "owner": 7,
+      "at": [
+        15.28,
+        3.6,
+        18.52
+      ],
+      "route_clearance_m": 0.83875,
+      "nearest_route": "student east lockers: door pull",
+      "asset": "level_blockout_school_locker_bank",
+      "sha256": "4411c6991bf39cd0b30fea5585068e1bdaf3d47d74835f4ac8378cc9c44ed1d9",
+      "bounds": [
+        [
+          14.16,
+          3.6,
+          18.21875
+        ],
+        [
+          16.4,
+          5.68,
+          18.821251
+        ]
+      ],
+      "pivot": [
+        15.279999732971191,
+        3.5999999046325684,
+        18.561250686645508
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "student west shower": {
+      "node": "Academy student west shower",
+      "room": "student-shower",
+      "owner": 7,
+      "at": [
+        14.52,
+        3.6,
+        9.75
+      ],
+      "route_clearance_m": 0.4165,
+      "nearest_route": "student west shower: mixer handle",
+      "asset": "level_bath_shower",
+      "sha256": "3863c18f7f10ef371e98d274b27f4bf2c06359157ce900861811632a8f141727",
+      "bounds": [
+        [
+          13.938293,
+          3.6,
+          9.296499
+        ],
+        [
+          15.101709,
+          5.7925,
+          10.2035
+        ]
+      ],
+      "pivot": [
+        14.519250869750977,
+        3.5924999713897705,
+        9.755999565124512
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab",
+      "installed_xyz_scale": [
+        1.21,
+        1,
+        1
+      ],
+      "fitting_detail": "flush enamel entry at the unchanged slab"
+    },
+    "student east shower": {
+      "node": "Academy student east shower",
+      "room": "student-shower",
+      "owner": 7,
+      "at": [
+        17.48,
+        3.6,
+        9.75
+      ],
+      "route_clearance_m": 0.4165,
+      "nearest_route": "student east shower: mixer handle",
+      "asset": "level_bath_shower",
+      "sha256": "3863c18f7f10ef371e98d274b27f4bf2c06359157ce900861811632a8f141727",
+      "bounds": [
+        [
+          16.898293,
+          3.6,
+          9.296499
+        ],
+        [
+          18.061707,
+          5.7925,
+          10.2035
+        ]
+      ],
+      "pivot": [
+        17.479249954223633,
+        3.5924999713897705,
+        9.755999565124512
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab",
+      "installed_xyz_scale": [
+        1.21,
+        1,
+        1
+      ],
+      "fitting_detail": "flush enamel entry at the unchanged slab"
+    },
+    "study north reference shelves": {
+      "node": "Academy study north reference shelves",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        56.53,
+        3.6,
+        35.4
+      ],
+      "route_clearance_m": 0.802501,
+      "nearest_route": "study north reference shelves: book spines",
+      "asset": "level_blockout_domestic_wall_bookcase",
+      "sha256": "00c7d426bed8bf727c3bf643afafc6a9e27636d9b320c042f0425b602d39f2f5",
+      "bounds": [
+        [
+          56.262501,
+          3.6,
+          34.620003
+        ],
+        [
+          56.797501,
+          5.83,
+          36.18
+        ]
+      ],
+      "pivot": [
+        56.52750015258789,
+        3.5999999046325684,
+        35.400001525878906
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study south reference shelves": {
+      "node": "Academy study south reference shelves",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        56.53,
+        3.6,
+        42.9
+      ],
+      "route_clearance_m": 0.802501,
+      "nearest_route": "study south reference shelves: book spines",
+      "asset": "level_blockout_domestic_wall_bookcase",
+      "sha256": "00c7d426bed8bf727c3bf643afafc6a9e27636d9b320c042f0425b602d39f2f5",
+      "bounds": [
+        [
+          56.262501,
+          3.6,
+          42.120003
+        ],
+        [
+          56.797501,
+          5.83,
+          43.68
+        ]
+      ],
+      "pivot": [
+        56.52750015258789,
+        3.5999999046325684,
+        42.900001525878906
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "dormitory west bunk": {
+      "node": "Academy dormitory west bunk",
+      "room": "dorm-3",
+      "owner": 9,
+      "at": [
+        35.37,
+        3.6,
+        7.35
+      ],
+      "route_clearance_m": 0.555,
+      "nearest_route": "dormitory east bunk: third ladder rung",
+      "asset": "level_blockout_dorm_bunk_partition",
+      "sha256": "4ee12b23e3261c963d1d4ac53b54249982a81cf1af761b156ecf4d324122a699",
+      "bounds": [
+        [
+          34.294998,
+          3.6,
+          6.16
+        ],
+        [
+          36.445,
+          5.87,
+          8.54
+        ]
+      ],
+      "pivot": [
+        35.29999923706055,
+        3.5999999046325684,
+        7.349999904632568
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "dormitory east bunk": {
+      "node": "Academy dormitory east bunk",
+      "room": "dorm-3",
+      "owner": 9,
+      "at": [
+        38.63,
+        3.6,
+        7.35
+      ],
+      "route_clearance_m": 0.555,
+      "nearest_route": "dormitory east bunk: third ladder rung",
+      "asset": "level_blockout_dorm_bunk_partition",
+      "sha256": "4ee12b23e3261c963d1d4ac53b54249982a81cf1af761b156ecf4d324122a699",
+      "bounds": [
+        [
+          37.555,
+          3.6,
+          6.16
+        ],
+        [
+          39.705002,
+          5.87,
+          8.54
+        ]
+      ],
+      "pivot": [
+        38.70000076293945,
+        3.5999999046325684,
+        7.349999904632568
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 1 desk": {
+      "node": "Academy study station 1 desk",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        47.9,
+        3.6,
+        34.55
+      ],
+      "route_clearance_m": 0.439999,
+      "nearest_route": "study station 1 desk: writing edge",
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          47.350002,
+          3.6,
+          34.224998
+        ],
+        [
+          48.450001,
+          4.34,
+          34.875
+        ]
+      ],
+      "pivot": [
+        47.900001525878906,
+        3.5999999046325684,
+        34.54999923706055
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 1 chair": {
+      "node": "Academy study station 1 chair",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        47.9,
+        3.6,
+        35.29
+      ],
+      "route_clearance_m": 0.732728,
+      "nearest_route": "study station 1 approach",
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          47.642727,
+          3.6,
+          35.027298
+        ],
+        [
+          48.157272,
+          4.608263,
+          35.552704
+        ]
+      ],
+      "pivot": [
+        47.89989471435547,
+        3.5999999046325684,
+        35.27235412597656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 2 desk": {
+      "node": "Academy study station 2 desk",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        53.2,
+        3.6,
+        34.55
+      ],
+      "route_clearance_m": 0.44,
+      "nearest_route": "study station 2 desk: writing edge",
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          52.650002,
+          3.6,
+          34.224998
+        ],
+        [
+          53.75,
+          4.34,
+          34.875
+        ]
+      ],
+      "pivot": [
+        53.20000076293945,
+        3.5999999046325684,
+        34.54999923706055
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 2 chair": {
+      "node": "Academy study station 2 chair",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        53.2,
+        3.6,
+        35.29
+      ],
+      "route_clearance_m": 0.732728,
+      "nearest_route": "study station 2 approach",
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          52.942726,
+          3.6,
+          35.027298
+        ],
+        [
+          53.457272,
+          4.608263,
+          35.552704
+        ]
+      ],
+      "pivot": [
+        53.199893951416016,
+        3.5999999046325684,
+        35.27235412597656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 3 desk": {
+      "node": "Academy study station 3 desk",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        47.9,
+        3.6,
+        42.05
+      ],
+      "route_clearance_m": 0.439999,
+      "nearest_route": "study station 3 approach",
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          47.350002,
+          3.6,
+          41.724998
+        ],
+        [
+          48.450001,
+          4.34,
+          42.375
+        ]
+      ],
+      "pivot": [
+        47.900001525878906,
+        3.5999999046325684,
+        42.04999923706055
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 3 chair": {
+      "node": "Academy study station 3 chair",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        47.9,
+        3.6,
+        42.79
+      ],
+      "route_clearance_m": 0.732728,
+      "nearest_route": "study station 3 approach",
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          47.642727,
+          3.6,
+          42.527298
+        ],
+        [
+          48.157272,
+          4.608263,
+          43.052704
+        ]
+      ],
+      "pivot": [
+        47.89989471435547,
+        3.5999999046325684,
+        42.77235412597656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 4 desk": {
+      "node": "Academy study station 4 desk",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        53.2,
+        3.6,
+        42.05
+      ],
+      "route_clearance_m": 0.44,
+      "nearest_route": "study station 4 approach",
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          52.650002,
+          3.6,
+          41.724998
+        ],
+        [
+          53.75,
+          4.34,
+          42.375
+        ]
+      ],
+      "pivot": [
+        53.20000076293945,
+        3.5999999046325684,
+        42.04999923706055
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "study station 4 chair": {
+      "node": "Academy study station 4 chair",
+      "room": "study",
+      "owner": 10,
+      "at": [
+        53.2,
+        3.6,
+        42.79
+      ],
+      "route_clearance_m": 0.732728,
+      "nearest_route": "study station 4 approach",
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          52.942726,
+          3.6,
+          42.527298
+        ],
+        [
+          53.457272,
+          4.608263,
+          43.052704
+        ]
+      ],
+      "pivot": [
+        53.199893951416016,
+        3.5999999046325684,
+        42.77235412597656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    }
+  },
+  "working_faces": [
+    {
+      "name": "visitor toilet",
+      "feature": "bowl rim",
+      "room": "visitor-wc",
+      "mesh": "Academy visitor toilet",
+      "stance": [
+        34.5,
+        0,
+        46.8
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        34.5,
+        0.455,
+        46.081524
+      ],
+      "material": "toilet_mp_1",
+      "reach_m": 0.718476
+    },
+    {
+      "name": "visitor basin",
+      "feature": "faucet",
+      "room": "visitor-wc",
+      "mesh": "Academy visitor basin",
+      "stance": [
+        35.13,
+        0,
+        47.59
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        35.130001,
+        1.12,
+        48.560768
+      ],
+      "material": "Rebuild Tarnished nickel",
+      "reach_m": 0.970768
+    },
+    {
+      "name": "student west toilet",
+      "feature": "bowl rim",
+      "room": "student-wc",
+      "mesh": "Academy student west toilet",
+      "stance": [
+        8.44,
+        3.6,
+        10.86
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        8.44,
+        4.055,
+        10.081522
+      ],
+      "material": "toilet_mp_1.001",
+      "reach_m": 0.778478
+    },
+    {
+      "name": "student east toilet",
+      "feature": "bowl rim",
+      "room": "student-wc",
+      "mesh": "Academy student east toilet",
+      "stance": [
+        11.56,
+        3.6,
+        10.86
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        11.56,
+        4.055,
+        10.081522
+      ],
+      "material": "toilet_mp_1.002",
+      "reach_m": 0.778478
+    },
+    {
+      "name": "student double wash trough",
+      "feature": "north tap",
+      "room": "student-wc",
+      "mesh": "Academy student double wash trough",
+      "stance": [
+        8.7,
+        3.6,
+        12.04
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        7.48,
+        4.74,
+        12.04
+      ],
+      "material": "Rebuild Original brass.001",
+      "reach_m": 1.219999
+    },
+    {
+      "name": "student double wash trough",
+      "feature": "south tap",
+      "room": "student-wc",
+      "mesh": "Academy student double wash trough",
+      "stance": [
+        8.7,
+        3.6,
+        12.92
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        7.48,
+        4.74,
+        12.92
+      ],
+      "material": "Rebuild Original brass.001",
+      "reach_m": 1.22
+    },
+    {
+      "name": "student west lockers",
+      "feature": "door pull",
+      "room": "student-change",
+      "mesh": "Academy student west lockers",
+      "stance": [
+        8.62,
+        3.6,
+        17.38
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        8.62,
+        4.73,
+        18.21875
+      ],
+      "material": "blockout_silver",
+      "reach_m": 0.838751
+    },
+    {
+      "name": "student east lockers",
+      "feature": "door pull",
+      "room": "student-change",
+      "mesh": "Academy student east lockers",
+      "stance": [
+        14.72,
+        3.6,
+        17.38
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        14.72,
+        4.73,
+        18.21875
+      ],
+      "material": "blockout_silver.001",
+      "reach_m": 0.838751
+    },
+    {
+      "name": "student west shower",
+      "feature": "mixer handle",
+      "room": "student-shower",
+      "mesh": "Academy student west shower",
+      "stance": [
+        14.67,
+        3.6,
+        10.62
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        14.67,
+        4.26,
+        9.368282
+      ],
+      "material": "Rebuild Original brass.002",
+      "reach_m": 1.251717
+    },
+    {
+      "name": "student east shower",
+      "feature": "mixer handle",
+      "room": "student-shower",
+      "mesh": "Academy student east shower",
+      "stance": [
+        17.63,
+        3.6,
+        10.62
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        17.629999,
+        4.26,
+        9.368283
+      ],
+      "material": "Rebuild Original brass.003",
+      "reach_m": 1.251717
+    },
+    {
+      "name": "study north reference shelves",
+      "feature": "book spines",
+      "room": "study",
+      "mesh": "Academy study north reference shelves",
+      "stance": [
+        55.46,
+        3.6,
+        35.25
+      ],
+      "facing_xz": [
+        -1,
+        0
+      ],
+      "hit": [
+        56.297501,
+        4.55,
+        35.25
+      ],
+      "material": "blockout_leather.001",
+      "reach_m": 0.837501
+    },
+    {
+      "name": "study south reference shelves",
+      "feature": "book spines",
+      "room": "study",
+      "mesh": "Academy study south reference shelves",
+      "stance": [
+        55.46,
+        3.6,
+        42.75
+      ],
+      "facing_xz": [
+        -1,
+        0
+      ],
+      "hit": [
+        56.297501,
+        4.55,
+        42.75
+      ],
+      "material": "blockout_leather.002",
+      "reach_m": 0.837501
+    },
+    {
+      "name": "dormitory west bunk",
+      "feature": "third ladder rung",
+      "room": "dorm-3",
+      "mesh": "Academy dormitory west bunk",
+      "stance": [
+        37,
+        3.6,
+        7.23
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        36.445,
+        4.625,
+        7.23
+      ],
+      "material": "blockout_metal.015",
+      "reach_m": 0.555
+    },
+    {
+      "name": "dormitory east bunk",
+      "feature": "third ladder rung",
+      "room": "dorm-3",
+      "mesh": "Academy dormitory east bunk",
+      "stance": [
+        37,
+        3.6,
+        7.47
+      ],
+      "facing_xz": [
+        -1,
+        0
+      ],
+      "hit": [
+        37.555,
+        4.625,
+        7.47
+      ],
+      "material": "blockout_metal.016",
+      "reach_m": 0.555
+    },
+    {
+      "name": "study station 1 desk",
+      "feature": "writing edge",
+      "room": "study",
+      "mesh": "Academy study station 1 desk",
+      "stance": [
+        48.89,
+        3.6,
+        34.8
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        48.448002,
+        4.32,
+        34.799999
+      ],
+      "material": "Original purchased oak trim.017",
+      "reach_m": 0.441998
+    },
+    {
+      "name": "study station 2 desk",
+      "feature": "writing edge",
+      "room": "study",
+      "mesh": "Academy study station 2 desk",
+      "stance": [
+        54.190000000000005,
+        3.6,
+        34.8
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        53.748001,
+        4.32,
+        34.799999
+      ],
+      "material": "Original purchased oak trim.018",
+      "reach_m": 0.441998
+    },
+    {
+      "name": "study station 3 desk",
+      "feature": "writing edge",
+      "room": "study",
+      "mesh": "Academy study station 3 desk",
+      "stance": [
+        48.89,
+        3.6,
+        42.3
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        48.448002,
+        4.32,
+        42.299999
+      ],
+      "material": "Original purchased oak trim.019",
+      "reach_m": 0.441998
+    },
+    {
+      "name": "study station 4 desk",
+      "feature": "writing edge",
+      "room": "study",
+      "mesh": "Academy study station 4 desk",
+      "stance": [
+        54.190000000000005,
+        3.6,
+        42.3
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        53.748001,
+        4.32,
+        42.299999
+      ],
+      "material": "Original purchased oak trim.020",
+      "reach_m": 0.441998
+    }
+  ],
+  "beds": [
+    [
+      "dormitory west bunk",
+      35.3,
+      4.235,
+      7.35
+    ],
+    [
+      "dormitory west bunk",
+      35.3,
+      5.295,
+      7.35
+    ],
+    [
+      "dormitory east bunk",
+      38.7,
+      4.235,
+      7.35
+    ],
+    [
+      "dormitory east bunk",
+      38.7,
+      5.295,
+      7.35
+    ]
+  ],
+  "station_orientation": [
+    [
+      1,
+      47.9,
+      34.55,
+      [
+        0,
+        -1
+      ],
+      4.340000152587891
+    ],
+    [
+      2,
+      53.2,
+      34.55,
+      [
+        0,
+        -1
+      ],
+      4.340000152587891
+    ],
+    [
+      3,
+      47.9,
+      42.05,
+      [
+        0,
+        -1
+      ],
+      4.340000152587891
+    ],
+    [
+      4,
+      53.2,
+      42.05,
+      [
+        0,
+        -1
+      ],
+      4.340000152587891
+    ]
+  ],
+  "routes": {
+    "L04": [
+      [
+        27.0,
+        0,
+        49.0
+      ],
+      [
+        32,
+        0,
+        47
+      ],
+      [
+        34.0,
+        0,
+        47.0
+      ]
+    ],
+    "L47": [
+      [
+        20.5,
+        3.6,
+        31.0
+      ],
+      [
+        20.5,
+        3.6,
+        16.5
+      ],
+      [
+        19,
+        3.6,
+        16.5
+      ],
+      [
+        13.0,
+        3.6,
+        16.5
+      ]
+    ],
+    "L48": [
+      [
+        13,
+        3.6,
+        16.5
+      ],
+      [
+        10,
+        3.6,
+        15.12
+      ],
+      [
+        10,
+        3.6,
+        14
+      ],
+      [
+        10,
+        3.6,
+        11.5
+      ]
+    ],
+    "L49": [
+      [
+        13.0,
+        3.6,
+        16.5
+      ],
+      [
+        16,
+        3.6,
+        14
+      ],
+      [
+        16.0,
+        3.6,
+        11.5
+      ]
+    ],
+    "L58": [
+      [
+        43.5,
+        3.6,
+        37.0
+      ],
+      [
+        45,
+        3.6,
+        38
+      ],
+      [
+        51.0,
+        3.6,
+        38.5
+      ]
+    ],
+    "L64": [
+      [
+        33.5,
+        3.6,
+        17.5
+      ],
+      [
+        35,
+        3.6,
+        17.15
+      ],
+      [
+        35,
+        3.6,
+        16
+      ],
+      [
+        35,
+        3.6,
+        14.8
+      ],
+      [
+        37,
+        3.6,
+        10
+      ]
+    ],
+    "visitor toilet: bowl rim": [
+      [
+        34,
+        0,
+        47
+      ],
+      [
+        34.5,
+        0,
+        46.8
+      ]
+    ],
+    "visitor basin: faucet": [
+      [
+        34,
+        0,
+        47
+      ],
+      [
+        35.13,
+        0,
+        47.59
+      ]
+    ],
+    "student west toilet: bowl rim": [
+      [
+        10,
+        3.6,
+        11.5
+      ],
+      [
+        8.44,
+        3.6,
+        11.5
+      ],
+      [
+        8.44,
+        3.6,
+        10.86
+      ]
+    ],
+    "student east toilet: bowl rim": [
+      [
+        10,
+        3.6,
+        11.5
+      ],
+      [
+        11.56,
+        3.6,
+        11.5
+      ],
+      [
+        11.56,
+        3.6,
+        10.86
+      ]
+    ],
+    "student double wash trough: north tap": [
+      [
+        10,
+        3.6,
+        11.5
+      ],
+      [
+        8.7,
+        3.6,
+        11.5
+      ],
+      [
+        8.7,
+        3.6,
+        12.04
+      ]
+    ],
+    "student double wash trough: south tap": [
+      [
+        10,
+        3.6,
+        11.5
+      ],
+      [
+        8.7,
+        3.6,
+        11.5
+      ],
+      [
+        8.7,
+        3.6,
+        12.92
+      ]
+    ],
+    "student west lockers: door pull": [
+      [
+        13,
+        3.6,
+        16.5
+      ],
+      [
+        8.62,
+        3.6,
+        17.38
+      ]
+    ],
+    "student east lockers: door pull": [
+      [
+        13,
+        3.6,
+        16.5
+      ],
+      [
+        14.72,
+        3.6,
+        17.38
+      ]
+    ],
+    "student west shower: mixer handle": [
+      [
+        16,
+        3.6,
+        11.5
+      ],
+      [
+        14.67,
+        3.6,
+        10.62
+      ]
+    ],
+    "student east shower: mixer handle": [
+      [
+        16,
+        3.6,
+        11.5
+      ],
+      [
+        17.63,
+        3.6,
+        10.62
+      ]
+    ],
+    "study north reference shelves: book spines": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        55.46,
+        3.6,
+        38.5
+      ],
+      [
+        55.46,
+        3.6,
+        35.25
+      ]
+    ],
+    "study south reference shelves: book spines": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        55.46,
+        3.6,
+        38.5
+      ],
+      [
+        55.46,
+        3.6,
+        42.75
+      ]
+    ],
+    "dormitory west bunk: third ladder rung": [
+      [
+        37,
+        3.6,
+        10
+      ],
+      [
+        37,
+        3.6,
+        7.23
+      ]
+    ],
+    "dormitory east bunk: third ladder rung": [
+      [
+        37,
+        3.6,
+        10
+      ],
+      [
+        37,
+        3.6,
+        7.47
+      ]
+    ],
+    "study station 1 desk: writing edge": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        34.8
+      ]
+    ],
+    "study station 2 desk: writing edge": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        34.8
+      ]
+    ],
+    "study station 3 desk: writing edge": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        42.3
+      ]
+    ],
+    "study station 4 desk: writing edge": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        42.3
+      ]
+    ],
+    "study station 1 approach": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        35.29
+      ]
+    ],
+    "study station 2 approach": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        35.29
+      ]
+    ],
+    "study station 3 approach": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        38.5
+      ],
+      [
+        48.89,
+        3.6,
+        42.79
+      ]
+    ],
+    "study station 4 approach": [
+      [
+        51,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        38.5
+      ],
+      [
+        54.190000000000005,
+        3.6,
+        42.79
+      ]
+    ]
+  }
+}

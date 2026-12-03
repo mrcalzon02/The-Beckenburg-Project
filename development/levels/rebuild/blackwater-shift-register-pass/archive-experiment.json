@@ -1,0 +1,23 @@
+{
+  "base_commit": "0b5e5ef2",
+  "base_sha256": "212d5e49c1634686d62f525e87c5fca36bd21d6ba68a60625834206e069d895c",
+  "scratch_sha256": "9b2900e87858ca4c45981a766dea1041f48c853fdb419ca331a3816957b2a8cc",
+  "resource_digests": {
+    "org/beckenburg/sites/wld-09/shift-register/blackwater-shift-register.glb": "3a59cc5b9239378d703d08b1e04a019e48260b24eb7c89b31f97ad814a1aa538",
+    "org/beckenburg/sites/wld-09/shift-register/blackwater-shift-register.hcs2": "a178f13a735849473d57a5d2963bc3fabdbe07ce1c13607d7569e591129913b4",
+    "org/beckenburg/sites/wld-09/runtime-input.tsv": "7bb13f826ea890e2e3cedfd5922adbd47b7e2132c1da54099cf112df637fe867",
+    "org/beckenburg/sites/wld-09/door-schedule.tsv": "e211d1d2fb065c054c658b88feeb34f031f5a8aba8aeebabc9a8a1feff2c6047",
+    "org/beckenburg/sites/wld-09/electrical-schedule.tsv": "bd5eaa1091b867ea9133601247d88f54922466dd1d9678cebe0cd017239940ff",
+    "org/beckenburg/sites/wld-09/blackwater.water": "aff5c7744467cc5ce880756607be1738d075f1d72389f1b93ef8e89d48f3b61c"
+  },
+  "changed_files": [
+    "org/beckenburg/BlackwaterNativeLevel.class"
+  ],
+  "added_files": [
+    "org/beckenburg/BlackwaterNativeLevel$ShiftRegister.class",
+    "org/beckenburg/sites/wld-09/shift-register/blackwater-shift-register.glb",
+    "org/beckenburg/sites/wld-09/shift-register/blackwater-shift-register.hcs2",
+    "org/beckenburg/sites/wld-09/shift-register/source-hashes.tsv"
+  ],
+  "unchanged_zip_members": 3569
+}

@@ -1,0 +1,390 @@
+{
+  "source": {
+    "parish-site-finishes.glb": "9fc4e3ac82e9bf832ac19989a38a0938694d63dfbeab9b30e5d7b7259fee4d1a",
+    "parish-site-finishes.hcs2": "a46897c7e71dda5331e8878d80a33e3cbd6fe166ca866ea085bfb81e09c98e44",
+    "runtime-input.tsv": "8f89087d51b001748ccf93b2845a132688b807bf56a8f67a700ad229ede85880",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-devotional-furnishings.glb": "161422917f2ce4486c7801348ef7c05195962178b0526c020529d5833390815c",
+    "parish-devotional-furnishings.hcs2": "d9c54e96188ff9f05d3939e505f73833a78c605dc98b7fc5f82482d9be84c550",
+    "runtime-input.tsv": "43454300259133b72ef4c55a7cea74f22b654bd922e288da06b974ad59954e09",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "1cc1399e3a5f73ba978e3752f146943155a0958557b2a39e8552af6e0d6465b3",
+  "original_glb": {
+    "original_binary_bytes_preserved": 6216884,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      363
+    ]
+  },
+  "refinement": {
+    "asset": "level_blockout_confessional_screen",
+    "placement": "CHURCH:confessional:3:0",
+    "indexed_sha256": "81761e0c5fe809f2243c13ee0601fa725f8cb327381341bbfa68d66b44966d64",
+    "removed_native_part": "360:level_blockout_confessional_screen.001",
+    "retained_screen_triangles": 12,
+    "opening_x": [
+      12.245,
+      12.88
+    ],
+    "cover_stance": [
+      11.65,
+      0,
+      19.04
+    ],
+    "cover_forward": "+Z"
+  },
+  "retained_native_parts": 552,
+  "fitted_native_parts": {
+    "Parish confessional three bay carcase and canopy": 180,
+    "Parish confessional original screen leaf refitted": 12,
+    "Parish confessional kneelers and rear bench": 228,
+    "Parish confessional moulded pilasters and pointed heads": 864,
+    "Parish chapel north prayer alcove kneeler and shrine": 144,
+    "Parish chapel north prayer alcove pointed surround": 264,
+    "Parish chapel north prayer alcove wool kneeler and backing": 24,
+    "Parish chapel south prayer alcove kneeler and shrine": 144,
+    "Parish chapel south prayer alcove pointed surround": 264,
+    "Parish chapel south prayer alcove wool kneeler and backing": 24,
+    "Parish nave west wall candle 1 forged wall bracket": 156,
+    "Parish nave west wall candle 1 brass drip cup": 144,
+    "Parish nave west wall candle 1 wax body": 72,
+    "Parish nave west wall candle 2 forged wall bracket": 156,
+    "Parish nave west wall candle 2 brass drip cup": 144,
+    "Parish nave west wall candle 2 wax body": 72,
+    "Parish nave west wall candle 3 forged wall bracket": 156,
+    "Parish nave west wall candle 3 brass drip cup": 144,
+    "Parish nave west wall candle 3 wax body": 72,
+    "Parish nave east wall candle 1 forged wall bracket": 156,
+    "Parish nave east wall candle 1 brass drip cup": 144,
+    "Parish nave east wall candle 1 wax body": 72,
+    "Parish nave east wall candle 2 forged wall bracket": 156,
+    "Parish nave east wall candle 2 brass drip cup": 144,
+    "Parish nave east wall candle 2 wax body": 72,
+    "Parish nave east wall candle 3 forged wall bracket": 156,
+    "Parish nave east wall candle 3 brass drip cup": 144,
+    "Parish nave east wall candle 3 wax body": 72,
+    "Parish chapel west wall candle 1 forged wall bracket": 156,
+    "Parish chapel west wall candle 1 brass drip cup": 144,
+    "Parish chapel west wall candle 1 wax body": 72,
+    "Parish chapel west wall candle 2 forged wall bracket": 156,
+    "Parish chapel west wall candle 2 brass drip cup": 144,
+    "Parish chapel west wall candle 2 wax body": 72
+  },
+  "added_room_functions": [
+    "confession and aisle-shielded privacy pocket",
+    "north and south chapel prayer stations"
+  ],
+  "new_runtime_rows": [
+    [
+      "COVER",
+      "parish-confessional-booth",
+      3,
+      11.65,
+      0,
+      19.04,
+      0,
+      "confessional"
+    ],
+    [
+      "CANDLE",
+      "parish-nave-west-wall-1",
+      0,
+      18.382,
+      2.641,
+      14.42
+    ],
+    [
+      "CANDLE",
+      "parish-nave-west-wall-2",
+      0,
+      18.382,
+      2.656,
+      19.02
+    ],
+    [
+      "CANDLE",
+      "parish-nave-west-wall-3",
+      0,
+      18.382,
+      2.626,
+      23.48
+    ],
+    [
+      "CANDLE",
+      "parish-nave-east-wall-1",
+      0,
+      25.618,
+      2.641,
+      14.42
+    ],
+    [
+      "CANDLE",
+      "parish-nave-east-wall-2",
+      0,
+      25.618,
+      2.656,
+      19.02
+    ],
+    [
+      "CANDLE",
+      "parish-nave-east-wall-3",
+      0,
+      25.618,
+      2.626,
+      23.48
+    ],
+    [
+      "CANDLE",
+      "parish-chapel-west-wall-1",
+      5,
+      26.382,
+      2.511,
+      15.7
+    ],
+    [
+      "CANDLE",
+      "parish-chapel-west-wall-2",
+      5,
+      26.382,
+      2.526,
+      23.7
+    ]
+  ],
+  "measured_sconce_contacts": [
+    {
+      "group": "parish-nave-west-wall-1",
+      "measured_wall": [
+        18.08,
+        2.38,
+        14.42
+      ],
+      "actual_wax_top": [
+        18.381999999999998,
+        2.582,
+        14.42
+      ],
+      "minimum_fixture_height": 2.165
+    },
+    {
+      "group": "parish-nave-west-wall-2",
+      "measured_wall": [
+        18.08,
+        2.38,
+        19.02
+      ],
+      "actual_wax_top": [
+        18.381999999999998,
+        2.597,
+        19.02
+      ],
+      "minimum_fixture_height": 2.165
+    },
+    {
+      "group": "parish-nave-west-wall-3",
+      "measured_wall": [
+        18.08,
+        2.38,
+        23.48
+      ],
+      "actual_wax_top": [
+        18.381999999999998,
+        2.5669999999999997,
+        23.48
+      ],
+      "minimum_fixture_height": 2.165
+    },
+    {
+      "group": "parish-nave-east-wall-1",
+      "measured_wall": [
+        25.92,
+        2.38,
+        14.42
+      ],
+      "actual_wax_top": [
+        25.618000000000002,
+        2.582,
+        14.42
+      ],
+      "minimum_fixture_height": 2.165
+    },
+    {
+      "group": "parish-nave-east-wall-2",
+      "measured_wall": [
+        25.92,
+        2.38,
+        19.02
+      ],
+      "actual_wax_top": [
+        25.618000000000002,
+        2.597,
+        19.02
+      ],
+      "minimum_fixture_height": 2.165
+    },
+    {
+      "group": "parish-nave-east-wall-3",
+      "measured_wall": [
+        25.92,
+        2.38,
+        23.48
+      ],
+      "actual_wax_top": [
+        25.618000000000002,
+        2.5669999999999997,
+        23.48
+      ],
+      "minimum_fixture_height": 2.165
+    },
+    {
+      "group": "parish-chapel-west-wall-1",
+      "measured_wall": [
+        26.08,
+        2.25,
+        15.7
+      ],
+      "actual_wax_top": [
+        26.381999999999998,
+        2.452,
+        15.7
+      ],
+      "minimum_fixture_height": 2.035
+    },
+    {
+      "group": "parish-chapel-west-wall-2",
+      "measured_wall": [
+        26.08,
+        2.25,
+        23.700001
+      ],
+      "actual_wax_top": [
+        26.381999999999998,
+        2.467,
+        23.7
+      ],
+      "minimum_fixture_height": 2.035
+    }
+  ],
+  "embedded_finishes": [
+    "Beckenburg site finish / Parish / confessional dark oak",
+    "Beckenburg site finish / Parish / Oxblood devotional wool",
+    "Beckenburg site finish / Parish / Forged wall iron"
+  ],
+  "duplicate_render_wall_faces": {
+    "Wall conversation-entry E": {
+      "retained_receivers": [
+        "Wall nave W"
+      ],
+      "world_axis": "X",
+      "trimmed_plane_triangle_counts": {
+        "17.92": 2,
+        "18.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Wall conversation-entry E.001": {
+      "retained_receivers": [
+        "Wall nave W.001"
+      ],
+      "world_axis": "X",
+      "trimmed_plane_triangle_counts": {
+        "17.92": 2,
+        "18.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Header conversation-entry E": {
+      "retained_receivers": [
+        "Header nave W"
+      ],
+      "world_axis": "X",
+      "trimmed_plane_triangle_counts": {
+        "17.92": 2,
+        "18.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Wall chapel W": {
+      "retained_receivers": [
+        "Wall nave E"
+      ],
+      "world_axis": "X",
+      "trimmed_plane_triangle_counts": {
+        "25.92": 2,
+        "26.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Wall chapel W.001": {
+      "retained_receivers": [
+        "Wall nave E.001"
+      ],
+      "world_axis": "X",
+      "trimmed_plane_triangle_counts": {
+        "25.92": 2,
+        "26.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Header chapel W": {
+      "retained_receivers": [
+        "Header nave E"
+      ],
+      "world_axis": "X",
+      "trimmed_plane_triangle_counts": {
+        "25.92": 2,
+        "26.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Header chapel W.002": {
+      "retained_receivers": [
+        "Wall nave E",
+        "Header nave E"
+      ],
+      "world_axis": "X",
+      "trimmed_plane_triangle_counts": {
+        "25.92": 2,
+        "26.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Wall vestry S": {
+      "retained_receivers": [
+        "Wall chapel N"
+      ],
+      "world_axis": "Z",
+      "trimmed_plane_triangle_counts": {
+        "13.92": 2,
+        "14.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Wall vestry S.001": {
+      "retained_receivers": [
+        "Wall chapel N.001"
+      ],
+      "world_axis": "Z",
+      "trimmed_plane_triangle_counts": {
+        "13.92": 2,
+        "14.08": 2
+      },
+      "measured_coverage_points": 264
+    },
+    "Header vestry S": {
+      "retained_receivers": [
+        "Header chapel N"
+      ],
+      "world_axis": "Z",
+      "trimmed_plane_triangle_counts": {
+        "13.92": 2,
+        "14.08": 2
+      },
+      "measured_coverage_points": 264
+    }
+  }
+}

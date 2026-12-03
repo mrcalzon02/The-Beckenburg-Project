@@ -1,0 +1,107 @@
+{
+  "source": {
+    "blackwater-site-finishes.glb": "63a4e42bc691cb283dc32b8bca9db73cf5ee7e0cd7ba329f18cd04e25a0a5fe8",
+    "blackwater-site-finishes.hcs2": "b0422bec8755f2a7fcfbe797ce5e296b764be3735b164ba00153ad4ce0777e4d",
+    "runtime-input.tsv": "7bb13f826ea890e2e3cedfd5922adbd47b7e2132c1da54099cf112df637fe867",
+    "door-schedule.tsv": "e211d1d2fb065c054c658b88feeb34f031f5a8aba8aeebabc9a8a1feff2c6047",
+    "electrical-schedule.tsv": "bd5eaa1091b867ea9133601247d88f54922466dd1d9678cebe0cd017239940ff",
+    "blackwater.water": "aff5c7744467cc5ce880756607be1738d075f1d72389f1b93ef8e89d48f3b61c"
+  },
+  "fitted": {
+    "blackwater-prop-polish.glb": "030d749dff61cbb0ee993e8bbf4b9624317f1093192ea0c0bdd7a7c6c9ea1368",
+    "blackwater-prop-polish.hcs2": "4af7b4be531ed864ff0d941600e2bc6735cac659fec28f50ec196b09f262f50c",
+    "runtime-input.tsv": "7bb13f826ea890e2e3cedfd5922adbd47b7e2132c1da54099cf112df637fe867",
+    "door-schedule.tsv": "e211d1d2fb065c054c658b88feeb34f031f5a8aba8aeebabc9a8a1feff2c6047",
+    "electrical-schedule.tsv": "bd5eaa1091b867ea9133601247d88f54922466dd1d9678cebe0cd017239940ff",
+    "blackwater.water": "aff5c7744467cc5ce880756607be1738d075f1d72389f1b93ef8e89d48f3b61c"
+  },
+  "source_furnishing_receipt_sha256": "ed9fe88ff0780e0f9663df242d9351ed1040033125b6c197bb88f771dc4b120a",
+  "initial_asset_library_roughs": {
+    "level_blockout_dam_valve_manifold": {
+      "path": "development/levels/primitive-props-v1/models/level_blockout_dam_valve_manifold.glb",
+      "sha256": "e5bcacdf6cf6f004c80cb94fcc3d031ab61780868f291a51e7fb1d33a27870ed"
+    },
+    "level_blockout_storage_shelf": {
+      "path": "development/levels/primitive-props-v1/models/level_blockout_storage_shelf.glb",
+      "sha256": "9e7baa1f1c128734b572d4e83de878db8ed2643eba544287eeb3034e74d88df1"
+    },
+    "level_blockout_rail_trackside_toolbox": {
+      "path": "development/levels/primitive-props-v1/models/level_blockout_rail_trackside_toolbox.glb",
+      "sha256": "5bcefd30fef8cea1d74d4bdbc2f8fde1a2ccacbf2c95494baf36e51d1e31a1e0"
+    }
+  },
+  "visible_ops_wall_interface_metres": [
+    [
+      38.66,
+      -9.39,
+      32.08
+    ],
+    [
+      40.67,
+      -9.39,
+      32.08
+    ]
+  ],
+  "preserved_collision_records": 825,
+  "scene_construction": {
+    "original_binary_bytes_preserved": 10985464,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      353,
+      1329,
+      1330
+    ]
+  },
+  "glb_bytes": 13286388,
+  "embedded_images": 62,
+  "geometry": [
+    {
+      "name": "Blackwater formed three-branch isolation manifold",
+      "bounds": [
+        [
+          38.450001,
+          -10.0,
+          32.078999
+        ],
+        [
+          40.849998,
+          -8.146,
+          32.840004
+        ]
+      ],
+      "collision_triangles": 3340
+    },
+    {
+      "name": "Blackwater open steel and ash service rack",
+      "bounds": [
+        [
+          36.625999,
+          -6.0,
+          56.775002
+        ],
+        [
+          37.374001,
+          -4.21,
+          58.424999
+        ]
+      ],
+      "collision_triangles": 2196
+    },
+    {
+      "name": "Blackwater oak and strapped field chest",
+      "bounds": [
+        [
+          36.833,
+          -6.0,
+          58.841
+        ],
+        [
+          37.509499,
+          -5.1585,
+          60.159
+        ]
+      ],
+      "collision_triangles": 652
+    }
+  ]
+}

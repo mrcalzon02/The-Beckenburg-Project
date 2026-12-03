@@ -1,0 +1,24 @@
+check	result
+native_after	07f62232bbd51eb3c03bedcc07aa4dab7b8e19b01826e4987555276c8c2e09ea
+vestry-door	PASS Original doorway and fully swept open and closed source
+L04	PASS Both postures and directions in the exact baseline and fitted mount
+L05	PASS Both postures and directions in the exact baseline and fitted mount
+L06	PASS Both postures and directions in the exact baseline and fitted mount
+L07	PASS Both postures and directions in the exact baseline and fitted mount
+L08	PASS Both postures and directions in the exact baseline and fitted mount
+L09	PASS Both postures and directions in the exact baseline and fitted mount
+L10	PASS Both postures and directions in the exact baseline and fitted mount
+L12	PASS Both postures and directions in the exact baseline and fitted mount
+L13	PASS Both postures and directions in the exact baseline and fitted mount
+L14	PASS Both postures and directions in the exact baseline and fitted mount
+L15	PASS Both postures and directions in the exact baseline and fitted mount
+L18	PASS Both postures and directions in the exact baseline and fitted mount
+office-desk	PASS Both postures and directions in the exact baseline and fitted mount
+office-cabinet	PASS Both postures and directions in the exact baseline and fitted mount
+consultation-north	PASS Both postures and directions in the exact baseline and fitted mount
+consultation-south	PASS Both postures and directions in the exact baseline and fitted mount
+consultation-table	PASS Both postures and directions in the exact baseline and fitted mount
+wash-basin	PASS Both postures and directions in the exact baseline and fitted mount
+vestment-wardrobe	PASS Both postures and directions in the exact baseline and fitted mount
+working-geometry	PASS Opposing visitor sightline, four accessible collision faces, and storage occupancy
+matched-views	PASS Four exact player-height before and fitted camera pairs

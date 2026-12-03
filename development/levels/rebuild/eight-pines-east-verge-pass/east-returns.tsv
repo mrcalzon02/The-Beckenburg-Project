@@ -1,0 +1,9 @@
+return	start_x	start_z	crouch	end_x	end_z	owner	native_contact	sight
+south	54.35	53.10	false	54.3500	53.5900	12	true	terrain-site:surface@0.8418
+south	54.45	53.10	false	54.4500	53.4500	12	true	terrain-site:surface@0.7422
+south	54.35	53.10	true	54.3500	53.6600	12	true	terrain-site:surface@0.8887
+south	54.45	53.10	true	54.4500	53.5200	12	true	terrain-site:surface@0.7891
+north	54.35	21.05	false	54.3500	20.3500	12	true	terrain-site:surface@1.0664
+north	54.45	21.05	false	54.4500	20.5600	12	true	terrain-site:surface@0.9370
+north	54.35	21.05	true	54.3500	20.2800	12	true	terrain-site:surface@1.1567
+north	54.45	21.05	true	54.4500	20.4200	12	true	terrain-site:surface@1.0275

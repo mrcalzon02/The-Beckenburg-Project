@@ -23,7 +23,10 @@ final class SurveyedNativeLevel {
     private SurveyedNativeLevel() {}
 
     static Source load(String id, String stem, String prefix, String ambience) {
-        String directory = "/org/beckenburg/sites/" + id + "/";
+        return load(id, stem, prefix, ambience, "/org/beckenburg/sites/" + id + "/");
+    }
+
+    static Source load(String id, String stem, String prefix, String ambience, String directory) {
         String name = MissionSites.byId(id.toUpperCase(java.util.Locale.ROOT)).title();
         try (var layout = resource(directory, "runtime-input.tsv"); var schedule = resource(directory, "door-schedule.tsv");
              var model = resource(directory, stem + ".glb"); var physics = resource(directory, stem + ".hcs2")) {
@@ -51,6 +54,7 @@ final class SurveyedNativeLevel {
         var portals = new ArrayList<Portal>();
         var sockets = new ArrayList<Socket>();
         var treads = new HashSet<String>();
+        var loose = new LooseClutter.NativePlacements();
         for (var row : layout) {
             switch (row[0]) {
                 case "ROOM", "SPACE" -> {
@@ -75,6 +79,7 @@ final class SurveyedNativeLevel {
                     d(row, 5), d(row, 6), d(row, 7), row[8]));
                 case "COVER" -> sockets.add(new Socket(row[1], "hide", n(row, 2), d(row, 3), d(row, 4),
                     d(row, 5), d(row, 6), "walk-in-cupboard"));
+                case "LOOSE" -> sockets.add(loose.add(id,row));
                 case "SOURCE", "DOCK", "POINT" -> { }
                 default -> throw new IOException(name + " has an unknown runtime record " + row[0]);
             }
@@ -88,6 +93,7 @@ final class SurveyedNativeLevel {
             portals.add(portal);
         }
         var scene = NativeInvestigationScene.read(model, hashes[1], collision, hashes[2], treads, spaces, frames);
+        loose.verify(scene);
         var van = new VanStaging(new VanStaging.Placement(dock.x(), dock.y(), dock.z(), dock.yaw()));
         var lip = van.world(0, VanStaging.FRONT);
         rooms[14] = new Room(14, "Expedition van", dock.x() - 1.26, dock.z() - 3, dock.x() + 1.26,

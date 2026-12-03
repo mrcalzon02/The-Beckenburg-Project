@@ -168,6 +168,8 @@ Populate major equipment and furniture in work sequences: receive -> store -> pr
 
 Create new assets only for demonstrated gaps after library search and fit inspection. Reuse a boiler as a boiler, not as a stretched substitute for a different industrial plant. Keep clean masters and licensed source boundaries intact. Do not place investigator loadout equipment as fake room decoration.
 
+Record the working front of each asymmetric model from its actual geometry. Seat fronts should point toward their table, hearth, screen or audience. Cabinet doors and workstations should face a supported working aisle. Check the imported world orientation, room purpose, seated sightline, accessible working edge and door or drawer clearance in the packaged scene. A furniture count alone leaves these checks open.
+
 **Deliverables:** Asset-to-function assignments, actual supported furniture placements, shared gap backlog and restrained rough dressing across all maps.
 
 **Exit:** Essential room activities are recognizable from space and major objects. No random prop quota, unsupported clutter, blocked door/ritual/hiding space, or accidental physical trap. Repeat route and interaction checks after furnishing.
@@ -175,6 +177,10 @@ Create new assets only for demonstrated gaps after library search and fit inspec
 ### S08 — Refine construction and material identity
 
 **Work:** First complete frames, skirtings, sills, joints, fasteners, brackets, conduits and purposeful built-in fittings. Then refine material scale, normals, UV seams, roughness and transitions under actual room lighting. Prioritize silhouette and construction readability at player distance. Check ceiling/floor corners, window returns and adjacent light states; do not bury bad joins under clutter or darkness.
+
+Build a location-specific floor finish room by room on measured surfaces. Bake traffic lanes, tracked dirt, floor joints, repairs and small debris from the actual entrances, work zones and furniture. Carry the same approach into wall and object surfaces using their own exposure and touch patterns. Bake tangent-space normals from the relief pass and review both near detail and mip transitions in gameplay. Reserve low-poly pieces for debris that needs recognizable volume or interaction. Verify depth and collision against the previous construction after each material pass.
+
+Start a room's surface pass after its S07 furnishing review verifies the furniture, equipment, supports and working clearances in the packaged scene. Use the actual placement record to derive wear and dirt. Hold the first Morrow and Blackthorn floor studies as prior render experiments while furnishing is reviewed. Continue fitting the other rooms before expanding surface work.
 
 Build shared kits by actual function/material family: domestic fittings, institutional sanitation, secure cells, timber camp structures, dock equipment, industrial service hardware and fixtures. Batch asset production after site dimensions are known, then inspect fit independently in each location. Shared fixes invalidate affected site evidence and reopen relevant gates.
 

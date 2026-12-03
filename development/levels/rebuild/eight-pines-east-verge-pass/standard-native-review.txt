@@ -1,0 +1,2 @@
+RETAINED routes=4518 west/south controls=24 south jump checks=444 east tests=744 return jumps=32 failures=0
+CONTROL normal sprint Jump[end=Vec[x=57.42250000000011, y=0.012406128104777297, z=37.0], furthest=57.42250000000011, landed=true, owner=-1] -> Jump[end=Vec[x=54.865000000000016, y=-0.052000001072883606, z=37.0], furthest=54.865000000000016, landed=true, owner=12]

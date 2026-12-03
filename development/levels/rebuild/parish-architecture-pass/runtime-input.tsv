@@ -1,0 +1,125 @@
+ROOM	nave	0	18	12	26	26	0	8.36	false	Forty-place nave with centre and side aisles	22	0	20
+SPACE	rear-nave	0	18	26	26	34	0	3	false
+ROOM	vestibule	1	18	34	26	39	0	3	false	Weather vestibule and arrival	22	0	36.5
+ROOM	parish-lobby	2	13	30	18	34	0	3	false	Parish work approach	16	0	32
+SPACE	office	2	10	26	15	30	0	3	false
+SPACE	records	2	15	26	18	30	0	3	false
+SPACE	parish-wc	2	10	30	13	34	0	3	false
+ROOM	conversation-entry	3	14	18	18	26	0	3	false	Quiet conversation waiting and access	16	0	22
+SPACE	confessional	3	10	18	14	22	0	3	false
+SPACE	consultation	3	10	22	14	26	0	3	false
+ROOM	chancel	4	18	6	26	12	0	5	false	Chancel and supported altar arrangement	22	0	9
+ROOM	chapel	5	26	14	34	26	0	4	false	Side chapel and quiet remembrance	30	0	20
+ROOM	vestry	6	26	6	31	14	0	3	false	Vestment preparation and service work	28.5	0	10
+SPACE	vestry-wash	6	31	6	34	10	0	3	false
+SPACE	vestments	6	31	10	34	14	0	3	false
+SPACE	crypt-entry	11	26	26	34	34	0	3	false
+SPACE	choir-stair	7	18	26	21	34	3	3	false
+ROOM	choir	7	21	26	26	34	3	3	false	Choir seating and music stands	23.5	3	30
+ROOM	tower-stair	8	10	26	18	34	3	3	false	Tower stair and protected side bypass	14	3	33.1
+ROOM	music-entry	9	26	26	29	34	3	3	false	Music and organ service approach	27.5	3	30
+SPACE	music-archive	9	29	26	34	30	3	3	false
+SPACE	organ-service	9	29	30	34	34	3	3	false
+ROOM	belfry	10	10	26	18	34	6	3	false	Bell frame with guarded inspection access	14	6	29
+SPACE	crypt-stair	11	26	26	34	34	-3	3	false
+SPACE	crypt-aisle	11	22	12	26	34	-3	3	false
+ROOM	crypt-memorial	11	10	26	22	34	-3	3	false	Crypt memorial chamber and clear rite bay	16	-3	30
+SPACE	vault-west-a	11	10	12	16	26	-3	3	false
+SPACE	vault-west-b	11	16	12	22	26	-3	3	false
+SPACE	vault-east	11	26	12	34	26	-3	3	false
+SPACE	vault-north	11	10	6	34	12	-3	3	false
+ROOM	grounds	12	4	0	40	39	0	12	true	Churchyard and cemetery envelope	7	0.029297322034835815	7
+ROOM	entry	13	1	39	44	58.4	0	12	true	Churchyard gate and entrance approach	22	0	45
+SPACE	stage	13	14	45	30	58	0	3	true
+STEP	CHURCH bay L33 tread 1
+STEP	CHURCH bay L33 tread 2
+STEP	CHURCH bay L33 tread 3
+STEP	CHURCH bay L33 tread 4
+STEP	CHURCH bay L33 tread 5
+STEP	CHURCH bay L33 tread 6
+STEP	CHURCH bay L33 tread 7
+STEP	CHURCH bay L33 tread 8
+STEP	CHURCH bay L33 tread 9
+STEP	CHURCH bay L33 tread 10
+STEP	CHURCH bay L33 tread 11
+STEP	CHURCH bay L33 tread 12
+STEP	CHURCH bay L33 tread 13
+STEP	CHURCH bay L33 tread 14
+STEP	CHURCH bay L33 tread 15
+STEP	CHURCH bay L33 tread 16
+STEP	CHURCH bay L33 tread 17
+STEP	CHURCH bay L34 tread 1
+STEP	CHURCH bay L34 tread 2
+STEP	CHURCH bay L34 tread 3
+STEP	CHURCH bay L34 tread 4
+STEP	CHURCH bay L34 tread 5
+STEP	CHURCH bay L34 tread 6
+STEP	CHURCH bay L34 tread 7
+STEP	CHURCH bay L34 tread 8
+STEP	CHURCH bay L34 tread 9
+STEP	CHURCH bay L34 tread 10
+STEP	CHURCH bay L34 tread 11
+STEP	CHURCH bay L34 tread 12
+STEP	CHURCH bay L34 tread 13
+STEP	CHURCH bay L34 tread 14
+STEP	CHURCH bay L34 tread 15
+STEP	CHURCH bay L34 tread 16
+STEP	CHURCH bay L34 tread 17
+STEP	CHURCH bay L35 tread 1
+STEP	CHURCH bay L35 tread 2
+STEP	CHURCH bay L35 tread 3
+STEP	CHURCH bay L35 tread 4
+STEP	CHURCH bay L35 tread 5
+STEP	CHURCH bay L35 tread 6
+STEP	CHURCH bay L35 tread 7
+STEP	CHURCH bay L35 tread 8
+STEP	CHURCH bay L35 tread 9
+STEP	CHURCH bay L35 tread 10
+STEP	CHURCH bay L35 tread 11
+STEP	CHURCH bay L35 tread 12
+STEP	CHURCH bay L35 tread 13
+STEP	CHURCH bay L35 tread 14
+STEP	CHURCH bay L35 tread 15
+STEP	CHURCH bay L35 tread 16
+STEP	CHURCH bay L35 tread 17
+RITUAL	banishment	5	30	0	20
+RITUAL	cleansing	11	16	-3	30
+RITUAL	absolution	12	7	0.029297322034835815	7
+OPEN	1603	1	0	22	0	34	1.2	z	trail
+OPEN	1604	0	2	18	0	32	1.2	x	trail
+OPEN	1608	0	3	18	0	22	1.2	x	trail
+OPEN	1611	0	5	26	0	20	1.2	x	trail
+OPEN	1612	4	6	26	0	9	1.2	x	trail
+OPEN	1613	6	5	28.5	0	14	1.2	z	trail
+OPEN	1630	12	13	32.3	0	35.91	1.15	z	trail
+OPEN	1632	0	4	22	0	12	4	z	trail
+OPEN	1633	0	7	19.5	0	27.6	1.3	x	stair
+OPEN	1634	8	10	16.5	6	32.4	1.3	x	stair
+OPEN	1699	13	14	19.872	0.5	51	1.32	x	trail
+POINT	18.372	0	51	arrival
+POINT	19.5	0	47	arrival
+POINT	22	0	45	arrival
+POINT	22	0	39	arrival
+POINT	22	0	30	L33
+POINT	22	0	26.8	L33
+POINT	19.5	0	26.8	L33
+POINT	19.5	0	27.6	L33
+POINT	19.5	3	32.4	L33
+POINT	19.5	3	33.1	L33
+POINT	14	3	30	L34
+POINT	14	3	26.8	L34
+POINT	16.5	3	26.8	L34
+POINT	16.5	3	27.6	L34
+POINT	16.5	6	32.4	L34
+POINT	16.5	6	33.1	L34
+POINT	14	6	33.1	L34
+POINT	14	6	30	L34
+POINT	30	-3	30	L35
+POINT	30	-3	26.8	L35
+POINT	31.5	-3	26.8	L35
+POINT	31.5	-3	27.6	L35
+POINT	31.5	0	32.4	L35
+POINT	31.5	0	33.1	L35
+POINT	29	0	33.1	L35
+POINT	29	0	30	L35
+POINT	30	0	30	L35

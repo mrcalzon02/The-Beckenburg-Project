@@ -56,7 +56,14 @@ public final class AuthoredSitePhysicsTest {
   try{AuthoredSitePhysics.read(new ByteArrayInputStream(bytes),"00",List.of());throw new AssertionError("accepted wrong hash");}catch(IOException expected){checks++;}
   bad(Arrays.copyOf(bytes,bytes.length-1),"truncation");bad(Arrays.copyOf(bytes,bytes.length+1),"trailing data");
   byte[] legacy=bytes.clone();legacy[3]=0x31;bad(legacy,"old stale HCS1 payload");
-  bad(encode(List.of(new Part("flags",false,List.of(new Face(new Vec(0,0,0),new Vec(0,0,1),new Vec(1,0,0),8))))),"unknown surface flags");
+  var table=new Part("tabletop",false,List.of(new Face(new Vec(-1,.64,-1),new Vec(-1,.64,1),new Vec(1,.64,1),
+      AuthoredSitePhysics.BODY|AuthoredSitePhysics.OPTICAL|AuthoredSitePhysics.LOOSE_SUPPORT)));
+  var room=read(encode(List.of(floor(0),table)),List.of());
+  check(room.support(-.5,.5,.64,.02)==null,"tabletop is not walking support");
+  check(Math.abs(room.supportForLooseObject(-.5,.5,.64,.02).y()-.64)<1e-6,"loose object rests on the authored tabletop");
+  check(room.supportForLooseObject(-.5,.5,0,.02).y()==0,"loose object also rests on ordinary flooring");
+  bad(encode(List.of(new Part("flags",false,List.of(new Face(new Vec(0,0,0),new Vec(0,0,1),new Vec(1,0,0),20))))),"unknown surface flags");
+  bad(encode(List.of(new Part("unphysical table",false,List.of(new Face(new Vec(0,0,0),new Vec(0,0,1),new Vec(1,0,0),8))))),"loose support without body surface");
   bad(encode(List.of(new Part("unphysical floor",false,List.of(new Face(new Vec(0,0,0),new Vec(0,0,1),new Vec(1,0,0),1))))),"support without body surface");
   bad(encode(List.of(new Part("bad vertex",false,List.of(new Face(new Vec(Double.NaN,0,0),new Vec(0,0,1),new Vec(1,0,0),6))))),"nonfinite vertex");
   bad(encode(List.of(new Part("empty triangle",false,List.of(new Face(new Vec(0,0,0),new Vec(0,0,0),new Vec(1,0,0),6))))),"degenerate triangle");

@@ -75,6 +75,9 @@ final class AuthoredTestSupport {
         double sign=(p.alongX()?Math.signum((inside.z0()+inside.z1())/2-p.z()):Math.signum((inside.x0()+inside.x1())/2-p.x()))*(r.outside()?-1:1);
         return new LevelDefinition.Vec(p.x()+(p.alongX()?0:sign*distance),p.y(),p.z()+(p.alongX()?sign*distance:0));
     }
+    static boolean eyeLineOfSight(HouseMap map,LevelDefinition.Vec from,LevelDefinition.Vec to){
+        return map.clearLineOfSight(from.x(),from.y()+1.3,from.z(),to.x(),to.y()+1.3,to.z());
+    }
     /** Deliberate unit-test fixture placement; movement under test still uses host authority. */
     static void place(HouseMap map,LanWorld world,int seat,LevelDefinition.Vec p){
         if(!map.traversable(p.x(),p.y(),p.z()))throw new AssertionError("Blocked fixture "+p);

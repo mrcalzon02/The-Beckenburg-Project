@@ -1,0 +1,34 @@
+{
+  "windows": {
+    "archive_sha256": "12093d56c697e2f37776a5f2bd6b57d928b22a14046f27089e189e9c5c9da043",
+    "signed_resource_sha256": {
+      "org/beckenburg/sites/wld-13/refuse/greywater-review.glb": "375bf936ebadc44a3c66631f7d52f2abf45295151f080a5df7638a1195819be8",
+      "org/beckenburg/sites/wld-13/refuse/greywater-review.hcs2": "481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df",
+      "org/beckenburg/sites/wld-13/refuse/runtime-input.tsv": "7fca4c7d4f8e1b2a0e86c8dbcb213ffa553177cb4b3882179cb1b64f255db3fa",
+      "org/beckenburg/sites/wld-13/refuse/door-schedule.tsv": "7cceb30e164fcd17aff107104576f6bbe904bff13410053f9606d8224cf58926",
+      "org/beckenburg/sites/wld-13/refuse/source-hashes.tsv": "48978651ed3a7c4ab83584cfcc24f62a253f47c2567cf9084e8c1e7b78fcf7b3",
+      "org/beckenburg/models/level_loose_fish_tin_worn.glb": "3c58d7b3a87be589cdf53aa2ba93ea413df3d2c106710891deefe0649080bccf"
+    }
+  },
+  "opengl": {
+    "archive_sha256": "e30355b49155485c84834ab908be45e217ac0fbdd57d33bcfef777f3dcc6053c",
+    "signed_resource_sha256": {
+      "org/beckenburg/sites/wld-13/refuse/greywater-review.glb": "375bf936ebadc44a3c66631f7d52f2abf45295151f080a5df7638a1195819be8",
+      "org/beckenburg/sites/wld-13/refuse/greywater-review.hcs2": "481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df",
+      "org/beckenburg/sites/wld-13/refuse/runtime-input.tsv": "7fca4c7d4f8e1b2a0e86c8dbcb213ffa553177cb4b3882179cb1b64f255db3fa",
+      "org/beckenburg/sites/wld-13/refuse/door-schedule.tsv": "7cceb30e164fcd17aff107104576f6bbe904bff13410053f9606d8224cf58926",
+      "org/beckenburg/sites/wld-13/refuse/source-hashes.tsv": "48978651ed3a7c4ab83584cfcc24f62a253f47c2567cf9084e8c1e7b78fcf7b3",
+      "org/beckenburg/models/level_loose_fish_tin_worn.glb": "3c58d7b3a87be589cdf53aa2ba93ea413df3d2c106710891deefe0649080bccf"
+    }
+  },
+  "matched_rtx": {
+    "positions": 65,
+    "first_texture_upload_bytes": 30301376,
+    "first_vbo_upload_bytes": 3656064,
+    "first_mip_chains": 16,
+    "matched_png_sha256": {
+      "work-aisle-16.png": "e0caacdb1957b78f216b5b291a35bcce8664457812800aef6f6fd4a3491ebf38",
+      "work-aisle-48.png": "e0caacdb1957b78f216b5b291a35bcce8664457812800aef6f6fd4a3491ebf38"
+    }
+  }
+}

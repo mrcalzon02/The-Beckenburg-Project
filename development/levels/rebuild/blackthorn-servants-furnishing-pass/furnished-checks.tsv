@@ -1,0 +1,9 @@
+check	result
+collision_sha256	1702d0d7e98f51f95cd74b5e2d0cdbb8ffede1560ac197da910a1975106ad5f5
+fixture_components	PASS 15 accountable native parts and 11 occupied footprints
+work_faces	PASS 14 supported work positions, including both taps and all six drawer pulls
+circulation	PASS 15 supported routes in both directions and postures
+pantry	PASS Retained context ownership and solid kitchen doorway
+render_kitchen	PASS 18525 pixels changed from the identical supported camera
+render_scullery	PASS 11437 pixels changed from the identical supported camera
+render_pantry	PASS 62866 pixels changed from the identical supported camera

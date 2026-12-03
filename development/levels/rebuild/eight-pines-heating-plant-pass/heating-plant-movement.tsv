@@ -1,0 +1,65 @@
+route	crouched	reversed	held_closed	complete	last_supported	blocked	prior_equal
+laundry to plant	false	false	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+laundry to plant	false	false	1403	false	Vec[x=42.5, y=0.0, z=45.6865671641791]	Vec[x=42.5, y=0.0, z=45.73134328358209]	true
+laundry to plant	false	true	0	true	Vec[x=42.5, y=0.0, z=43.0]	null	true
+laundry to plant	false	true	1403	false	Vec[x=42.5, y=0.0, z=46.3134328358209]	Vec[x=42.5, y=0.0, z=46.26865671641791]	true
+laundry to plant	true	false	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+laundry to plant	true	false	1403	false	Vec[x=42.5, y=0.0, z=45.73134328358209]	Vec[x=42.5, y=0.0, z=45.776119402985074]	true
+laundry to plant	true	true	0	true	Vec[x=42.5, y=0.0, z=43.0]	null	true
+laundry to plant	true	true	1403	false	Vec[x=42.5, y=0.0, z=46.26865671641791]	Vec[x=42.5, y=0.0, z=46.223880597014926]	true
+plant to service	false	false	0	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	null	true
+plant to service	false	false	1405	false	Vec[x=45.55820105820106, y=0.0, z=49.0]	Vec[x=45.6031746031746, y=0.0, z=49.0]	true
+plant to service	false	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+plant to service	false	true	1405	false	Vec[x=46.18783068783069, y=5.685185294903872E-9, z=49.0]	Vec[x=46.142857142857146, y=5.685185294903872E-9, z=49.0]	true
+plant to service	true	false	0	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	null	true
+plant to service	true	false	1405	false	Vec[x=45.6031746031746, y=0.0, z=49.0]	Vec[x=45.648148148148145, y=0.0, z=49.0]	true
+plant to service	true	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+plant to service	true	true	1405	false	Vec[x=46.142857142857146, y=6.000000115794311E-9, z=49.0]	Vec[x=46.097883597883595, y=6.000000115794311E-9, z=49.0]	true
+generator access	false	false	0	true	Vec[x=44.2, y=0.0, z=48.5]	null	true
+generator access	false	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+generator access	true	false	0	true	Vec[x=44.2, y=0.0, z=48.5]	null	true
+generator access	true	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+breaker access	false	false	0	true	Vec[x=41.15, y=0.0, z=50.64]	null	true
+breaker access	false	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+breaker access	true	false	0	true	Vec[x=41.15, y=0.0, z=50.64]	null	true
+breaker access	true	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+plant switch access	false	false	0	true	Vec[x=43.8, y=0.0, z=51.3]	null	true
+plant switch access	false	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+plant switch access	true	false	0	true	Vec[x=43.8, y=0.0, z=51.3]	null	true
+plant switch access	true	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+boiler working access	false	false	0	true	Vec[x=40.79, y=0.0, z=48.9]	null	true
+boiler working access	false	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+boiler working access	true	false	0	true	Vec[x=40.79, y=0.0, z=48.9]	null	true
+boiler working access	true	true	0	true	Vec[x=42.5, y=0.0, z=49.0]	null	true
+generator/boiler aisle 42.1	false	false	0	true	Vec[x=42.1, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.1	false	true	0	true	Vec[x=42.1, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.1	true	false	0	true	Vec[x=42.1, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.1	true	true	0	true	Vec[x=42.1, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.3	false	false	0	true	Vec[x=42.3, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.3	false	true	0	true	Vec[x=42.3, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.3	true	false	0	true	Vec[x=42.3, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.3	true	true	0	true	Vec[x=42.3, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.5	false	false	0	true	Vec[x=42.5, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.5	false	true	0	true	Vec[x=42.5, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.5	true	false	0	true	Vec[x=42.5, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.5	true	true	0	true	Vec[x=42.5, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.7	false	false	0	true	Vec[x=42.7, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.7	false	true	0	true	Vec[x=42.7, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.7	true	false	0	true	Vec[x=42.7, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.7	true	true	0	true	Vec[x=42.7, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.9	false	false	0	true	Vec[x=42.9, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.9	false	true	0	true	Vec[x=42.9, y=0.0, z=47.69]	null	true
+generator/boiler aisle 42.9	true	false	0	true	Vec[x=42.9, y=0.0, z=48.7]	null	true
+generator/boiler aisle 42.9	true	true	0	true	Vec[x=42.9, y=0.0, z=47.69]	null	true
+generator/boiler aisle 43.1	false	false	0	true	Vec[x=43.1, y=0.0, z=48.7]	null	true
+generator/boiler aisle 43.1	false	true	0	true	Vec[x=43.1, y=0.0, z=47.69]	null	true
+generator/boiler aisle 43.1	true	false	0	true	Vec[x=43.1, y=0.0, z=48.7]	null	true
+generator/boiler aisle 43.1	true	true	0	true	Vec[x=43.1, y=0.0, z=47.69]	null	true
+boiler body control	false	false	0	false	Vec[x=40.65736842105263, y=0.0, z=48.9]	Vec[x=40.613157894736844, y=0.0, z=48.9]	false
+GENERATOR aim	false	false	0	true	Vec[x=44.2, y=0.0, z=49.04]	Target[kind=GENERATOR, id=pines-generator, name=Start / stop diesel generator, distance=1.5262887609485658]	true
+BREAKER aim	false	false	0	true	Vec[x=41.15, y=0.0, z=50.1]	Target[kind=BREAKER, id=pines-breaker, name=Electrical breaker, distance=1.229784853339633]	true
+SWITCH aim	false	false	0	true	Vec[x=43.8, y=0.0, z=51.3]	Target[kind=SWITCH, id=11, name=Heating and service room light switch, distance=0.5710420307750635]	true
+boiler body control	true	false	0	false	Vec[x=40.65736842105263, y=0.0, z=48.9]	Vec[x=40.613157894736844, y=0.0, z=48.9]	false
+GENERATOR aim	true	false	0	true	Vec[x=44.2, y=0.0, z=49.04]	Target[kind=GENERATOR, id=pines-generator, name=Start / stop diesel generator, distance=1.164391356874519]	true
+BREAKER aim	true	false	0	true	Vec[x=41.15, y=0.0, z=50.1]	Target[kind=BREAKER, id=pines-breaker, name=Electrical breaker, distance=0.9954422075872696]	true
+SWITCH aim	true	false	0	true	Vec[x=43.8, y=0.0, z=51.3]	Target[kind=SWITCH, id=11, name=Heating and service room light switch, distance=0.5428429748107995]	true

@@ -1,0 +1,9 @@
+check	result
+named_revision	5fbc699368ff1eeb093700664f07f423e185f81a5ced77cad80dcf8fbf2dd3cd-70534907b585b21c
+collision_sha256	6b4407d2bb1807127044085c9b1caa0fa049149621a12b10cf37d375a96f2920
+mine-shack-cupboard	PASS Walk-in protection at two interior depths standing and crouched; hide, reveal and exit verified
+mine-assay-cupboard	PASS Walk-in protection at two interior depths standing and crouched; hide, reveal and exit verified
+mine-wash-cupboard	PASS Walk-in protection at two interior depths standing and crouched; hide, reveal and exit verified
+haul_anchor	PASS Headhouse doors, level threshold and two haul flights reached the -6 m anchor; the observed EMF and ward replicated
+ventilation_return	PASS The eastbound ventilation flights returned from -6 m through a supported landing and operating headhouse door
+wash_house_rite	PASS CLEANSED reported to all three peers; 479 credits and 146 XP

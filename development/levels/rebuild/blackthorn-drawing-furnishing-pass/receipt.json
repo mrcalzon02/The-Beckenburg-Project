@@ -1,0 +1,33 @@
+{
+  "game_archive_sha256": "07b887956709d378b663a8e19cd68469ff219172b2a3ec432b6dcf8a60eaec59",
+  "resources": {
+    "blackthorn-servants-dining-and-drawing.glb": "9f162769bf0200be54f02b8d4d175354443d9769dd8ab2e2a77f1c8e9e5652b5",
+    "blackthorn-servants-dining-and-drawing.hcs2": "7dbe175bc68a0124d8547640836b0682b122bda004bcd95651c4739972dcd4b1",
+    "runtime-input.tsv": "64e0af737417ffcca2bcedf8aedc887fa3dca8c1bd0ec6583feef079469e5998",
+    "door-schedule.tsv": "b9d7d57b72a18acce09a9c7b786bcf4473034acdd4a36f4f71d5c05a9c2138a2",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "placement_receipt_sha256": "e593024b04157122f411803b2e9a8ffc3d497dd1cea7939de1d5a17e9df28dd9",
+  "evidence": {
+    "drawing-checks.tsv": "a260675a1234635d0de7784c0db8011eac3db0046c3e7080a7c310483c80e153",
+    "blackthorn-drawing-original.png": "4bd3faef21e2c52719bbc3a7a77bda15d0757ac8d6d1d57f9a2f5b2557cb0c6a",
+    "blackthorn-drawing-furnished.png": "98ee941bd000dec5534f5335666722eba5c938167fae0b874a2920ce0b899b2b",
+    "blackthorn-drawing-reception-original.png": "c69c21388b7289ba4ceb288ee968d602ac8d9295824c6928274025b65decd1de",
+    "blackthorn-drawing-reception-furnished.png": "90c2cb8c20b7fd3a2682f039604f3cc64e53d207e12241001ab1da1b5e127a62"
+  },
+  "standard_windows_package": {
+    "game_archive_sha256": "90c791c8a2d7f3a73676c75d5de30c58572c2fbe17b448a1037a72d759568f93",
+    "verifier_receipt_sha256": "e6aaae13d04c0ccad2a26b1e89a01d66590487f35849e7e02bf00a37ab4f839a",
+    "native_resources_drawing_checks_and_all_four_views_match_isolated": true,
+    "retained_variants": {
+      "dining": {
+        "verifier_receipt_sha256": "f6ebd59897067eddf3f0c124926958a6043f9a6eb7981ed35bd7c782b4a51db6",
+        "checks_and_views_match_existing_evidence": true
+      },
+      "servants": {
+        "verifier_receipt_sha256": "77ad125165790a0f0fa527d45ec6afdf581c31d4d24d23eab6b9f4ab9adfdb3b",
+        "checks_and_views_match_existing_evidence": true
+      }
+    }
+  }
+}

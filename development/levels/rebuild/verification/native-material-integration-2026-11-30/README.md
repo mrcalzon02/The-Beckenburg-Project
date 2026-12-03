@@ -1,0 +1,7 @@
+# Native maps and material integration
+
+The standard Windows archive `f230950baea65d5677974d5dc505de4f0ba3c0b582293df14199091b4d1edab1` passed the normal `build.cmd e2e` path. Three independent TCP peers joined, gathered evidence, identified the spirit, placed a ward, and received the Absolution settlement. The portable Windows executable `f9a23e363f9c04f8446ed321867d17dacd64f1943f01ec0c2a469343febd4ff5` reported both the ready and Castle home phases from an isolated profile.
+
+The same Windows archive passed Morrow Point authoring and recovery, the static-world mip policy, Castle editor geometry and Castle door shadow locality. [St. Brigid Parish](../../parish-runtime-review/verification.json) passed all eight packaged review checks, including Solo and three LAN peers. The Parish adapter is opt-in. Its service, editor and complete case gates remain open.
+
+The standard shaded GPU archive `73433aed8e49f76f6898a95d2f91e5693aba969d2d69270840299c1d4649ef88` passed the [Morrow floor comparison](../morrow-entrance-floor-2026-11-30/README.md). [Castle first-draw measurements](../../../../performance/hardware/2026-11-30-castle-shadow-slabs/README.md) record cold local draw times, exact framebuffer parity and changed-floor shadow controls. The [Blackthorn kitchen material](../../blackthorn-kitchen-floor-pass/README.md) and [door fits](../../blackthorn-fitted-door-pass/README.md) are measured source reviews.

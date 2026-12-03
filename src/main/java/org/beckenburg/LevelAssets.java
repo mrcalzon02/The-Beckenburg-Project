@@ -20,6 +20,8 @@ public final class LevelAssets {
     public static final Set<String> AUTHORED_SURFACES=Set.of(
         "level_county_campaign_board", // approved fixed Castle campaign-map billboard (editor-visible)
         "level_house_fridge_worn",
+        "level_loose_fish_tin_worn",
+        "level_work_timber_offcuts",
         "level_castle_keeper_statue",
         "level_castle_training_banishment","level_castle_training_cleansing","level_castle_training_absolution",
         "level_workbench","level_workbench_worn",

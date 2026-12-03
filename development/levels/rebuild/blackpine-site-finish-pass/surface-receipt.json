@@ -1,0 +1,1269 @@
+{
+  "source_archive_sha256": "3da15f36590ae26aba6f2849871e20e5f211d54ab1ff70c8895ed2b2a0551e69",
+  "source_revision": "blackpine-camp-furnishings-v1-305b1ad2437e78f0",
+  "references": {
+    "assets/runtime/mission-board/wld-01.png": "99c8b97ebf3877004a738759be8604d3870cfa734ccf2ca762a1aefb3554fa7b",
+    "development/levels/model-requirements/wld-01.md": "4057a8bbd29e87de2abc9a6b96909d9a70e3cf1f0fc4f1dd2dd6bff63131828b",
+    "development/levels/rebuild/blackpine-functional-furnishing-pass/placements.tsv": "0c1a32ba8f5b90765ad05f1e78086fdcc6fcaa90b08dbb59fd51500430882bf5"
+  },
+  "rooms": {
+    "2": [
+      "mess hall",
+      [
+        14,
+        36,
+        22,
+        46
+      ],
+      "scrubbed fir mess planks",
+      "smoke-marked ochre lining",
+      [
+        111,
+        89,
+        69
+      ],
+      [
+        142,
+        119,
+        85
+      ],
+      [
+        [
+          0.72,
+          [
+            [
+              18,
+              36
+            ],
+            [
+              18,
+              39.6
+            ],
+            [
+              18,
+              46
+            ]
+          ]
+        ],
+        [
+          0.87,
+          [
+            [
+              14,
+              40
+            ],
+            [
+              17.8,
+              40.6
+            ],
+            [
+              18,
+              41
+            ]
+          ]
+        ],
+        [
+          0.45,
+          [
+            [
+              18,
+              39.1
+            ],
+            [
+              19.05,
+              38.9
+            ],
+            [
+              19.4,
+              38.65
+            ]
+          ]
+        ],
+        [
+          0.54,
+          [
+            [
+              18,
+              43.8
+            ],
+            [
+              19.07,
+              44
+            ],
+            [
+              19.43,
+              44.6
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          19.7,
+          36.74,
+          0.88,
+          0.34
+        ],
+        [
+          19.7,
+          37.7,
+          0.85,
+          0.55
+        ],
+        [
+          19.7,
+          38.65,
+          0.88,
+          0.34
+        ],
+        [
+          20.42,
+          43.06,
+          0.88,
+          0.34
+        ],
+        [
+          20.42,
+          44.22,
+          0.85,
+          0.55
+        ],
+        [
+          20.42,
+          45.38,
+          0.88,
+          0.34
+        ]
+      ],
+      [
+        [
+          15.72,
+          44.1,
+          0.81,
+          0.54
+        ]
+      ]
+    ],
+    "3": [
+      "mess kitchen",
+      [
+        14,
+        30,
+        22,
+        36
+      ],
+      "red kiln tiles",
+      "scoured sage washboards",
+      [
+        112,
+        77,
+        59
+      ],
+      [
+        106,
+        120,
+        99
+      ],
+      [
+        [
+          0.65,
+          [
+            [
+              18,
+              30
+            ],
+            [
+              18,
+              33
+            ],
+            [
+              18,
+              36
+            ]
+          ]
+        ],
+        [
+          0.53,
+          [
+            [
+              18,
+              33
+            ],
+            [
+              17.3,
+              32.25
+            ],
+            [
+              16.25,
+              32.28
+            ]
+          ]
+        ],
+        [
+          0.58,
+          [
+            [
+              18,
+              32.0
+            ],
+            [
+              20.3,
+              31.44
+            ],
+            [
+              21.0,
+              31.35
+            ]
+          ]
+        ],
+        [
+          0.46,
+          [
+            [
+              18,
+              33.8
+            ],
+            [
+              20.65,
+              34.14
+            ],
+            [
+              21.01,
+              34.15
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          15.7,
+          31.7,
+          0.85,
+          0.55
+        ],
+        [
+          15.7,
+          32.9,
+          0.32,
+          0.34
+        ],
+        [
+          20.5,
+          30.5,
+          1.2,
+          0.35
+        ],
+        [
+          21.05,
+          34.8,
+          0.48,
+          0.52
+        ]
+      ],
+      [
+        [
+          20.0,
+          30.91,
+          0.74,
+          0.62
+        ],
+        [
+          20.94,
+          34.65,
+          0.65,
+          0.57
+        ]
+      ]
+    ],
+    "6": [
+      "foreman cabin",
+      [
+        24,
+        8,
+        30,
+        16
+      ],
+      "waxed cabin boards",
+      "aged limewashed cabin lining",
+      [
+        126,
+        99,
+        70
+      ],
+      [
+        165,
+        150,
+        115
+      ],
+      [
+        [
+          0.48,
+          [
+            [
+              27,
+              16
+            ],
+            [
+              27.05,
+              14.75
+            ],
+            [
+              27.05,
+              12.5
+            ],
+            [
+              30,
+              12
+            ]
+          ]
+        ],
+        [
+          0.42,
+          [
+            [
+              27.1,
+              12.1
+            ],
+            [
+              27.55,
+              10.4
+            ],
+            [
+              28.3,
+              9.8
+            ]
+          ]
+        ],
+        [
+          0.48,
+          [
+            [
+              26.9,
+              12.2
+            ],
+            [
+              26.11,
+              11.27
+            ],
+            [
+              25.81,
+              9.62
+            ]
+          ]
+        ],
+        [
+          0.42,
+          [
+            [
+              27,
+              14.7
+            ],
+            [
+              26.1,
+              14.7
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          24.95,
+          9.5,
+          0.72,
+          0.98
+        ],
+        [
+          28.95,
+          9.6,
+          0.47,
+          1.025
+        ],
+        [
+          26.1,
+          13.5,
+          0.85,
+          0.55
+        ],
+        [
+          26.1,
+          14.7,
+          0.32,
+          0.34
+        ]
+      ],
+      [
+        [
+          25.53,
+          9.5,
+          0.66,
+          0.56
+        ]
+      ]
+    ],
+    "7": [
+      "logging cabin",
+      [
+        34,
+        4,
+        40,
+        12
+      ],
+      "grey saw-cut service boards",
+      "resin-dark log cabin lining",
+      [
+        94,
+        87,
+        72
+      ],
+      [
+        103,
+        87,
+        67
+      ],
+      [
+        [
+          0.54,
+          [
+            [
+              37,
+              12
+            ],
+            [
+              37.27,
+              10.21
+            ],
+            [
+              37.05,
+              8.05
+            ],
+            [
+              40,
+              8
+            ]
+          ]
+        ],
+        [
+          0.37,
+          [
+            [
+              37.0,
+              8.06
+            ],
+            [
+              36.07,
+              7.18
+            ],
+            [
+              35.7,
+              6.9
+            ]
+          ]
+        ],
+        [
+          0.43,
+          [
+            [
+              37.4,
+              8
+            ],
+            [
+              38.12,
+              6.65
+            ],
+            [
+              38.35,
+              5.95
+            ]
+          ]
+        ],
+        [
+          0.49,
+          [
+            [
+              36.87,
+              9.5
+            ],
+            [
+              35.57,
+              9.85
+            ],
+            [
+              35.45,
+              10.56
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          35.7,
+          5.7,
+          0.85,
+          0.55
+        ],
+        [
+          35.7,
+          6.9,
+          0.32,
+          0.34
+        ],
+        [
+          38.9,
+          5.8,
+          0.47,
+          1.025
+        ],
+        [
+          38.65,
+          10.2,
+          0.37,
+          0.95
+        ],
+        [
+          34.9,
+          10.75,
+          0.48,
+          0.52
+        ]
+      ],
+      [
+        [
+          35.02,
+          10.6,
+          0.76,
+          0.63
+        ],
+        [
+          34.24,
+          8.0,
+          0.4,
+          0.63
+        ]
+      ]
+    ]
+  },
+  "output_sha256": "c8bac4109b41966df02583a5e34cbef465b589fe7aac13739dbfac4c0d35eb4b",
+  "material_carrier_bytes": 6172884,
+  "surfaces": {
+    "scrubbed fir mess planks": {
+      "offline_mips": [
+        {
+          "width": 768,
+          "height": 960,
+          "albedo_mean": 0.33676066994667053,
+          "diffuse_rms": 0.08639799803495407,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0004215240478516
+        },
+        {
+          "width": 384,
+          "height": 480,
+          "albedo_mean": 0.3367607295513153,
+          "diffuse_rms": 0.08513720333576202,
+          "minimum_normal_z": 0.9852953553199768,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 192,
+          "height": 240,
+          "albedo_mean": 0.3367607295513153,
+          "diffuse_rms": 0.08343543857336044,
+          "minimum_normal_z": 0.9956850409507751,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 96,
+          "height": 120,
+          "albedo_mean": 0.3367607295513153,
+          "diffuse_rms": 0.08175738900899887,
+          "minimum_normal_z": 0.9990909695625305,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 48,
+          "height": 60,
+          "albedo_mean": 0.3367607295513153,
+          "diffuse_rms": 0.08001397550106049,
+          "minimum_normal_z": 0.999781608581543,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 24,
+          "height": 30,
+          "albedo_mean": 0.3367607295513153,
+          "diffuse_rms": 0.0776132270693779,
+          "minimum_normal_z": 0.9999530911445618,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 12,
+          "height": 15,
+          "albedo_mean": 0.3367607295513153,
+          "diffuse_rms": 0.0751880407333374,
+          "minimum_normal_z": 0.9999920129776001,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 6,
+          "height": 7,
+          "albedo_mean": 0.3379233777523041,
+          "diffuse_rms": 0.07253353297710419,
+          "minimum_normal_z": 0.999998152256012,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 3,
+          "height": 3,
+          "albedo_mean": 0.34000614285469055,
+          "diffuse_rms": 0.07059486955404282,
+          "minimum_normal_z": 0.9999998211860657,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.35361000895500183,
+          "diffuse_rms": 0.06741360574960709,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "caba561e295603dbfe610fbe7bae15738a13f9f8013224b4e95aeedec4f0d369",
+      "normal_sha256": "63f47c057f2ca4242a9d4fb7f1f19cf4969c3518577971dcfe5665c3c4ffb03b"
+    },
+    "red kiln tiles": {
+      "offline_mips": [
+        {
+          "width": 768,
+          "height": 576,
+          "albedo_mean": 0.30616533756256104,
+          "diffuse_rms": 0.09426139295101166,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.000433087348938
+        },
+        {
+          "width": 384,
+          "height": 288,
+          "albedo_mean": 0.30616530776023865,
+          "diffuse_rms": 0.0932028591632843,
+          "minimum_normal_z": 0.9849804043769836,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 192,
+          "height": 144,
+          "albedo_mean": 0.3061653673648834,
+          "diffuse_rms": 0.09104207158088684,
+          "minimum_normal_z": 0.9949005246162415,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 96,
+          "height": 72,
+          "albedo_mean": 0.3061653673648834,
+          "diffuse_rms": 0.08881556242704391,
+          "minimum_normal_z": 0.9988440275192261,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 48,
+          "height": 36,
+          "albedo_mean": 0.3061653673648834,
+          "diffuse_rms": 0.08689109236001968,
+          "minimum_normal_z": 0.999729335308075,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 24,
+          "height": 18,
+          "albedo_mean": 0.3061653673648834,
+          "diffuse_rms": 0.08488111943006516,
+          "minimum_normal_z": 0.9999243021011353,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 12,
+          "height": 9,
+          "albedo_mean": 0.30616533756256104,
+          "diffuse_rms": 0.08283660560846329,
+          "minimum_normal_z": 0.999984085559845,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 6,
+          "height": 4,
+          "albedo_mean": 0.3071729838848114,
+          "diffuse_rms": 0.08080260455608368,
+          "minimum_normal_z": 0.9999954700469971,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 3,
+          "height": 2,
+          "albedo_mean": 0.3071729838848114,
+          "diffuse_rms": 0.07785400003194809,
+          "minimum_normal_z": 0.999998927116394,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.31585943698883057,
+          "diffuse_rms": 0.07637670636177063,
+          "minimum_normal_z": 0.9999998211860657,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "1418a285e767213c58e46d79f367a43cabb29446b51f4c25d1058adcdd49d3c7",
+      "normal_sha256": "db6f66d0efe2efc81a6cca47418a9bb9bd13eb4b987b6bbb2cb3bc74cdaef900"
+    },
+    "waxed cabin boards": {
+      "offline_mips": [
+        {
+          "width": 576,
+          "height": 768,
+          "albedo_mean": 0.36374297738075256,
+          "diffuse_rms": 0.10442955046892166,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0004347562789917
+        },
+        {
+          "width": 288,
+          "height": 384,
+          "albedo_mean": 0.36374303698539734,
+          "diffuse_rms": 0.10328549891710281,
+          "minimum_normal_z": 0.9851909875869751,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 144,
+          "height": 192,
+          "albedo_mean": 0.36374303698539734,
+          "diffuse_rms": 0.10178300738334656,
+          "minimum_normal_z": 0.9961321949958801,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 72,
+          "height": 96,
+          "albedo_mean": 0.3637430667877197,
+          "diffuse_rms": 0.1000128984451294,
+          "minimum_normal_z": 0.999107301235199,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 36,
+          "height": 48,
+          "albedo_mean": 0.36374303698539734,
+          "diffuse_rms": 0.09826989471912384,
+          "minimum_normal_z": 0.9999063014984131,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 18,
+          "height": 24,
+          "albedo_mean": 0.36374303698539734,
+          "diffuse_rms": 0.09662175923585892,
+          "minimum_normal_z": 0.9999914169311523,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 9,
+          "height": 12,
+          "albedo_mean": 0.36374303698539734,
+          "diffuse_rms": 0.09457597136497498,
+          "minimum_normal_z": 0.9999979734420776,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 6,
+          "albedo_mean": 0.3650627136230469,
+          "diffuse_rms": 0.09300664067268372,
+          "minimum_normal_z": 0.9999991059303284,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 3,
+          "albedo_mean": 0.3650627136230469,
+          "diffuse_rms": 0.09087077528238297,
+          "minimum_normal_z": 0.9999995827674866,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.36381152272224426,
+          "diffuse_rms": 0.08802203088998795,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "823c85686ba98c1bd2f10ecf189e25308ab41aead3b5ce9bcf557b2c909b2385",
+      "normal_sha256": "2c359ce197f47d744ffdf5c0f3deeb0f603586d761b65955ad76c5543f29b251"
+    },
+    "grey saw-cut service boards": {
+      "offline_mips": [
+        {
+          "width": 576,
+          "height": 768,
+          "albedo_mean": 0.3134501278400421,
+          "diffuse_rms": 0.07027002424001694,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0004253387451172
+        },
+        {
+          "width": 288,
+          "height": 384,
+          "albedo_mean": 0.31345003843307495,
+          "diffuse_rms": 0.06874489039182663,
+          "minimum_normal_z": 0.9866406321525574,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 144,
+          "height": 192,
+          "albedo_mean": 0.31345003843307495,
+          "diffuse_rms": 0.06675426661968231,
+          "minimum_normal_z": 0.9957348704338074,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 72,
+          "height": 96,
+          "albedo_mean": 0.31345003843307495,
+          "diffuse_rms": 0.06456581503152847,
+          "minimum_normal_z": 0.9989422559738159,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 36,
+          "height": 48,
+          "albedo_mean": 0.31345003843307495,
+          "diffuse_rms": 0.062415968626737595,
+          "minimum_normal_z": 0.9997990131378174,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 18,
+          "height": 24,
+          "albedo_mean": 0.31345003843307495,
+          "diffuse_rms": 0.05922499671578407,
+          "minimum_normal_z": 0.9999520182609558,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 9,
+          "height": 12,
+          "albedo_mean": 0.31345003843307495,
+          "diffuse_rms": 0.05272462218999863,
+          "minimum_normal_z": 0.9999973177909851,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 6,
+          "albedo_mean": 0.3142143487930298,
+          "diffuse_rms": 0.047659508883953094,
+          "minimum_normal_z": 0.9999998211860657,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 3,
+          "albedo_mean": 0.3142143487930298,
+          "diffuse_rms": 0.03870580717921257,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.3189331889152527,
+          "diffuse_rms": 0.03510795533657074,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "945225bbf4fa542c716b680a1d8641d16ccb309fab5abb1764774c76bde3418a",
+      "normal_sha256": "66342b7a79e0218ed321e4ffb586d969255454f979c63d42f6558207696b9e24"
+    },
+    "smoke-marked ochre lining": {
+      "offline_mips": [
+        {
+          "width": 1280,
+          "height": 256,
+          "albedo_mean": 0.4423648416996002,
+          "diffuse_rms": 0.09864292293787003,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0003266334533691
+        },
+        {
+          "width": 640,
+          "height": 128,
+          "albedo_mean": 0.44236478209495544,
+          "diffuse_rms": 0.09699288010597229,
+          "minimum_normal_z": 0.9878880977630615,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 320,
+          "height": 64,
+          "albedo_mean": 0.44236481189727783,
+          "diffuse_rms": 0.09575437754392624,
+          "minimum_normal_z": 0.9975372552871704,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 160,
+          "height": 32,
+          "albedo_mean": 0.44236481189727783,
+          "diffuse_rms": 0.09494125843048096,
+          "minimum_normal_z": 0.9994326829910278,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 80,
+          "height": 16,
+          "albedo_mean": 0.44236481189727783,
+          "diffuse_rms": 0.09401707351207733,
+          "minimum_normal_z": 0.9998633861541748,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 40,
+          "height": 8,
+          "albedo_mean": 0.44236481189727783,
+          "diffuse_rms": 0.09296388924121857,
+          "minimum_normal_z": 0.9999673366546631,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 20,
+          "height": 4,
+          "albedo_mean": 0.44236481189727783,
+          "diffuse_rms": 0.09226161241531372,
+          "minimum_normal_z": 0.9999936819076538,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 10,
+          "height": 2,
+          "albedo_mean": 0.4423648416996002,
+          "diffuse_rms": 0.09146092087030411,
+          "minimum_normal_z": 0.9999986290931702,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 5,
+          "height": 1,
+          "albedo_mean": 0.4423648715019226,
+          "diffuse_rms": 0.09103374928236008,
+          "minimum_normal_z": 0.9999996423721313,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.4431617558002472,
+          "diffuse_rms": 0.09104575216770172,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.44316181540489197,
+          "diffuse_rms": 0.09103971719741821,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "d64d5a2223dd805fc87337f2d36a5db39cc7d9ae614fda9121a3a99f31c54c51",
+      "normal_sha256": "33cd1c0d8eb359e0ec1104127448e96f46c36e2f89b9c2bdc55c9ec9e7b61b5b"
+    },
+    "scoured sage washboards": {
+      "offline_mips": [
+        {
+          "width": 1280,
+          "height": 256,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.07222860306501389,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.000366449356079
+        },
+        {
+          "width": 640,
+          "height": 128,
+          "albedo_mean": 0.46061989665031433,
+          "diffuse_rms": 0.07005126774311066,
+          "minimum_normal_z": 0.9882181882858276,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 320,
+          "height": 64,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.06798988580703735,
+          "minimum_normal_z": 0.9975541830062866,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 160,
+          "height": 32,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.06629849970340729,
+          "minimum_normal_z": 0.999394953250885,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 80,
+          "height": 16,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.06499336659908295,
+          "minimum_normal_z": 0.9999715089797974,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 40,
+          "height": 8,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.06320782750844955,
+          "minimum_normal_z": 0.9999930262565613,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 20,
+          "height": 4,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.05805404856801033,
+          "minimum_normal_z": 0.9999973773956299,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 10,
+          "height": 2,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.05441196262836456,
+          "minimum_normal_z": 0.9999988079071045,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 5,
+          "height": 1,
+          "albedo_mean": 0.46061986684799194,
+          "diffuse_rms": 0.03940686583518982,
+          "minimum_normal_z": 0.9999997019767761,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.4588060677051544,
+          "diffuse_rms": 0.038657695055007935,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.4588060677051544,
+          "diffuse_rms": 0.03862922638654709,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "9e8fdd148f5a387d4c5a0e8f90eddcf595ba353a6ebf722450761787ab2d345d",
+      "normal_sha256": "80ec6b8326ed5b6d6a6ecf4415a7221ce1505e8871f2d9998c1bcaffbb127166"
+    },
+    "aged limewashed cabin lining": {
+      "offline_mips": [
+        {
+          "width": 1280,
+          "height": 256,
+          "albedo_mean": 0.5860681533813477,
+          "diffuse_rms": 0.09102919697761536,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0003665685653687
+        },
+        {
+          "width": 640,
+          "height": 128,
+          "albedo_mean": 0.5860680341720581,
+          "diffuse_rms": 0.089948870241642,
+          "minimum_normal_z": 0.9879295825958252,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 320,
+          "height": 64,
+          "albedo_mean": 0.5860680341720581,
+          "diffuse_rms": 0.0889308974146843,
+          "minimum_normal_z": 0.9971297979354858,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 160,
+          "height": 32,
+          "albedo_mean": 0.5860680341720581,
+          "diffuse_rms": 0.08813273161649704,
+          "minimum_normal_z": 0.9993321299552917,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 80,
+          "height": 16,
+          "albedo_mean": 0.5860680937767029,
+          "diffuse_rms": 0.0872088074684143,
+          "minimum_normal_z": 0.9999107718467712,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 40,
+          "height": 8,
+          "albedo_mean": 0.5860680341720581,
+          "diffuse_rms": 0.08599476516246796,
+          "minimum_normal_z": 0.9999697804450989,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 20,
+          "height": 4,
+          "albedo_mean": 0.5860680341720581,
+          "diffuse_rms": 0.08463101834058762,
+          "minimum_normal_z": 0.9999938011169434,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 10,
+          "height": 2,
+          "albedo_mean": 0.5860680341720581,
+          "diffuse_rms": 0.08259810507297516,
+          "minimum_normal_z": 0.9999984502792358,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 5,
+          "height": 1,
+          "albedo_mean": 0.5860680341720581,
+          "diffuse_rms": 0.08018336445093155,
+          "minimum_normal_z": 0.9999997019767761,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.5885928273200989,
+          "diffuse_rms": 0.08022955805063248,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.5885928273200989,
+          "diffuse_rms": 0.08015754073858261,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "5b46f55381d744ac90648cbe366186510bc997da6489286c20c0028f24dd925a",
+      "normal_sha256": "7c9c7573ba8603a939f638cc58b732701fa5e7acae1f23e039cc8d5ace7fc3ef"
+    },
+    "resin-dark log cabin lining": {
+      "offline_mips": [
+        {
+          "width": 1280,
+          "height": 256,
+          "albedo_mean": 0.32554101943969727,
+          "diffuse_rms": 0.06879857182502747,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.000346064567566
+        },
+        {
+          "width": 640,
+          "height": 128,
+          "albedo_mean": 0.3255409598350525,
+          "diffuse_rms": 0.06682677567005157,
+          "minimum_normal_z": 0.9891065359115601,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 320,
+          "height": 64,
+          "albedo_mean": 0.3255409896373749,
+          "diffuse_rms": 0.06499023735523224,
+          "minimum_normal_z": 0.9970604181289673,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 160,
+          "height": 32,
+          "albedo_mean": 0.3255409896373749,
+          "diffuse_rms": 0.063755564391613,
+          "minimum_normal_z": 0.9994022846221924,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 80,
+          "height": 16,
+          "albedo_mean": 0.3255409896373749,
+          "diffuse_rms": 0.0624508410692215,
+          "minimum_normal_z": 0.9998392462730408,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 40,
+          "height": 8,
+          "albedo_mean": 0.3255409896373749,
+          "diffuse_rms": 0.06100799888372421,
+          "minimum_normal_z": 0.9999625086784363,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 20,
+          "height": 4,
+          "albedo_mean": 0.3255409896373749,
+          "diffuse_rms": 0.059244584292173386,
+          "minimum_normal_z": 0.9999937415122986,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 10,
+          "height": 2,
+          "albedo_mean": 0.3255409598350525,
+          "diffuse_rms": 0.05835568159818649,
+          "minimum_normal_z": 0.9999985694885254,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 5,
+          "height": 1,
+          "albedo_mean": 0.3255409896373749,
+          "diffuse_rms": 0.05726306885480881,
+          "minimum_normal_z": 0.9999996423721313,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.3236917555332184,
+          "diffuse_rms": 0.056702516973018646,
+          "minimum_normal_z": 0.9999997019767761,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.3236917555332184,
+          "diffuse_rms": 0.056702516973018646,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        }
+      ],
+      "albedo_sha256": "804b2da250a9575a5a69a63dbfa3faccb1f9fd6fd559333e0c35ce693adf7f21",
+      "normal_sha256": "bae3e8f7b1add8a02f2acc91b2551838c477281e67eeca53c23463632c94bde5"
+    }
+  }
+}

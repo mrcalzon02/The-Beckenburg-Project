@@ -1,0 +1,27 @@
+{
+  "source_archive_sha256": "f2ead544b6e6804e29e6798e216a086aea2574298996e978d24f13ae6b289f50",
+  "source_dispatch": "native archive decoder with separate signed resource mount",
+  "native_revision": "aeeeac5cc054d4237632bebc3a1462eb5b67218bdc25eca6f10dd36591bca12a-7181a6037fb6edf6",
+  "native_collision_sha256": "4af7b4be531ed864ff0d941600e2bc6735cac659fec28f50ec196b09f262f50c",
+  "positive_flange_and_wall_controls": "passed",
+  "stock_bearing_samples": 3,
+  "standing_and_crouched_samples": 1008,
+  "identical_non_target_records": 825,
+  "reimported_uv_collision_triangles": 6188,
+  "reproducible_runtime_glb_hcs2_manifest_and_construction": "byte-identical",
+  "editable_scene_sha256": "cb238916d18de0cf207169b21fea721f034a85383f0619f1066d3fe03d0416dd",
+  "image_sha256": {
+    "chest-latch-fitted.png": "ee657e5091e1bf9637d138aa49e63fd9237e944bef760157e9679fa0678740b2",
+    "chest-latch-source.png": "cf3b61b25004343d2dd378938d1d6cbcb17320fe33a17c3a67113bc8e15fb052",
+    "rack-side-fitted.png": "41b0537a057e2c14ead773a34b8a90e98cfae6f97a545d9050b6212f892feebc",
+    "rack-side-source.png": "7274d1f52f3cebd9c8985447b055d8c943df3311262c181ed0a9370b80c227f9",
+    "valve-controls-fitted.png": "1a936fd57a2a8e40fdbefbe301110d5306a1d88149dcfaf5441be503c5a7e4db",
+    "valve-controls-source.png": "b2bdd941a3f23457e9effaf82519f645c342190b9b7264c80669c709032f61eb",
+    "valve-deck-fitted.png": "8af7cf0c12842e7de63735a5c090b2214f037bae584c18999dce42deca2dca53",
+    "valve-deck-source.png": "c594f37f496e9e3fdeadd2e208628b0bb377675a6b4658facc2700e2adb756c4",
+    "valve-oblique-fitted.png": "156ca1f691b8c22981fa40290a955856fbc2d71fbe3b94cb838019a9c9ca848c",
+    "valve-oblique-source.png": "0add374ed6da32941e562f21fad8df5288dbd30ecb08e2656351cd960f256242",
+    "workshop-fitted.png": "7f06362fe8066ebdcd85954cd5251625cbaf6c1955ba9c778bb09e7af0faccdb",
+    "workshop-source.png": "d99cd0524abadf7acde047085fbe8c27b752c54edadd5fa69894e69dcfe49900"
+  }
+}

@@ -1,18 +1,18 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2063,
-  "unique_local_file_hashes": 1882,
+  "local_files": 2210,
+  "unique_local_file_hashes": 2028,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
-    "existing_runtime_library": 581,
+    "existing_runtime_library": 582,
     "runtime_native_map_parts": 384,
     "source_library_masters": 120,
-    "additional_custom_model_sources": 102,
+    "additional_custom_model_sources": 231,
     "review_assemblies": 173,
-    "reference_and_rejected_studies": 101,
-    "native_map_exports": 289
+    "reference_and_rejected_studies": 102,
+    "native_map_exports": 305
   },
   "archive_index": {
     "path": "development/assets/local-library-manifest.json",
@@ -12326,7 +12326,7 @@
       "path": "assets/runtime/models/blender_video_camera_2.glb",
       "collection": "existing_runtime_library",
       "status": "EXISTING_SHIPPED_SOURCE_NOT_NEW_REVIEW_ACCEPTANCE",
-      "sha256": "3c8cc6d9526b981853ac787c837beb46084cadec2fbecece4e8ab9532da006a8",
+      "sha256": "aa8957e77fca2fca05710d3977e3b194d306dc34431a3ae6bffd1b289824b3f4",
       "bytes": 73652
     },
     {
@@ -12337,7 +12337,7 @@
       "path": "assets/runtime/models/blender_video_camera_3.glb",
       "collection": "existing_runtime_library",
       "status": "EXISTING_SHIPPED_SOURCE_NOT_NEW_REVIEW_ACCEPTANCE",
-      "sha256": "e874069d9233b735c5bdb2662e1eaf1024072bbea6f816c9d52c6e5bac1ea32c",
+      "sha256": "f37194df66918b73cb413c9f662f3dbbccdd81afaaf2a9cc7dd3f6f330ae971f",
       "bytes": 78872
     },
     {
@@ -20435,6 +20435,17 @@
       "bytes": 40652
     },
     {
+      "id": "level_loose_fish_tin_worn",
+      "label": "level_loose_fish_tin_worn",
+      "maps": [],
+      "category": "runtime_model",
+      "path": "assets/runtime/models/level_loose_fish_tin_worn.glb",
+      "collection": "existing_runtime_library",
+      "status": "EXISTING_SHIPPED_SOURCE_NOT_NEW_REVIEW_ACCEPTANCE",
+      "sha256": "3c58d7b3a87be589cdf53aa2ba93ea413df3d2c106710891deefe0649080bccf",
+      "bytes": 194664
+    },
+    {
       "id": "level_loose_frame",
       "label": "level_loose_frame",
       "maps": [],
@@ -26055,6 +26066,54 @@
       "bytes": 54348
     },
     {
+      "id": "surveyed-thresholds",
+      "label": "surveyed-thresholds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/academy-dining-furnishing-pass/surveyed-thresholds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "0c6d163893f3f3c2a38cd7ac02b77cbd921b13f58c107ae406d5eec0e7715de5",
+      "bytes": 5919080
+    },
+    {
+      "id": "surveyed-thresholds",
+      "label": "surveyed-thresholds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/academy-lecture-furnishing-pass/surveyed-thresholds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "5c74773fd28a9aeec7acf4078dcb1f059b6f9d4dc90f96e6fa61524d90afd204",
+      "bytes": 5360212
+    },
+    {
+      "id": "surveyed-thresholds",
+      "label": "surveyed-thresholds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/academy-residential-furnishing-pass/surveyed-thresholds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ea7ac1987ade50c89f69433ad2be986973b948e30246b7457379caf9a5945bd1",
+      "bytes": 7392628
+    },
+    {
+      "id": "surveyed-thresholds",
+      "label": "surveyed-thresholds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/academy-site-finish-pass/surveyed-thresholds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "04dd832acf9df3b74bff938dc69256e992827f8351d678fe256cf920f073d432",
+      "bytes": 10640416
+    },
+    {
       "id": "access-routes",
       "label": "access-routes",
       "maps": [],
@@ -26547,6 +26606,198 @@
       "bytes": 4953092
     },
     {
+      "id": "asylum-stair",
+      "label": "asylum-stair",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/asylum-enclosure-pass/asylum-stair.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "81445871322f28b78ddda557c27dbb291ab08febc19ae87ea13ce980d70cb3d1",
+      "bytes": 4666260
+    },
+    {
+      "id": "asylum-stair",
+      "label": "asylum-stair",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/asylum-flight-rails-pass/asylum-stair.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "85f7cf05de5e141711c6db1352660d0def6e58282deae4992ab402c270c00505",
+      "bytes": 3792864
+    },
+    {
+      "id": "asylum-power",
+      "label": "asylum-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/asylum-power-pass/asylum-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "edd86035872657d97d325b7aca5b69871c1923758784d28aaebb94e2e0e12d21",
+      "bytes": 3686220
+    },
+    {
+      "id": "asylum-spine",
+      "label": "asylum-spine",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/asylum-spine-masonry-pass/asylum-spine.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a59e9aa466273899fc1547aff13ee34a09510f39d6d6d3f065974f5857ff5cad",
+      "bytes": 3703036
+    },
+    {
+      "id": "asylum-upper-spine",
+      "label": "asylum-upper-spine",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/asylum-upper-spine-pass/asylum-upper-spine.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e4bd286e0ceec4b40a4b15c5ffe8382d6a1d5d116b591315dc2104629436e6de",
+      "bytes": 3760140
+    },
+    {
+      "id": "level_work_timber_offcuts",
+      "label": "level_work_timber_offcuts",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackpine-functional-furnishing-pass/level_work_timber_offcuts.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "66b172b049673713c9c0e1d8b6cdc4171a4ef7d146ebfc2c2a5d6ae8f262094c",
+      "bytes": 220380
+    },
+    {
+      "id": "blackpine-room-finishes",
+      "label": "blackpine-room-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackpine-site-finish-pass/blackpine-room-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "c8bac4109b41966df02583a5e34cbef465b589fe7aac13739dbfac4c0d35eb4b",
+      "bytes": 6172884
+    },
+    {
+      "id": "blackthorn-servants-and-dining",
+      "label": "blackthorn-servants-and-dining",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackthorn-dining-furnishing-pass/blackthorn-servants-and-dining.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a010d17cb436f3f55b8b108a54b55d8c39f8d788b4560f37627ada2ff7a66f31",
+      "bytes": 5229560
+    },
+    {
+      "id": "blackthorn-domestic-furnishings",
+      "label": "blackthorn-domestic-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackthorn-domestic-furnishing-pass/blackthorn-domestic-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a5edfe9a5215661820e7cd937b9c152a33ad42f9c6cf5cc842cd955aa1ceb8cc",
+      "bytes": 9149996
+    },
+    {
+      "id": "blackthorn-servants-dining-and-drawing",
+      "label": "blackthorn-servants-dining-and-drawing",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9f162769bf0200be54f02b8d4d175354443d9769dd8ab2e2a77f1c8e9e5652b5",
+      "bytes": 6034680
+    },
+    {
+      "id": "blackthorn-servants-furnishings",
+      "label": "blackthorn-servants-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackthorn-servants-furnishing-pass/blackthorn-servants-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "29e9f6e6624fc99a75c276899122361b27bc07ed292f4493279dba0bb59b2c2c",
+      "bytes": 4733388
+    },
+    {
+      "id": "blackthorn-domestic-furnishings",
+      "label": "blackthorn-domestic-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackthorn-site-finish-pass/blackthorn-domestic-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "70a2bfddd2d123e87143afbd5cf701417666632b68b8a2ea185758f94a99300f",
+      "bytes": 15029044
+    },
+    {
+      "id": "blackwater-functional-furnishings",
+      "label": "blackwater-functional-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-functional-furnishing-pass/blackwater-functional-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "828d2b47a15b1b828376657481557aa51f71ac78b2a00a52f435c6d3d4dfa8c2",
+      "bytes": 15149428
+    },
+    {
+      "id": "blackwater-prop-polish",
+      "label": "blackwater-prop-polish",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-prop-polish-pass/blackwater-prop-polish.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "030d749dff61cbb0ee993e8bbf4b9624317f1093192ea0c0bdd7a7c6c9ea1368",
+      "bytes": 13286388
+    },
+    {
+      "id": "blackwater-shift-register",
+      "label": "blackwater-shift-register",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-shift-register-pass/blackwater-shift-register.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "3a59cc5b9239378d703d08b1e04a019e48260b24eb7c89b31f97ad814a1aa538",
+      "bytes": 13528492
+    },
+    {
+      "id": "blackwater-site-finishes",
+      "label": "blackwater-site-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/blackwater-site-finish-pass/blackwater-site-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "63a4e42bc691cb283dc32b8bca9db73cf5ee7e0cd7ba329f18cd04e25a0a5fe8",
+      "bytes": 12396840
+    },
+    {
       "id": "canyon-marsh",
       "label": "canyon-marsh",
       "maps": [],
@@ -26571,6 +26822,78 @@
       "bytes": 3385816
     },
     {
+      "id": "bounded-grounds",
+      "label": "bounded-grounds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-boundary-pass/wld-07-mortuary/bounded-grounds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "0d6b5130715c65987fd9e394e3088610d44a11637d0c3afcce41ae65ffeafa65",
+      "bytes": 4248968
+    },
+    {
+      "id": "bounded-grounds",
+      "label": "bounded-grounds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-boundary-pass/wld-07/bounded-grounds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ba66ad066c2781e775220d961850c40dca36e5469b845b33e43970754760d316",
+      "bytes": 2727348
+    },
+    {
+      "id": "distributed-grounds",
+      "label": "distributed-grounds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-distribution-pass/wld-07-mortuary/distributed-grounds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "8f2d4abc49a2342cd447c9029d8f905395b6782819c9323fb72710c615eb5cd9",
+      "bytes": 6092372
+    },
+    {
+      "id": "distributed-grounds",
+      "label": "distributed-grounds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-distribution-pass/wld-07/distributed-grounds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "8a635661a4d863a3ed89a64b5591b7831f7330de75a8e4b61d9b0a92995d6331",
+      "bytes": 4149264
+    },
+    {
+      "id": "furnished-grounds",
+      "label": "furnished-grounds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-furnishings-pass/wld-07-mortuary/furnished-grounds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "50b13ad6feaac78123357a402b966d8fc7081f587769833f0e9a1a747a0d277d",
+      "bytes": 6513688
+    },
+    {
+      "id": "furnished-grounds",
+      "label": "furnished-grounds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-furnishings-pass/wld-07/furnished-grounds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "92082fab09a374986afc7cdfcb1e1f97f7b8bbd9fb9090948b94ff08eec8e172",
+      "bytes": 4364500
+    },
+    {
       "id": "authored-grounds",
       "label": "authored-grounds",
       "maps": [],
@@ -26593,6 +26916,66 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "b5ef66e325b3a842fbb0f1c46be2b465bae0e97d7c22e208266df521cba75019",
       "bytes": 1576240
+    },
+    {
+      "id": "caretaker-power",
+      "label": "caretaker-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-power-pass/wld-07-mortuary/caretaker-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "7815ddaaa9bf37bd04cc86e6e265cfbcd31e3e1f101aa49abdddafa2df09d1c9",
+      "bytes": 5142292
+    },
+    {
+      "id": "caretaker-power",
+      "label": "caretaker-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-power-pass/wld-07/caretaker-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "c33243e10a947f16c9789d1e293a2be59b69a5da05cd79c7cca5b29eeae966b9",
+      "bytes": 3620628
+    },
+    {
+      "id": "grounds-with-refuges",
+      "label": "grounds-with-refuges",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-refuge-pass/wld-07-mortuary/grounds-with-refuges.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9a765c8f3a6f49915cf48ddebf5f30daa474c2678a2ec2fbe09fe3d3c38e618f",
+      "bytes": 4439140
+    },
+    {
+      "id": "grounds-with-refuges",
+      "label": "grounds-with-refuges",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cemetery-refuge-pass/wld-07/grounds-with-refuges.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "d6889c8ede15b756e6605ffb05edf54de19c91ef07e2018784c70ec1e930a950",
+      "bytes": 2917476
+    },
+    {
+      "id": "facility",
+      "label": "facility",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/cinder-6/facility.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "c9bc6b4ffa11950a6fa60040dc40924f6fa6e56a64db1df1311928d418b0dcdd",
+      "bytes": 8398308
     },
     {
       "id": "gallery-stair",
@@ -26811,6 +27194,30 @@
       "bytes": 3413476
     },
     {
+      "id": "dam-with-carrier",
+      "label": "dam-with-carrier",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-carrier-pass/wld-09/dam-with-carrier.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a3c32d895465b0bb825957a853f32921b2f95ce9881d2e86165d461a6b9648b6",
+      "bytes": 13871624
+    },
+    {
+      "id": "east-bank",
+      "label": "east-bank",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-catwalk-ground-pass/wld-09/east-bank.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ecf9454bea92202fa1b35cb8c2eed8acd40d7c962d130f9f049be2c02372a62e",
+      "bytes": 9213796
+    },
+    {
       "id": "contained-hall",
       "label": "contained-hall",
       "maps": [],
@@ -26821,6 +27228,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "63f2c5e473a5e1bb7cb113b2b18f2a784e2f8fc830c9ab4b2d1601ce719799ea",
       "bytes": 7741452
+    },
+    {
+      "id": "door-fitted-dam",
+      "label": "door-fitted-dam",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-door-pass/wld-09/door-fitted-dam.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ddc244a1f2b35a094fea69f48700c69f8dd365e88dc94bf6cee7ee5a6d55cbba",
+      "bytes": 11687216
     },
     {
       "id": "east-hall-bearings",
@@ -26835,6 +27254,42 @@
       "bytes": 7998796
     },
     {
+      "id": "dam-with-power",
+      "label": "dam-with-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-power-pass/wld-09/dam-with-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f6ad347629898584d369aa467a24cce524ba19a4d006508568b755385da883d1",
+      "bytes": 12637852
+    },
+    {
+      "id": "dam-with-refuges",
+      "label": "dam-with-refuges",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-refuge-pass/wld-09/dam-with-refuges.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f0bbf78066734dbbedd17769c96392af6834130226a5e8db709d90c638348b49",
+      "bytes": 11876316
+    },
+    {
+      "id": "dam-with-reservoir",
+      "label": "dam-with-reservoir",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-reservoir-pass/wld-09/dam-with-reservoir.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b6d543df15abb53864c230a8ed72e563102c60299d09c451ebe3263540a54f9f",
+      "bytes": 12708776
+    },
+    {
       "id": "spillway-gallery",
       "label": "spillway-gallery",
       "maps": [],
@@ -26845,6 +27300,42 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "a5ccd3bf7585b304eb8513eb52be3b866509d0b3e68996d6ca1cf34a62b6526b",
       "bytes": 7982124
+    },
+    {
+      "id": "tailrace",
+      "label": "tailrace",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-tailrace-pass/wld-09/tailrace.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "609d0e31d5656cec8eef7c639d67ae21765296950cf35b54f862f32ea6d66bd4",
+      "bytes": 9238820
+    },
+    {
+      "id": "bounded-dam",
+      "label": "bounded-dam",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-valley-pass/wld-09/bounded-dam.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e9e22ea6e62ce429b2d54b58d5aa50f581d2e44b6aa27f2c8dafe1bc68890c9f",
+      "bytes": 11657360
+    },
+    {
+      "id": "dam-with-ventilation",
+      "label": "dam-with-ventilation",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/dam-ventilation-pass/wld-09/dam-with-ventilation.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e29f46f0d973f2edf99a0ca7e3f0a4dd9f93c4491a9e4dad813cd6ff2564e82e",
+      "bytes": 14732388
     },
     {
       "id": "deck-terrain",
@@ -26943,6 +27434,230 @@
       "bytes": 4660908
     },
     {
+      "id": "motor-lodge-corner-returns",
+      "label": "motor-lodge-corner-returns",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-corner-returns-pass/motor-lodge-corner-returns.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "2f1623846f835156bb1ed16671b471aa12e4ea135281bd540c492449bddfc642",
+      "bytes": 12722280
+    },
+    {
+      "id": "motor-lodge-east-verge",
+      "label": "motor-lodge-east-verge",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-east-verge-pass/motor-lodge-east-verge.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "28b2d7231d343db51df2843ce27ed8df4ca79544cee4b3418e86b85056282ee7",
+      "bytes": 9364360
+    },
+    {
+      "id": "motor-lodge-guest-bath",
+      "label": "motor-lodge-guest-bath",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-guest-bath-pass/motor-lodge-guest-bath.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "c5f1d0a74fea67a2f862c929af4d43a750d925e798f6d46c1dde9f7cc69e2771",
+      "bytes": 15985668
+    },
+    {
+      "id": "motor-lodge-guest-bath-roster",
+      "label": "motor-lodge-guest-bath-roster",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-guest-bath-roster-pass/motor-lodge-guest-bath-roster.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "bcddbc20bab1bca2c503142e90adb7f08211bec9f9a739c5f8a95ff32edd6339",
+      "bytes": 15995792
+    },
+    {
+      "id": "motor-lodge-heating-plant",
+      "label": "motor-lodge-heating-plant",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-heating-plant-pass/motor-lodge-heating-plant.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+      "bytes": 14919856
+    },
+    {
+      "id": "motor-lodge-housekeeping",
+      "label": "motor-lodge-housekeeping",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-housekeeping-pass/motor-lodge-housekeeping.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "f9362dd7277dd9432afae0dc2b63b9394d11b4bcc908621d1973bf340d437d23",
+      "bytes": 15995796
+    },
+    {
+      "id": "motor-lodge-laundry",
+      "label": "motor-lodge-laundry",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-laundry-pass/motor-lodge-laundry.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "5f184f31e60cbbce643689cfc3ac89c97037854c490d9468f71060b7e9ccd34d",
+      "bytes": 5392164
+    },
+    {
+      "id": "motor-lodge-manager-bath",
+      "label": "motor-lodge-manager-bath",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-manager-bath-pass/motor-lodge-manager-bath.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "8aecdc4d6374e579f1c0f1a7c7d8c8e1fc04f3a925d0191131886a3b0b7def13",
+      "bytes": 15885856
+    },
+    {
+      "id": "motor-lodge-manager-living",
+      "label": "motor-lodge-manager-living",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-manager-living-pass/motor-lodge-manager-living.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "f3e00f91b692ca2235cf01f0bb9c52f2cc36b3232039d8274a85f16881a537ad",
+      "bytes": 14665132
+    },
+    {
+      "id": "motor-lodge-manager-story",
+      "label": "motor-lodge-manager-story",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-manager-story-pass/motor-lodge-manager-story.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+      "bytes": 14919856
+    },
+    {
+      "id": "motor-lodge-manager-toilet-fit",
+      "label": "motor-lodge-manager-toilet-fit",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-manager-toilet-fit/motor-lodge-manager-toilet-fit.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "268694524a91ea89805126bb94a1a07e78015d38325ce5e93fa8e4a37223ed0e",
+      "bytes": 14919860
+    },
+    {
+      "id": "motor-lodge-north-ridge",
+      "label": "motor-lodge-north-ridge",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-north-ridge-pass/motor-lodge-north-ridge.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "db43b1b6f87746dd7dd208e772decd7461dbe4e99e4e9c489be1f62a252bc2e4",
+      "bytes": 12648804
+    },
+    {
+      "id": "motor-lodge-south-bank",
+      "label": "motor-lodge-south-bank",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-roadhead-pass/motor-lodge-south-bank.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "4a33772ca6e18d8f6823a32ed67bfe8fda5da7393bf2719baaa7e55e8513a1b0",
+      "bytes": 7170580
+    },
+    {
+      "id": "motor-lodge-town-road",
+      "label": "motor-lodge-town-road",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-town-road-pass/motor-lodge-town-road.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "2ccef00b4612974d4c268beae9cb38940671e2f3ad803fb38cd7c19298ee33f8",
+      "bytes": 15251360
+    },
+    {
+      "id": "motor-lodge-west-arrival",
+      "label": "motor-lodge-west-arrival",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-west-arrival-pass/motor-lodge-west-arrival.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "b8300b473ed27a8eb08be0430ab336189a42215551eac882375ad88113a838b4",
+      "bytes": 12850764
+    },
+    {
+      "id": "motor-lodge",
+      "label": "motor-lodge",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines/motor-lodge.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "6e29fa9ba05f23bf298c46ef15bfc4946f3a33d64558ede05c1e23609f3a6d58",
+      "bytes": 5391504
+    },
+    {
       "id": "rebuilt-entrances",
       "label": "rebuilt-entrances",
       "maps": [],
@@ -27013,6 +27728,42 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "0f5691a384aea77aca17ab6013c9dabcc5e539d75f835e717a84d8cec963579d",
       "bytes": 3299816
+    },
+    {
+      "id": "measured-architecture",
+      "label": "measured-architecture",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/farmhouse-domestic-furnishing-pass/measured-architecture.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "d39fb7a9b8c7af8e2739c529b652ebc72ab71976634c362c5e964e92bada8c96",
+      "bytes": 3844832
+    },
+    {
+      "id": "measured-architecture",
+      "label": "measured-architecture",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/farmhouse-service-furnishing-pass/measured-architecture.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b36682e0165a6d75eff1ddade636f268ed896a6ac18043b478a12d1aaa20bab7",
+      "bytes": 6355512
+    },
+    {
+      "id": "measured-architecture",
+      "label": "measured-architecture",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/farmhouse-site-finish-pass/measured-architecture.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "8102848778a0d45801defa2ae5371e7b908a2d5e9f8c8cb3883bf61c4792e396",
+      "bytes": 13020700
     },
     {
       "id": "open-circulation",
@@ -28707,6 +29458,114 @@
       "bytes": 1531932
     },
     {
+      "id": "railway",
+      "label": "railway",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/gallows-pass/railway.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "2dfd13e282cad531908f8efaea9e456c7eec0b780f23dc8321955074b8863c78",
+      "bytes": 9848084
+    },
+    {
+      "id": "railway-arrival-closure",
+      "label": "railway-arrival-closure",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/gallows-roadhead-pass/railway-arrival-closure.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b413b66272d57bbfce3515ed10fc234e6b0486d25ef4a2d9cc124cec94a38d60",
+      "bytes": 12947724
+    },
+    {
+      "id": "railway-site-finishes",
+      "label": "railway-site-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/gallows-site-finish-pass/railway-site-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e13a7b8d5b3eea1787a91d3c8ba517f5adde03e86bfe36fcb52258bc4baf4455",
+      "bytes": 12557324
+    },
+    {
+      "id": "railway-stores",
+      "label": "railway-stores",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/gallows-track-stores-pass/railway-stores.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f2131f19ceb0fc18b393d12f5a23ade6a2ee25d00cab069798460a113270f9f1",
+      "bytes": 10275080
+    },
+    {
+      "id": "greywater-review",
+      "label": "greywater-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/greywater-native-pass/greywater-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "08aa018ec0e21a15cef390be8b6664902fafb4a44ba97d422d3c6f85d04d6a4e",
+      "bytes": 7477728
+    },
+    {
+      "id": "greywater-review",
+      "label": "greywater-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/greywater-processing-furnishing-pass/greywater-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "79b602039a48ea94f1550eca020ca678d1ca08d788343e6cc5381a45dd173773",
+      "bytes": 7600380
+    },
+    {
+      "id": "greywater-review",
+      "label": "greywater-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/greywater-production-equipment-pass/greywater-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b93b1b150058b52a32d23b318e7e9a25d40dbd2b4f44b6389be86ba1b1b1ed6d",
+      "bytes": 12202932
+    },
+    {
+      "id": "greywater-review",
+      "label": "greywater-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/greywater-refuse-pass/greywater-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "375bf936ebadc44a3c66631f7d52f2abf45295151f080a5df7638a1195819be8",
+      "bytes": 12761304
+    },
+    {
+      "id": "greywater-review",
+      "label": "greywater-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/greywater-site-finish-pass/greywater-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "06af5387d20bc81992f6404ffea5a2d5300afb3342c8005617c422aa80bd087d",
+      "bytes": 11676324
+    },
+    {
       "id": "enclosed-roofs",
       "label": "enclosed-roofs",
       "maps": [],
@@ -28741,6 +29600,90 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "6257ebe910743590fb079a06ebb4eac3d63247e201ad409c9e5b4302a9abdfcd",
       "bytes": 2869792
+    },
+    {
+      "id": "level_hc_native_384_0",
+      "label": "level_hc_native_384_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-furnishing-pass/models/level_hc_native_384_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "d7a6c0230fe01f8e434ba3c12b32da28073f45025bcd7ccde725eb84f13aebde",
+      "bytes": 208264
+    },
+    {
+      "id": "level_hc_native_385_0",
+      "label": "level_hc_native_385_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-furnishing-pass/models/level_hc_native_385_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "be5131b3d63c5e7e5103186898b5c935e7893aa12951fb7836ebb6fe8f64b3f7",
+      "bytes": 127868
+    },
+    {
+      "id": "level_hc_native_386_0",
+      "label": "level_hc_native_386_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-furnishing-pass/models/level_hc_native_386_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "39f47cf1d61c5fc9f077264b5f77f714c04a944b59c13a4ffb1d28e18022ed31",
+      "bytes": 24376
+    },
+    {
+      "id": "level_hc_native_387_0",
+      "label": "level_hc_native_387_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-picnic-seating-pass/models/level_hc_native_387_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "4579b67dd600e1b6c686c4e12c541ba69cdc5c926e7e6812134c350b07db5389",
+      "bytes": 382852
+    },
+    {
+      "id": "level_hc_native_388_0",
+      "label": "level_hc_native_388_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-picnic-seating-pass/models/level_hc_native_388_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6869a13c4379c416020debb8e05cf81d67e3f0f54aafc0031d0202d3dd457886",
+      "bytes": 382852
+    },
+    {
+      "id": "level_hc_native_389_0",
+      "label": "level_hc_native_389_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-picnic-seating-pass/models/level_hc_native_389_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "2ec7b7912a34f57bf54318cccb7d49181b132604f75dd9536b595027e3b5ff47",
+      "bytes": 63388
+    },
+    {
+      "id": "level_hc_native_390_0",
+      "label": "level_hc_native_390_0",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/hollow-creek-wash-point-pass/models/level_hc_native_390_0.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e80cf9a222cd30213b0ebc6743846b694de2b734031266d2d1dcb95f644f9986",
+      "bytes": 230748
     },
     {
       "id": "authored-bays",
@@ -28959,6 +29902,30 @@
       "bytes": 3353792
     },
     {
+      "id": "lookout-case",
+      "label": "lookout-case",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/lookout-case-pass/lookout-case.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b576880e706b4cc27ae2519c8ee065b015cfabaceaf533ee8254ad6ef1cef2f5",
+      "bytes": 7815540
+    },
+    {
+      "id": "lookout-cover",
+      "label": "lookout-cover",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/lookout-cover-pass/lookout-cover.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "af0f99c396c1d8b11974930e031891ca11d509c03bfc2b878b7083d0abe68044",
+      "bytes": 6033472
+    },
+    {
       "id": "lookout-landings",
       "label": "lookout-landings",
       "maps": [],
@@ -28969,6 +29936,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "22451b753c5b420ada7b30e79f655cddfa58a1e8e30518baca6a5b3c8c6be3fc",
       "bytes": 5843896
+    },
+    {
+      "id": "lookout-power",
+      "label": "lookout-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/lookout-power-pass/lookout-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f5e5617bd4766bf626a74b1074aaa706ba03d6ce3b4f9f6ab6be1b8c49b0d008",
+      "bytes": 6873740
     },
     {
       "id": "measured-architecture",
@@ -29007,6 +29986,114 @@
       "bytes": 6516552
     },
     {
+      "id": "mine-case",
+      "label": "mine-case",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-case-pass/mine-case.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "fef1de7f0fd426305b22a89c9d8a11c3583e635e2a32731dc05eac6a70aa6d8e",
+      "bytes": 8983408
+    },
+    {
+      "id": "mine-cover",
+      "label": "mine-cover",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-cover-pass/mine-cover.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "525f86a879a911bd7cb8a0791b847cad83b45d62cb6d7647079c1a64035be2cd",
+      "bytes": 4381936
+    },
+    {
+      "id": "mine-distribution",
+      "label": "mine-distribution",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-distribution-pass/mine-distribution.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e0bde74a3480ffc2d9ed40be1a1dae1acdd70270045d32823b14e2f2c7b797d4",
+      "bytes": 6885260
+    },
+    {
+      "id": "mine-drainage",
+      "label": "mine-drainage",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-drainage-pass/mine-drainage.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "d19dd468fb4b0931884e384355fdd631ab8b22964853b2f2eb83b4e559878260",
+      "bytes": 8504012
+    },
+    {
+      "id": "mine-handrails",
+      "label": "mine-handrails",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-handrail-pass/mine-handrails.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "adff3ffcf5d33eb0e8ee63b7f585a900ffc72f99b7c484ff50cebef9dd0c39db",
+      "bytes": 4654880
+    },
+    {
+      "id": "mine-lower-slabs",
+      "label": "mine-lower-slabs",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-lower-slabs-pass/mine-lower-slabs.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f1fbe5cd2f85fb827773fb9006f06fe77beb521dce0d1e1c8df67041754fb545",
+      "bytes": 6992260
+    },
+    {
+      "id": "mine-service-yard",
+      "label": "mine-service-yard",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-service-yard-pass/mine-service-yard.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "e68dbbaa1062ee96a8ad400537c8a0e1de022ab964d0a2c36679e9c37e1329f4",
+      "bytes": 5353988
+    },
+    {
+      "id": "mine-stair-thresholds",
+      "label": "mine-stair-thresholds",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-stair-threshold-pass/mine-stair-thresholds.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "62b28d1de292d93da6261e173ded06e6dd8a734b86219ba644bfce723aa5d5b5",
+      "bytes": 4191864
+    },
+    {
+      "id": "mine-sump",
+      "label": "mine-sump",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mine-sump-pass/mine-sump.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6400ee97da521a1d8b53cde73f2e16d1d4779f9f192e05dbf6583736755ca95f",
+      "bytes": 8646336
+    },
+    {
       "id": "mine-yard",
       "label": "mine-yard",
       "maps": [],
@@ -29029,6 +30116,258 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "ffa3657fd71e78a23bcdcd2ad4642cd8893f12846ec2ab4852885d023785d9e1",
       "bytes": 4017852
+    },
+    {
+      "id": "monastery-with-court-drainage",
+      "label": "monastery-with-court-drainage",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-court-drainage-pass/wld-10/monastery-with-court-drainage.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "d8155604cf19e03b73a60ff418e3aa405fe5f8b1a1d08cf0e906cddb2d3c1474",
+      "bytes": 13499296
+    },
+    {
+      "id": "monastery-with-east-distribution",
+      "label": "monastery-with-east-distribution",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-east-power-pass/wld-10/monastery-with-east-distribution.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "78f259cfc36f4ef21b990ecec07223402c87259ba6a0a46d80f94975f6a74ed6",
+      "bytes": 6598132
+    },
+    {
+      "id": "monastery-with-eave-gutters",
+      "label": "monastery-with-eave-gutters",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-eave-pass/wld-10/monastery-with-eave-gutters.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "eb2973f90619dc1e31a298c90fbf05cf5371544b533912c32af049f707166d0b",
+      "bytes": 5410052
+    },
+    {
+      "id": "monastery-with-roof-flashings",
+      "label": "monastery-with-roof-flashings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-flashing-pass/wld-10/monastery-with-roof-flashings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "75166e4de840e47c69cf634835fe0db2a9ef21a002ef0bb0a03af4c023110ba0",
+      "bytes": 4746272
+    },
+    {
+      "id": "monastery-with-furnishings",
+      "label": "monastery-with-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-furnishing-pass/wld-10/monastery-with-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f7a278c006bacee841459c2f1c593fec92fb57c785159dd1ed165bc581112c18",
+      "bytes": 9096084
+    },
+    {
+      "id": "monastery-with-ground-drainage",
+      "label": "monastery-with-ground-drainage",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-ground-drainage-pass/wld-10/monastery-with-ground-drainage.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "bc904243ee151b69715f0ae47128f54834d6c9e2888d4311bba9f82d3e8bbfb7",
+      "bytes": 10863968
+    },
+    {
+      "id": "monastery-with-handrails",
+      "label": "monastery-with-handrails",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-handrail-pass/wld-10/monastery-with-handrails.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "474bfe1249b5d4bfd3d942159df09bc2f5beb2c4b847393ea2adcc075c29f334",
+      "bytes": 4404356
+    },
+    {
+      "id": "monastery-with-landscape",
+      "label": "monastery-with-landscape",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-landscape-pass/wld-10/monastery-with-landscape.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "3adf478548affea1ed70fec8b3275e79225cf15e2b5738246f3ef81c4b4049e5",
+      "bytes": 11300244
+    },
+    {
+      "id": "monastery-with-north-drainage",
+      "label": "monastery-with-north-drainage",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-north-drainage-pass/wld-10/monastery-with-north-drainage.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "54c68ca9af27f890bbee7b529ec99140105feb498656ae07b8a04dfdfce187d8",
+      "bytes": 8806608
+    },
+    {
+      "id": "monastery-with-north-distribution",
+      "label": "monastery-with-north-distribution",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-north-power-pass/wld-10/monastery-with-north-distribution.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f92b1a6bc34005ccdbc80f733db4c7c2e47ffbed1d68e3164931420a5e4a17a5",
+      "bytes": 7030364
+    },
+    {
+      "id": "monastery-with-perimeter",
+      "label": "monastery-with-perimeter",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-perimeter-pass/wld-10/monastery-with-perimeter.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "d6000d728798ab71b50b0f393673bd1684a7f9401eef2a0406afdbd00ccccab4",
+      "bytes": 12274976
+    },
+    {
+      "id": "monastery-with-service-power",
+      "label": "monastery-with-service-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-power-pass/wld-10/monastery-with-service-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "7c2ccbe52770f378f7d298e972cfa8cc16b737fc927cd24b3c08f26b764d80d3",
+      "bytes": 6192048
+    },
+    {
+      "id": "monastery-with-refuges",
+      "label": "monastery-with-refuges",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-refuge-pass/wld-10/monastery-with-refuges.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f930460d3c340d7866d46110e84fbdb65db2601ff3a7129fd5dca7e98aa0fa91",
+      "bytes": 4207636
+    },
+    {
+      "id": "monastery-with-roof-valleys",
+      "label": "monastery-with-roof-valleys",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-valley-pass/wld-10/monastery-with-roof-valleys.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "8ed209214dc705d9296526ad729d8d6b1158a9cdf6ef9350bf056418fe0774d7",
+      "bytes": 4660836
+    },
+    {
+      "id": "monastery-with-vertical-distribution",
+      "label": "monastery-with-vertical-distribution",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-vertical-power-pass/wld-10/monastery-with-vertical-distribution.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "66c038125f7ece98c7ceca69b3f6df7dfa56af2d72c83b089e2caa6e37d1e916",
+      "bytes": 8124388
+    },
+    {
+      "id": "monastery-with-west-distribution",
+      "label": "monastery-with-west-distribution",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/monastery-west-power-pass/wld-10/monastery-with-west-distribution.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a8ca292e4be4cb1a7e7acfae7b3dfc48dc40587662f2059613f2facb36aed963",
+      "bytes": 7730240
+    },
+    {
+      "id": "lightstation-furnished-entry",
+      "label": "lightstation-furnished-entry",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/morrow-entry-furnishing-pass/lightstation-furnished-entry.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "81290547a138c36ed1ff01acc6036d71df95da69229a5736e4a5e26f53a7a7f1",
+      "bytes": 10584804
+    },
+    {
+      "id": "lightstation-furnished-kitchen",
+      "label": "lightstation-furnished-kitchen",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/morrow-kitchen-furnishing-pass/lightstation-furnished-kitchen.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b2cf2d7456a1f9595709b4ac43f4bd1d69c7103cdcc2f0290ee49394fc7dd6db",
+      "bytes": 11057460
+    },
+    {
+      "id": "lightstation",
+      "label": "lightstation",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/morrow-point/lightstation.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a5237915e7215ff80617387962d696741d51367448afa748fa57067a604ebd56",
+      "bytes": 9530096
+    },
+    {
+      "id": "marsh-review",
+      "label": "marsh-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mourning-marsh-native-pass/marsh-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "bf20a91a15eb0b3aead99b8d6a0a643de3099afdb2e3d0adb40771295283ab5a",
+      "bytes": 4298900
+    },
+    {
+      "id": "marsh-review",
+      "label": "marsh-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/mourning-marsh-room-furnishing-pass/marsh-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "030517dd9b76c5d40df7fc7697de27ad25d1b336f1126b2fc9729d5c00983fc5",
+      "bytes": 5524412
     },
     {
       "id": "fitted-approaches",
@@ -29067,6 +30406,102 @@
       "bytes": 1291068
     },
     {
+      "id": "bounded-station",
+      "label": "bounded-station",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-boundary-pass/wld-08/bounded-station.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "60c8d60a95a99d7e7e8d475bee205ec2e19e3d9e73b01880e733448102a0de1e",
+      "bytes": 8700848
+    },
+    {
+      "id": "station-with-complete-power",
+      "label": "station-with-complete-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-complete-power-pass/wld-08/station-with-complete-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f83fd8bcf611af6ea4c4a914cade2f83e219aab35780a372f32e0ebd6f1bbd40",
+      "bytes": 10708108
+    },
+    {
+      "id": "station-with-distribution",
+      "label": "station-with-distribution",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-distribution-pass/wld-08/station-with-distribution.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "04223fa97de8c54bf2b0e5c0d63f94e11d1321695d937da9bacb73973f9993db",
+      "bytes": 9834280
+    },
+    {
+      "id": "station-with-furnishings",
+      "label": "station-with-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-furnishing-pass/wld-08/station-with-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "2a91ae44128c2b1f583863ff6d4640c237bf5117d041283e9f85367ab882c190",
+      "bytes": 12757304
+    },
+    {
+      "id": "station-with-power",
+      "label": "station-with-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-power-pass/wld-08/station-with-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "098052011343ea608a1d81c2b20d6c666ab8a6620e5da5659ef3051d6cee7a12",
+      "bytes": 9573208
+    },
+    {
+      "id": "station-with-refuges",
+      "label": "station-with-refuges",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-refuge-pass/wld-08/station-with-refuges.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6e5dc761e22ea5127d1c4b23d0a9c93cbed9bba39f0ecc95cb5897a4a54f1bc0",
+      "bytes": 8890996
+    },
+    {
+      "id": "station-with-surface-power",
+      "label": "station-with-surface-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-surface-power-pass/wld-08/station-with-surface-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "0514ad83378b33125604d156ba1053c0bf74c7f4676bb4d67e49d62a5817e140",
+      "bytes": 10242144
+    },
+    {
+      "id": "station-with-water",
+      "label": "station-with-water",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/northwatch-water-pass/wld-08/station-with-water.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9d1b65f0172e6df6f46e15d3c50da5288a8f39e9c461782ec3ac6001c87f08b5",
+      "bytes": 10881700
+    },
+    {
       "id": "aligned-stairs",
       "label": "aligned-stairs",
       "maps": [],
@@ -29101,6 +30536,198 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "ac7c2c74d860d1fe5907728d0316feb65c70773e06093e4b12b2b19dbed76365",
       "bytes": 3186688
+    },
+    {
+      "id": "parish-architecture",
+      "label": "parish-architecture",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-architecture-pass/parish-architecture.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "89b83b96f1bb8837b7f5277f48e6970dc310e87d2ad3288e5631191724db6000",
+      "bytes": 2906248
+    },
+    {
+      "id": "parish-chapel-fit",
+      "label": "parish-chapel-fit",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-chapel-fit-pass/parish-chapel-fit.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "8c86e9c9e63ccb8d76dba8c6aa4a2666f288ea5b62941abd3f43cbcf89c742df",
+      "bytes": 2324704
+    },
+    {
+      "id": "parish-detail",
+      "label": "parish-detail",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-detail-pass/parish-detail.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6d3349754c0f9ce5f1cfdb0730d39cb57b523c81b20a7c918a0d63588b10d301",
+      "bytes": 3565880
+    },
+    {
+      "id": "parish-devotional-furnishings",
+      "label": "parish-devotional-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-devotional-pass/parish-devotional-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "161422917f2ce4486c7801348ef7c05195962178b0526c020529d5833390815c",
+      "bytes": 8034336
+    },
+    {
+      "id": "parish-music-archive",
+      "label": "parish-music-archive",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-music-archive-pass/parish-music-archive.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9f07e5f3b0b1fa5186b316f388e81dd160a23af6ac33baa6f302f01b3f4cecfb",
+      "bytes": 8320156
+    },
+    {
+      "id": "parish-nave-fit",
+      "label": "parish-nave-fit",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-nave-fit-pass/parish-nave-fit.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "5a73a62056487e60688e6ec25389123aa4fa98fb1f9224ec962c31adfdc360f8",
+      "bytes": 2426160
+    },
+    {
+      "id": "parish-service-furnishings",
+      "label": "parish-service-furnishings",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-service-furnishing-pass/parish-service-furnishings.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ea7f3a4e916b2826284171f8be0d6c3c5cb3dd6eafa3e7fa6896083643d129e1",
+      "bytes": 4053832
+    },
+    {
+      "id": "parish-site-finishes",
+      "label": "parish-site-finishes",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-site-finish-pass/parish-site-finishes.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "9fc4e3ac82e9bf832ac19989a38a0938694d63dfbeab9b30e5d7b7259fee4d1a",
+      "bytes": 7428464
+    },
+    {
+      "id": "parish-vestry-fit",
+      "label": "parish-vestry-fit",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/parish-vestry-fit-pass/parish-vestry-fit.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "c8b3f937d0848f0a6505356912b6f7c64b0f128685bec55f4cd22d04297ca596",
+      "bytes": 2228484
+    },
+    {
+      "id": "prison-hiding",
+      "label": "prison-hiding",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/prison-hiding-pass/prison-hiding.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "92013b7d68304cbd6f47526f2aebcfc355344eac7af170f2a7d325747c01038a",
+      "bytes": 4343280
+    },
+    {
+      "id": "prison-plant",
+      "label": "prison-plant",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/prison-plant-pass/prison-plant.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6b180a6e9eff3b39fa6ae1234045b3a0dffa196c429bc51cfe1c013d488eb2cb",
+      "bytes": 4153292
+    },
+    {
+      "id": "prison-sally-port",
+      "label": "prison-sally-port",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/prison-sally-gate-pass/prison-sally-port.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "13ed2e3157dd601b7ac40fe9f5fe10b177e1e1dbd0bcfce8ed56d3a0f9b74cf3",
+      "bytes": 3932680
+    },
+    {
+      "id": "sally-moving-panel",
+      "label": "sally-moving-panel",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/prison-sally-gate-pass/sally-moving-panel.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "b69bd8e296ea63e627811689b7a7e5ed2d4ed5e0f82133d7fe3acf2bfd125cb2",
+      "bytes": 22120
+    },
+    {
+      "id": "prison-vehicle-sally",
+      "label": "prison-vehicle-sally",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/prison-vehicle-sally-pass/prison-vehicle-sally.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6dffd2d22029521e7a07a63c9e1260bfb2b90afa28de4a2b58a032b6c7909bb1",
+      "bytes": 4372664
+    },
+    {
+      "id": "vehicle-moving-panel",
+      "label": "vehicle-moving-panel",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/prison-vehicle-sally-pass/vehicle-moving-panel.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "87d14f73ab08b7ccca4d24ffd1e5cb6646bdfffce8bbc7f9209acfb2ee15fb39",
+      "bytes": 22664
+    },
+    {
+      "id": "red-mesa-review",
+      "label": "red-mesa-review",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/red-mesa-native-pass/red-mesa-review.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "6e7719e5d7a12d6ee0410ad26eb8cba717b73c51aa4beab81f545552be99f2fb",
+      "bytes": 6481716
     },
     {
       "id": "rough-shell",
@@ -29223,6 +30850,54 @@
       "bytes": 2114568
     },
     {
+      "id": "vessel",
+      "label": "vessel",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/saint-elara/vessel.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "03112abbfdac30cf3cc487a8d0f1f896d41d6f4a475430b98a9d0d24b05d8299",
+      "bytes": 2423892
+    },
+    {
+      "id": "school-electrical",
+      "label": "school-electrical",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/school-electrical-pass/school-electrical.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "f98180dff6296b89935a05cbbfa92778dfcf990c56dc80e817f875aa0e2989d9",
+      "bytes": 3774052
+    },
+    {
+      "id": "assembly-partition",
+      "label": "assembly-partition",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/school-mission-graph-pass/assembly-partition.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "ee76c4d559237fa8e6a0d9cd79ba9cfd62e803a00c6c9d284fb752ed3cba54e2",
+      "bytes": 3358924
+    },
+    {
+      "id": "battery-cupboards",
+      "label": "battery-cupboards",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/seacliff-dispatch-pass/wld-17/battery-cupboards.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a5839ee9735cbbc98a662a2552b1500ceb379d9deb9f01a49ccc6a4018968ced",
+      "bytes": 4534676
+    },
+    {
       "id": "lower-service-partitions",
       "label": "lower-service-partitions",
       "maps": [],
@@ -29257,6 +30932,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "18c7d1befe82c819ea63589435d0112b9e6070afd661b3cccdac76bd24593e8e",
       "bytes": 3982012
+    },
+    {
+      "id": "battery",
+      "label": "battery",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/seacliff-room-services/battery.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "04c4c47fd884a1e931bf8c283a31f3ec9b0fb40558544b0a1cb8bd7fca7c925f",
+      "bytes": 6619948
     },
     {
       "id": "upper-casemate-partitions",
@@ -31035,6 +32722,90 @@
       "bytes": 1291068
     },
     {
+      "id": "wharf-case",
+      "label": "wharf-case",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-case-pass/wharf-case.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "28fd1f0578233d204ea601389517383ce495d495fde1b7a2f455b95dc3e82a90",
+      "bytes": 6794988
+    },
+    {
+      "id": "wharf-cover",
+      "label": "wharf-cover",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-cover-pass/wharf-cover.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "7edeb2854fad758b05ece7ad9a801de0cbbe4c780916396031d1674985bbb27a",
+      "bytes": 5220492
+    },
+    {
+      "id": "wharf-distribution",
+      "label": "wharf-distribution",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-distribution-pass/wharf-distribution.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "1becc3501a1dfe57dbbd2c61fb3e47f7c0cb9056dc77870e141647f2e2bd4c35",
+      "bytes": 6369948
+    },
+    {
+      "id": "supported-wharf",
+      "label": "supported-wharf",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-foundation-pass/supported-wharf.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "1b2ff6d2f047b3a6b99f5d990f086e875708316e9b8347d55183840dcfd691f7",
+      "bytes": 4390488
+    },
+    {
+      "id": "enclosed-wharf",
+      "label": "enclosed-wharf",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-landward-pass/enclosed-wharf.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "45deb8c1d36a7414adbef9d8617b816807e1c6916f7bbcaa7e8bc887ca89e672",
+      "bytes": 5030948
+    },
+    {
+      "id": "wharf-power",
+      "label": "wharf-power",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-power-pass/wharf-power.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "03be2d44feb5e3f76a291b92609bfe2e21058138966830ef2d1f585b8f8becc1",
+      "bytes": 5921260
+    },
+    {
+      "id": "wharf-sorter-fit",
+      "label": "wharf-sorter-fit",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-sorter-fit-pass/wharf-sorter-fit.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "187b4359df851a9fd3b7366247fb921bcfd3a7ac09aa79edb1734e2d44f07f0f",
+      "bytes": 7105344
+    },
+    {
       "id": "rectangular-stair-cells",
       "label": "rectangular-stair-cells",
       "maps": [],
@@ -31045,6 +32816,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "5f639e0debfa00d5843521a6effb7981d0bf5f1c939f48c66fc148b8b7f9d808",
       "bytes": 4264496
+    },
+    {
+      "id": "tidal-wharf",
+      "label": "tidal-wharf",
+      "maps": [],
+      "category": "additional_custom_model_sources",
+      "path": "development/levels/rebuild/wharf-tidal-pass/tidal-wharf.glb",
+      "collection": "additional_custom_model_sources",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "53cd80d825ac313e67e3bb19277b0be213d0b1fbd7d0c397369866091ba7a1f4",
+      "bytes": 4449056
     },
     {
       "id": "workyard-station",
@@ -31093,6 +32876,18 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "fd253dbf0b6e934e06960bdecbe21f6bcf2d24159b6d1838f66e2fa95f517c7c",
       "bytes": 1372
+    },
+    {
+      "id": "alpha-source",
+      "label": "alpha-source",
+      "maps": [],
+      "category": "reference_and_rejected_studies",
+      "path": "development/quality/evidence/editor-regional-seams-2026-11-16/alpha-source.glb",
+      "collection": "reference_and_rejected_studies",
+      "status": "EXISTING_SOURCE_CLASSIFY_BEFORE_PLACEMENT",
+      "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
+      "sha256": "a32cef24e1cda26a8b0224d6fcfd308aad0977983ee8cd61db0efc52d8044ac6",
+      "bytes": 1996
     },
     {
       "id": "edited",
@@ -32430,6 +34225,13 @@
       "paths": [
         "development/levels/rebuild/doorway-construction-pass/wld-06/clean-doorways.glb",
         "development/levels/rebuild/native-foyer-door-pass/wld-06/fitted-approaches.glb"
+      ]
+    },
+    {
+      "sha256": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+      "paths": [
+        "development/levels/rebuild/eight-pines-heating-plant-pass/motor-lodge-heating-plant.glb",
+        "development/levels/rebuild/eight-pines-manager-story-pass/motor-lodge-manager-story.glb"
       ]
     },
     {

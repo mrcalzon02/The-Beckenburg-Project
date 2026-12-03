@@ -1,0 +1,4 @@
+*.tsv text eol=lf
+*.glb -text
+*.hcs2 -text
+*.blend -text

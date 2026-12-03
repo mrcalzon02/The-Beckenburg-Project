@@ -1,0 +1,6 @@
+Exception in thread "main" java.lang.AssertionError: Northwatch door 470 did not open with Open door / ACCEPT|INTERACT|Open door
+	at org.beckenburg.NorthwatchDoorRuntime.require(NorthwatchDoorRuntime.java:181)
+	at org.beckenburg.NorthwatchDoorRuntime.open(NorthwatchDoorRuntime.java:161)
+	at org.beckenburg.AsylumContinuousReview.open(AsylumContinuousReview.java:150)
+	at org.beckenburg.AsylumContinuousReview.review(AsylumContinuousReview.java:49)
+	at org.beckenburg.AsylumContinuousReview.main(AsylumContinuousReview.java:22)

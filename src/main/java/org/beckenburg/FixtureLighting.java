@@ -4,6 +4,7 @@ import dev.mrcalzon.lighting.LightingModule;
 import dev.mrcalzon.lighting.LightModel;
 /** Metre-space coloured emission and architectural occlusion, independent of the camera. */
 public final class FixtureLighting {
+ static final String CANDLE_GROUP_STYLE="candle-group";
  public enum Kind { FROSTED_DOME,BARE_BULB,CANDLE_CHANDELIER,TABLE_LAMP,FLUORESCENT,VAN_DIFFUSER,WALL_SCONCE,TELEVISION,FIRELIGHT,FIXED_BEACON }
  public record RGB(double r,double g,double b){static final RGB ZERO=new RGB(0,0,0);public double energy(){return r+g+b;}}
  public record Source(int id,Kind kind,int room,int fixture,double x,double y,double z,double dx,double dy,double dz,double radius,double power,double red,double green,double blue){}
@@ -324,7 +325,7 @@ public final class FixtureLighting {
  }
  private String geometry="",state="";private double[] factors=new double[0];
  private long occluderEpoch;
- private final BitSet knownEmissionMaterials=new BitSet(),emissionMaterials=new BitSet();
+ private final BitSet knownEmissionMaterials=new BitSet(),emissionMaterials=new BitSet(),candleEmissionMaterials=new BitSet();
  /** Authoritative revision of the lighting cells touched by an immutable
   * geometry range. Unrelated room-light changes retain prepared GPU colours;
   * changed doors/windows always invalidate their previous visibility. */
@@ -381,7 +382,7 @@ public final class FixtureLighting {
   private FixtureLighting owner(){return FixtureLighting.this;}
   public RGB sample(){
    RGB rgb=base.sample(factors),glow=RGB.ZERO;
-   for(var source:emissive)if(factors[source.id]>.01){glow=new RGB(emissiveComponent(source.red),emissiveComponent(source.green),emissiveComponent(source.blue));break;}
+   for(var source:emissive)if(factors[source.id]>.01){glow=new RGB(emissiveComponent(source,source.red),emissiveComponent(source,source.green),emissiveComponent(source,source.blue));break;}
    double r=Math.max(rgb.r,glow.r),g=Math.max(rgb.g,glow.g),b=Math.max(rgb.b,glow.b);
    if(normal!=null){var n=normal.sample(factors);r=Math.max(0,r+n.r-rgb.r);g=Math.max(0,g+n.g-rgb.g);b=Math.max(0,b+n.b-rgb.b);}
    return new RGB(r,g,b);
@@ -425,7 +426,7 @@ public final class FixtureLighting {
    br=Math.min(1.6,br);bg=Math.min(1.6,bg);bb=Math.min(1.6,bb);
    double r=br,g=bg,b=bb;
    for(var source:emissive)if(factors[source.id]>.01){
-    r=Math.max(r,emissiveComponent(source.red));g=Math.max(g,emissiveComponent(source.green));b=Math.max(b,emissiveComponent(source.blue));break;
+    r=Math.max(r,emissiveComponent(source,source.red));g=Math.max(g,emissiveComponent(source,source.green));b=Math.max(b,emissiveComponent(source,source.blue));break;
    }
    if(normal!=null){
     double nr=normal.ambient.r,ng=normal.ambient.g,nb=normal.ambient.b;
@@ -508,7 +509,7 @@ public final class FixtureLighting {
   Probe directional=normal?prepareProbe(room,x,y,z,nx,ny,nz,true):null;
   var emit=new ArrayList<Source>();
   if(emittingMaterial(material))for(var s:candidates(x,y,z))
-   if(Math.abs(x-s.x)<.4&&Math.abs(y-s.y)<.28&&Math.abs(z-s.z)<.4)emit.add(s);
+   if(emissionAt(s,material,x,y,z))emit.add(s);
   return new VertexProbe(base,directional,emit.isEmpty()?NO_EMISSION:emit.toArray(Source[]::new));
  }
  /** Per-render CPU work counters; shadow tests are expensive architectural rays. */
@@ -600,6 +601,7 @@ public final class FixtureLighting {
    else if(s.style().equals("fixed-beacon"))add(Kind.FIXED_BEACON,s.room(),control,s.x(),s.y(),s.z(),Math.sin(s.yaw()),0,Math.cos(s.yaw()),24,10,1,.82,.53);
    else if(s.style().equals("bare-bulb"))add(Kind.BARE_BULB,s.room(),0,s.x(),s.y()-.565,s.z(),0,-1,0,8,4.5,1,.86,.65);
    else if(s.style().equals("candle-chandelier")){for(int i=0;i<6;i++){double a=i*Math.PI/3;add(Kind.CANDLE_CHANDELIER,s.room(),0,s.x()+.4*Math.cos(a),s.y()-.515,s.z()+.4*Math.sin(a),0,-1,0,5.8,.55,1,.66,.31);}}
+   else if(s.style().equals(CANDLE_GROUP_STYLE))add(Kind.FIRELIGHT,s.room(),0,s.x(),s.y(),s.z(),0,-1,0,2.65,.80,1,.62,.29);
    else if(s.style().contains("utility")||s.style().contains("industrial")){for(double dx:new double[]{-.34,.34})add(Kind.FLUORESCENT,s.room(),control,s.x()+dx,s.y()-.145,s.z(),0,-1,0,9,2.8,.84,.94,1);}
    else if(s.style().contains("sconce")||s.style().contains("porch")){double yaw=-s.yaw();add(Kind.WALL_SCONCE,s.room(),0,s.x()-Math.sin(yaw)*.24,s.y()+.16,s.z()+Math.cos(yaw)*.24,0,-1,0,5,2.4,1,.78,.48);}
    else add(Kind.FROSTED_DOME,s.room(),control,s.x(),s.y()-.16,s.z(),0,-1,0,7,3.4,1,.88,.72);
@@ -709,9 +711,11 @@ public final class FixtureLighting {
     return false;
   }
   // The same structural slabs supply visible tops, soffits, edges and occlusion.
-  for(var slab:CastleRooms.structuralDecks())
-   if(CastleDoorSlots.crossesBox(ax,ay,az,bx,by,bz,slab.x0(),CastleRooms.slabBottom((slab.x0()+slab.x1())/2,(slab.z0()+slab.z1())/2,slab.height()),slab.z0(),
-       slab.x1(),slab.height(),slab.z1()))return false;
+  for(var slab:CastleRooms.shadowSlabs()){
+   var deck=slab.deck();
+   if(CastleDoorSlots.crossesBox(ax,ay,az,bx,by,bz,deck.x0(),slab.bottom(),deck.z0(),
+       deck.x1(),deck.height(),deck.z1()))return false;
+  }
   // Sloping roof faces cast shadows too. Trace the signed elevation
   // against each left/right planar roof face, not a fake flat ceiling.
   for(var roof:CastleLevelEdits.current().roofs()){
@@ -834,7 +838,8 @@ public final class FixtureLighting {
   }
   int cosmeticTick=(tick/6)*6;
   for(var source:sources){double f;
-   if(source.room==14)f=1;
+   // Chancel flame and van equipment have no room or building circuit.
+   if(source.room==14||source.kind==Kind.FIRELIGHT)f=1;
    else if(source.kind==Kind.CANDLE_CHANDELIER)f=LightModel.flicker(cosmeticTick*.37+source.id*2.1,options.flickerScale());
    else if(source.kind==Kind.TABLE_LAMP)f=map.fixtures().state(source.fixture).active()&&(circuits==null||circuits.supplied())?1:0;
    else if(source.kind==Kind.TELEVISION)f=map.fixtures().state(source.fixture).active()&&(circuits==null||circuits.supplied())?LightModel.flicker(cosmeticTick*1.7,options.flickerScale()):0;
@@ -976,6 +981,7 @@ public final class FixtureLighting {
    // map CRT uses MAX_VALUE-2 and must never size a BitSet to that value.
    if(material>=GlbProps.TEXTURE_BASE&&!GlbProps.registeredTexture(material))return false;
    String name=GlbProps.materialName(material).toLowerCase(Locale.ROOT);
+   if(name.equals("parish candle flame core")||name.equals("parish candle flame outer"))candleEmissionMaterials.set(material);
    if(name.contains("glass")||name.contains("bulb")||name.contains("flame")||name.startsWith("television"))emissionMaterials.set(material);
    knownEmissionMaterials.set(material);
   }
@@ -983,8 +989,15 @@ public final class FixtureLighting {
  }
  /** Shared CPU/GPU material glow: direct samples and prepared resident
   * vertices must obey exactly the same fixture brightness setting. */
- private double emissiveComponent(double channel){
-  return Math.min(1.6,channel*1.35*options.sourceScale());
+ private boolean emissionAt(Source source,int material,double x,double y,double z){
+  double dx=x-source.x,dy=Math.abs(y-source.y),dz=z-source.z;
+  if(candleEmissionMaterials.get(material))
+   return source.kind==Kind.FIRELIGHT&&dy<.16&&dx*dx+dz*dz<.75*.75;
+  return source.kind!=Kind.FIRELIGHT&&Math.abs(dx)<.4&&dy<.28&&Math.abs(dz)<.4;
+ }
+ private double emissiveComponent(Source source,double channel){
+  // Keep the authored core and outer flame colors. The separate light pool is warm.
+  return Math.min(1.6,(source.kind==Kind.FIRELIGHT?1:channel)*1.35*options.sourceScale());
  }
  public RGB emission(int material,double x,double y,double z){
   // LCD texels illuminate themselves without becoming extra room light sources.
@@ -993,10 +1006,10 @@ public final class FixtureLighting {
       &&GlbProps.materialName(material).startsWith("van live screen "))
       return new RGB(1.0,1.0,1.0);
   if(!emittingMaterial(material))return RGB.ZERO;
-  for(var s:candidates(x,y,z))if(factors[s.id]>.01&&Math.abs(x-s.x)<.4&&Math.abs(y-s.y)<.28&&Math.abs(z-s.z)<.4)return new RGB(
-      emissiveComponent(s.red),
-      emissiveComponent(s.green),
-      emissiveComponent(s.blue));
+  for(var s:candidates(x,y,z))if(factors[s.id]>.01&&emissionAt(s,material,x,y,z))return new RGB(
+      emissiveComponent(s,s.red),
+      emissiveComponent(s,s.green),
+      emissiveComponent(s,s.blue));
   return RGB.ZERO;
  }
 }

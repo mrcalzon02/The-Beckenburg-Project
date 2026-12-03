@@ -2,46 +2,66 @@ package org.beckenburg;
 import java.util.*;
 import org.beckenburg.LevelDefinition.*;
 
-/** The same hollow cupboard, standing pocket and difficulty rule drive all players. */
+/** Indoor cover boundaries shared by hunters, ghost movement and the cover cue. */
 public final class LevelClosets {
     // The interior begins at the actual entrance. These are the inner faces
     // of the canonical cupboard's sides and back, shared with its cover cue.
-    static final double HALF_X=.79, BACK_Z=-.54, ENTRY_Z=.60, HEAD=2.02;
+    static final double ENTRY_Z=.60;
+    private static final Bounds CUPBOARD=new Bounds(.79,-.54,ENTRY_Z,2.02);
+    private static final Bounds CONFESSIONAL=new Bounds(.28,-.30,.32,2.02);
     private static final double FLOOR_TOLERANCE=.15;
+    record Bounds(double halfX,double backZ,double entryZ,double head){}
     private LevelClosets(){}
+    static boolean cupboard(Socket socket){
+        return socket!=null&&socket.type().equals("hide")&&socket.style().equals("walk-in-cupboard");
+    }
+    static boolean confessional(Socket socket){
+        return socket!=null&&socket.type().equals("hide")&&socket.style().equals("confessional");
+    }
+    static Bounds bounds(Socket socket){
+        if(cupboard(socket))return CUPBOARD;
+        return confessional(socket)?CONFESSIONAL:null;
+    }
     public static boolean available(LevelDefinition level,int room,int density){
         if(density<0||density>100)throw new IllegalArgumentException("hiding density");
         Socket socket=level.socket("hide",room);
-        return room>=0&&room<12&&socket!=null&&socket.style().equals("walk-in-cupboard")&&HidingBudget.available(level,socket,density);
+        return room>=0&&room<12&&bounds(socket)!=null&&HidingBudget.available(level,socket,density);
     }
     public static Vec world(Socket s,double x,double y,double z){
         double c=Math.cos(s.yaw()),sn=Math.sin(s.yaw());return new Vec(s.x()+x*c-z*sn,s.y()+y,s.z()+x*sn+z*c);
     }
     public static boolean inside(Socket s,double x,double y,double z){
-        return s!=null&&Math.abs(y-s.y())<=FLOOR_TOLERANCE&&containsFloorPoint(s,x,z);
+        var limits=bounds(s);
+        return limits!=null&&Math.abs(y-s.y())<=FLOOR_TOLERANCE&&containsFloorPoint(s,limits,x,z);
     }
-    private static boolean containsFloorPoint(Socket s,double x,double z){
+    private static boolean containsFloorPoint(Socket s,Bounds limits,double x,double z){
         double dx=x-s.x(),dz=z-s.z(),c=Math.cos(s.yaw()),sn=Math.sin(s.yaw());
         double localX=dx*c+dz*sn,localZ=-dx*sn+dz*c;
-        return Math.abs(localX)<=HALF_X&&localZ>=BACK_Z&&localZ<=ENTRY_Z;
+        return Math.abs(localX)<=limits.halfX&&localZ>=limits.backZ&&localZ<=limits.entryZ;
     }
     static boolean protectedAt(LevelDefinition level,double x,double y,double z,int density){
-        for(var socket:HidingBudget.candidates(level))
-            if(socket.type().equals("hide")&&HidingBudget.available(level,socket,density)
-                    &&y>=socket.y()-FLOOR_TOLERANCE&&y<=socket.y()+HEAD&&containsFloorPoint(socket,x,z))
+        for(var socket:HidingBudget.candidates(level)){
+            var limits=bounds(socket);
+            if(limits!=null&&HidingBudget.available(level,socket,density)
+                    &&y>=socket.y()-FLOOR_TOLERANCE&&y<=socket.y()+limits.head
+                    &&containsFloorPoint(socket,limits,x,z))
                 return true;
+        }
         return false;
     }
     static boolean blocks(LevelDefinition level,Vec from,Vec to,int density){
-        for(var socket:HidingBudget.candidates(level))
-            if(socket.type().equals("hide")&&HidingBudget.available(level,socket,density)&&crosses(socket,from,to))
+        for(var socket:HidingBudget.candidates(level)){
+            var limits=bounds(socket);
+            if(limits!=null&&HidingBudget.available(level,socket,density)&&crosses(socket,limits,from,to))
                 return true;
+        }
         return false;
     }
-    private static boolean crosses(Socket socket,Vec from,Vec to){
+    private static boolean crosses(Socket socket,Bounds limits,Vec from,Vec to){
         double c=Math.cos(socket.yaw()),s=Math.sin(socket.yaw());
         double[] a=local(socket,from,c,s),b=local(socket,to,c,s);
-        double[] lower={-HALF_X,-FLOOR_TOLERANCE,BACK_Z},upper={HALF_X,HEAD,ENTRY_Z};
+        double[] lower={-limits.halfX,-FLOOR_TOLERANCE,limits.backZ};
+        double[] upper={limits.halfX,limits.head,limits.entryZ};
         double enter=0,exit=1;
         for(int axis=0;axis<3;axis++){
             double delta=b[axis]-a[axis];
@@ -62,7 +82,7 @@ public final class LevelClosets {
     }
     public static List<Collider> colliders(LevelDefinition level,int density){
         List<Collider> result=new ArrayList<>();
-        for(Socket s:level.sockets())if(s.type().equals("hide")&&available(level,s.room(),density)){
+        for(Socket s:level.sockets())if(cupboard(s)&&available(level,s.room(),density)){
             add(result,s,-.82,0,0,.03,.60,2.3);add(result,s,.82,0,0,.03,.60,2.3);
             add(result,s,0,0,-.57,.82,.03,2.3);
             add(result,s,-.62,0,.61,.19,.04,2.02);add(result,s,.62,0,.61,.19,.04,2.02);

@@ -1,0 +1,19 @@
+{
+  "base_archive_sha256": "53c8ec843b1455ca1136fb2c167b7f67e997a66682b91c3170da71604ad074b3",
+  "furnished_archive_sha256": "c8a029724accc436c2153b73d58f8c7490fa428660e432426422cbcda8b2c65d",
+  "placement_receipt_sha256": "567e5e2698d7641c80bd467994f593a9e16458d9361fb644cac520a2b06d8ffc",
+  "results": {
+    "original": {
+      "blackthorn-kitchen-original.png": "f40dab5202a21a46165dc670f0590e01c56c5959077a431bd4f49ebff7cc31ce",
+      "blackthorn-pantry-original.png": "847cca40214a6b6355e0b913bf1a70a1a1fe99e33b7e78d4a26d7ecdcf0b7255",
+      "blackthorn-scullery-original.png": "22d497ff4de0f20264a7016d65a0e0d96b2906b6030d17e85decda6ad93f16c3",
+      "fitout-checks.tsv": "38369dfe8f1483504835b24b5403f3b03585ccbc34f4f43747678aa77433b69a"
+    },
+    "furnished": {
+      "blackthorn-kitchen-furnished.png": "c9b9851e43d7c09ad56bf73f97fe338c59633e53cdd1aabc06a299e954fd6840",
+      "blackthorn-pantry-furnished.png": "5131a9616454554e276df8617150c292e41a4336c650d01f62ed52924a00d162",
+      "blackthorn-scullery-furnished.png": "81357caec84e41af342f94c78656e14742da079f774f3229535e691147f4a2fa",
+      "fitout-checks.tsv": "edb860c1e93bc72805d539183ffa3508451233d209b89dc1d0eaa0355b207149"
+    }
+  }
+}

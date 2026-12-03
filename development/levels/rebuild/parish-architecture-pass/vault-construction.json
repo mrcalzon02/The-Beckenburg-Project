@@ -1,0 +1,187 @@
+{
+  "source": {
+    "parish-nave-fit.glb": "5a73a62056487e60688e6ec25389123aa4fa98fb1f9224ec962c31adfdc360f8",
+    "parish-nave-fit.hcs2": "13196b69b3d291ee0cbc71dace155c1dd4f2ca80635841321c36ebe3660fcdce",
+    "runtime-input.tsv": "ac5ad7953c07f71a3d38fff0003e5f3f2aafade440c72d5f0445b5fdaf40b55e",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-vault.glb": "d725a7fc00a4fec6b21532edf0e39227977b14248d12d6e3519cb3af54ff96e9",
+    "parish-vault.hcs2": "773271478c59e8f6b28ef79fa5538f214c9def880d5ed601b3647f7744e2bdbc",
+    "runtime-input.tsv": "2e719ae24418f50b992089cd25565ad8318eda750723a2e4ee497c1855548d3d",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "fe171688df03621c6dabe1ad705fb5b504b41984cea5107d82c98ea92c4fc749",
+  "replaced": [
+    "Ceiling cap nave",
+    "Parish nave fit lintel"
+  ],
+  "original_glb": {
+    "original_binary_bytes_preserved": 1815328,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      1,
+      730
+    ]
+  },
+  "retained_physics": 464,
+  "new_parts": 27,
+  "profile": [
+    [
+      18.04,
+      4.34
+    ],
+    [
+      18.322857142857142,
+      5.4235758276097865
+    ],
+    [
+      18.605714285714285,
+      5.866327721288026
+    ],
+    [
+      18.888571428571428,
+      6.201885929850751
+    ],
+    [
+      19.17142857142857,
+      6.48125320389531
+    ],
+    [
+      19.454285714285714,
+      6.724263935687382
+    ],
+    [
+      19.737142857142857,
+      6.941128007472698
+    ],
+    [
+      20.02,
+      7.137931820454192
+    ],
+    [
+      20.302857142857142,
+      7.318654259388486
+    ],
+    [
+      20.585714285714285,
+      7.486067876961345
+    ],
+    [
+      20.86857142857143,
+      7.642197471432437
+    ],
+    [
+      21.15142857142857,
+      7.788575989975186
+    ],
+    [
+      21.434285714285714,
+      7.926397599450419
+    ],
+    [
+      21.717142857142857,
+      8.056614358319402
+    ],
+    [
+      22.0,
+      8.18
+    ],
+    [
+      22.282857142857143,
+      8.056614358319402
+    ],
+    [
+      22.565714285714286,
+      7.926397599450419
+    ],
+    [
+      22.84857142857143,
+      7.788575989975186
+    ],
+    [
+      23.13142857142857,
+      7.642197471432437
+    ],
+    [
+      23.414285714285715,
+      7.486067876961345
+    ],
+    [
+      23.697142857142858,
+      7.318654259388486
+    ],
+    [
+      23.98,
+      7.137931820454192
+    ],
+    [
+      24.262857142857143,
+      6.941128007472698
+    ],
+    [
+      24.545714285714286,
+      6.724263935687382
+    ],
+    [
+      24.82857142857143,
+      6.48125320389531
+    ],
+    [
+      25.111428571428572,
+      6.201885929850751
+    ],
+    [
+      25.394285714285715,
+      5.866327721288026
+    ],
+    [
+      25.677142857142858,
+      5.4235758276097865
+    ],
+    [
+      25.96,
+      4.34
+    ]
+  ],
+  "rib_stations": [
+    12.3,
+    16.55,
+    21.12,
+    25.7
+  ],
+  "minimum_measured_roof_gap_m": 0.20173,
+  "structural": [
+    "Parish nave pointed barrel web",
+    "Parish raised chancel arch wall",
+    "Parish dressed chancel arch stone",
+    "Parish nave upper chancel closure",
+    "Parish nave upper choir closure",
+    "Parish nave transverse rib 01",
+    "Parish nave transverse rib 02",
+    "Parish nave transverse rib 03",
+    "Parish nave transverse rib 04",
+    "Parish nave west engaged shaft 01",
+    "Parish nave west engaged capital 01",
+    "Parish nave east engaged shaft 01",
+    "Parish nave east engaged capital 01",
+    "Parish nave west engaged shaft 02",
+    "Parish nave west engaged capital 02",
+    "Parish nave east engaged shaft 02",
+    "Parish nave east engaged capital 02",
+    "Parish nave west engaged shaft 03",
+    "Parish nave west engaged capital 03",
+    "Parish nave east engaged shaft 03",
+    "Parish nave east engaged capital 03",
+    "Parish nave west engaged shaft 04",
+    "Parish nave west engaged capital 04",
+    "Parish nave east engaged shaft 04",
+    "Parish nave east engaged capital 04"
+  ],
+  "candle_stands": [
+    "Parish west chancel candle stand",
+    "Parish east chancel candle stand"
+  ]
+}

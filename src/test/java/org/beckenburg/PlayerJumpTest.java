@@ -32,6 +32,7 @@ public final class PlayerJumpTest {
         check(!world.airborne(0)&&!world.crouched(0),"scene/spawn reset clears jump");
         world.setRoom(0,4);world.jump(0,50);world.advanceMotion(81);
         check(!world.airborne(0)&&world.body(0).room()==4,"void/contact timeout recovers to safe room");
+        checkFallThroughFloor();
         var base=map.level();var solids=new java.util.ArrayList<>(base.colliders());
         solids.add(new LevelDefinition.Collider(8.8,0,6.8,.7,.7,.5,0));
         var level=new LevelDefinition(base.id(),"jump-platform",base.title(),base.rooms(),base.portals(),base.stairs(),base.voids(),base.props(),base.sockets(),solids,base.dock(),base.ambience());
@@ -39,6 +40,41 @@ public final class PlayerJumpTest {
         check(platform.jumpLanding(8.8,6.8,.52,.48)==.5,"raised solid is landing support");
         check(platform.traversable(8.8,.5,6.8),"can stand on landed solid");
         check(platform.resolveMove(new LevelDefinition.Vec(8.8,.5,6.8),8.9,6.8)!=null,"can move after raised landing");
-        System.out.println("PASS player jump tuck, gravity, momentum, wall/ceiling collision, landing, posture and reset");
+        System.out.println("PASS player jump, ordinary landings and genuine fall-through-floor truck rescue");
+    }
+
+    private static void checkFallThroughFloor(){
+        var base=LevelPlans.legacyHouseSource();
+        var start=base.room(4).spawn();
+        var basement=base.room(9);
+        var control=new LanWorld(new HouseMap(HouseMap.Site.HOUSE,base));
+        control.setRoom(1,basement.id());
+        var before=control.body(1);
+        check(before.y()<0,"Basement fixture must be below ordinary grade");
+        control.advanceMotion(1);
+        control.advanceStamina(1);
+        check(control.body(1).equals(before),"A legitimate basement pose must survive the recovery checks");
+
+        var voids=new java.util.ArrayList<>(base.voids());
+        for(double y:new double[]{start.y(),basement.y()})
+            voids.add(new LevelDefinition.Void(y,start.x()+.58,start.z()-.75,start.x()+3,start.z()+.75));
+        var level=new LevelDefinition("jump-floor-gap","jump-floor-gap",base.title(),base.rooms(),base.portals(),
+                java.util.List.of(),voids,java.util.List.of(),java.util.List.of(),java.util.List.of(),base.dock(),base.ambience());
+        var map=new HouseMap(HouseMap.Site.HOUSE,level);
+        var world=new LanWorld(map);
+        world.setRoom(1,4);
+        world.move(1,100,0,1);
+        world.jump(1,1);
+        boolean descendedBelowFloor=false;
+        for(int tick=2;tick<=30 && world.airborne(1);tick++){
+            world.advanceMotion(tick);
+            descendedBelowFloor|=world.body(1).y()<basement.y()-1;
+        }
+        var body=world.body(1);
+        var pad=map.van().spawn(1);
+        check(descendedBelowFloor,"Actual jump must descend through the fixture's floor gap: "+body);
+        check(!world.airborne(1)&&!world.crouched(1)&&body.room()==HouseMap.EXTRACTION_ROOM
+                &&body.x()==pad.x()&&body.y()==map.van().floorY()&&body.z()==pad.z(),
+                "The descent must reach the assigned truck pad before the stale-jump timeout: "+body);
     }
 }

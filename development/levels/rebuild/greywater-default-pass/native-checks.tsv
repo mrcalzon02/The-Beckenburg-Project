@@ -1,0 +1,13 @@
+check	result
+revision	0af61527caea10c7284effc7b402c9a61369caf5578dab8ee7be174ef0bc3108-71b299ecd25a6dee
+collision_sha256	481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df
+physical_door_states	16 fitted doors; standing and crouched crossing, object, sight, aim and acoustics
+route_replays	76
+owner_spawns	14 native-supported regions and the expedition van
+mezzanine_guard	The built rail stops a lateral step in both postures
+boiler_light	Aimable switch, powered lamp 2.6996139134430304, switched off 0.187, no supply 0.187
+greywater-cold-cupboard_protected_floor_samples	69
+greywater-wash-cupboard_protected_floor_samples	69
+greywater-bunk-cupboard_protected_floor_samples	69
+greywater_cover	3 measured thresholds, standing/crouched entry and exit, both rear sides, full head-height protection, ghost sweep exclusion and zero-percent loss
+renderer	Software

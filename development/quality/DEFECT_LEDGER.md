@@ -16,6 +16,1392 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-906 — The Eight Pines manager toilet stood off its finished wall
+
+**Status:** CORRECTED_IN_MANAGER_TOILET_FIT · **Affected:** The original toilet in the Eight Pines manager bathroom
+
+The cistern lid was 29.8 mm off the north tile and the bowl left 582 mm to the opposite partition.
+
+Cause / uncertainty: The original placement used the waste pipe's rear edge as the wall reference.
+
+Fix / next action: Seat the cistern lid at the finished tile. Center the original toilet between the basin and shower and register its collision at the same pose. Check the pedestal, the concealed waste connection and the approach in both postures.
+
+Evidence and verification: [Eight Pines placement correction](../levels/rebuild/eight-pines-manager-toilet-fit/README.md)
+
+Older-map obligation: Review the cistern and waste connection separately anywhere the same model has been placed against a wall.
+
+### DEV-905 — The solo loose-object prompt can select the ledger while aiming at the mug
+
+**Status:** FIXED_IN_MANAGER_STORY_REVIEW · **Affected:** The solo prompt and direct pickup path for close authored loose objects on the Eight Pines manager's side table
+
+The old cone test could choose the nearer ledger's centre when the player's view intersected the adjacent mug.
+
+Cause / uncertainty: The native solo prompt and direct pickup path used a broad centre-point test. The contextual interaction already used exact visible meshes.
+
+Fix / next action: Use the exact native interaction target for the loose-object prompt and direct pickup. Verify the selected mug and ledger in both postures at their signed adjacent placements.
+
+Evidence and verification: [Manager Story runtime review](../levels/rebuild/eight-pines-manager-story-pass/README.md)
+
+Older-map obligation: Check neighbouring loose objects in other authored native sites for matching prompt, visible geometry and pickup identity.
+
+### DEV-904 — LAN can hold authored belongings but omits their examination text
+
+**Status:** FIXED_IN_MANAGER_STORY_REVIEW · **Affected:** The local hunter's held-belonging overlay in a networked investigation
+
+The actor could hold a named story object while the LAN overlay displayed only the drop, throw and turn controls.
+
+Cause / uncertainty: Solo examination reads the map's signed description while the replicated hunter viewport skipped that local lookup.
+
+Fix / next action: Show the held object's local authored description in the hunter viewport and wrap it to the available card width. Keep ownership and transforms in the existing individual object snapshots.
+
+Evidence and verification: [Manager Story runtime review](../levels/rebuild/eight-pines-manager-story-pass/README.md)
+
+Older-map obligation: Check the held view for other sites with authored belongings and verify the description belongs to the actor's current object ID.
+
+### DEV-903 — Using player support for the manager tabletop changes jump landings
+
+**Status:** FIXED_IN_MANAGER_STORY_REVIEW · **Affected:** The two tabletop faces under the original manager's ledger and mug in Eight Pines
+
+The stock table had a visible solid top but no loose-object bearing. Reusing the walking support flag changed five of 54 approaching jump outcomes in the trial.
+
+Cause / uncertainty: Player footing and loose-object settlement originally used the same support classification.
+
+Fix / next action: Classify the two actual table faces as loose-object bearings. Keep the body and optical flags and use the same bearing classification for validating placed items and settling them after release. Compare the original jumps, routes and held-object controls.
+
+Evidence and verification: [Manager Story fit and movement controls](../levels/rebuild/eight-pines-manager-story-pass/README.md)
+
+Older-map obligation: Read the original support flags before adding loose objects. Compare player landings independently when a furniture top receives an authored bearing.
+
+### DEV-902 — Eight Pines heating room lacks its boiler and connections
+
+**Status:** FIXED_IN_HEATING_PLANT_REVIEW · **Affected:** The west side of the Eight Pines heating and service room
+
+The signed service room contains a working generator and breaker but lacks heating equipment and the visible pipe and flue connections needed for its former use.
+
+Cause / uncertainty: The electrical fit and service routes were authored before the room's heating installation.
+
+Fix / next action: Seat the indexed stock boiler on the slab, run the two branches into the slab at the west wall, and fit a capped flue into a sealed opening in the actual roof cap. Recheck the accessible aisle, generator and breaker, two service doors and roof sightlines.
+
+Evidence and verification: [Heating Plant fit](../levels/rebuild/eight-pines-heating-plant-pass/README.md) and [independent reimport](../levels/rebuild/eight-pines-heating-plant-pass/reimport-summary.json)
+
+Older-map obligation: Verify supported mechanical equipment and its visible connections against each location brief. Check any roof penetration against the render shell and optical collision together.
+
+### DEV-901 — Two hidden cabinet faces cover the fitted manager kitchen basin
+
+**Status:** FIXED_IN_MANAGER_LIVING_REVIEW · **Affected:** The original counter installed on the east wall of the Eight Pines manager's quarters
+
+The first interactive fit produced a visible water stream but most of the rising water stayed hidden inside the bowl.
+
+Cause / uncertainty: Two faces from the oak cabinet's closed top cross the inside of the bowl at local Y0.86. Those faces are closer to the player than the water surface through most of its fill range.
+
+Fix / next action: Open the two hidden faces in the placed counter and preserve its visible surfaces and original assets. Register the real basin and faucet as their own aimed collision component. Check visible fill, shutoff, drain and aim around the hob and cabinet.
+
+Evidence and verification: [Manager Living fit](../levels/rebuild/eight-pines-manager-living-pass/README.md) and [runtime fixture controls](../levels/rebuild/eight-pines-manager-living-pass/manager-living-runtime.tsv)
+
+Older-map obligation: Where another site uses this counter, inspect the fitted bowl and verify visible water separately before changing the shared source model.
+
+### DEV-900 — Eight Pines door state stops replicating at the twentieth open door
+
+**Status:** FIXED_IN_MANAGER_BATH_REVIEW · **Affected:** The authoritative door snapshot on the multi-peer Eight Pines manager route
+
+With 19 doors open, operating the manager's entry door succeeded on the host but the peers received a field-size rejection instead of the complete list of open doors.
+
+Cause / uncertainty: All protocol fields shared a 96-character limit. Twenty four-digit open-door IDs need 99 characters in one snapshot, although the full message fits inside the 512-character frame.
+
+Fix / next action: Allow the payload of an exact two-field door snapshot to use the existing frame budget. Keep the ordinary field limit and the receiving map's door-ID validation. Verify the full route with earlier doors still open.
+
+Evidence and verification: [Door snapshot reproduction](../levels/rebuild/eight-pines-manager-bath-pass/door-snapshot-recovery.txt) and [named multiplayer case](../levels/rebuild/eight-pines-manager-bath-pass/packaged-named-case.tsv)
+
+Older-map obligation: Check the complete door lists in other native locations against the bounded wire frame and exercise their full open-door states in live multiplayer.
+
+### DEV-899 — Eight Pines reception recovery loads other map variants on the host tick
+
+**Status:** FIXED_IN_MANAGER_BATH_REVIEW · **Affected:** The first closed-handle reception jump in a fresh named Eight Pines case with multiple signed maps installed
+
+The initial Manager Bath package reached the expected horizontal recovery position but the hunter remained airborne at the 2.3-second deadline. The witness received only two door broadcasts during that interval.
+
+Cause / uncertainty: The identity predicate initialized historical signed scenes in sequence before it reached the selected map. The first collision check paid for those GLB decodes on the live host tick.
+
+Fix / next action: Register the actual scene instance when its approved signed loader opens it. Use an identity lookup during recovery, with the existing collision and signed source checks. Re-run the cold first jump, both supported landings and rejection on other revisions.
+
+Evidence and verification: [Cold reception jump diagnosis](../levels/rebuild/eight-pines-manager-bath-pass/cold-reception-recovery.txt) and [named multiplayer case](../levels/rebuild/eight-pines-manager-bath-pass/packaged-named-case.tsv)
+
+Older-map obligation: Check lazy scene review selectors where a normal movement callback compares against a list of resource holders. Keep eligibility tied to the already loaded scene and preserve inactive revision rejection.
+
+### DEV-898 — Eight Pines manager lodging lacks private sanitation
+
+**Status:** FIXED_IN_MANAGER_BATH_REVIEW · **Affected:** The manager's quarters north of the reception office
+
+The signed lodging provides a bed, cupboard and linen press but the northeast bay has no bathroom.
+
+Cause / uncertainty: The manager room used the inherited one-volume layout after private facilities were added to the guest wings.
+
+Fix / next action: Build a full-height private bay with a fitted door, supported fixtures and a lamp served by circuit EP-09. Preserve the working reception entry and the existing bed, cupboard and linen routes. Keep both spaces under the existing manager gameplay owner.
+
+Evidence and verification: [Location brief](../levels/rebuild/wld-16/brief.md) and [manager bath fit](../levels/rebuild/eight-pines-manager-bath-pass/README.md)
+
+Older-map obligation: Check staff and resident accommodation against the individual location brief. Verify physical privacy and the office or service approach with the authored leaves in both positions.
+
+### DEV-897 — Eight Pines laundry wall shelf rests on the floor
+
+**Status:** FIXED_IN_HOUSEKEEPING_REVIEW · **Affected:** The linen shelf between the folding position and the south wall of the Eight Pines laundry
+
+The laundry shelf rests on its bracket tips at floor height, about 0.465 metres from its nearest wall, blocking the working approach from the folding table.
+
+Cause / uncertainty: The original wall fixture was placed with the floor-fitting transform used for loose furniture.
+
+Fix / next action: Rotate the original shelf to face the laundry and seat both brackets in the south masonry. Register its collision to the same transform, with support retained on the original faces. Check the two nearby double doors, both movement postures and the usable approach from the folding table.
+
+Evidence and verification: [Original placement and fitted shelf](../levels/rebuild/eight-pines-housekeeping-pass/README.md) and [independent Blender reimport](../levels/rebuild/eight-pines-housekeeping-pass/reimport-summary.json)
+
+Older-map obligation: Inspect original wall brackets and backing surfaces wherever this shelf is reused. Verify that shelf contents are clear of the wall and that the working approach remains traversable.
+
+### DEV-896 — The first fitted Eight Pines toilet faces the bathroom wall
+
+**Status:** FIXED_IN_GUEST_BATH_REVIEW · **Affected:** The original toilets in the mirrored Rooms 2 and 6 bathroom fit
+
+The preliminary placement exposed the rear connection toward the aisle and put the bowl on the wall side.
+
+Cause / uncertainty: The fitted asset's +Z bowl direction was read backward. The original asset geometry and finish are appropriate for the site.
+
+Fix / next action: Rotate the original asset 180 degrees, seat its pedestal on the finished floor and set its rear connection against the south wall. Verify clear circulation at both fixtures.
+
+Evidence and verification: [Placement and source check](../levels/rebuild/eight-pines-guest-bath-pass/reimport-summary.json) and [fixture close-up](../levels/rebuild/captures/eight-pines-guest-bath-pass/room2-bath-fixture-fit.png)
+
+Older-map obligation: Inspect the actual source bowl, cistern, drain and support rather than inferring front and rear from the overall bounding box.
+
+### DEV-895 — The first Eight Pines shower curb blocks both capsule postures
+
+**Status:** FIXED_IN_GUEST_BATH_REVIEW · **Affected:** Both shower approaches in the mirrored bathroom fit
+
+The first pass has a supported tray behind a raised rigid rim. Standing and crouched sweeps stop before the rim and stop again on the way out.
+
+Cause / uncertainty: The exposed source rim meets the capsule before a foot support sample can reach the raised tray.
+
+Fix / next action: Recess the lower tray assembly into the existing slab, retain the rigid surround and verify the exact approach and return in both postures.
+
+Evidence and verification: [Rejected and fixed fits](../levels/rebuild/eight-pines-guest-bath-pass/rejected-fits.txt) and [fixture sweeps](../levels/rebuild/eight-pines-guest-bath-pass/guest-room-controls.tsv)
+
+Older-map obligation: Measure source shower rim and tray levels separately and verify entry and exit with the full body capsule.
+
+### DEV-894 — Eight Pines guest rooms lack the planned private sanitary compartments
+
+**Status:** ALL_EIGHT_VERIFIED_IN_NAMED_REVIEW · **Affected:** Eight Pines guest rooms 1 through 8 and the approaches from both arcades
+
+The signed Town Road scene includes eight arranged bedrooms with a single volume per room. The lodge brief calls for a private sanitary compartment in each room.
+
+Cause / uncertainty: The guest rooms retained their sleeping arrangements and door fits before the private child spaces were built.
+
+Fix / next action: The named Guest Bath Roster fits all eight rooms with supported fixtures, full-height privacy, operable leaves, room circuits and clear inherited routes. The ordinary Castle picker still selects Town Road.
+
+Evidence and verification: [Lodge brief](../levels/rebuild/wld-16/brief.md) and [all eight private bathroom fits](../levels/rebuild/eight-pines-guest-bath-roster-pass/README.md)
+
+Older-map obligation: Audit lodging sites individually against their approved child-space programs and verify any shared fixture source against the actual room geometry.
+
+### DEV-893 — St. Brigid Parish has only one authored hiding candidate
+
+**Status:** OPEN_REPRODUCED_ON_BOTH_WINDOWS_ARCHIVES · **Affected:** St. Brigid Parish candidate count and the roster hiding-budget check
+
+The signed Church revision supplies one candidate against a shared maximum of three. The roster test stops at Church on both the named and ordinary Town Road archives.
+
+Cause / uncertainty: The selected Church layout supplies only one socket to the combined indoor and outdoor hiding budget.
+
+Fix / next action: Fit and verify two additional supports, then exercise all difficulty densities and approaches with the normal Church scene.
+
+Evidence and verification: [Church and Eight Pines comparison](../levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/hiding-comparison.txt)
+
+Older-map obligation: Audit the candidate count and body fit per signed location. Eight Pines passes with three candidates on both tested archives.
+
+### DEV-892 — An early Eight Pines town gate can stall a descending hunter
+
+**Status:** NAMED_GATE_AND_WEST_LANDING_SHELF_RECHECKED · **Affected:** Eight Pines south apron, grille, and approach to the west pier
+
+Players stop at the grille but some jumps hang above the road. After the grille fix, 24 inherited trial runs near X22.7 still hang or leave staging ownership while descending next to the west pier.
+
+Cause / uncertainty: The low sill and trim project past the bars. The old shoulder also leaves the capsule partly unsupported on the inside of the west pier.
+
+Fix / next action: Bury the sill, extend the bars to grade, recess the lower trim, and widen the paved landing shelf beside the west pier. Replay the inherited roadhead and new gate jumps with game motion and real collision.
+
+Evidence and verification: [Rejected gate and west landing test](../levels/rebuild/eight-pines-town-road-pass/rejected-fits.txt) and [final closure probes](../levels/rebuild/eight-pines-town-road-pass/town-road-closure.tsv)
+
+Older-map obligation: Check the whole footprint at the bottom of tall barriers when the airborne and grounded capsules meet different surfaces.
+
+### DEV-891 — The Eight Pines south bank obscures the road toward town
+
+**Status:** NAMED_TOWN_ROAD_SIGHT_AND_CLOSURE_VERIFIED · **Affected:** Eight Pines south roadhead viewed from beside the van
+
+The signed West Arrival terrain blocks standing and crouched sightlines close to the roadhead. The first grille fit still blocks the low view from beside the van.
+
+Cause / uncertainty: The original cross-bank spans the reserved road line. The initial grille's high lower plate intercepts crouched sightlines.
+
+Fix / next action: Cut a graded road beyond the gate and let eyes see the road through physical gaps in the grille. Retain body containment, foot support, and the staging routes.
+
+Evidence and verification: [Before and after road sightlines](../levels/rebuild/eight-pines-town-road-pass/town-road-optical.tsv) and [runtime views](../levels/rebuild/eight-pines-town-road-pass/README.md)
+
+Older-map obligation: Test visibility from both playable eye heights when grading beyond a physical road closure.
+
+### DEV-890 — The named West Arrival washer witness assumes mains supply
+
+**Status:** NAMED_LIVE_POWER_CONTROLS_AND_WASHER_RECHECKED · **Affected:** West Arrival three-peer acceptance after the longer office-drive route
+
+The initial named case reached the fitted washer and the host rejected operation because mains power was unavailable.
+
+Cause / uncertainty: The verifier assumed steady supply until reaching the laundry. The live host can open the breaker after an accepted electrical disturbance, including while resolving an idle ghost turn.
+
+Fix / next action: Include the signed plant route in the West case and operate the real generator and breaker through hunter interactions. Require both replicated power states before returning to the washer.
+
+Evidence and verification: [First named rejection](../levels/rebuild/eight-pines-west-arrival-pass/washer-power-first-attempt.txt) and [full West case](../levels/rebuild/eight-pines-west-arrival-pass/packaged-named-case.tsv)
+
+Older-map obligation: Record or establish source and breaker states separately in longer remote-site fixtures before asserting a powered device response.
+
+### DEV-889 — A diagonal sprint jump can stall against the closed reception jamb
+
+**Status:** FIXED_IN_ORDINARY_TOWN_ROAD · **Affected:** Eight Pines reception door 1401 and normal hunter jump movement
+
+Two sprint launches from X18.65 near Z50.35 and Z50.40 still had feet above Y0.92 after 2.5 seconds against the closed jamb. The final positions match on the signed Corner Returns and West Arrival scenes.
+
+Cause / uncertainty: The signed closed leaf's projecting handle stops the tucked capsule during descent. The failing probes touch the handle and clear the slab, trim and static terrain. The two launches land with the leaf open.
+
+Fix / next action: Permit one swept lateral recovery at the signed closed handle and require supported ground at the same grade. Both reproduced jumps land on the driveway side. The closed leaf and open standing and crouched crossings passed.
+
+Evidence and verification: [Original handle contacts](../levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/dev-889-reception-jamb.tsv) and [closed-handle fix acceptance](../levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/README.md)
+
+Older-map obligation: Test oblique sprint jumps at closed thresholds separately from ordinary supported doorway traversal.
+
+### DEV-888 — The first west return extends into the reception interior
+
+**Status:** NAMED_OFFICE_JOINT_AND_DOOR_CLEARANCE_VERIFIED · **Affected:** Eight Pines west arrival return at the reception south wall
+
+Eleven added bank faces clipped behind the office inside face at Z49.76. The furthest first-pass brow reached Z49.662.
+
+Cause / uncertainty: The projecting upper face followed the first section past the surveyed wall thickness.
+
+Fix / next action: Fit the bank into the solid pier and confirm that it clears the office interior and door opening. Recheck the real two-way door passage and terrain approach in both postures.
+
+Evidence and verification: [West arrival wall and door readback](../levels/rebuild/eight-pines-west-arrival-pass/reimport.json)
+
+Older-map obligation: Inspect bank terminations from both sides of building thresholds, including the upper face and buried grade.
+
+### DEV-887 — An early Eight Pines west return blocks the inherited office-drive turn
+
+**Status:** NAMED_EXACT_OFFICE_TURN_RESTORED_AND_VERIFIED · **Affected:** Eight Pines room 13 approach at X18 and Z57
+
+The first fit changed 18 inherited posture samples and stopped both postures on the route to the office door. The standing capsule stopped near X18.48 instead of reaching X18.
+
+Cause / uncertainty: The bank converged too early at a turn where the inherited walkway centreline sat on the staging ownership edge.
+
+Fix / next action: Fit the shoulder around the original turning point and give the actual supported recess the existing room 13 ownership. Keep all inherited placement and route rows and verify the exact X18 crossing in both directions.
+
+Evidence and verification: [Rejected office route](../levels/rebuild/eight-pines-west-arrival-pass/rejected-office-turn.txt) and [retained office and cargo routes](../levels/rebuild/eight-pines-west-arrival-pass/west-protected-routes.tsv)
+
+Older-map obligation: Measure inherited turning points with full capsule clearance when relocating a physical boundary. Check the room record against the actual floor.
+
+### DEV-886 — The first northwest return protrudes through the guest-wing corner
+
+**Status:** NAMED_WALL_JOIN_CLIPPED_AND_VERIFIED · **Affected:** Eight Pines northwest terrain return where it meets the guest wing
+
+The first terminal brow was visible beyond the wing wall plane. The second fit still projected 81 mm east of X13 at the wall's north face.
+
+Cause / uncertainty: The bank kept its full playable-side projection too far into the end-wall connection.
+
+Fix / next action: Taper the crest before it enters the existing wall. Verify a closed connection, clear guest interior, and the same walking and jump containment.
+
+Evidence and verification: [Corner return Blender readback](../levels/rebuild/eight-pines-corner-returns-pass/reimport.json)
+
+Older-map obligation: Probe both sides of terrain-to-building joins so concealed soil contact does not protrude through a finished wall or enter the room.
+
+### DEV-885 — An intermediate northeast return pinches the inherited standing approach
+
+**Status:** NAMED_END_STANCE_AND_PRIOR_JUMPS_RESTORED · **Affected:** Eight Pines north service return near X51.6 and Z19
+
+The early fit blocked a previously supported standing launch. Twelve inherited jump trials lost their initial pose and the standing corridor span at X51.6 fell to 1.125 m.
+
+Cause / uncertainty: The new brow projected too far toward the final usable station of the north service walk.
+
+Fix / next action: Ease the local curve outward and repeat the original launch and width samples, the authored X50 path, and new diagonal escape checks.
+
+Evidence and verification: [Rejected launch readback](../levels/rebuild/eight-pines-corner-returns-pass/rejected-standing-launch.txt) and [restored North Ridge controls](../levels/rebuild/eight-pines-corner-returns-pass/north-ridge-continuity.txt)
+
+Older-map obligation: Keep the previously verified edge stances and sample width beyond the route centreline when connecting terrain barriers.
+
+### DEV-884 — A recessed layer in the Eight Pines ridge can strand a jump above the walk
+
+**Status:** REJECTED_PROFILE_AND_REGRESSION_VERIFIED · **Affected:** Eight Pines north ridge development variant with a recessed middle layer
+
+In 36 movement and raw collision trajectories, the hunter stayed in the assigned room but stopped airborne at Y1.15–1.34 instead of landing.
+
+Cause / uncertainty: The recessed face could admit a tucked body at peak height, while the deeper lower profile obstructed descent into a fully supported footprint.
+
+Fix / next action: Use a continuous supported cut from the foot to the brow and place the visible variation in the atlas and on the shelf behind the brow. Replay walking and oblique sprint jumps with both normal and raw collision.
+
+Evidence and verification: [Rejected profile trajectories](../levels/rebuild/eight-pines-north-ridge-pass/rejected-recessed-face-jumps.tsv)
+
+Older-map obligation: Include descent and grounded recovery when retesting any layered bank or overhanging rock edge.
+
+### DEV-883 — Eight Pines west arrival opens past the lodge's assigned ground
+
+**Status:** NAMED_WEST_ARRIVAL_PHYSICAL_RETURNS_VERIFIED · **Affected:** Eight Pines Motor Lodge office drive and west approaches beside the van
+
+A standing sweep west from the staging area at Z69 reaches approximately X0.225 with no room owner or physical obstruction. Additional west transects leave the office drive and paved arrival.
+
+Cause / uncertainty: The west arrival still meets the exposed extent of the older terrain, outside the areas shaped by the south roadhead and north ridge.
+
+Fix / next action: Fit grounded westward returns against the office wing and approved arrival layout. Preserve the staging width, canonical van, cargo route and open road view.
+
+Evidence and verification: [Archive baseline movement survey](../levels/rebuild/eight-pines-north-ridge-pass/baseline-movement.tsv) and [fitted west arrival](../levels/rebuild/eight-pines-west-arrival-pass/README.md)
+
+Older-map obligation: Check oblique van arrivals and service drives independently, even when a site's straight roadhead already passes.
+
+### DEV-882 — Eight Pines north walk and service return allow hunters past their assigned ground
+
+**Status:** NAMED_NORTH_BEARINGS_AND_CORNER_RETURNS_VERIFIED · **Affected:** Eight Pines Motor Lodge north walk and north service return
+
+The centre walk stops at Z17 without a visible physical blocker. A sprint jump from X26 and Z18.5 lands outside the assigned room at Z15.4775. Farther east, hunters can walk out through the service return.
+
+Cause / uncertainty: The old northern apron lacks physical closure, and the north service space meets the open ground at the northeast corner.
+
+Fix / next action: Fit a grounded north cut and join it to the guest wing and the existing east bank. Verify direct and oblique jumps, spectral containment and retained corridor width.
+
+Evidence and verification: [North ridge and adjacent edge evidence](../levels/rebuild/eight-pines-north-ridge-pass/README.md) and [named corner returns](../levels/rebuild/eight-pines-corner-returns-pass/README.md)
+
+Older-map obligation: Survey the join between shaped terrain and another boundary sector using both player postures and airborne paths.
+
+### DEV-881 — Companion chat advisory fails when cold air legitimately adds a warning
+
+**Status:** LOCAL_UTC_AND_ALASKA_REGRESSION_VERIFIED · **Affected:** CampaignAllyChatTest and the hosted Windows advisory suite
+
+The assertion at the first thermometer read can fail on the winter calendar when the reading also posts an unconfirmed activity warning.
+
+Cause / uncertainty: The test expected exactly one message, but the real companion publishes both the actual instrument reading and an unconfirmed warning for an unusual temperature.
+
+Fix / next action: Verify the exact reading, the conditional warning and the drained queue. Keep the live in-game temperature, local speech and radio checks.
+
+Evidence and verification: [Calendar reproduction and recheck](evidence/companion-chat-2026-11-30/README.md)
+
+Older-map obligation: Keep weather-aware companion checks on Briar House, the farmhouse and the school, including ordinary and unusual readings.
+
+### DEV-880 — A hunter who falls through the world can return to a previous room
+
+**Status:** TRUCK_RESCUE_VERIFIED_IN_SOLO_AND_LAN · **Affected:** Authoritative hunter movement in Solo and LAN investigations
+
+Deep falls used the ground-repair or stale-jump recovery and could send the hunter back to a nearby floor or prior room.
+
+Cause / uncertainty: The host had no separate recovery level below the whole authored map.
+
+Fix / next action: Cache a threshold eight metres below the actual lowest support. Reset the hunter to the assigned physical truck pad and replicate the standing body through the regular host update. Keep the shallow penetration and non-hunter support paths.
+
+Evidence and verification: [Exact gravity, Solo and TCP proofs](evidence/truck-rescue-2026-11-30/README.md)
+
+Older-map obligation: Recheck the supported basement and actual van pad whenever the lowest authored surface or arrival height changes.
+
+### DEV-879 — Morrow Point arrival terrain ends at a straight lip
+
+**Status:** NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED · **Affected:** Morrow Point lightstation arrival and coastal return
+
+Six supported approach stations through X26–36 encounter the end of the authored landform at Z94.
+
+Cause / uncertainty: The packaged exterior stops at the old terrain extent in this sector.
+
+Fix / next action: Fit the coastal returns and arrival shoulder to the measured terrain, preserve the local van and tower access, and check standing, crouched and high-camera views.
+
+Evidence and verification: [Exact roster boundary review](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+
+Older-map obligation: Audit actual coast and arrival terrain at the authored bounds, including support and visible return geometry.
+
+### DEV-878 — Greywater arrival support ends beyond an open yard sightline
+
+**Status:** NATIVE_ARRIVAL_GEOMETRY_GAP_MEASURED · **Affected:** Ordinary Greywater Cannery exterior behind arrival
+
+Seven lanes retain support to Z95.9, lose it before Z96.5, and remain clear at player-eye height across the lip.
+
+Cause / uncertainty: The fitted cannery rooms and apron kept the preceding yard exterior extent.
+
+Fix / next action: Fit a site-specific grounded yard return and coast continuation behind the staging area. Verify real body stops and preserve the cannery's apron and van approaches.
+
+Evidence and verification: [Exact roster boundary review](../levels/rebuild/verification/roster-boundaries-2026-11-30/README.md)
+
+Older-map obligation: Check the actual collision beyond production-yard and coast routes when signed interior variants become ordinary defaults.
+
+### DEV-877 — Gallows arrival has an exposed terrain lip behind staging
+
+**Status:** ORDINARY_SOUTH_ROADHEAD_CONTAINMENT_VERIFIED · **Affected:** Ordinary Gallows Pass Railway roadhead and railway returns
+
+Seven native lanes through X30–42 remain supported at Z107.9, lose support before Z108.5, and show no eye-level interception across the lip.
+
+Cause / uncertainty: The signed rail and Track Stores updates kept the earlier exterior terrain extent.
+
+Fix / next action: Join an irregular landform and grounded returns to the working railway approach. Retain the parked van, rail and road circulation, and check actual jumps and ghost positions as well as eye rays.
+
+Evidence and verification: [Ordinary Gallows roadhead and retained workroom](../levels/rebuild/verification/gallows-roadhead-default-2026-11-30/README.md)
+
+Older-map obligation: Use exact default collisions when checking whether a previously fitted route ends at authored terrain or a numeric limit.
+
+### DEV-876 — Eight Pines roadhead and service verge run beyond owned play space
+
+**Status:** ORDINARY_SOUTH_AND_EAST_CUTS_VERIFIED · **Affected:** Eight Pines Motor Lodge ordinary exterior and named laundry exterior
+
+At X29, both postures move six metres beyond the southern staging edge into unowned terrain. The east service run reaches 6.1 metres past its surveyed start. Both ends have clear native sightlines and unsupported outer rims.
+
+Cause / uncertainty: The signed exterior terrain retains a rectangular edge with no fitted physical return at these two sectors.
+
+Fix / next action: Shape the signed terrain and fit grounded returns near the usable road and service area. Preserve the van and cargo approach. Verify movement, jumping, supported recovery and real player-height views.
+
+Evidence and verification: [Ordinary east verge and south roadhead verification](../levels/rebuild/verification/eight-pines-default-2026-12-03/README.md)
+
+Older-map obligation: Check that model visibility and the real native capsule agree at each authored perimeter, including corners and landings.
+
+### DEV-875 — St. Brigid music archive has an empty working room above the choir
+
+**Status:** NAMED_ARCHIVE_AND_TCP_VERIFIED · **Affected:** St. Brigid Parish music archive and its west approach from the choir
+
+The upper archive contains the room shell and door without a place to store or read its scores.
+
+Cause / uncertainty: The devotional furnishing pass fitted worship and refuge areas while the music library retained its architectural blockout.
+
+Fix / next action: Fit the existing archive cabinet, desk and facing chair on the signed slab. Seat bound stock and an open evensong score on the actual desk surface. Exercise both working approaches and the connected choir stair.
+
+Evidence and verification: [St. Brigid music archive fitting](../levels/rebuild/parish-music-archive-pass/README.md)
+
+Older-map obligation: Check each child room against its assigned use and verify desk bearing and chair direction before baking floor wear.
+
+### DEV-874 — Wharf field fixture expires before an accepted rite can settle
+
+**Status:** FIXTURE_DEADLINE_CORRECTED_AND_LOCALLY_REPLAYED · **Affected:** Wharf four-peer field case regression witness
+
+The case accepted the ward and started the correct rite, then the fixture stopped waiting for the result after 8.5 seconds.
+
+Cause / uncertainty: The fixed wait expired before a valid rite running for 750 to 1,050 host ticks could settle.
+
+Fix / next action: Use the shared deadline-aware ritual witness and keep exact result assertions on all four peers for banishment, cleansing and absolution.
+
+Evidence and verification: [Wharf ordinary case and packaged evidence](../levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md)
+
+Older-map obligation: Use the authoritative configured duration in local case witnesses and preserve wrong and broken ritual rejection.
+
+### DEV-873 — Eight Pines washer controls face across the intended working approach
+
+**Status:** ORDINARY_LAUNDRY_FIT_VERIFIED · **Affected:** Eight Pines Motor Lodge laundry washer and folding aisle
+
+The washer drum and controls face across the room, perpendicular to the existing interaction point in the working aisle. The first rotated fit also occupied part of the cleansing approach.
+
+Cause / uncertainty: The rough aperture check hit the cabinet side. Rotation around the existing bounds moved the new front into a required player stance.
+
+Fix / next action: Point the actual drum and controls toward the aisle and shift the rotated cabinet 140 mm back. Verify the existing socket, actual powered use, cleanse envelope and supports for the reused folding counter and towel stock.
+
+Evidence and verification: [Eight Pines laundry fitting](../levels/rebuild/eight-pines-laundry-pass/README.md) and [ordinary TCP washer and folding approach](../levels/rebuild/verification/eight-pines-default-2026-12-03/case.tsv)
+
+Older-map obligation: Verify visible controls and working faces independently from coarse cabinet rays. Sweep ritual and work stances in both postures after rotation.
+
+### DEV-872 — Gallows Track Stores draft brick bake has a visible texture seam
+
+**Status:** NAMED_SURFACE_BAKE_VERIFIED · **Affected:** Track Stores workbench wall in the draft railway palette
+
+The first native workbench capture shows a straight wall line at the 5.28 m texture repeat.
+
+Cause / uncertainty: Wall noise wrapped at a discontinuity in the first bake.
+
+Fix / next action: Bake periodic wall noise and recheck the finished texture in the installed scene at the original workbench camera with exact depth and fitted geometry.
+
+Evidence and verification: [Gallows fitted railway finishes and matched views](../levels/rebuild/gallows-site-finish-pass/README.md)
+
+Older-map obligation: Inspect visible repeat boundaries in the room from working aisles and door approaches.
+
+### DEV-871 — Wharf sorter faces the wall and blocks the crouched Crossing Sheet
+
+**Status:** NAMED_WORK_BAY_AND_TCP_READ_VERIFIED · **Affected:** Drowned Fisherman's Wharf fish house sorting bay
+
+The backsplash is on the aisle side. The crouched interaction ray hits it before the sheet.
+
+Cause / uncertainty: The blockout placed the bench's working face toward the east wall and tucked the sheet behind the raised back.
+
+Fix / next action: Turn the bench toward the working aisle with 85 mm wall clearance and brace an 840 mm reading ledge. Check the same sheet identifier from both postures in a live round.
+
+Evidence and verification: [Wharf construction and authoritative reading](../levels/rebuild/wharf-sorter-fit-pass/README.md)
+
+Older-map obligation: Check service faces and story reach from actual standing and crouched player positions before the room's wear bake.
+
+### DEV-870 — Ordinary Greywater dispatch uses the earlier unfurnished revision
+
+**Status:** ORDINARY_DISPATCH_VERIFIED_ON_LOCAL_CANDIDATE · **Affected:** Greywater Cannery Solo and LAN selection
+
+The ordinary location picker loaded the original signed scene. Fitted machinery, room finishes, cannery waste and both loose tins required a developer review property.
+
+Cause / uncertainty: The native selector's fallback remained on the original collision and scene bundle after the cumulative proof.
+
+Fix / next action: Use the exact signed refuse packet in the ordinary map path. Keep the earlier scene under an explicit baseline selector and keep the historical receipt source separate from the active default audit.
+
+Evidence and verification: [Greywater ordinary dispatch and native package proof](../levels/rebuild/greywater-default-pass/README.md)
+
+Older-map obligation: Verify the ordinary picker, host-advertised revision, client copy and installed-runtime evidence when a reviewed scene becomes the default.
+
+### DEV-869 — Hollow Creek's proposed hand pump has a capped outlet and incomplete pivot
+
+**Status:** NAMED_SUPPORTED_WASH_POINT_VERIFIED · **Affected:** Hollow Creek washhouse clearing and reused iron hand pump
+
+The washhouse approach has no service fitting. The indexed pump's solid disc closes the visible outlet, and the handle pivot is incomplete.
+
+Cause / uncertainty: The proposed period pump reused a rough outlet and lever connection without measured views of the working face.
+
+Fix / next action: Use a west-facing pump and its galvanized pail at the surveyed clearing. Recess the nozzle, seat the pivot hardware, and retain both approaching trails and the cleansing circle.
+
+Evidence and verification: [Hollow Creek wash point and original routes](../levels/rebuild/hollow-creek-wash-point-pass/README.md)
+
+Older-map obligation: For reused service props, check that spouts, supports and working sides read correctly from the actual approach.
+
+### DEV-868 — Gallows Pass track-store chest intersects its wall and has floating hardware
+
+**Status:** NAMED_TRACK_STORES_REFIT_VERIFIED · **Affected:** Gallows Pass Railway north Track Stores wall
+
+The original rail chest intersects the wall by 80 mm and its upper hardware floats 67.5 mm above the lid.
+
+Cause / uncertainty: The railway chest retained rough placement and detached fittings through the work-bay blockout.
+
+Fix / next action: Refit the chest with 69 mm clear to the wall and a working pull facing the aisle. Seat the railway spare and work card at the measured bearing surfaces and keep the ritual and refuge approaches clear.
+
+Evidence and verification: [Track Stores construction and matched runtime views](../levels/rebuild/gallows-track-stores-pass/README.md)
+
+Older-map obligation: Recheck the full chest depth against the finished wall and validate hardware contact at actual rendered closeups.
+
+### DEV-867 — Blackwater shift records room has no records at its working surface
+
+**Status:** NAMED_WORKTABLE_FURNISHING_VERIFIED · **Affected:** Blackwater Hydroelectric Dam shift records office
+
+The worktable has gauges and parts but no shift records. The nearby cabinet has solid drawer fronts and no open shelf bearing for accessible stock.
+
+Cause / uncertainty: The functional furnishing pass placed the major furniture before dressing the desk for the operator's actual work.
+
+Fix / next action: Use the clear 0.945 m working deck for the station's load register and past-watch ledger, with measured contact and two south-side reaches. Retain the original gauges, cabinet and standing or crouched approach.
+
+Evidence and verification: [Blackwater source, physical support and captures](../levels/rebuild/blackwater-shift-register-pass/README.md)
+
+Older-map obligation: Identify a real usable bearing and the working side before dressing apparent shelves and desks. Fit contents to the location's room function.
+
+### DEV-866 — Blackpine material-only revisions duplicate the exterior terrain texture
+
+**Status:** NAMED_TERRAIN_IDENTITY_VERIFIED · **Affected:** Blackpine Camp occupied-room finish review
+
+The initial room palette caused the same exterior terrain to acquire a new diffuse texture ID when the level revision changed.
+
+Cause / uncertainty: The terrain cache used the full level revision even when the only difference was the signed palette digest.
+
+Fix / next action: Resolve the approved Blackpine palette to its identical furnished terrain revision. Archive checks verify shared texture identity and exact exterior shell coordinates.
+
+Evidence and verification: [Blackpine packaged parity](../levels/rebuild/blackpine-site-finish-pass/isolated-package-receipt.json)
+
+Older-map obligation: Verify shared terrain identity when introducing alternate room-only material revisions.
+
+### DEV-865 — Moveable Greywater tin uploads texels for stationary refuse bins
+
+**Status:** COMPACT_TEXTURE_VERIFIED_ON_RTX_5070 · **Affected:** Greywater named refuse review with both moveable tins
+
+The extra imported material added one 768 × 512 RGBA image to the first OpenGL view even though the model used only four patches.
+
+Cause / uncertainty: The standalone tin embedded the full stationary refuse atlas under a separate material ID.
+
+Fix / next action: Pack those four original patches into 660 × 258. First-view upload falls by 891,744 bytes with exact matched render hashes and the same triangle counts.
+
+Evidence and verification: [Matched hardware traversal and software views](../performance/hardware/2026-11-30-greywater-refuse/README.md)
+
+Older-map obligation: Measure first-view texture uploads when moveable details are exported separately from a larger scenery atlas.
+
+### DEV-864 — Hollow Creek west picnic seating still needs supported orientation
+
+**Status:** NAMED_PICNIC_SEATING_REFIT_VERIFIED · **Affected:** Two western chairs around the Camp Hollow Creek picnic table
+
+The original forward vectors only partially face the table. Rotating one chair at its existing anchor makes its feet uneven, and the second chair has incomplete walking support under most measured feet.
+
+Cause / uncertainty: The scene uses fixed chair placement across uneven authored terrain. The existing angles and support heights were not fitted to the working table side.
+
+Fix / next action: Refit both chairs to the table and native ground. All eight feet bear on the terrain, both standing and crouched approaches remain clear, and the 641 lateral L09 sweeps retain their original clearance.
+
+Evidence and verification: [Named seating fit and live evidence](../levels/rebuild/hollow-creek-picnic-seating-pass/README.md) · [Original West seating](../levels/rebuild/captures/hollow-creek-furnishing-pass/west-table-seating-audit.png)
+
+Older-map obligation: Audit outdoor seating with exact support rays under each leg before changing furniture yaw.
+
+### DEV-863 — Hollow Creek dock-to-generator sill blocks ordinary entry
+
+**Status:** NAMED_THRESHOLD_REPAIR_VERIFIED · **Affected:** Camp Hollow Creek boat-service shed and generator approach
+
+The body stopped at the generator shed threshold in both postures despite visible floor beyond it.
+
+Cause / uncertainty: The shed starts 90 mm above the dock. The horizontal threshold face intersects the capsule crossing at X 26.68 m and Z -6.45 m.
+
+Fix / next action: Fit a short supported timber ramp at the existing doorway. Exact named archive checks clear both travel directions and postures, preserve the original support and route oracle and confirm the generator starter and breaker remain usable.
+
+Evidence and verification: [Hollow Creek exact receipt](../levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json) · [Threshold before](../levels/rebuild/captures/hollow-creek-furnishing-pass/shed-exterior-before.png) · [Fitted threshold](../levels/rebuild/captures/hollow-creek-furnishing-pass/shed-exterior-fitted.png)
+
+Older-map obligation: Walk the actual threshold between dock or graded approaches and interior floors, including corners outside the generalized visit path.
+
+### DEV-862 — Blackpine rain barrels stand inside their buildings
+
+**Status:** EXTERIOR_FOOTING_AND_TAP_ACCESS_VERIFIED_IN_NAMED_MAP · **Affected:** Blackpine mess hall, washhouse and foreman cabin
+
+Three barrel models intended for outdoor rainwater collection fell inside room footprints.
+
+Cause / uncertainty: Their assigned outdoor roles were not checked against the final building faces and graded supports.
+
+Fix / next action: Move the barrels beyond their actual southern walls. Fit their bases to the graded ground and verify the standing and crouched approaches to each tap.
+
+Evidence and verification: [Blackpine placement audit](../levels/rebuild/blackpine-functional-furnishing-pass/placements.tsv) · [Exterior fitted view](../levels/rebuild/captures/blackpine-functional-furnishing-pass/mess-rainwater-exterior-fitted.png)
+
+Older-map obligation: Check that collected rainwater and other exterior service models sit outside the physical envelope and on measured ground.
+
+### DEV-861 — Blackpine small belongings use nominal crate and sink support
+
+**Status:** ACTUAL_BEARING_AND_INTERACTION_VERIFIED_IN_NAMED_MAP · **Affected:** Blackpine repair shed and mess kitchen
+
+The repair note floated 646 mm above the crate rim. A plate hung 65 mm over the sink bowl.
+
+Cause / uncertainty: Room dressing used nominal parent dimensions in place of the signed visible support surfaces and the actual player-facing repair station.
+
+Fix / next action: Move the note to the measured repair bench and the plate to the prep table. Replace the bench’s over-tall box with fitting bounds. The packaged review passed 299 real repair-note focus picks in both postures and verified both tabletop bearings.
+
+Evidence and verification: [Blackpine exact receipt](../levels/rebuild/blackpine-functional-furnishing-pass/standard-receipt.json) · [Repair bench](../levels/rebuild/captures/blackpine-functional-furnishing-pass/repair-service-fitted.png)
+
+Older-map obligation: Check tabletop items and readable props against the actual finished surface and the interaction eye ray at the working side.
+
+### DEV-860 — Blackpine chairs and mess bench point away from their tables
+
+**Status:** MEASURED_WORKING_FACES_VERIFIED_IN_NAMED_MAP · **Affected:** Blackpine mess hall and eight rooms with desk seating
+
+Each reused chair’s seat nose pointed away from its table. The one-sided mess bench also faced away.
+
+Cause / uncertainty: Placements assumed a different source forward direction. The actual chair and bench meshes face local positive Z.
+
+Fix / next action: True the existing chair placements to their desks and fit four inward-facing mess benches. The exact archive passed 1,870 route and rite stance checks and retained the defended and working aisles.
+
+Evidence and verification: [Blackpine site review](../levels/rebuild/blackpine-functional-furnishing-pass/README.md) · [Mess seating](../levels/rebuild/captures/blackpine-functional-furnishing-pass/mess-seating-fitted.png)
+
+Older-map obligation: Determine front and back from visible geometry and verify approach, facing and body clearance around every real work edge.
+
+### DEV-859 — Greywater equipment pilot raised processing-aisle render cost
+
+**Status:** PILOT_COST_REDUCED_VERIFIED_REMAINING_BASELINE_COST_TRACKED · **Affected:** Greywater Cannery processing conveyor and can seamer
+
+The first model refinement increased the moving software median by 7.70 ms over the measured site finish.
+
+Cause / uncertainty: The two models added 10,072 faces over the old blockouts. Bearing caps, pressed louvres, fasteners and small rims used detailed geometry and separate images.
+
+Fix / next action: Move the bearing and louvre relief into the shared padded atlas while retaining working silhouettes. Removed 6,192 of 10,512 pilot faces and one image. The matched software median fell 4.22 ms versus the first pilot and remains 4.43 ms over the site finish. Four physical GPU runs showed overlapping warm timings and 4.49 MB of additional first-view texture upload.
+
+Evidence and verification: [Greywater equipment review](../levels/rebuild/greywater-production-equipment-pass/README.md) · [Physical RTX report](../performance/hardware/2026-11-30-greywater-equipment-traversal/README.md)
+
+Older-map obligation: Audit detailed machinery in real walking views and use surface detail for narrow repetitive parts where the working silhouette and collision allow it.
+
+### DEV-858 — Parish wall-candle pools expose duplicate lit wall faces
+
+**Status:** DUPLICATE_RENDER_WALL_RECEIVERS_REMOVED_VERIFIED_IN_NAMED_REVIEW · **Affected:** St. Brigid nave side walls and chapel west wall behind the new devotional candles
+
+The first mounted-candle pass showed dense speckling through warm light and hard dark patches around brackets, including with the portable lamp and PSX lighting dither off.
+
+Cause / uncertainty: Independent exported-model rays hit both faces of duplicate receiver surfaces. Wall nave E and Wall chapel W coincide at X 26.08 m, and their other segments coincide on the south section. The corresponding nave faces coincide at X 25.92 m. Wall conversation-entry E overlaps Wall nave W at X 18.08 m in two west-bay receiver regions.
+
+Fix / next action: Remove 40 duplicate render triangles across ten inherited pieces. The retained faces keep the visible wall planes, materials and UVs. Six matched views preserve every depth mask, with a maximum raw depth delta of 5.33e-15 m at changed receivers. The lane, booth and chapel physics and the runtime layout remain byte-identical to the devotional candidate.
+
+Evidence and verification: [Measured face coverage](../levels/rebuild/parish-devotional-pass/construction.json) · [Parish devotional verification](../levels/rebuild/parish-devotional-pass/README.md)
+
+Older-map obligation: Use lit player-eye views and independent signed-face intersections to distinguish fixture shadows from duplicate walls, especially along shared nave, chapel and service-room boundaries.
+
+### DEV-857 — Parish processional aisle exposed a coplanar vault wall cap
+
+**Status:** AISLE_COATING_MATCH_VERIFIED_IN_ISOLATED_SOFTWARE_GEOMETRY_AUDIT_OPEN · **Affected:** St. Brigid Parish nave center aisle over the east cap of the west burial vault
+
+A narrow cold stripe was visible on the inherited processional floor. The initial palette put contrasting stone on the same strip and made it more conspicuous.
+
+Cause / uncertainty: Floor nave and the upward cap of Wall vault-west-b E lie on the same Y 0 m plane. The overlap was reproduced at X 21.985, 22.000 and 22.035 m and Z 17.2, 22 and 23.2 m.
+
+Fix / next action: Apply the same metre-projected processional paving to the coincident upward vault cap. The stripe is absent in the fitted software replay and all twelve paired depth hashes match. Export checks matched the indexed geometry and HCS2. Review the duplicate plane separately before structural cleanup.
+
+Evidence and verification: [Signed Parish palette](../levels/rebuild/parish-site-finish-pass/README.md) · [Preview receipts](../levels/rebuild/parish-site-finish-pass/material-preview-review.json) · [Nave before](../levels/rebuild/captures/parish-site-finish-pass/parish-nave-before.png) · [Nave fitted](../levels/rebuild/captures/parish-site-finish-pass/parish-nave-fitted.png)
+
+Older-map obligation: Look for flush cellar, vault and basement wall caps inside upper walking surfaces. Compare the actual floor and cap from a player view and verify body and optical authority before changing their geometry.
+
+### DEV-856 — Blackwater lower valve wall finish split exposed overlapping concrete faces
+
+**Status:** LOWER_COATING_MATCH_VERIFIED_IN_ISOLATED_SOFTWARE_GEOMETRY_AUDIT_OPEN · **Affected:** Blackwater Dam lower valve door head and gallery return above the valve installation
+
+The trial finish produced sharp triangular speckling in the actual lower valve software view.
+
+Cause / uncertainty: Flat route shell Wall gallery S and Flat route shell Wall valve N overlap on the south-facing Z 32.08 m plane at X 36.00–42.25 m and Y −7.8 to −7.0 m, with coincident back planes at Z 31.92 m. The trial centroid cutoff at Y −7.8 m assigned dry and wet concrete to faces on the same plane.
+
+Fix / next action: Apply the same wicking lower concrete and world UV phase to the low civil faces below the turbine slab at Y −6.025 m. The signed candidate removes the visible speckle in the isolated software replay. Geometry, winding, vertex normals, collision, water and doors match the furnished source. Survey the coincident wall assembly separately before structural work.
+
+Evidence and verification: [Blackwater overlap reproduction](../levels/rebuild/blackwater-site-finish-pass/README.md) · [Surface receipt](../levels/rebuild/blackwater-site-finish-pass/surface-receipt.json) · [Lower valve before](../levels/rebuild/captures/blackwater-site-finish-pass/lower-valves-original.png) · [Lower valve fitted](../levels/rebuild/captures/blackwater-site-finish-pass/lower-valves-fitted.png)
+
+Older-map obligation: Inspect shared wall heads where a finish boundary meets a stair, basement or service gallery. Use matched grazing views and optical and collision probes before removing coincident structure.
+
+### DEV-855 — Different Greywater finish coatings exposed coincident gallery ceiling faces
+
+**Status:** VISUAL_MITIGATION_VERIFIED_IN_ISOLATED_SOFTWARE_GEOMETRY_AUDIT_OPEN · **Affected:** Greywater Cannery gallery and processing hall ceiling overlap at X 24–30 m, Z 26–56 m and underside Y 5.84 m
+
+The first site-finish replay showed dark stippling above the gallery when viewed from the supported gallery floor at X 27 m and Z 41 m.
+
+Cause / uncertainty: The inherited Ceiling cap processing and Ceiling cap gallery occupy the same visible plane. The first pass assigned ivory to the processing cap and retained the stock finish on the gallery cap, exposing the competing coplanar faces.
+
+Fix / next action: Bind both downward faces to the same ivory coating and the same world X/3 and Z/3 UV projection. The gallery replay shows the continuous coating, all ten paired raw depth hashes match, and the signed collision and room checks passed in the isolated software review. The underlying coincident faces still require a separate architecture audit.
+
+Evidence and verification: [Signed Greywater finish packet](../levels/rebuild/greywater-site-finish-pass/README.md) · [Matched software readbacks](../levels/rebuild/greywater-site-finish-pass/paired-readbacks.tsv) · [Gallery replay](../levels/rebuild/captures/greywater-site-finish-pass/gallery-fitted.png)
+
+Older-map obligation: Check ceiling, floor and roof caps on each older source at matched player and grazing camera angles. Preserve supported movement and optical boundaries when evaluating any overlapping geometry repair.
+
+### DEV-854 — Different finishes exposed an inherited coincident ballroom wall face
+
+**Status:** CONSISTENT_ROOM_SIDE_UVS_AND_MATERIAL_VERIFIED · **Affected:** Blackthorn ballroom north and west faces along the adjacent service partitions
+
+The textured review showed coarse flicker at the edge of a lower ballroom wall panel.
+
+Cause / uncertainty: Retained service partitions occupy the same rendered plane. The first color selection relied on the source object name, assigning different materials to the same room-facing plane.
+
+Fix / next action: Use the measured face and room side to bind identical paint and UV origins to the coincident retained triangles. Recheck actual player frames and exact geometry.
+
+Evidence and verification: development/levels/rebuild/blackthorn-site-finish-pass/README.md
+
+Older-map obligation: Inspect the full painted wall after binding a new palette and compare both adjacent zones at inherited coincident surfaces.
+
+### DEV-853 — Native architecture across locations reused the same small surface tiles
+
+**Status:** THREE_SITE_SPECIFIC_PALETTES_IN_REVIEW_ROSTER_REMAINS_OPEN · **Affected:** Native opaque wall, floor, ceiling and roof materials across the roster
+
+The major rooms still looked alike even after functional furnishings were added. Stock floor, wall and roof textures repeat the same grain across locations.
+
+Cause / uncertainty: The native importer remaps plain architectural surfaces through seven shared textures. Its cached tile key records the finish and color and omits the map identity.
+
+Fix / next action: Bind authored materials with measured world UVs, keep site-specific fingerprints, and build mip chains for the new opaque entries. Verify matched geometry, depth and live texture reuse.
+
+Evidence and verification: development/levels/rebuild/blackthorn-site-finish-pass/README.md
+
+Older-map obligation: Use the location's approved concept and fitted room uses. Verify actual visible wall, floor and roof material coverage in every map before promotion.
+
+### DEV-852 — Resident chunk preparation allocates temporary receivers before packing
+
+**Status:** DIRECT_PREPARED_VERTEX_WRITE_AND_PHYSICAL_PARITY_VERIFIED · **Affected:** Initial resident OpenGL world chunks and occluder-triggered chunk rebuilds
+
+Greywater's first fitted processing view allocates about 195 MB on the main thread in the matched baseline median.
+
+Cause / uncertainty: The resident build samples prepared light, creates a temporary RGB and renderer vertex, then writes the final vertex. Resident-only updates already have a packed writer.
+
+Fix / next action: Reuse the exact prepared writer during initial construction and rebuild. Compare first-view allocations and actual RGB, depth, normal and shadow work across cold, reused and changed-door views.
+
+Evidence and verification: development/performance/hardware/2026-11-30-resident-first-discovery/README.md
+
+Older-map obligation: Preserve per-material vertex ordering and verify shared prepared batches and stationary light behaviour on existing maps.
+
+### DEV-851 — Hollowmere preparation wall has a visible inherited seam
+
+**Status:** OPEN_INHERITED_FACE_SEAM_OPACITY_VERIFIED · **Affected:** Hollowmere garden preparation room wall seam in the native measured model
+
+A thin line crosses the retained preparation wall in the matched game-camera baseline and furnished views.
+
+Cause / uncertainty: The line predates the furniture fit. Seventeen measured controls found the wall opaque and equipment-blocking. Surface alignment still needs inspection.
+
+Fix / next action: Inspect the existing join and surface normals at player height and grazing angle. Repair the existing assembly if the surfaces disagree and preserve the verified doorway and work aisle.
+
+Evidence and verification: development/levels/rebuild/farmhouse-service-furnishing-pass/README.md
+
+Older-map obligation: Inspect visible seams at standing and crouched height and replay physical and optical controls after repair.
+
+### DEV-850 — St. Alban study, dorm and wash spaces lacked functional furnishings
+
+**Status:** ACCESSIBLE_RESIDENTIAL_AND_SANITARY_FIT_IN_NAMED_REVIEW · **Affected:** St. Alban Academy study, dormitory 3, student toilet, showers and lockers, and visitor washroom
+
+The measured rooms had no usable fittings. The trial divider admitted sight and the trial shower lips blocked normal entry.
+
+Cause / uncertainty: The earlier model fit stopped after the lecture and dining wing. The original screen and shower assets had gaps or raised edges at their tested positions.
+
+Fix / next action: Fit appropriate room equipment, add a continuous screen inset, and fit the original shower trays flush. Verify working faces, privacy rays, ladder fronts, and complete two-posture approaches in the signed build.
+
+Evidence and verification: development/levels/rebuild/academy-residential-furnishing-pass/README.md
+
+Older-map obligation: Check actual divider sightlines and walk onto all sanitary fixtures intended as occupied standing surfaces.
+
+### DEV-849 — Hollowmere lacked furnishings in the children's room and service spaces
+
+**Status:** FOUR_SUPPORTED_ROOM_FITS_IN_NAMED_REVIEW · **Affected:** Hollowmere Farm children, prep, pantry, and laundry rooms
+
+The measured packet had empty rooms where beds, dry goods, preparation and washing belong.
+
+Cause / uncertainty: The cumulative domestic pass had furnished the parlour and family dining room first.
+
+Fix / next action: Fit the actual headboards and linen, side-access storage, dry pantry, prep bench, washer, and supported wall shelf. Compare working faces and clearance with the prior archive.
+
+Evidence and verification: development/levels/rebuild/farmhouse-service-furnishing-pass/README.md
+
+Older-map obligation: Verify actual linen contact, back-to-wall supports, and access from the machine's service side.
+
+### DEV-848 — Blackthorn breakfast, ballroom, bedrooms and archive lacked functional room fittings
+
+**Status:** MEASURED_ROOM_FIT_IN_NAMED_REVIEW · **Affected:** Blackthorn Manor morning room, ballroom, guest bedroom A, staff bedrooms A and B, and estate archive
+
+Five rooms lacked their principal furnishings and staff bedroom A had only one bed. There were no seated ballroom places facing the dance floor.
+
+Cause / uncertainty: The earlier cumulative fit covered the servants wing, formal dining and drawing room.
+
+Fix / next action: Fit breakfast seats and worktop, ballroom-side sofas and ceiling fixture, accessible beds and storage, and an archive work station. Audit real model fronts, the dance-floor clearance, and standing and crouched movement.
+
+Evidence and verification: development/levels/rebuild/blackthorn-domestic-furnishing-pass/README.md
+
+Older-map obligation: Keep the centre of public rooms open for its intended use and verify each seat's field of view and approach against its real model.
+
+### DEV-847 — Blackwater's office and workshop lacked seated records and maintenance furnishings
+
+**Status:** WRITING_AND_MAINTENANCE_STATIONS_IN_NAMED_REVIEW · **Affected:** Blackwater Hydroelectric Dam control office and lower workshop
+
+The office had standing work, while the lower workshop lacked stocked maintenance storage and a usable tool station.
+
+Cause / uncertainty: The signed structure and utilities preceded the use-specific furnishing review.
+
+Fix / next action: Fit six indexed pieces against measured supports. Keep the existing room and service schedules, audit the three nearby doorways and both ritual crossing widths, and play the named revision with independent LAN peers.
+
+Evidence and verification: development/levels/rebuild/blackwater-functional-furnishing-pass/README.md
+
+Older-map obligation: Compare baseline and furnished door and ritual-route widths, and check the real desk opening and tool faces from clear work positions.
+
+### DEV-846 — St. Brigid's side chapel had a flat cap and service rooms lacked functional fittings
+
+**Status:** POINTED_CHAPEL_VAULT_AND_FOUR_FURNISHED_SPACES_IN_NAMED_REVIEW · **Affected:** St. Brigid side chapel, office, consultation room, vestry washroom and vestment store
+
+The low flat side chapel ceiling hid the roof volume. Four photographed room functions lacked their writing desk, aligned seats, basin or garment storage.
+
+Cause / uncertainty: The flat closure and empty ancillary rooms were retained from the circulation packet.
+
+Fix / next action: Fit a closed pointed vault and ribs to real roof and pier bearings. Furnish the four rooms with usable fronts, then check the chapel windows, routes, fixtures, and close-range approaches in the cumulative archive.
+
+Evidence and verification: development/levels/rebuild/parish-service-furnishing-pass/README.md
+
+Older-map obligation: Preserve stair, door, room and mission ownership while fitting the architecture and the furniture around everyday use.
+
+### DEV-845 — Parish candles had no flame geometry or independent light
+
+**Status:** TWO_PACKAGED_WARM_LIGHTS_AND_FOURTEEN_FLAMES_VERIFIED · **Affected:** St. Brigid Parish chancel candle stands and shared fixture renderer
+
+The physical candle stand silhouettes were present, but their wax tops remained dark during the architectural review.
+
+Cause / uncertainty: The native placement had no bounded flame or light source. The existing chandelier style also tied six probes to one fixture definition.
+
+Fix / next action: Fit measured visible flames and sign two compact, circuit-independent fixture sources. Verify software and OpenGL warmth, blackout continuity, wall occlusion and stationary lighting reuse.
+
+Evidence and verification: development/levels/rebuild/parish-detail-pass/README.md
+
+Older-map obligation: Check physical wick positions, separate flame and electric behaviour, and measure lighting cache reuse before replicating the placement.
+
+### DEV-844 — Greywater's processing hall lacked its actual work stations
+
+**Status:** FIVE_PRODUCTION_AND_COLD_STORE_FITTINGS_IN_NAMED_REVIEW · **Affected:** Greywater Cannery processing floor and cold room
+
+The large processing floor had a sorting bench and lights, with no rinse, conveyor, packing or receiving equipment.
+
+Cause / uncertainty: The runtime review retained the usable shell and mission routes before the full functional furnishing pass.
+
+Fix / next action: Fit the rinse bench, conveyor, seamer, dolly and fish bins. Check actual reachable working faces and retain door, stair, switch, refuge and case access.
+
+Evidence and verification: development/levels/rebuild/greywater-processing-furnishing-pass/placements.json
+
+Older-map obligation: Inspect active packaged furniture and protect each work sequence and original approach during the fit.
+
+### DEV-843 — Native equipment could pass through structurally sealed clear glazing
+
+**Status:** SHARED_NATIVE_OBJECT_SWEEP_OBEYS_GLASS_BODY_SURFACE · **Affected:** St. Brigid chancel stained glass and other native body-only panes
+
+The panes blocked actors while permitting sight. The native gear sweep used only the optical surface mask and passed through all 58 tested pane paths.
+
+Cause / uncertainty: The native object path also used the sight query for the item's collision ray.
+
+Fix / next action: Apply native BODY surfaces to equipment rays in addition to existing optical surfaces. Check actual opaque lead, clear panes, and nearby doors and routes independently.
+
+Evidence and verification: development/levels/rebuild/parish-architecture-pass/README.md
+
+Older-map obligation: Verify clear native windows with paired sight, actor and equipment queries on both sides, including existing Morrow glazing.
+
+### DEV-842 — St. Brigid's nave and chancel still read as flat generic rooms
+
+**Status:** FIRST_CHURCH_ARCHITECTURE_PASS_WITH_RETAINED_SEATING · **Affected:** St. Brigid Parish nave vault, chancel opening and north elevation
+
+The nave used a flat cap beneath actual roof volume. The main chancel had a low rectangular header and an unbroken blank altar wall.
+
+Cause / uncertainty: The measured collision blockout remained the visible shell after functional seating work.
+
+Fix / next action: Insert the closed pointed vault and bearings, raise the pointed chancel arch over the retained passage, and fit a physically grounded leaded window elevation and candle stands. Continue the other bays and lighting in separate passes.
+
+Evidence and verification: development/levels/rebuild/parish-architecture-pass/README.md
+
+Older-map obligation: Check the visible and collision shell against the intended building type, station the details against real bearings and doors, and preserve actual activity sightlines.
+
+### DEV-841 — The inherited Morrow kitchen bench faced away from the dining table
+
+**Status:** REVERSED_BENCH_CORRECTED_AND_KITCHEN_APPROACHES_VERIFIED · **Affected:** Morrow Point Keeper kitchen and adjacent openings
+
+The bench backrest was on the table side. The room had no cooking range or food preparation surface.
+
+Cause / uncertainty: The original seating pose used the library orientation without checking the target side of the installed dining table.
+
+Fix / next action: Turn the seating face toward the table, provide a supported approach and fit the usable cooking, prep and storage fronts within the retained shell.
+
+Evidence and verification: development/levels/rebuild/morrow-kitchen-furnishing-pass/placements.json
+
+Older-map obligation: Check actual backrest position and verify each seated activity and approach in the installed room.
+
+### DEV-840 — Repeated GLB image validation increased furnished map startup cost
+
+**Status:** SHARED_IMAGE_VALIDATION_COST_REDUCED_FARM_STARTUP_REVIEW_OPEN · **Affected:** Hollowmere Farm and other native GLBs with repeated PNG references
+
+The paired fitted Farmhouse launch took about 230 ms longer. An isolated native load split attributed the largest increase to visual decoding.
+
+Cause / uncertainty: The reader repeatedly decompressed and checked the same embedded PNG for each referencing material.
+
+Fix / next action: Validate a referenced image once per GLB and keep the previous per-material pixel budget. Verify fixed-scene decode time and packaged render parity.
+
+Evidence and verification: development/performance/hardware/2026-11-30-furnished-rooms/README.md
+
+Older-map obligation: Measure first draw on installed hardware with repeated source PNGs and verify shader, material and UV output together.
+
+### DEV-839 — Hosted ghost hearing check intermittently misses the recent-audio status
+
+**Status:** FIXTURE_CORRECTED_AND_LOCALLY_REPLAYED · **Affected:** LanGhostLegacyHearingIntegrationTest in the advisory Windows suite
+
+The assertion that the ghost receives a permissible recent-audio status failed in one exact hosted checkpoint. An earlier hosted run passed the same check.
+
+Cause / uncertainty: An older quiet packet already in the ghost's TCP queue could pass the fixture's tick filter before the accepted hunter step produced sound.
+
+Fix / next action: Wait for the first audible state after movement and measure expiration from the same hunter's last accepted step. Three ordinary and three intentionally queued predecessor replays passed locally. Hosted confirmation is pending.
+
+Evidence and verification: https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46407138094/job/141808424172#step:12:1
+
+Older-map obligation: Replay standard guest hearing with authoritative event ordering while preserving the ghost privacy checks.
+
+### DEV-838 — The advisory regression manifest consumed the required Windows acceptance deadline
+
+**Status:** HOSTED_REQUIRED_WINDOWS_CHECKS_PASS_WITH_INDEPENDENT_ADVISORY_JOB · **Affected:** Beckenburg Full Multiplayer Acceptance workflow
+
+The packaged TCP round passed. The optional suite used 35 minutes of the job, and the 45-minute hosted cap cancelled it before desktop and portable executable acceptance.
+
+Cause / uncertainty: Required package verification and the longer advisory suite shared one job timeout.
+
+Fix / next action: Run the full advisory manifest in an independently bounded job. Keep TCP, packaged furnishing dispatch, desktop launch and the native executable on the required job.
+
+Evidence and verification: https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46499995548/job/142135078074
+
+Older-map obligation: Check the job histories of map changes for actual packaged launch and portable executable completion.
+
+### DEV-837 — The measured Blackthorn drawing room used backwards mortuary seating
+
+**Status:** CORRECTED_DRAWING_ROOM_RECEPTION_LAYOUT_VERIFIED · **Affected:** Blackthorn Manor named measured drawing room
+
+The only inherited seating group points away from its own pedestal and does not serve a visitor reception layout.
+
+Cause / uncertainty: The combined seats and pedestal came from a mortuary rough asset with their facing relationship already locked into the mesh.
+
+Fix / next action: Fit a room-appropriate visitor seating group with supported usable fronts and a shared surface. Preserve the two measured routes through the drawing room.
+
+Evidence and verification: development/levels/rebuild/blackthorn-drawing-furnishing-pass/README.md
+
+Older-map obligation: Verify the function and internal orientation of reused joined furnishing assemblies in their receiving rooms.
+
+### DEV-836 — The retained St. Brigid nave pew faced away from the chancel
+
+**Status:** FORTY_CHANCEL_FACING_SEATS_AND_RETAINED_CHAPEL_LAYOUT_VERIFIED · **Affected:** St. Brigid Parish named measured nave and side chapel
+
+The highest backrest vertices were on the chancel side of the pew. A full trial seating bank also concealed the altar behind the existing aperture and preceding pews.
+
+Cause / uncertainty: The inherited placement used the wrong side of the seat and had no player-height sightline gate for the altar.
+
+Fix / next action: Fit forty chancel-facing seats with an independently checked four-metre arch, a centred altar, and working eye-height visibility. Preserve the side chapel, vestry, and exterior approaches.
+
+Evidence and verification: development/levels/rebuild/parish-nave-fit-pass/construction.json
+
+Older-map obligation: Test rows over actual player-height sightlines to the real activity target in addition to working front and collision checks.
+
+### DEV-835 — Several packaged rooms lacked the furnishings required for their activities
+
+**Status:** ROSTER_GAPS_MEASURED_AND_THREE_PACKAGED_FITOUT_BATCHES_IN_REVIEW · **Affected:** Morrow Point, Hollowmere Farm, Blackthorn Manor, St. Brigid Parish, St. Alban Academy and Mourning Marsh furnishing review
+
+Large working and social rooms rendered as shells with little or no usable furniture.
+
+Cause / uncertainty: Existing allocation counts tracked rough source meshes without validating the required contents and practical working positions in each packaged room.
+
+Fix / next action: Count actual mounted room meshes, fit the required objects from approved sources, and verify the physical working fronts and circulation. Hold surface work until the furnishing pass establishes the room contents.
+
+Evidence and verification: development/levels/rebuild/verification/furnishing-runtime-third-pass/README.md
+
+Older-map obligation: Inspect rooms in the actual archive and distinguish installed fixtures, staged candidates and missing functional capacity.
+
+### DEV-834 — The Blackthorn scullery drain table obstructed the right wash tap
+
+**Status:** BOTH_PACKAGED_TAP_APPROACHES_AND_WORK_FACES_VERIFIED · **Affected:** Blackthorn Manor scullery trough, draining table and supported dishes
+
+The initial furnishing pass gave the trough an aisle but the table blocked the right-hand tap's standing and crouched approach.
+
+Cause / uncertainty: The table edge was checked against room traffic without independently checking both actual tap positions.
+
+Fix / next action: Move the draining table and its supported dishes 0.55 m along the aisle. Verify the actual mesh fronts and physical approach at both taps.
+
+Evidence and verification: development/levels/rebuild/blackthorn-servants-furnishing-pass/receipt.json
+
+Older-map obligation: Test individual work positions for paired wash stations, adjoining cupboards and counter corners.
+
+### DEV-833 — Stock armchairs in three media rooms faced the wall away from the screen
+
+**Status:** SUPPORTED_SCREEN_FACING_LAYOUT_VERIFIED · **Affected:** Farm parlour, Asylum day room and Blackthorn Manor drawing room
+
+The imported chair fronts projected away from their televisions. Two aimed into a wall within 0.2 m of the rendered seat footprint.
+
+Cause / uncertainty: The shared stock pose used a quarter-turn without checking the model's local front or the assembled furniture group.
+
+Fix / next action: Place each armchair at a measured working centre and aim its actual front toward the screen. Verify standing access, clear sight and collision through the packaged rooms.
+
+Evidence and verification: development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md
+
+Older-map obligation: Trace actual high backrest geometry and inspect the receiving task surface from the supported seat approach.
+
+### DEV-832 — The initial Morrow sitting-room armchairs faced away from their table
+
+**Status:** BOTH_PACKAGED_ARMCHAIR_FRONTS_AND_ENTRY_APPROACHES_VERIFIED · **Affected:** Morrow Point Keeper entrance, sitting room and four adjacent crossings
+
+The first seating preview showed chair backs facing toward the table and the boot rack access was squeezed by the trunk.
+
+Cause / uncertainty: The furnishing fit initially validated bounding geometry without checking each imported model's orientation and final working edge.
+
+Fix / next action: Aim both chairs toward the shared table based on their high backrests. Move the trunk to leave a usable boot-rack stance and recheck the native route and object footprints.
+
+Evidence and verification: development/levels/rebuild/morrow-entry-furnishing-pass/placements.json
+
+Older-map obligation: Verify each fitted activity group from a supported player-height camera and an actual reachable working position.
+
+### DEV-831 — Blackthorn kitchen checker floor lacked a measured runtime atlas binding
+
+**Status:** PACKAGED_KITCHEN_MATERIAL_AND_OPENGL_MIPS_VERIFIED · **Affected:** Blackthorn Manor kitchen top face, wear and grime presentation
+
+The concept-backed floor bake was visible only as a detached image while the measured kitchen used its shared floor texture.
+
+Cause / uncertainty: The native material loader had no room-specific binding for the existing 8 m square slab.
+
+Fix / next action: Bind the kitchen atlas to the original two walking faces and verify the actual supported camera, matching depth and scoped mip chain through the standard GPU archive.
+
+Evidence and verification: development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md
+
+Older-map obligation: Use the actual mesh identity and dimensions before applying a room-mapped atlas or inspecting its worn variants.
+
+### DEV-830 — Baked Keeper entrance normals had no local light response
+
+**Status:** MORROW_TANGENT_NORMALS_VERIFIED_IN_REVIEW · **Affected:** Morrow Point Keeper entrance with the material and normal review flags enabled
+
+The authored normal atlas existed as a source image, while the floor's direct lighting followed its flat geometry.
+
+Cause / uncertainty: The material path supplied albedo and geometric normals to the stock renderer without a tangent-space response for the measured floor.
+
+Fix / next action: Sample the exact Morrow atlas in both renderers and vary local flashlight response with its world tangent directions. Compare opposite lights, lamp-off output, depth and collision, and measure the upload and frame cost.
+
+Evidence and verification: development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md
+
+Older-map obligation: Bind normals to the intended world basis and verify grazing light and mip behavior before sharing the material across rooms.
+
+### DEV-829 — St. Alban Academy lower archive and upper study lacked native case dispatch
+
+**Status:** NAMED_ACADEMY_SOLO_AND_TCP_REVIEW_VERIFIED · **Affected:** St. Alban Academy open search envelope, rotated van, archive and study
+
+The measured Academy layout, doors and stairs could not be checked through the ordinary investigation path.
+
+Cause / uncertainty: The retained geometry had a surveyed 38-space search envelope and sealed context, while the normal runtime selected the earlier legacy definition.
+
+Fix / next action: Bind the measured review with four fitted door sets and validate ownership, context seals, both vertical paths and actual shared evidence from the lower archive and upper study.
+
+Evidence and verification: development/levels/rebuild/academy-runtime-review/verification.json
+
+Older-map obligation: Count open spaces separately from barrier links and traverse the exact scheduled doors at each elevation.
+
+### DEV-828 — Blackthorn Manor native route and fitted doors were unavailable in ordinary case launch
+
+**Status:** NAMED_MANOR_SOLO_AND_TCP_REVIEW_VERIFIED · **Affected:** Blackthorn Manor rotated arrival, foyer, great stair, and context room closures
+
+The verified fits and stair partitions had no named ordinary runtime path and the garden rite inherited a planned nominal floor height.
+
+Cause / uncertainty: The measured estate packet had no dispatch adapter connecting the stable gameplay owners and original rites to the actual collision export.
+
+Fix / next action: Bind the measured estate, anchor the garden rite to its native surface, and verify the normal Solo and TCP path through the physical foyer and great stair.
+
+Evidence and verification: development/levels/rebuild/mansion-runtime-review/receipt.json
+
+Older-map obligation: Sample actual support at exterior objectives and separately verify context-side ownership and physical barrier behavior.
+
+### DEV-827 — Blackpine terrain bake measured distant paths for every texel
+
+**Status:** BOUNDED_WEAR_BAKE_AND_PHYSICAL_FIRST_DRAW_VERIFIED · **Affected:** Blackpine native terrain texture and cold van arrival draw
+
+Startup sampled every authored path segment at every ground-albedo texel even where the path could not change the wear value.
+
+Cause / uncertainty: The diffuse bake used the general nearest-path function across the whole atlas despite its bounded wear radius.
+
+Fix / next action: Select only relevant path bounds for each atlas row and column, retain the exact distance and falloff in range, and compare the full atlas and cold GPU draws.
+
+Evidence and verification: development/performance/hardware/2026-11-30-blackpine-terrain/README.md
+
+Older-map obligation: Use authoring constraints to skip work only where the same texture and collision results can be proven.
+
+### DEV-826 — Morrow Keeper entrance used repeated floor finish without location-specific wear
+
+**Status:** ENTRANCE_FLOOR_BAKE_IN_RENDER_REVIEW · **Affected:** Morrow Point Lightstation Keeper entrance floor and runtime material sampling
+
+The shared tiling finish repeated its pattern through the approaches and changed plank direction across affine UV triangle seams.
+
+Cause / uncertainty: The room used a shared planar material and had no measured atlas for doorway traffic, tracked grit, and edge dirt.
+
+Fix / next action: Bake the measured floor with a unique diffuse and tangent normal source, apply the diffuse to the existing walking face with continuous perspective UVs, and verify its bounded OpenGL mip chain.
+
+Evidence and verification: development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md
+
+Older-map obligation: Fit each new atlas to the measured surface and compare close, distant and angled gameplay views while preserving depth and collision.
+
+### DEV-825 — Blackthorn Manor fitted frames lacked a verified operation schedule
+
+**Status:** SOURCE_FITTED_DOOR_SCHEDULE_VERIFIED · **Affected:** Blackthorn Manor retained estate geometry and eleven measured door thresholds
+
+Construction verification retained the frames but had no reviewed set of dynamic door poses for the native adapter.
+
+Cause / uncertainty: The architecture packet checked measured circulation before fitting canonical operable door leaves.
+
+Fix / next action: Fit existing leaf geometry to each real frame and preserve a measured, repeatable audit of swing, reach, collision, sight and acoustics.
+
+Evidence and verification: development/levels/rebuild/blackthorn-fitted-door-pass/README.md
+
+Older-map obligation: Verify door states, both postures and both physical traversal directions on the target geometry before dispatch.
+
+### DEV-824 — St. Brigid Parish measured construction was unavailable through case dispatch
+
+**Status:** ORDINARY_DISPATCH_SOLO_AND_TCP_VERIFIED · **Affected:** St. Brigid Parish native arrival, vestibule, vertical routes and protected vaults
+
+The retained construction had no named package path for Solo or LAN review.
+
+Cause / uncertainty: The exact collision, fitted doors, rite sockets, fifteen gameplay owners and rotated van were only represented in development evidence.
+
+Fix / next action: Select the signed music archive in ordinary play. Verify the actual Solo picker, previous review and editor saves, fitted vestibule, working confessional and settled chapel rite.
+
+Evidence and verification: development/levels/rebuild/verification/parish-default-2026-11-30/README.md
+
+Older-map obligation: Retain existing save authority and exercise the real investigation and physical barriers before selecting a native map as default.
+
+### DEV-823 — Castle first-draw shadow rays repeatedly recomputed slab bottom bounds
+
+**Status:** PREPARED_BOUNDS_MATCH_PHYSICAL_RENDER_AND_EDITOR_RAYS · **Affected:** Castle Beckenburg cold courtyard render and editable upper floors
+
+The first completed courtyard draw spent most sampled caller time in shadow rays, including repeated slab bounds searches.
+
+Cause / uncertainty: Each candidate slab recalculated its lower bound from the same authoring revision and floor order.
+
+Fix / next action: Prepare exact slab bounds alongside the cached structure revision and reuse them in Castle shadow intersections.
+
+Evidence and verification: development/performance/hardware/2026-11-30-castle-shadow-slabs/README.md
+
+Older-map obligation: Profile real first frames and verify both fixed-frame depth and edit invalidation when precomputing static shadow geometry.
+
+### DEV-822 — Hollowmere Farm measured architecture had no playable package adapter
+
+**Status:** REVIEW_DISPATCH_SOLO_AND_TCP_VERIFIED · **Affected:** Hollowmere Farm native arrival, fitted doors and investigation launch
+
+The measured construction could not be played from Solo or LAN, and the legacy room descriptions could not describe its rotated arrival or door thresholds.
+
+Cause / uncertainty: The measured GLB and collision export had no pinned native schedule with actual owner points, operable portal fits and canonical van footprint.
+
+Fix / next action: Bind the measured source through a review launch, validate all fifteen supported owner starts and fourteen fitted doors, and walk the rotated cargo route through the ordinary Solo and LAN runtime.
+
+Evidence and verification: development/levels/rebuild/verification/farmhouse-native-2026-11-30/receipt.json
+
+Older-map obligation: Check the canonical van cargo exit along its transformed bearing, measured doorway states and existing save loading before promoting a native review.
+
+### DEV-821 — Morrow Point floor prop edits lacked a playable native scene binding
+
+**Status:** NATIVE_PROP_AUTHORING_AND_GAMEPLAY_VERIFIED · **Affected:** Morrow Point Lightstation live editor, saved scene loading and native collision
+
+The editor omitted the lightstation and an adapted definition could not reach the packaged renderer or movement solver.
+
+Cause / uncertainty: The surveyed scene loader required an exact stock definition, and the native runtime returned before consuming authored prop instances or bodies.
+
+Fix / next action: Bind measured floor props to the packaged scene revision, validate their support and footprint, and use the same authored instances and collision bodies in the editor and ordinary gameplay.
+
+Evidence and verification: development/levels/rebuild/verification/morrow-native-editor-2026-11-30/
+
+Older-map obligation: Verify each native adapter through intended editor operations, saved-document recovery, normal case loading and peer revision checks on the exact packaged scene.
+
+### DEV-820 — Sound, shadow-retention and companion fixtures bypassed current authored controls
+
+**Status:** FOCUSED_CURRENT_PACKAGE_CHECKS_PASS · **Affected:** SoundVolumeTest, StationaryDoorShadowRetentionTest and CampaignHunterInvestigatorTest
+
+An edit to the retired sound source failed to change the active revision. A receiver near a directional shade recorded too few rays. Companion tests assumed legacy wind-up positions and an operable door on the outdoor rite route.
+
+Cause / uncertainty: These fixtures predate the active House source, its fitted light and body geometry, and the open van-to-garden route.
+
+Fix / next action: Edit the selected map's sound document, sample valid same-side receiver points, and verify actual host movement, visibility and both physical ritual approaches.
+
+Evidence and verification: The sound test confirms a changed revision and immutable previous map. Shadow retention verifies five retained same-side rays and fresh RGB parity. The companion test passes three full current-package runs including indoor doors and the open outdoor route.
+
+Older-map obligation: Use active source IDs and standing or optical positions verified on current exported geometry.
+
+### DEV-819 — Blackpine loft stair opening was opaque to architectural lighting rays
+
+**Status:** MEASURED_OPENING_AND_BLOCKED_NEIGHBORS_VERIFIED · **Affected:** Blackpine mill inspection loft north edge and authored stair aperture
+
+Valid rays at X 50.50 across Z 30 passed physical and visual checks, but the architectural lighting kernel rejected them as wall hits.
+
+Cause / uncertainty: The loft room edge is a virtual wall in the shadow calculation. The placed railing has a gap at the authored stair void.
+
+Fix / next action: Use the strict authored void at this loft edge. Keep both neighboring railing controls blocked and test the opening in both directions. Move the separate House cellar test rays off their embedded wall endpoints while retaining those blocked controls.
+
+Evidence and verification: AllMapArchitecturalJoinTest passes 8,295 closed and 2,048 open probes on shared-geometry dispatch sources. Independent allocation-heavy ray parity passes on six maps including five Blackpine door states.
+
+Older-map obligation: Audit each individual apparent stair aperture against its real railing and wall geometry.
+
+### DEV-818 — Native scene residency diagnostics expanded full geometry into each owner label
+
+**Status:** BOUNDED_LABEL_AND_FULL_RESIDENCY_CHECK_VERIFIED · **Affected:** Cross-map GPU residency diagnostics and native map review
+
+The Windows residency check timed out in the advisory run and then exhausted the Java heap in diagnosticResidentOwners.
+
+Cause / uncertainty: The resident native scene key is a record containing the mesh. Concatenating that key into each material batch label formatted the full vertex list repeatedly.
+
+Fix / next action: Describe native ownership by its bound scene revision and compute the auxiliary owner label once per source. Keep per-resource ID and material tracking.
+
+Evidence and verification: The isolated Windows Java 17 rerun passed in 67.47 seconds across Castle and all 29 investigation sources using the recording backend. The previous runtime logged a Java heap error from scene-record string construction. Physical RTX results are retained separately.
+
+Older-map obligation: Keep all built-in maps and the real persisted USER case in the residency check.
+
+### DEV-817 — Clutter and doorway light regressions sampled positions changed by the fitted House
+
+**Status:** FOCUSED_DYNAMIC_GEOMETRY_CONTROLS_PASS · **Affected:** House object flight, fixture lighting and directional cache tests
+
+The old dining-room throwing line had no clear lane. The old sitting-room light receiver was on the exterior wall and could not respond to its chosen door.
+
+Cause / uncertainty: The rebuilt rooms, objects and fixtures use positions different from the earlier House fixture data.
+
+Fix / next action: Use a supported 2.5 m throwing lane and the actual kitchen door and emitters. Check open/closed lighting, cache restoration, projectile hit and miss controls, and visible wall and ceiling collision.
+
+Evidence and verification: LooseClutterTest, PhysicalLightingTest and LightingCacheRetentionTest pass. The lighting controls exercise both cached portal transfer and direct rays. Related regional revision and six-map ray parity also pass.
+
+Older-map obligation: Place each regression fixture on the active authored geometry and keep the negative and positive controls on the same path.
+
+### DEV-816 — Briar House south fence penetrated the neighboring masonry
+
+**Status:** PLACED_MESH_CLEARANCE_AND_PHYSICAL_BOUNDARY_VERIFIED · **Affected:** Briar House south parcel return and west roadside residences
+
+The panel centerline was 50 mm from the residence wall. At façade height the placed mesh reached z=39.452 while the masonry started at z=39.450.
+
+Cause / uncertainty: The measured fence centerline did not allow space for the placed model thickness.
+
+Fix / next action: Fit the active parcel return 250 mm inward, including both end joins, using the saved terrain supports. Preserve the frozen landscape pilot and relocate the kitchen switch at the fit-out layer so its persisted source and conduit stay aligned.
+
+Evidence and verification: The final mesh reaches z=39.202 in the same frontage. HouseParcelBoundaryTest passes 66 seams and 396 sweeps. SurroundingClearanceTest checks actual laid-out fences and residences. Captures are in development/levels/rebuild/captures/house-fence-clearance-2026-11-30/.
+
+Older-map obligation: Check actual fence placements, full mesh thickness and neighboring residence coordinates at other roadside arrivals.
+
+### DEV-815 — Companion navigation stalled at adjacent House doors and the cellar landing
+
+**Status:** REAL_TCP_ROUND_TRIPS_AND_LOCAL_TIMING_VERIFIED · **Affected:** HunterFieldNavigation, Briar House vestibule and cellar stair
+
+The companion oscillated near the vestibule door, then the earlier cardinal search could not trace the narrow approach to the cellar.
+
+Cause / uncertainty: The normal approach was closer to a different door. The tight supported stair lane fell between cardinal search rows even though a swept standing-body path exists.
+
+Fix / next action: Use a closer supported stance when the intended door loses the nearest-door check. Search legal host movement headings near stairs with finer visited cells and bounded candidate probes per decision.
+
+Evidence and verification: All seven real TCP House and Farmhouse round trips passed. Controlled cellar trials reached the cellar in 7 of 7 patched runs versus 0 of 7 baseline runs. Median total decision time was 1,338.6 ms before and 294.2 ms after. Median p99 per decision rose from 13.79 to 31.57 ms. See development/performance/hardware/2026-11-29-map-roster/README.md.
+
+Older-map obligation: Verify other tight stair approaches under the host's ordinary movement and record individual decision-time tails.
+
+### DEV-814 — Advisory fixtures diverged from the active map, command sequence and training clocks
+
+**Status:** FOCUSED_REPLACEMENTS_VERIFIED · **Affected:** House equipment, cover, nameplate, apparition, multiplayer controls and Ghost Practice regressions
+
+The restored advisory suite reached tests that assumed old hiding pockets and 2D visibility, a retired join version, a literal door command sequence, and an earlier strike timing model.
+
+Cause / uncertainty: These fixtures bypassed current authored geometry or client rules. The baseline manifest stopped after 279 passes and 12 failures, with 135 entries still unrun.
+
+Fix / next action: Use supported fitted-room positions, current native cover and eye-height checks. Use current supported joins and typed client commands. Honor the real Ghost Practice cooldown and the displayed action costs.
+
+Evidence and verification: EquipmentSightTest, VanHidingTest, LanHunterNameplateTest, LanApparitionIntegrationTest, LanWorldIntegrationTest and GhostPracticeTest pass their focused Windows Java 17 reruns. TCP and privacy assertions remain part of the affected tests.
+
+Older-map obligation: Keep the remaining baseline failures visible and repeat the complete manifest on the reconciled review source.
+
+### DEV-813 — Windows GPU acceptance could not compile a shared map test dependency
+
+**Status:** TEST_SOURCE_PATH_REPAIRED_LOCALLY · **Affected:** GPU renderer acceptance Windows stationary world and lighting checks
+
+Run 46386228664 passed the Linux Java build. The Windows job stopped when javac could not resolve LanSafeAreaBarrierTest from AuthoredTestSupport, and the Mesa job was skipped.
+
+Cause / uncertainty: The isolated javac command supplied the helper explicitly but omitted the shared test source path used by the adjacent commands.
+
+Fix / next action: Supply the shared test source path to the existing compile. Keep its renderer and lighting checks intact.
+
+Evidence and verification: The exact failed workflow log identifies AuthoredTestSupport lines 35 through 37. The corrected isolated Java 17 compilation resolves the transitive test dependency locally.
+
+Older-map obligation: Use the follow-up Windows and Mesa results alongside local physical GPU evidence for renderer acceptance.
+
+### DEV-812 — House spatial evidence and doorway fixtures used retired geometry assumptions
+
+**Status:** THREE_CURRENT_MAP_FIXTURES_PASS · **Affected:** LanSpatialEvidenceTest, LanApparitionTest and LanSpatialCombatTest
+
+The Windows advisory regression run rejected the evidence body as outside its room and failed both door sight checks.
+
+Cause / uncertainty: The evidence fixture reused offsets from the original building. The doorway checks used 2D shortcuts while host apparition and combat use elevation-aware eye rays.
+
+Fix / next action: Locate supported same-room bodies at the instrument test ranges. Test the real room owners and door ID at the dining passage, with a fully settled leaf and the host's actual eye-height ray.
+
+Evidence and verification: All three focused Windows Java 17 reruns pass on the rebuilt House. Door 5 blocks the real ray when closed and clears it when open. The wider advisory report remains separate.
+
+Older-map obligation: Use active source coordinates and sight queries for future evidence, apparition and combat checks.
+
+### DEV-811 — Campaign regression expected thirteen available destinations to remain locked
+
+**Status:** FULL_22_CHAPTER_SEQUENCE_VERIFIED · **Affected:** CampaignStoryProgressionTest after roster integration
+
+The restored regression suite failed when the first WLD campaign chapter was available.
+
+Cause / uncertainty: The test still used the original nine playable chapters as the complete campaign.
+
+Fix / next action: Verify each of the 22 fixed ordinals against its distinct live map, saved result, reward and sequential gate.
+
+Evidence and verification: CampaignStoryProgressionTest passes four isolated seed runs and the restored Windows regression manifest entry.
+
+Older-map obligation: Preserve saved chapter order. Free-play locations remain independent of the campaign sequence.
+
+### DEV-810 — Development Pages stopped publishing as the repository exceeded the artifact size limit
+
+**Status:** BOUNDED_STAGING_VERIFIED_DEPLOYMENT_PENDING · **Affected:** Public development gallery and linked review pages
+
+The CAD0F821 Pages build uploaded an 8,510,433,893-byte artifact and failed deployment. The public site serves the earlier gallery.
+
+Cause / uncertainty: Legacy Pages publishes the whole repository. The current gallery PNGs alone exceed 5 GB.
+
+Fix / next action: Stage the linked public pages and small dependencies in a bounded artifact. Keep gallery originals and large development downloads available through immutable GitHub paths. Verify the staged routes and deploy after switching the Pages publishing source.
+
+Evidence and verification: Pages run 45942290186 failed. The branch checkpoint 0172c89b1 stages a 796,161,024-byte tar with 33 verified HTML routes and 15,771 pinned gallery media links.
+
+Older-map obligation: Verify each archived map review and its original capture links on the deployed site.
+
+### DEV-809 — Duplicate House test entry aborted the advisory regression suite
+
+**Status:** MANIFEST_PREFLIGHT_VERIFIED · **Affected:** Windows advisory regression manifest
+
+Full multiplayer run 45942290812 reached the advisory suite, which then stopped before its first test.
+
+Cause / uncertainty: HouseDefaultPromotionTest appeared twice after the map merge. The runner correctly rejects duplicate registrations.
+
+Fix / next action: Retain the original registration and remove the duplicate. Keep the strict validation in the runner.
+
+Evidence and verification: BeckenburgRegressionManifestTest validates 426 distinct executable entries and retains duplicate, missing, and malformed input controls.
+
+Older-map obligation: Read the complete advisory results when using them as evidence for a map.
+
+### DEV-808 — Browsing map choices synchronously loaded the entire investigation roster
+
+**Status:** CATALOG_BROWSING_AND_DISPATCH_VERIFIED · **Affected:** Solo and LAN map pickers and the county map
+
+Opening map controls blocked Swing while it loaded authored scene packages to decide which labels to display.
+
+Cause / uncertainty: Choice filtering, label rendering, and county pin painting invoked the runtime geometry check.
+
+Fix / next action: Browse the shipped catalog and current custom selection using metadata. Validate and load the selected scene at deployment.
+
+Evidence and verification: SiteSelectionTest renders all 28 built-ins and verifies custom slot visibility. County panel and navigation tests pass. Three fresh JVM trials per version measure median combined picker construction from 9,034 ms to 115 ms. See development/performance/hardware/2026-11-29-map-roster/README.md.
+
+Older-map obligation: Include newly listed sites in the packaged dispatch and render checks.
+
 ### DEV-807 — Duplicate build inputs made the GPU installer invisible to existing updaters
 
 **Status:** FIXED_INSTALLED_PAYLOAD_AND_EXISTING_CLIENT_SELECTION_VERIFIED · **Affected:** Windows jpackage input and Beckenburg updater release eligibility
@@ -60,17 +1446,17 @@ Older-map obligation: Publishing a binary certifies only its stated functional c
 
 ### DEV-804 — Optional GPU capture test compilation removed the GPU runtime from the demo installer
 
-**Status:** RELEASE_GPU_PACKAGING_VERIFIED; independent capture-test source wiring remains separate · **Affected:** Ship Beckenburg Windows Installer GPU bundling step
+**Status:** RELEASE_GPU_PACKAGING_AND_LOCAL_DIAGNOSTIC_VERIFIED · **Affected:** Ship Beckenburg Windows Installer GPU bundling step
 
 Map integration installer 45892939610 fell back to a software-only recovery package even though the production GPU sources compiled.
 
 Cause / uncertainty: Maven -DskipTests suppresses test execution but still compiles test sources. LevelAtmosphereGpuCapture references AllLevelAtmosphereCapture outside the gpu-client test source roots, causing optional packaging to fail.
 
-Fix / next action: Release-only Maven packaging skips optional capture-test compilation using a quoted literal property. Required packaged multiplayer, actual desktop, installed Windows EXE and updater gates remain. The final GPU fat JAR is staged alone and its SHA-256 is verified again after installation. Independent GPU diagnostic test-source wiring is outside this release repair.
+Fix / next action: The release workflow skips optional capture-test compilation with the quoted Maven property. The diagnostic build adds the shared capture helper to Maven test sources and compiles it with the GPU-side tests. The capture enumerates shipped sites once each.
 
 Evidence and verification: Fix f9d674800cbc276bfc0d0042611a820e3de767a5; static YAML comparison confirms only the GPU packaging invocation changed and all required gates were retained; corrected run 45894998855 queued before the beta metadata checkpoint. Existing updater test passed on OpenJDK21 with source/target17. Full corrected Windows run still required. Final 0.1.410 source 23af4977e780f442e666c858277ceae1e30f837e, installer run 45899303884/job 140180863774 SUCCESS: Maven BUILD SUCCESS; GPU-first package; staged and installed BeckenburgGPU.jar SHA256 4dd87bb637871378a2414bd276fd8f592362736ae5e20df6692aa382d7dcb630; required installed Castle/updater checks PASS. Receipt: development/quality/evidence/demo-release-2026-11-26/receipt.json.
 
-Older-map obligation: No map or rendering source changed; this packaging repair does not establish physical GPU performance or individual map acceptance.
+Older-map obligation: The local Windows Maven package now succeeds with test compilation enabled. The RTX 5070 diagnostic verifies the fog depth control and 58 completed arrival frames across 29 sites. This verifies the diagnostic and its views. Continue physical route, sustained performance and individual map acceptance separately.
 
 ### DEV-803 — GPU workflow omits canonical packaging and shared atmosphere inputs from push triggers
 
@@ -144,17 +1530,17 @@ Older-map obligation: Preserve both branches' source capture history and correct
 
 ### DEV-801 — Historical map review harnesses expect retired photo, identification and ritual-duration contracts
 
-**Status:** PARTIALLY FIXED verification harnesses: House photo negatives and eight identification responses corrected; Northwatch current packaged case passes; seven sibling duration and replay follow-ups remain open. No production gameplay defect established. · **Affected:** HouseEncounterSessionTest and the Northwatch, Greywater, Mine, Blackwater, Monastery, Red Mesa, Mourning Marsh and Asylum continuous investigation review tools.
+**Status:** LOCAL_PACKAGED_REPLAYS_VERIFIED · **Affected:** HouseEncounterSessionTest and the Northwatch, Greywater, Mine, Blackwater, Red Mesa, Mourning Marsh, Gallows Pass, Monastery and Asylum continuous investigation reviews.
 
-The merged House encounter test rejected a successful ordinary toy-photo exposure. Northwatch first timed out after 39.12 seconds waiting for the retired ENTITY IDENTIFIED WRAITH response despite reaching the archive and receiving witnessed EMF. After correcting that expectation, its complete route reached and started the laboratory rite but the harness timed out after only 15 seconds, at 129.43 seconds total. The current ordinary banishment requires 900 host ticks / 90 seconds. All seven sibling review tools also retain 15-second result waits.
+The merged House encounter test rejected a successful ordinary toy-photo exposure. Northwatch first timed out after 39.12 seconds waiting for the retired ENTITY IDENTIFIED WRAITH response despite reaching the archive and receiving witnessed EMF. After correcting that expectation, its complete route reached and started the laboratory rite but the harness timed out after only 15 seconds, at 129.43 seconds total. The current ordinary banishment requires 900 host ticks / 90 seconds. The seven historical siblings and the new Gallows replay also waited only 15 seconds. Workflow 45942290712 found four rite timeouts, an earlier Northwatch door acknowledgement timeout and a Greywater generator restart without observed supply.
 
-Cause / uncertainty: Saved candidate verification code predates newer main semantics: successful shutter operation is separate from a manual notebook claim and an optically qualified photo reward; identification acknowledges an investigator hypothesis without confirming correctness; identity-mode rites require 750/900/1050 ordinary 100 ms ticks rather than finishing within the historical short waits. These failures do not establish broken map geometry, incorrect photo rewards or failed host rites.
+Cause / uncertainty: Saved candidate verification code predates newer main semantics: successful shutter operation is separate from a manual notebook claim and an optically qualified photo reward; identification acknowledges an investigator hypothesis without confirming correctness; identity-mode rites require 750/900/1050 ordinary 100 ms ticks rather than finishing within the historical short waits. These failures do not establish broken map geometry, incorrect photo rewards or failed host rites. Ghost electrical interference can independently trip Greywater's breaker. The original Northwatch acknowledgement timeout did not reproduce locally.
 
-Fix / next action: Preserve production behavior. HouseEncounterSessionTest now checks successful film use, no automatic evidence, and zero photo reward even after a mistaken manual toy-photo claim. Update the eight historical case tools to require the exact ENTITY HYPOTHESIS RECORDED response while retaining witness, route, wrong-location, rite, result and payout checks. Northwatch derives its result deadline from the live mission requiredRitualTicks() at the unchanged ordinary 100 ms clock plus a 15-second delivery margin; the real 900-tick rite and outer 660-second cap remain. Leave the other seven duration repairs and current-source replays explicitly open.
+Fix / next action: Retain the successful House shutter and no-reward checks and the exact identification, witness, route, wrong-location, rite, outcome and payout assertions. All nine reviews use the live mission's configured duration at the 100 ms host clock with a bounded allowance for interruption and delivery. Northwatch requires an opened door confirmed by the scout and witness and reports transport failures. Greywater can reconnect a tripped breaker at the physical panel while the source is stopped before verifying powered restart.
 
-Evidence and verification: Exact Temurin 17 compilation and assertions-enabled isolated-home checks: HouseEncounterSessionTest PASS (2.44 s), SoloEquipmentUseTest PASS (2.31 s). Final Northwatch ordinary packaged-JAR case PASS (202.70 s), five archive resources byte-identical to current source. JAR SHA256 f83b71c540f1c195be03ea396f8f2d7349920dd93951cb4ba9755452a69c5237; current HCS2 13c838555e063dccbfb22f07431d864ef42e05a16e1d179939ca767a0427d909; GLB 2a91ae44128c2b1f583863ff6d4640c237bf5117d041283e9f85367ab882c190. Report northwatch-current-case.tsv proves continuous cargo/archive route, three refuges standing and crouched, both tunnel stairs to -2.5 m and back, BANISHED on three peers with configured 900-tick rite, 506 credits and 148 XP. Logs, source/JAR binding, original failures and repaired results are under development/levels/rebuild/verification/map-integration-2026-11-26/checks/; see NorthwatchCurrentCase-before-protocol-fix.log, NorthwatchCurrentCase-before-duration-fix.log, NorthwatchCurrentCase.log, northwatch-current-case-binding.json, HouseEncounterSessionTest.log, HouseEncounterSessionTest-retest.log and SoloEquipmentUseTest-retest.log.
+Evidence and verification: Exact Temurin 17 compilation and assertions-enabled isolated-home checks: HouseEncounterSessionTest PASS (2.44 s), SoloEquipmentUseTest PASS (2.31 s). Final Northwatch ordinary packaged-JAR case PASS (202.70 s), five archive resources byte-identical to current source. JAR SHA256 f83b71c540f1c195be03ea396f8f2d7349920dd93951cb4ba9755452a69c5237; current HCS2 13c838555e063dccbfb22f07431d864ef42e05a16e1d179939ca767a0427d909; GLB 2a91ae44128c2b1f583863ff6d4640c237bf5117d041283e9f85367ab882c190. Report northwatch-current-case.tsv proves continuous cargo/archive route, three refuges standing and crouched, both tunnel stairs to -2.5 m and back, BANISHED on three peers with configured 900-tick rite, 506 credits and 148 XP. Logs, source/JAR binding, original failures and repaired results are under development/levels/rebuild/verification/map-integration-2026-11-26/checks/; see NorthwatchCurrentCase-before-protocol-fix.log, NorthwatchCurrentCase-before-duration-fix.log, NorthwatchCurrentCase.log, northwatch-current-case-binding.json, HouseEncounterSessionTest.log, HouseEncounterSessionTest-retest.log and SoloEquipmentUseTest-retest.log. On 29 November, Java 17 compiled all nine review entry points. Six isolated exact-collision local Windows software-archive replays passed, including Greywater's physical controls and the Northwatch first doorway. Red Mesa, Mourning Marsh, Gallows Pass and Greywater settled ABSOLVED, Northwatch settled BANISHED and Blackwater settled CLEANSED. Every expected result reached three peers and the host awarded credits and XP. Archive SHA256 f50cbcc91abb8f58e2d0e693dc094901f9f00b2d0999ab73d52b9fae2d357935. See development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json and the six case transcripts. Initial workflow evidence is indexed in that receipt.
 
-Older-map obligation: Open: GreywaterInvestigationReview.java:136 (ABSOLVED, 1050 ticks); MineInvestigationReview.java:107 (CLEANSED, 750 ticks); BlackwaterInvestigationReview.java:106 (CLEANSED, 750 ticks); MonasteryInvestigationReview.java:124 (BANISHED, 900 ticks); RedMesaInvestigationReview.java:96 (ABSOLVED, 1050 ticks); MourningMarshInvestigationReview.java:100 (ABSOLVED, 1050 ticks); AsylumContinuousReview.java:110 (ABSOLVED, 1050 ticks). Each still waits 15000 ms. Their response literals are corrected but none of those seven full cases was rerun here. Northwatch proves one current-source ordinary packaged case, not acceptance of the other maps, every rite, installed Windows, GPU rendering or physical hardware.
+Older-map obligation: The corrected shared door and rite check also passes Mine CLEANSED, Monastery BANISHED, Asylum ABSOLVED and a fresh Northwatch BANISHED replay. School passes its four-peer door and breaker review. See development/levels/rebuild/verification/native-case-replay-2026-11-29/sibling-receipt.json. Exact-head CI and installed whole-map acceptance remain open.
 
 ### DEV-802 — House porch capture labels the initial door-animation pose as an open door
 
@@ -172,7 +1558,7 @@ Older-map obligation: Capture operating doors only at measured settled poses, re
 
 ### DEV-746 — Map completion tracking and defect identities diverge across main and the held roster candidate
 
-**Status:** Open documentation/integration diagnostic; existing implementation and historical evidence preserved; no map acceptance state changed · **Affected:** All 29 map packets; main stage register dated 2026-11-07, candidate stage register dated 2026-11-14; cross-branch defect references
+**Status:** CANONICAL_IDENTITIES_RECONCILED_AND_SCOPED_STAGE_EVIDENCE_UPDATED · **Affected:** All 29 map packets; main stage register dated 2026-11-07, candidate stage register dated 2026-11-14; cross-branch defect references
 
 The registers record no accepted map stages while later committed sources contain native missions and completed case transcripts. Thirty-eight shared DEV identifiers have different title sets across main and candidate. Main contains 10 duplicated IDs and the candidate 13; eight conflicting title pairs are already identically duplicated in both (46 shared IDs have conflicting associations overall). Reading only main or an older checkpoint hides substantial saved work and can incorrectly resurrect completed tasks.
 
@@ -186,7 +1572,7 @@ Older-map obligation: Review all 29 packets individually. Preserve main Castle a
 
 ### DEV-747 — Six saved map case receipts refer to superseded collision resources
 
-**Status:** Open verification gap only; actual final resources match their current manifests; no current gameplay failure reproduced · **Affected:** WLD-03 Red Mesa; WLD-08 Northwatch; WLD-09 Blackwater Dam; WLD-11 Mourning Marsh; WLD-12 Gallows Pass; WLD-13 Greywater Cannery on the held map candidate
+**Status:** LOCAL_CURRENT_COLLISION_CASES_REPLAYED_EXACT_HEAD_PENDING · **Affected:** WLD-03 Red Mesa; WLD-08 Northwatch; WLD-09 Blackwater Dam; WLD-11 Mourning Marsh; WLD-12 Gallows Pass; WLD-13 Greywater Cannery on the held map candidate
 
 Each retained case.tsv collision_sha256 differs from the actual final committed HCS2 SHA-256. Each final manifest matches its current binary. The retained successful cases therefore do not certify the later resource bytes.
 
@@ -4892,15 +6278,15 @@ Older-map obligation: Castle saved-scene upgrade only; other map/model intersect
 
 ### DEV-293 — Development gallery deployment times out while syncing oversized whole-repository artifact
 
-**Status:** deployment recovered; actual main Pages HTML/index/native/sky PNG bytes verified atdd70440f; future checkpoints require their own deployment readback · **Affected:** Shared GitHub Pages development gallery at main25578d283ec4a77971229172098f267da4c66ad3
+**Status:** BOUNDED_ACTIONS_CANDIDATE_VERIFIED_PRODUCTION_READBACK_PENDING · **Affected:** Shared GitHub Pages development gallery and all linked map evidence
 
-Pages42339395744 builds successfully then exceeds deployment deadline syncing files. Artifact3883804673 bytes exceeds advertised1GB allowance.
+Legacy whole-repository deployments exceeded the sync deadline. The latest failed artifact from main was approximately 8.51 GB.
 
-Cause / uncertainty: Observed deployment timeout while syncing a3.88GB legacy root artifact. Size warning was diagnostic, not proof of a hard failure threshold; a later same-scale deployment succeeded without a pipeline change.
+Cause / uncertainty: The legacy main/root Pages source traverses the entire authoring repository and media archive even though the public index can resolve originals by pinned revision.
 
-Fix / next action: Retain original captures and verify actual deployed bytes after each checkpoint. Successful42344777413 atdd70440f is independently read back; union-index newly captured resident evidence before the next merge.
+Fix / next action: Stage the public routes in a bounded Actions artifact, preserve original media URLs and verify deployed document, image and animation bytes. Production requires the Actions Pages source and an explicit main deploy.
 
-Evidence and verification: Source verification: verification/castle-story-2026-11-06/main-pages-recovered.json; actual deployed gallery HTML/index plus native museum/cellar and fixed-sky PNGs matchdd70440f bytes. Later story/loose captures remain distinct deployment gates.
+Evidence and verification: The current staging workflow and Python verifier tests cover archive size, stale documents, revision drift and altered media. The earlier production recovery and exact readback remain in verification/castle-story-2026-11-06/main-pages-recovered.json.
 
 Older-map obligation: Shared publication issue affects all locations; no loss or acceptance of their runtime content is inferred.
 
@@ -10350,15 +11736,15 @@ Older-map obligation: Confirm named revision exchange, actual record support and
 
 ### DEV-677 — House room 2 mounted switch has no clear operating stance in the utility regression
 
-**Status:** OPEN_BASELINE_REPRODUCED · **Affected:** The Briar House room 2, switch at (17.915, 1.2, 12.7)
+**Status:** FITTED_HOUSE_SWITCH_REACH_VERIFIED · **Affected:** The Briar House room 2 kitchen rocker
 
 AuthoredUtilitiesTest finds zero clear operation positions among nine candidate stances.
 
-Cause / uncertainty: Source of the obstruction is unconfirmed. The same result occurs with the pre-Wharf selection and level classes.
+Cause / uncertainty: The east-wall graybox mount at (17.915, 1.2, 12.7) was behind the measured kitchen counter.
 
-Fix / next action: Inspect the physical mount and room furnishing, then verify an actual aimed switch stance without widening interaction or crossing a wall.
+Fix / next action: Mount the same socket at (15.60, 1.2, 14.615) on the kitchen side of the sitting-room wall. The fitted electrical conduit follows the socket.
 
-Evidence and verification: development/levels/rebuild/wharf-case-pass/checkpoint.json
+Evidence and verification: Earlier reproduction is in development/levels/rebuild/wharf-case-pass/checkpoint.json. AuthoredUtilitiesTest verifies the new standing reach, backing, circuit isolation and 36 total switches. HouseRebuildFittingsTest sweeps 60,964 positions. Runtime captures are in development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/.
 
 Older-map obligation: Recheck mounted controls after furnishing changes, including player feet and a real sight line.
 

@@ -1,0 +1,153 @@
+site	original_placement_id	glb_node	source_asset	role	tagged_space	decoded_space	accessible	triangles
+FARMHOUSE	FARMHOUSE:stall-a:0:0	level_blockout_barn_stall.001	level_blockout_barn_stall	placed source-library furnishing	stall-a	stall-a	true	72
+FARMHOUSE	FARMHOUSE:repair:1:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	repair	repair	true	72
+FARMHOUSE	FARMHOUSE:parts:2:0	level_blockout_storage_shelf.001	level_blockout_storage_shelf	placed source-library furnishing	parts	parts	true	84
+FARMHOUSE	FARMHOUSE:hayloft:3:0	level_blockout_barn_hayloft_bales.001	level_blockout_barn_hayloft_bales	placed source-library furnishing	hayloft	hayloft	true	144
+FARMHOUSE	FARMHOUSE:kitchen:4:0	level_blockout_domestic_kitchen_range.001	level_blockout_domestic_kitchen_range	placed source-library furnishing	kitchen	kitchen	true	208
+FARMHOUSE	FARMHOUSE:parents:5:0	level_blockout_motel_guest_bed.001	level_blockout_motel_guest_bed	placed source-library furnishing	parents	parents	true	120
+SCHOOL	SCHOOL:class-a:0:0	level_blockout_student_desk.001	level_blockout_student_desk	placed source-library furnishing	class-a	class-a	true	108
+SCHOOL	SCHOOL:class-b:1:0	level_blockout_student_desk.002	level_blockout_student_desk	placed source-library furnishing	class-b	class-b	true	108
+SCHOOL	SCHOOL:science:2:0	level_blockout_science_instrument_table.001	level_blockout_science_instrument_table	placed source-library furnishing	science	science	true	244
+SCHOOL	SCHOOL:dining:3:0	level_blockout_school_cafeteria_table.001	level_blockout_school_cafeteria_table	placed source-library furnishing	dining	dining	true	108
+SCHOOL	SCHOOL:change-a:4:0	level_blockout_school_locker_bank.001	level_blockout_school_locker_bank	placed source-library furnishing	change-a	change-a	true	216
+SCHOOL	SCHOOL:office:5:0	level_blockout_headmaster_desk.001	level_blockout_headmaster_desk	placed source-library furnishing	office	office	true	84
+MANSION	MANSION:library:0:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	library	library	true	108
+MANSION	MANSION:drawing:1:0	level_blockout_mortuary_viewing_seat.001	level_blockout_mortuary_viewing_seat	placed source-library furnishing	drawing	drawing	true	132
+MANSION	MANSION:kitchen:2:0	level_blockout_domestic_kitchen_range.001	level_blockout_domestic_kitchen_range	placed source-library furnishing	kitchen	kitchen	true	208
+MANSION	MANSION:suite-bed:3:0	level_blockout_motel_guest_bed.001	level_blockout_motel_guest_bed	placed source-library furnishing	suite-bed	suite-bed	true	120
+MANSION	MANSION:staff-a:4:0	level_blockout_ward_bed.001	level_blockout_ward_bed	placed source-library furnishing	staff-a	staff-a	true	84
+MANSION	MANSION:wine:5:0	level_blockout_storage_shelf.001	level_blockout_storage_shelf	placed source-library furnishing	wine	wine	true	84
+PRISON	PRISON:a-lower-cell-01:0:0	level_blockout_prison_cell_cot.001	level_blockout_prison_cell_cot	placed source-library furnishing	a-lower-cell-01	a-lower-cell-01	true	96
+PRISON	PRISON:b-lower-cell-01:1:0	level_blockout_prison_cell_cot.002	level_blockout_prison_cell_cot	placed source-library furnishing	b-lower-cell-01	b-lower-cell-01	true	96
+PRISON	PRISON:guard:2:0	level_blockout_prison_guard_station.001	level_blockout_prison_guard_station	placed source-library furnishing	guard	guard	true	132
+PRISON	PRISON:records:3:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	records	records	true	108
+PRISON	PRISON:isolation-cell-1:4:0	level_blockout_prison_isolation_fixture.001	level_blockout_prison_isolation_fixture	placed source-library furnishing	isolation-cell-1	isolation-cell-1	true	72
+ASYLUM	ASYLUM:ground-north-a:0:0	level_blockout_ward_bed.001	level_blockout_ward_bed	placed source-library furnishing	ground-north-a	ground-north-a	true	84
+ASYLUM	ASYLUM:ground-south-a:1:0	level_blockout_ward_bed.002	level_blockout_ward_bed	placed source-library furnishing	ground-south-a	ground-south-a	true	84
+ASYLUM	ASYLUM:treatment:2:0	level_blockout_hospital_treatment_theatre.001	level_blockout_hospital_treatment_theatre	placed source-library furnishing	treatment	treatment	true	120
+ASYLUM	ASYLUM:hydro-bath:3:0	level_blockout_hospital_hydro_tub.001	level_blockout_hospital_hydro_tub	placed source-library furnishing	hydro-bath	hydro-bath	true	124
+ASYLUM	ASYLUM:records:4:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	records	records	true	108
+ASYLUM	ASYLUM:clinical-soiled:5:0	level_blockout_institution_linen_cabinet.001	level_blockout_institution_linen_cabinet	placed source-library furnishing	clinical-soiled	clinical-soiled	true	192
+ACADEMY	ACADEMY:reception:0:0	level_blockout_headmaster_desk.001	level_blockout_headmaster_desk	placed source-library furnishing	reception	reception	true	84
+ACADEMY	ACADEMY:reading:1:0	level_blockout_library_book_return_cart.001	level_blockout_library_book_return_cart	placed source-library furnishing	reading	reading	true	272
+ACADEMY	ACADEMY:lecture:2:0	level_blockout_lecture_lectern.001	level_blockout_lecture_lectern	placed source-library furnishing	lecture	lecture	true	48
+ACADEMY	ACADEMY:lab:3:0	level_blockout_lab_fume_hood.001	level_blockout_lab_fume_hood	placed source-library furnishing	lab	lab	true	136
+ACADEMY	ACADEMY:dorm-1:4:0	level_blockout_dorm_bunk_partition.001	level_blockout_dorm_bunk_partition	placed source-library furnishing	dorm-1	dorm-1	true	180
+ACADEMY	ACADEMY:archive:5:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	archive	archive	true	108
+COLLEGE	COLLEGE:lecture:0:0	level_blockout_lecture_tier_row.001	level_blockout_lecture_tier_row	placed source-library furnishing	lecture	lecture	true	120
+COLLEGE	COLLEGE:lab:1:0	level_blockout_science_instrument_table.001	level_blockout_science_instrument_table	placed source-library furnishing	lab	lab	true	244
+COLLEGE	COLLEGE:admin:2:0	level_blockout_headmaster_desk.001	level_blockout_headmaster_desk	placed source-library furnishing	admin	admin	true	84
+COLLEGE	COLLEGE:cafe:3:0	level_blockout_college_cafe_counter.001	level_blockout_college_cafe_counter	placed source-library furnishing	cafe	cafe	true	108
+COLLEGE	COLLEGE:maintenance:4:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	maintenance	maintenance	true	72
+CHURCH	CHURCH:nave:0:0	level_blockout_pew.001	level_blockout_pew	placed source-library furnishing	nave	nave	true	48
+CHURCH	CHURCH:chancel:1:0	level_blockout_stone_altar.001	level_blockout_stone_altar	placed source-library furnishing	chancel	chancel	true	100
+CHURCH	CHURCH:choir:2:0	level_blockout_organ_pipe_console.001	level_blockout_organ_pipe_console	placed source-library furnishing	choir	choir	true	428
+CHURCH	CHURCH:confessional:3:0	level_blockout_confessional_screen.001	level_blockout_confessional_screen	placed source-library furnishing	confessional	confessional	true	96
+CHURCH	CHURCH:records:4:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	records	records	true	108
+SEACLIFF	WLD-17:barracks:0:0	level_blockout_barracks_lockers.001	level_blockout_barracks_lockers	placed source-library furnishing	barracks	barracks	true	120
+SEACLIFF	WLD-17:records:1:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	records	records	true	108
+SEACLIFF	WLD-17:service:2:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	service	service	true	72
+SEACLIFF	WLD-17:plant:3:0	level_blockout_diesel_generator_skid.001	level_blockout_diesel_generator_skid	placed source-library furnishing	plant	plant	true	192
+LOOKOUT	WLD-04:hut:0:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	hut	hut	true	72
+LOOKOUT	WLD-04:store:1:0	level_blockout_storage_shelf.001	level_blockout_storage_shelf	placed source-library furnishing	store	store	true	84
+LOOKOUT	WLD-04:cab:2:0	level_blockout_lookout_spotter.001	level_blockout_lookout_spotter	placed source-library furnishing	cab	cab	true	144
+LOOKOUT	WLD-04:hut:0:0	Ranger station radio workbench	level_blockout_workbench	floor-bearing station radio workbench	ruin	ruin	true	72
+MINE	WLD-05:ore-west:0:0	level_blockout_ore_cart.001	level_blockout_ore_cart	placed source-library furnishing	ore-west	ore-west	true	184
+MINE	WLD-05:ore-east:1:0	level_blockout_mine_ventilation.001	level_blockout_mine_ventilation	placed source-library furnishing	ore-east	ore-east	true	196
+MINE	WLD-05:stores:2:0	level_blockout_storage_shelf.001	level_blockout_storage_shelf	placed source-library furnishing	stores	stores	true	84
+MINE	WLD-05:shack:3:0	level_blockout_camp_field_cot.001	level_blockout_camp_field_cot	placed source-library furnishing	shack	shack	true	96
+MINE	WLD-05:assay:4:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	assay	assay	true	108
+WHARF	WLD-06:cottage-a:0:0	level_blockout_motel_guest_bed.001	level_blockout_motel_guest_bed	placed source-library furnishing	cottage-a	cottage-a	true	120
+WHARF	WLD-06:boathouse:1:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	boathouse	boathouse	true	72
+WHARF	WLD-06:fish:2:0	level_blockout_fish_sorting_bench.001	level_blockout_fish_sorting_bench	placed source-library furnishing	fish	fish	true	120
+WHARF	WLD-06:net:3:0	level_blockout_wharf_crab_pot.001	level_blockout_wharf_crab_pot	placed source-library furnishing	net	net	true	424
+CEMETERY	WLD-07:chapel:0:0	level_blockout_pew.001	level_blockout_pew	placed source-library furnishing	chapel	chapel	true	48
+CEMETERY	WLD-07:tool:1:0	level_blockout_grave_caretaker_tools.001	level_blockout_grave_caretaker_tools	placed source-library furnishing	tool	tool	true	144
+CEMETERY	WLD-07:chamber:2:0	level_blockout_sarcophagus_plain.001	level_blockout_sarcophagus_plain	placed source-library furnishing	chamber	chamber	true	144
+CEMETERY	WLD-07:cottage:3:0	level_blockout_domestic_kitchen_range.001	level_blockout_domestic_kitchen_range	placed source-library furnishing	cottage	cottage	true	208
+MORTUARY	WLD-07-MORTUARY:mort-prep:0:0	level_blockout_mortuary_prep_table.001	level_blockout_mortuary_prep_table	placed source-library furnishing	mort-prep	mort-prep	true	128
+MORTUARY	WLD-07-MORTUARY:mort-cold:1:0	level_blockout_mortuary_cold_drawer_wall.001	level_blockout_mortuary_cold_drawer_wall	placed source-library furnishing	mort-cold	mort-cold	true	120
+MORTUARY	WLD-07-MORTUARY:mort-reception:2:0	level_blockout_mortuary_visitors_registry_desk.001	level_blockout_mortuary_visitors_registry_desk	placed source-library furnishing	mort-reception	mort-reception	true	96
+MORTUARY	WLD-07-MORTUARY:mort-viewing:3:0	level_blockout_mortuary_viewing_seat.001	level_blockout_mortuary_viewing_seat	placed source-library furnishing	mort-viewing	mort-viewing	true	132
+MORTUARY	WLD-07-MORTUARY:mort-office:4:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	mort-office	mort-office	true	108
+NORTHWATCH	WLD-08:radio:1:0	level_blockout_console.001	level_blockout_console	placed source-library furnishing	radio	radio	true	96
+NORTHWATCH	WLD-08:dorm:2:0	level_blockout_camp_field_cot.001	level_blockout_camp_field_cot	placed source-library furnishing	dorm	dorm	true	96
+NORTHWATCH	WLD-08:mess:3:0	level_blockout_domestic_kitchen_range.001	level_blockout_domestic_kitchen_range	placed source-library furnishing	mess	mess	true	208
+NORTHWATCH	WLD-08:records:4:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	records	records	true	108
+NORTHWATCH	WLD-08:lab:0:0	Relocated library sample station west of Research service aisle	level_blockout_research_sample_station	placed source-library furnishing	lab	lab	true	192
+BLACKWATER	WLD-09:turbine:0:0	level_blockout_hydro_turbine.001	level_blockout_hydro_turbine	placed source-library furnishing	turbine	turbine	true	168
+BLACKWATER	WLD-09:control:1:0	level_blockout_console.001	level_blockout_console	placed source-library furnishing	control	control	true	96
+BLACKWATER	WLD-09:valve:2:0	level_blockout_dam_valve_manifold.001	level_blockout_dam_valve_manifold	placed source-library furnishing	valve	valve	true	336
+BLACKWATER	WLD-09:workshop:3:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	workshop	workshop	true	72
+BLACKWATER	WLD-09:office:4:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	office	office	true	108
+MONASTERY	WLD-10:archive:0:0	level_blockout_monastery_scriptorium.001	level_blockout_monastery_scriptorium	placed source-library furnishing	archive	archive	true	116
+MONASTERY	WLD-10:refectory:1:0	level_blockout_school_cafeteria_table.001	level_blockout_school_cafeteria_table	placed source-library furnishing	refectory	refectory	true	108
+MONASTERY	WLD-10:dorm:2:0	level_blockout_dorm_bunk_partition.001	level_blockout_dorm_bunk_partition	placed source-library furnishing	dorm	dorm	true	180
+MONASTERY	WLD-10:chamber:3:0	level_blockout_stone_altar.001	level_blockout_stone_altar	placed source-library furnishing	chamber	chamber	true	100
+RED_MESA	WLD-03:shelter:0:0	level_blockout_camp_field_cot.001	level_blockout_camp_field_cot	placed source-library furnishing	shelter	shelter	true	96
+RED_MESA	WLD-03:wash:1:0	level_blockout_research_sample_station.001	level_blockout_research_sample_station	placed source-library furnishing	wash	wash	true	192
+RED_MESA	WLD-03:alcove:2:0	level_blockout_survey_marker_cases.001	level_blockout_survey_marker_cases	placed source-library furnishing	alcove	alcove	true	108
+MOURNING_MARSH	WLD-11:house-a:0:0	level_blockout_motel_guest_bed.001	level_blockout_motel_guest_bed	placed source-library furnishing	house-a	house-a	true	120
+MOURNING_MARSH	WLD-11:chapel:1:0	level_blockout_pew.001	level_blockout_pew	placed source-library furnishing	chapel	chapel	true	48
+MOURNING_MARSH	WLD-11:warehouse:2:0	level_blockout_cannery_cargo_pallet.001	level_blockout_cannery_cargo_pallet	placed source-library furnishing	warehouse	warehouse	true	156
+MOURNING_MARSH	WLD-11:pump:3:0	level_blockout_camp_washstand.001	level_blockout_camp_washstand	placed source-library furnishing	pump	pump	true	132
+GREYWATER	WLD-13:processing:0:0	level_blockout_fish_sorting_bench.001	level_blockout_fish_sorting_bench	placed source-library furnishing	processing	processing	true	120
+GREYWATER	WLD-13:cold:1:0	level_blockout_storage_shelf.001	level_blockout_storage_shelf	placed source-library furnishing	cold	cold	true	84
+GREYWATER	WLD-13:office:2:0	level_blockout_headmaster_desk.001	level_blockout_headmaster_desk	placed source-library furnishing	office	office	true	84
+GREYWATER	WLD-13:bunk:3:0	level_blockout_camp_field_cot.001	level_blockout_camp_field_cot	placed source-library furnishing	bunk	bunk	true	96
+GREYWATER	WLD-13:stores:4:0	level_blockout_cannery_cargo_pallet.001	level_blockout_cannery_cargo_pallet	placed source-library furnishing	stores	stores	true	156
+GALLOWS	WLD-12:signal:0:0	level_blockout_signal_hut_lever_bank.001	level_blockout_signal_hut_lever_bank	placed source-library furnishing	signal	signal	true	284
+GALLOWS	WLD-12:store:1:0	level_blockout_rail_trackside_toolbox.001	level_blockout_rail_trackside_toolbox	placed source-library furnishing	store	store	true	96
+GALLOWS	WLD-12:coach-b:2:0	level_blockout_rail_luggage_cart.001	level_blockout_rail_luggage_cart	placed source-library furnishing	coach-b	coach-b	true	232
+GALLOWS	WLD-12:refuge:3:0	level_blockout_camp_field_cot.001	level_blockout_camp_field_cot	placed source-library furnishing	refuge	refuge	true	96
+MORROW	WLD-14:workroom:0:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	workroom	workroom	true	72
+MORROW	WLD-14:bed:1:0	level_blockout_motel_guest_bed.001	level_blockout_motel_guest_bed	placed source-library furnishing	bed	bed	true	120
+MORROW	WLD-14:study:2:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	study	study	true	108
+MORROW	WLD-14:generator:3:0	level_blockout_lighthouse_oil_barrel_rack.001	level_blockout_lighthouse_oil_barrel_rack	placed source-library furnishing	generator	generator	true	300
+MORROW		Morrow keeper kitchen table 01	dinner_table_1	supported Mine case furnishing	kitchen	kitchen	true	92
+MORROW		Morrow keeper kitchen bench 01	level_camp_bench	supported Mine case furnishing	kitchen	kitchen	true	144
+MORROW		Morrow dry stores shelving 01	shelf_mp_6	supported Mine case furnishing	store	store	true	46
+MORROW		Morrow signal records desk 01	level_workbench_worn	supported Mine case furnishing	study	study	true	688
+MORROW		Morrow lightstation radio	level_event_radio_worn	supported Mine case furnishing	study	study	true	860
+MORROW		Morrow keeper washbasin 01	level_bath_basin	floor-bearing keeper washbasin	kitchen	kitchen	true	618
+ELARA	WLD-15:processing:0:0	level_blockout_fish_sorting_bench.001	level_blockout_fish_sorting_bench	placed source-library furnishing	processing	processing	true	120
+ELARA	WLD-15:bridge:1:0	level_blockout_console.001	level_blockout_console	placed source-library furnishing	bridge	bridge	true	96
+ELARA	WLD-15:crew:2:0	level_blockout_ship_crew_berth.001	level_blockout_ship_crew_berth	placed source-library furnishing	crew	crew	true	60
+ELARA	WLD-15:galley:3:0	level_blockout_domestic_kitchen_range.001	level_blockout_domestic_kitchen_range	placed source-library furnishing	galley	galley	true	208
+ELARA	WLD-15:net:4:0	level_blockout_wharf_open_fish_crates.001	level_blockout_wharf_open_fish_crates	placed source-library furnishing	net	net	true	144
+PINES		Eight Pines office reception counter 01	table_large_2	fixed room furniture	office	office	true	92
+PINES		Eight Pines guest register 01	notebook_1	readable guest register	office	office	true	936
+PINES		Eight Pines office waiting chair 01	armchair_1	fixed room furniture	office	office	true	592
+PINES		Eight Pines manager manager bed 01	bed_2	fixed room furniture	manager	manager	true	1454
+PINES		Eight Pines manager linen press 01	level_lived_linen_press_worn	fixed room furniture	manager	manager	true	276
+PINES		Eight Pines laundry washer 01	level_laundry_washer_worn	fixed room furniture	laundry	laundry	true	1704
+PINES		Eight Pines laundry linen shelf 01	level_laundry_shelf_worn	fixed room furniture	laundry	laundry	true	512
+PINES		Eight Pines room1 guest bed 01	bed_1	fixed room furniture	room1	room1	true	744
+PINES		Eight Pines room1 bedside table 01	bedside_table_1	fixed room furniture	room1	room1	true	148
+PINES		Eight Pines room1 bedside table 02	bedside_table_1	fixed room furniture	room1	room1	true	330
+PINES		Eight Pines room2 guest bed 01	bed_2	fixed room furniture	room2	room2	true	1454
+PINES		Eight Pines room2 bedside table 01	bedside_table_1	fixed room furniture	room2	room2	true	148
+PINES		Eight Pines room2 bedside table 02	bedside_table_1	fixed room furniture	room2	room2	true	330
+PINES		Eight Pines room3 guest bed 01	bed_1	fixed room furniture	room3	room3	true	744
+PINES		Eight Pines room3 bedside table 01	bedside_table_1	fixed room furniture	room3	room3	true	148
+PINES		Eight Pines room3 bedside table 02	bedside_table_1	fixed room furniture	room3	room3	true	330
+PINES		Eight Pines room4 guest bed 01	bed_2	fixed room furniture	room4	room4	true	1454
+PINES		Eight Pines room4 bedside table 01	bedside_table_1	fixed room furniture	room4	room4	true	148
+PINES		Eight Pines room4 bedside table 02	bedside_table_1	fixed room furniture	room4	room4	true	330
+PINES		Eight Pines room5 guest bed 01	bed_2	fixed room furniture	room5	room5	true	1454
+PINES		Eight Pines room5 bedside table 01	bedside_table_1	fixed room furniture	room5	room5	true	148
+PINES		Eight Pines room5 bedside table 02	bedside_table_1	fixed room furniture	room5	room5	true	330
+PINES		Eight Pines room6 guest bed 01	bed_1	fixed room furniture	room6	room6	true	744
+PINES		Eight Pines room6 bedside table 01	bedside_table_1	fixed room furniture	room6	room6	true	148
+PINES		Eight Pines room6 bedside table 02	bedside_table_1	fixed room furniture	room6	room6	true	330
+PINES		Eight Pines room7 guest bed 01	bed_2	fixed room furniture	room7	room7	true	1454
+PINES		Eight Pines room7 bedside table 01	bedside_table_1	fixed room furniture	room7	room7	true	148
+PINES		Eight Pines room7 bedside table 02	bedside_table_1	fixed room furniture	room7	room7	true	330
+PINES		Eight Pines room8 guest bed 01	bed_1	fixed room furniture	room8	room8	true	744
+PINES		Eight Pines room8 bedside table 01	bedside_table_1	fixed room furniture	room8	room8	true	148
+PINES		Eight Pines room8 bedside table 02	bedside_table_1	fixed room furniture	room8	room8	true	330
+CINDER	WLD-18:shop:0:0	level_blockout_workbench.001	level_blockout_workbench	placed source-library furnishing	shop	shop	true	72
+CINDER	WLD-18:exhibit:1:0	level_blockout_console.001	level_blockout_console	placed source-library furnishing	exhibit	exhibit	true	96
+CINDER	WLD-18:crew:2:0	level_blockout_dorm_bunk_partition.001	level_blockout_dorm_bunk_partition	placed source-library furnishing	crew	crew	true	180
+CINDER	WLD-18:records:3:0	level_blockout_archive_cabinet.001	level_blockout_archive_cabinet	placed source-library furnishing	records	records	true	108
+CINDER	WLD-18:servicehouse:4:0	level_blockout_field_first_aid.001	level_blockout_field_first_aid	placed source-library furnishing	servicehouse	servicehouse	true	84

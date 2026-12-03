@@ -1,0 +1,1109 @@
+{
+  "status": "native fittings added on measured Blackthorn servant floors",
+  "baseline": {
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/interior-stair-landings.blend": "1c3eb838591f61c6732fd45cf11a677f467c81ffecb6a58d2db24b4b9e5a0ae3",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/interior-stair-landings.glb": "38637985f51a5b79639a62d67c990e259992bfefa0b20a2c0dc8a30bd9034093",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/interior-stair-landings.hcs2": "667917ce7806310b8d44c63418bf4066a5e6ea68771c4e42f53d57650e173dee",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/authored-layout.json": "941b29b1bfeabb850ad28bd96eb61d6f45fc618289c13542773239f01630b2e6"
+  },
+  "output_sha256": {
+    "development/levels/rebuild/blackthorn-servants-furnishing-pass/blackthorn-servants-furnishings.blend": "5bd104e6fd5a8462ca43936a37cf492929ac9e8f68ff841550550e94d3e8337f",
+    "development/levels/rebuild/blackthorn-servants-furnishing-pass/blackthorn-servants-furnishings.glb": "29e9f6e6624fc99a75c276899122361b27bc07ed292f4493279dba0bb59b2c2c",
+    "development/levels/rebuild/blackthorn-servants-furnishing-pass/blackthorn-servants-furnishings.hcs2": "1702d0d7e98f51f95cd74b5e2d0cdbb8ffede1560ac197da910a1975106ad5f5",
+    "development/levels/rebuild/blackthorn-servants-furnishing-pass/source-hashes.tsv": "f6cb9434fc9edabd436ff7883230fbe3ca0c53bd27f3a811e7bed4ecc50b5d52"
+  },
+  "retained_records": 670,
+  "retained_cooking_range": [
+    "550:level_blockout_domestic_kitchen_range.001"
+  ],
+  "installed_components": 15,
+  "supports": "slab corners for floor models; sampled horizontal top and four corners for tabletop models",
+  "pantry": "permanently sealed context; physical interior furnished",
+  "placements": [
+    {
+      "room": "kitchen",
+      "name": "prep table",
+      "at": [
+        30.7,
+        0,
+        24.65
+      ],
+      "parts": [
+        "Blackthorn servants prep table 01"
+      ],
+      "nearest_route": "prep",
+      "nearest_route_centre_m": 0.41627,
+      "asset": "dinner_table_1",
+      "sha256": "482303ac80e40371c9ffe2462a9fad6e946f66c7aebc8417b6b2c2c73400086a",
+      "bounds": [
+        [
+          29.85,
+          0.0,
+          24.1
+        ],
+        [
+          31.550001,
+          0.86,
+          25.200001
+        ]
+      ],
+      "pivot": [
+        30.69999885559082,
+        -1.8531864043325186e-08,
+        24.649999618530273
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "kitchen",
+      "name": "serving sideboard",
+      "at": [
+        28.45,
+        0,
+        24.7
+      ],
+      "parts": [
+        "Blackthorn servants serving sideboard 01"
+      ],
+      "nearest_route": "sideboard",
+      "nearest_route_centre_m": 0.6215,
+      "asset": "level_lived_sideboard_worn",
+      "sha256": "e8b8c49566cf79f525007920b043668f31bc0ea7a1e25753200401adc2560a4f",
+      "bounds": [
+        [
+          28.171501,
+          0.0,
+          23.935001
+        ],
+        [
+          28.7285,
+          1.14,
+          25.465
+        ]
+      ],
+      "pivot": [
+        28.436500549316406,
+        0.0,
+        24.700000762939453
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "kitchen",
+      "name": "cook's ingredients",
+      "at": [
+        33.86,
+        0,
+        20.41
+      ],
+      "parts": [
+        "Blackthorn servants cook's ingredients 01"
+      ],
+      "nearest_route": "ingredients",
+      "nearest_route_centre_m": 0.745,
+      "asset": "level_lived_pantry",
+      "sha256": "10d0c73e671892f8f9aedcae6f52852981c06ba041af461a1d7059ea827fef5d",
+      "bounds": [
+        [
+          33.192501,
+          0.0,
+          20.184999
+        ],
+        [
+          34.5275,
+          1.8625,
+          20.635
+        ]
+      ],
+      "pivot": [
+        33.86000061035156,
+        0.0,
+        20.40999984741211
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "scullery",
+      "name": "wash trough",
+      "at": [
+        38.33,
+        0,
+        20.46
+      ],
+      "parts": [
+        "Blackthorn servants wash trough 01"
+      ],
+      "nearest_route": "wash left tap",
+      "nearest_route_centre_m": 0.6625,
+      "asset": "level_trace_wash_trough",
+      "sha256": "3e3d1a03206fd3724a17f6d258951bf0a7d0a710ed94f21813c6e1793b0865bb",
+      "bounds": [
+        [
+          37.480003,
+          0.0,
+          20.162498
+        ],
+        [
+          39.18,
+          1.153856,
+          20.7575
+        ]
+      ],
+      "pivot": [
+        38.33000183105469,
+        0.0,
+        20.459999084472656
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "scullery",
+      "name": "draining table",
+      "at": [
+        39.38,
+        0,
+        22.65
+      ],
+      "parts": [
+        "Blackthorn servants draining table 01"
+      ],
+      "nearest_route": "wash right tap",
+      "nearest_route_centre_m": 0.41231,
+      "asset": "table_large_2",
+      "sha256": "4752307917e8b5e6532aff42c779ddb99c967527f9bb7ff111d5be60dd23b279",
+      "bounds": [
+        [
+          38.93,
+          0.0,
+          21.799999
+        ],
+        [
+          39.829998,
+          0.96,
+          23.5
+        ]
+      ],
+      "pivot": [
+        39.37999725341797,
+        -1.8531864043325186e-08,
+        22.64999771118164
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "scullery",
+      "name": "wash pail",
+      "at": [
+        36.81,
+        0,
+        21.49
+      ],
+      "parts": [
+        "Blackthorn servants wash pail 01"
+      ],
+      "nearest_route": "wash left tap",
+      "nearest_route_centre_m": 0.602727,
+      "asset": "level_trace_leak_bucket",
+      "sha256": "034760c773aeab5077e35f92d9bd5b3e00cc0ce9292cc7c26de9ea928c4ed613",
+      "bounds": [
+        [
+          36.332729,
+          0.0,
+          21.112938
+        ],
+        [
+          37.287273,
+          0.526795,
+          21.86706
+        ]
+      ],
+      "pivot": [
+        36.807273864746094,
+        0.0,
+        21.487165451049805
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "pantry",
+      "name": "provisions cupboard",
+      "at": [
+        28.41,
+        0,
+        16.17
+      ],
+      "parts": [
+        "Blackthorn servants provisions cupboard 01"
+      ],
+      "nearest_route": "pantry stock",
+      "nearest_route_centre_m": 0.635,
+      "asset": "level_lived_pantry_worn",
+      "sha256": "941273b6a4c428fac053bc9659d03bd15b1827239a32b1c36ae45a08439a672b",
+      "bounds": [
+        [
+          28.184999,
+          0.0,
+          15.5025
+        ],
+        [
+          28.635,
+          1.8625,
+          16.8375
+        ]
+      ],
+      "pivot": [
+        28.40999984741211,
+        0.0,
+        16.170000076293945
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "pantry",
+      "name": "reserve dry goods",
+      "at": [
+        30.26,
+        0,
+        14.42
+      ],
+      "parts": [
+        "Blackthorn servants reserve dry goods 01"
+      ],
+      "nearest_route": "pantry reserve",
+      "nearest_route_centre_m": 0.705,
+      "asset": "level_lived_pantry",
+      "sha256": "10d0c73e671892f8f9aedcae6f52852981c06ba041af461a1d7059ea827fef5d",
+      "bounds": [
+        [
+          29.592501,
+          0.0,
+          14.195
+        ],
+        [
+          30.9275,
+          1.8625,
+          14.645
+        ]
+      ],
+      "pivot": [
+        30.260000228881836,
+        0.0,
+        14.420000076293945
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "pantry",
+      "name": "stock rotation sideboard",
+      "at": [
+        33.56,
+        0,
+        17.66
+      ],
+      "parts": [
+        "Blackthorn servants stock rotation sideboard 01"
+      ],
+      "nearest_route": "pantry sorting",
+      "nearest_route_centre_m": 0.701502,
+      "asset": "level_lived_sideboard",
+      "sha256": "484d210a286489cfdae40212f32414159e4a55ebd52d9b82775217ca78b187f7",
+      "bounds": [
+        [
+          33.281502,
+          0.0,
+          16.895
+        ],
+        [
+          33.838501,
+          1.14,
+          18.424999
+        ]
+      ],
+      "pivot": [
+        33.57350158691406,
+        0.0,
+        17.65999984741211
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "pantry",
+      "name": "delivery crate",
+      "at": [
+        32.85,
+        0,
+        14.71
+      ],
+      "parts": [
+        "Blackthorn servants delivery crate 01"
+      ],
+      "nearest_route": "pantry reserve",
+      "nearest_route_centre_m": 2.214624,
+      "asset": "wooden_crate_1",
+      "sha256": "29532c345664c083f7db82e8410b9115111ac6a16a55b0b239381fac17bc9b9c",
+      "bounds": [
+        [
+          32.489998,
+          0.0,
+          14.458
+        ],
+        [
+          33.209999,
+          0.36,
+          14.962
+        ]
+      ],
+      "pivot": [
+        32.849998474121094,
+        1.902546920007353e-08,
+        14.710000038146973
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "pantry",
+      "name": "bulk provisions crate",
+      "at": [
+        32.72,
+        0,
+        16.29
+      ],
+      "parts": [
+        "Blackthorn servants bulk provisions crate 01"
+      ],
+      "nearest_route": "pantry sorting",
+      "nearest_route_centre_m": 0.653321,
+      "asset": "wooden_crate_2",
+      "sha256": "7aced022a10a02202825496ef0e584ce745c4d9e42d39373d1e3afcaa900e2c4",
+      "bounds": [
+        [
+          32.156658,
+          0.0,
+          15.723687
+        ],
+        [
+          33.283344,
+          1.082121,
+          16.856316
+        ]
+      ],
+      "pivot": [
+        32.720333099365234,
+        6.437302602080308e-08,
+        16.290000915527344
+      ],
+      "yaw": 0.05,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "kitchen",
+      "name": "prep utensils",
+      "at": [
+        30.42,
+        0.8606000143051148,
+        24.62
+      ],
+      "parts": [
+        "Blackthorn servants prep utensils 01"
+      ],
+      "nearest_route": "sideboard",
+      "nearest_route_centre_m": 0.722796,
+      "asset": "level_lived_kitchenware_worn",
+      "sha256": "8f31cfcee5d4dad028013c8d3bef0d480dd2a0055ece30b3e8dc4771fde650a7",
+      "bounds": [
+        [
+          30.072796,
+          0.8606,
+          24.360107
+        ],
+        [
+          30.767204,
+          1.131668,
+          24.879894
+        ]
+      ],
+      "pivot": [
+        30.420000076293945,
+        0.8605999946594238,
+        24.6200008392334
+      ],
+      "yaw": 0.12,
+      "scale": 1,
+      "support": [
+        "Blackthorn servants prep table 01"
+      ]
+    },
+    {
+      "room": "kitchen",
+      "name": "prep bowl",
+      "at": [
+        31.19,
+        0.8606000143051148,
+        24.74
+      ],
+      "parts": [
+        "Blackthorn servants prep bowl 01"
+      ],
+      "nearest_route": "L16",
+      "nearest_route_centre_m": 0.710009,
+      "asset": "level_loose_bowl_worn",
+      "sha256": "de51ea6ee547f9d47ee5a4160c6f638da896ea02f0231d132face0e455aa6e83",
+      "bounds": [
+        [
+          31.09001,
+          0.8606,
+          24.640009
+        ],
+        [
+          31.289991,
+          0.9416,
+          24.839991
+        ]
+      ],
+      "pivot": [
+        31.190000534057617,
+        0.8605999946594238,
+        24.739999771118164
+      ],
+      "yaw": -0.3,
+      "scale": 1,
+      "support": [
+        "Blackthorn servants prep table 01"
+      ]
+    },
+    {
+      "room": "scullery",
+      "name": "draining plate",
+      "at": [
+        39.36,
+        0.9606000381469727,
+        22.99
+      ],
+      "parts": [
+        "Blackthorn servants draining plate 01"
+      ],
+      "nearest_route": "L21",
+      "nearest_route_centre_m": 0.846201,
+      "asset": "plate_mp_1",
+      "sha256": "8b3e364243ac25a2bea9d64abb611f92634e4167a7bde1621fbd7a005e87e9e1",
+      "bounds": [
+        [
+          39.196201,
+          0.9606,
+          22.8262
+        ],
+        [
+          39.523804,
+          0.98265,
+          23.153799
+        ]
+      ],
+      "pivot": [
+        39.36000061035156,
+        0.9607727527618408,
+        22.989999771118164
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": [
+        "Blackthorn servants draining table 01"
+      ]
+    },
+    {
+      "room": "scullery",
+      "name": "rinsed mug",
+      "at": [
+        39.45,
+        0.9606000381469727,
+        22.47
+      ],
+      "parts": [
+        "Blackthorn servants rinsed mug 01"
+      ],
+      "nearest_route": "wash right tap",
+      "nearest_route_centre_m": 1.172197,
+      "asset": "level_loose_mug_worn",
+      "sha256": "449cdc544ed7304630ad63a128acabb03d8fb3b85182abdb04d7b50c90d3320a",
+      "bounds": [
+        [
+          39.381565,
+          0.9606,
+          22.420017
+        ],
+        [
+          39.51844,
+          1.0726,
+          22.519981
+        ]
+      ],
+      "pivot": [
+        39.43154525756836,
+        0.9606000185012817,
+        22.469999313354492
+      ],
+      "yaw": 0.42,
+      "scale": 1,
+      "support": [
+        "Blackthorn servants draining table 01"
+      ]
+    }
+  ],
+  "working_faces": [
+    {
+      "room": "kitchen",
+      "asset": "range",
+      "feature": "oven panel",
+      "mesh": "level_blockout_domestic_kitchen_range.001",
+      "approach_at": [
+        29.984,
+        0,
+        21.68
+      ],
+      "facing_world_xz": [
+        0,
+        1
+      ],
+      "first_mesh_hit": [
+        29.983999,
+        0.45,
+        20.91
+      ],
+      "surface_material": "blockout_industrial",
+      "range_m": 0.77
+    },
+    {
+      "room": "kitchen",
+      "asset": "serving sideboard",
+      "feature": "left drawer pull",
+      "mesh": "Blackthorn servants serving sideboard 01",
+      "approach_at": [
+        29.35,
+        0,
+        24.23
+      ],
+      "facing_world_xz": [
+        1,
+        0
+      ],
+      "first_mesh_hit": [
+        28.7285,
+        0.59,
+        24.23
+      ],
+      "surface_material": "Rebuild Original brass worn",
+      "range_m": 0.6215
+    },
+    {
+      "room": "kitchen",
+      "asset": "serving sideboard",
+      "feature": "middle drawer pull",
+      "mesh": "Blackthorn servants serving sideboard 01",
+      "approach_at": [
+        29.35,
+        0,
+        24.7
+      ],
+      "facing_world_xz": [
+        1,
+        0
+      ],
+      "first_mesh_hit": [
+        28.7285,
+        0.59,
+        24.700001
+      ],
+      "surface_material": "Rebuild Original brass worn",
+      "range_m": 0.6215
+    },
+    {
+      "room": "kitchen",
+      "asset": "serving sideboard",
+      "feature": "right drawer pull",
+      "mesh": "Blackthorn servants serving sideboard 01",
+      "approach_at": [
+        29.35,
+        0,
+        25.17
+      ],
+      "facing_world_xz": [
+        1,
+        0
+      ],
+      "first_mesh_hit": [
+        28.7285,
+        0.59,
+        25.17
+      ],
+      "surface_material": "Rebuild Original brass worn",
+      "range_m": 0.6215
+    },
+    {
+      "room": "kitchen",
+      "asset": "cook's ingredients",
+      "feature": "ingredient label",
+      "mesh": "Blackthorn servants cook's ingredients 01",
+      "approach_at": [
+        33.84,
+        0,
+        21.38
+      ],
+      "facing_world_xz": [
+        0,
+        1
+      ],
+      "first_mesh_hit": [
+        33.84,
+        1.16,
+        20.514999
+      ],
+      "surface_material": "Rebuild Original paper",
+      "range_m": 0.865
+    },
+    {
+      "room": "kitchen",
+      "asset": "prep table",
+      "feature": "long prep edge",
+      "mesh": "Blackthorn servants prep table 01",
+      "approach_at": [
+        30.7,
+        0,
+        23.3
+      ],
+      "facing_world_xz": [
+        0,
+        -1
+      ],
+      "first_mesh_hit": [
+        30.700001,
+        0.85,
+        24.1
+      ],
+      "surface_material": "wood_1",
+      "range_m": 0.800001
+    },
+    {
+      "room": "scullery",
+      "asset": "wash trough",
+      "feature": "left tap",
+      "mesh": "Blackthorn servants wash trough 01",
+      "approach_at": [
+        37.89,
+        0,
+        21.42
+      ],
+      "facing_world_xz": [
+        0,
+        1
+      ],
+      "first_mesh_hit": [
+        37.889999,
+        1.14,
+        20.41
+      ],
+      "surface_material": "Rebuild Original brass.001",
+      "range_m": 1.01
+    },
+    {
+      "room": "scullery",
+      "asset": "wash trough",
+      "feature": "right tap",
+      "mesh": "Blackthorn servants wash trough 01",
+      "approach_at": [
+        38.77,
+        0,
+        21.42
+      ],
+      "facing_world_xz": [
+        0,
+        1
+      ],
+      "first_mesh_hit": [
+        38.77,
+        1.14,
+        20.41
+      ],
+      "surface_material": "Rebuild Original brass.001",
+      "range_m": 1.01
+    },
+    {
+      "room": "scullery",
+      "asset": "draining table",
+      "feature": "long draining edge",
+      "mesh": "Blackthorn servants draining table 01",
+      "approach_at": [
+        38.18,
+        0,
+        22.65
+      ],
+      "facing_world_xz": [
+        -1,
+        0
+      ],
+      "first_mesh_hit": [
+        38.93,
+        0.95,
+        22.65
+      ],
+      "surface_material": "wood_1.001",
+      "range_m": 0.75
+    },
+    {
+      "room": "pantry",
+      "asset": "provisions cupboard",
+      "feature": "provision label",
+      "mesh": "Blackthorn servants provisions cupboard 01",
+      "approach_at": [
+        29.27,
+        0,
+        16.19
+      ],
+      "facing_world_xz": [
+        1,
+        0
+      ],
+      "first_mesh_hit": [
+        28.514999,
+        1.16,
+        16.190001
+      ],
+      "surface_material": "Rebuild Original paper worn.001",
+      "range_m": 0.755001
+    },
+    {
+      "room": "pantry",
+      "asset": "reserve dry goods",
+      "feature": "reserve label",
+      "mesh": "Blackthorn servants reserve dry goods 01",
+      "approach_at": [
+        30.24,
+        0,
+        15.35
+      ],
+      "facing_world_xz": [
+        0,
+        1
+      ],
+      "first_mesh_hit": [
+        30.24,
+        1.16,
+        14.525
+      ],
+      "surface_material": "Rebuild Original paper.001",
+      "range_m": 0.825001
+    },
+    {
+      "room": "pantry",
+      "asset": "stock rotation sideboard",
+      "feature": "left drawer pull",
+      "mesh": "Blackthorn servants stock rotation sideboard 01",
+      "approach_at": [
+        32.58,
+        0,
+        17.19
+      ],
+      "facing_world_xz": [
+        -1,
+        0
+      ],
+      "first_mesh_hit": [
+        33.281502,
+        0.59,
+        17.190001
+      ],
+      "surface_material": "Rebuild Original brass.003",
+      "range_m": 0.7015
+    },
+    {
+      "room": "pantry",
+      "asset": "stock rotation sideboard",
+      "feature": "middle drawer pull",
+      "mesh": "Blackthorn servants stock rotation sideboard 01",
+      "approach_at": [
+        32.58,
+        0,
+        17.66
+      ],
+      "facing_world_xz": [
+        -1,
+        0
+      ],
+      "first_mesh_hit": [
+        33.281502,
+        0.59,
+        17.66
+      ],
+      "surface_material": "Rebuild Original brass.003",
+      "range_m": 0.7015
+    },
+    {
+      "room": "pantry",
+      "asset": "stock rotation sideboard",
+      "feature": "right drawer pull",
+      "mesh": "Blackthorn servants stock rotation sideboard 01",
+      "approach_at": [
+        32.58,
+        0,
+        18.13
+      ],
+      "facing_world_xz": [
+        -1,
+        0
+      ],
+      "first_mesh_hit": [
+        33.281502,
+        0.59,
+        18.129999
+      ],
+      "surface_material": "Rebuild Original brass.003",
+      "range_m": 0.7015
+    }
+  ],
+  "measured_circulation": {
+    "L16": [
+      [
+        34.0,
+        0,
+        30.0
+      ],
+      [
+        32,
+        0,
+        28
+      ],
+      [
+        32.0,
+        0,
+        24.0
+      ]
+    ],
+    "L17": [
+      [
+        34.0,
+        0,
+        30.0
+      ],
+      [
+        38,
+        0,
+        30.0
+      ],
+      [
+        38,
+        0,
+        28
+      ],
+      [
+        38,
+        0,
+        24.0
+      ]
+    ],
+    "L18": [
+      [
+        32.0,
+        0,
+        24.0
+      ],
+      [
+        36,
+        0,
+        24
+      ],
+      [
+        38.0,
+        0,
+        24.0
+      ]
+    ],
+    "L21": [
+      [
+        38.0,
+        0,
+        24.0
+      ],
+      [
+        40,
+        0,
+        24
+      ],
+      [
+        41.5,
+        0,
+        22.0
+      ]
+    ],
+    "prep": [
+      [
+        32,
+        0,
+        24
+      ],
+      [
+        31.45,
+        0,
+        23.3
+      ],
+      [
+        30.7,
+        0,
+        23.3
+      ]
+    ],
+    "range": [
+      [
+        30.7,
+        0,
+        23.3
+      ],
+      [
+        30.0,
+        0,
+        22.1
+      ],
+      [
+        29.984,
+        0,
+        21.68
+      ]
+    ],
+    "sideboard": [
+      [
+        30.7,
+        0,
+        23.3
+      ],
+      [
+        29.35,
+        0,
+        23.3
+      ],
+      [
+        29.35,
+        0,
+        24.7
+      ]
+    ],
+    "ingredients": [
+      [
+        32,
+        0,
+        24
+      ],
+      [
+        33.86,
+        0,
+        21.38
+      ]
+    ],
+    "wash-up": [
+      [
+        38,
+        0,
+        24
+      ],
+      [
+        38.05,
+        0,
+        22.0
+      ],
+      [
+        38.33,
+        0,
+        21.42
+      ]
+    ],
+    "wash left tap": [
+      [
+        38.33,
+        0,
+        21.42
+      ],
+      [
+        37.89,
+        0,
+        21.42
+      ]
+    ],
+    "wash right tap": [
+      [
+        38.33,
+        0,
+        21.42
+      ],
+      [
+        38.77,
+        0,
+        21.42
+      ]
+    ],
+    "drain": [
+      [
+        38.05,
+        0,
+        22.0
+      ],
+      [
+        38.18,
+        0,
+        22.65
+      ]
+    ],
+    "pantry stock": [
+      [
+        31.0,
+        0,
+        17.2
+      ],
+      [
+        29.27,
+        0,
+        16.17
+      ]
+    ],
+    "pantry sorting": [
+      [
+        31.0,
+        0,
+        17.2
+      ],
+      [
+        32.58,
+        0,
+        17.66
+      ]
+    ],
+    "pantry reserve": [
+      [
+        31.0,
+        0,
+        17.2
+      ],
+      [
+        30.26,
+        0,
+        15.35
+      ]
+    ]
+  }
+}

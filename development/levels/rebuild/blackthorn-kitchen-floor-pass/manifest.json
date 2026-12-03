@@ -1,0 +1,170 @@
+{
+  "status": "source-only concept candidate",
+  "site": "MANSION",
+  "mesh": "Floor kitchen",
+  "footprint_m": {
+    "x": [
+      28,
+      36
+    ],
+    "y": 0,
+    "z": [
+      20,
+      28
+    ]
+  },
+  "input_sha256": {
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/authored-layout.json": "941b29b1bfeabb850ad28bd96eb61d6f45fc618289c13542773239f01630b2e6",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/interior-stair-landings.glb": "38637985f51a5b79639a62d67c990e259992bfefa0b20a2c0dc8a30bd9034093",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/interior-stair-landings.hcs2": "667917ce7806310b8d44c63418bf4066a5e6ea68771c4e42f53d57650e173dee",
+    "development/levels/rebuild/furnishings/mansion/placements.json": "a929e9b83e549b2e8271979c9f526b5a277ca71affdbc2461fe00f6fdcdd91c1",
+    "assets/concept-art/v001/04-environments/mansion-environment-original.png": "ae131d728eceb0ba67e1f8215793515d8077099bfb5a6dc5b125ad3dc676d2f8"
+  },
+  "material": {
+    "size_px": 1024,
+    "texels_per_m": 128.0,
+    "tile_m": 0.4,
+    "tiles_per_axis": 20,
+    "nominal_grout_m": 0.006,
+    "seed": 1530172,
+    "albedo_color_space": "sRGB",
+    "normal_color_space": "linear"
+  },
+  "thresholds_world_xyz_m": {
+    "L16": [
+      32,
+      0,
+      28
+    ],
+    "L18": [
+      36,
+      0,
+      24
+    ],
+    "L19": [
+      31,
+      0,
+      20
+    ]
+  },
+  "range_footprint_xz_m": [
+    29.504000004291534,
+    20.16,
+    30.46399998283386,
+    20.91
+  ],
+  "mean_albedo_luma_delta_from_clean_8bit": {
+    "traffic at X32.7 Z24.6": 4.405,
+    "range grime at X30.0 Z21.05": -33.217,
+    "perimeter at X28.15 Z25.6": -11.571
+  },
+  "uv_target": {
+    "top_face_only": true,
+    "u": "(world_x - 28) / 8",
+    "v": "(world_z - 20) / 8",
+    "origin": "upper-left at X28, Z20",
+    "wrap": "clamp to edge",
+    "tangent_rgb_axes": [
+      "+X",
+      "+Z",
+      "+Y"
+    ],
+    "gltf_tangent_xyzw": [
+      1,
+      0,
+      0,
+      -1
+    ]
+  },
+  "mip_verification": {
+    "albedo": [
+      {
+        "size": 512,
+        "rgb_sha256": "572a073aa9f2511e8d7c11c523e763e7b1791b7be0267d2e0d858a43112a05a3"
+      },
+      {
+        "size": 256,
+        "rgb_sha256": "b52375ccb4106e7d38c6e654a136055f45deca2b23b21e41781e27bc182be249"
+      },
+      {
+        "size": 128,
+        "rgb_sha256": "7496726537dcbcf0bbd8a6ab027c3101870aa1502e4c6d0b2b7fb2cc38e47819"
+      },
+      {
+        "size": 64,
+        "rgb_sha256": "86e0a88dab28d460165a723655cb28fbb3612a282c685bdef2898d2650c03240"
+      },
+      {
+        "size": 32,
+        "rgb_sha256": "63296c435698372f731f15267c7bfbff0ccbc7fb1f60f49b341cd696a1e04972"
+      },
+      {
+        "size": 16,
+        "rgb_sha256": "7448d2552dde244a530f1cc10690875b354d6afd745cdbcbc2935179c3c86ac9"
+      },
+      {
+        "size": 8,
+        "rgb_sha256": "e8b2210d34353ba271c0cdd578599e4f2e3faf15600b0f9dc6d97fa4d44906ca"
+      },
+      {
+        "size": 4,
+        "rgb_sha256": "593754dfede30301a184ffd5df34be489039fb778a3b6675a252b032ba6c839d"
+      },
+      {
+        "size": 2,
+        "rgb_sha256": "f71acc24f506a8d63630e11f7158893ae708e8aca4ed6d204e73591d6c29cd88"
+      },
+      {
+        "size": 1,
+        "rgb_sha256": "1af6aca42620c319652ce895102e5f2d57129b3ba8ee0ca17df3a9f344501a01"
+      }
+    ],
+    "normal": [
+      {
+        "size": 512,
+        "rgb_sha256": "f1a92444e0c007a35600831e31d4db188e41fce6edf0c374e57deb296c4f7aa6"
+      },
+      {
+        "size": 256,
+        "rgb_sha256": "0b5a577596ef439eb03bc9d13a360d1506c63947386648d11f16e0b458fd9566"
+      },
+      {
+        "size": 128,
+        "rgb_sha256": "4765d3f035a2c89801c15561f47e4805aa3e6da9ce0208fe59332f852caa5f10"
+      },
+      {
+        "size": 64,
+        "rgb_sha256": "a53a6f0157c4d5ba1fa163c849b8c41a978e664b063d276f23666b5a33e72864"
+      },
+      {
+        "size": 32,
+        "rgb_sha256": "15d5f71b6586f256af185533d7fc46d86046ba809d55b1ce2bab3699e0c14593"
+      },
+      {
+        "size": 16,
+        "rgb_sha256": "c0fbc056364061e53697b0bbe51e215c567d750589b834da479d1b10a17da0a2"
+      },
+      {
+        "size": 8,
+        "rgb_sha256": "7f0694140812f1df655c0e38008103c42af623c5ad8477f4b8c3bcd313b05e1f"
+      },
+      {
+        "size": 4,
+        "rgb_sha256": "76d7cf12957f7ba4eb32e1212dd74e612d6a299b5a926ff8a79a7aa31a6da79f"
+      },
+      {
+        "size": 2,
+        "rgb_sha256": "84ab88bd92a2b90742add197e511c81a992c63c7e1fcbf3e6448aaa7ece2fa66"
+      },
+      {
+        "size": 1,
+        "rgb_sha256": "4d7a440d0ad38a60a5a568cb636e6c3bedbc6353132682433694123b300f522e"
+      }
+    ]
+  },
+  "output_sha256": {
+    "development/levels/rebuild/blackthorn-kitchen-floor-pass/kitchen-floor-albedo.png": "bd43464d0579c92b7554c2116b4d954ec63d5be7e928560afda82d4ed633fb2c",
+    "development/levels/rebuild/blackthorn-kitchen-floor-pass/kitchen-floor-normal.png": "3d9e05d49cc0d8687a12c45eabec31017c589d8230d85c070194adbc96be4598",
+    "development/levels/rebuild/previews/blackthorn-kitchen-floor-pass/kitchen-floor-comparison.png": "07d5b0c99f5252ecf689d40a44fe305ed99d1e91e761bd4d231b72992d0667e3"
+  }
+}

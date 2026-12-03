@@ -1,0 +1,7 @@
+PinesRegisterEncounterTest  PASS signed register focus in both postures, reader-only dwell, cancellation, reset, caption, courtyard attenuation and owned audio
+SoundCoverageTest  PASS SoundCoverageTest / 60 event cues, captions, stable PCM, panning, FX volume and UI idempotence
+LanSoundTest  PASS: listener-relative host sound projection, ghost privacy, bounded frames, stereo PCM and mute amplitude
+LanSoundHudTest  PASS: silent-device accessibility audio caption, directional label and expiry
+HouseEncounterTest  PASS actual authored train trigger/empty-room/full-object occlusion, one-shot/stale/reset/ownership/death/timeout negatives, independent feet/route/cover and real before-after pose
+HouseEncounterSessionTest  PASS actual solo tick train sequence, physical source/ownership, independent power, normal shutter/film, manual claim and zero ghost/evidence/photo reward
+HouseEncounterNetworkTest  PASS actual4TCP host train cue/public pose, legacy JOIN/RESUME rejection, possession/privacy/power negatives, reconnect snapshot/no replay and real owner-disconnect abort

@@ -1,0 +1,41 @@
+{
+  "predecessor_archive_sha256": "517b47f26a06fc2b482927344aa00dd05a053a289fe8ef8a052e1bea39e26f10",
+  "predecessor_files": {
+    "motor-lodge-guest-bath-roster.glb": "bcddbc20bab1bca2c503142e90adb7f08211bec9f9a739c5f8a95ff32edd6339",
+    "motor-lodge-guest-bath-roster.hcs2": "7586bc65497aa84f6d8950f9ff87905d6d3ec9474e3cc8054b63d088dd34048d",
+    "runtime-input.tsv": "54f3bd9114edc794e6672bf2c9d180702f275b0341e7e7563064ffc37f6e6d71",
+    "door-schedule.tsv": "041c815a9f010478f2366bf2c419460d941c38a1dad48f1fec19b72cd6a3a1d0"
+  },
+  "placement": {
+    "shelf_instance": "Eight Pines laundry linen shelf 01",
+    "stock_source": "assets/runtime/models/level_laundry_shelf_worn.glb",
+    "stock_source_sha256": "0762ab6403e0027893a072a39bc5afdf9d25e9c7b20e478d76f8db479979c3b9",
+    "scale": [
+      1.149999976158142,
+      1.149999976158142,
+      1.149999976158142
+    ],
+    "translation": [
+      44.29999923706055,
+      0,
+      45.75647868352327
+    ],
+    "yaw_degrees": 180,
+    "south_wall_z": 45.7599983215332,
+    "bracket_seat_m": 0.004,
+    "previous_render_collision_max_registration_error_m": 5.960464477539063e-08,
+    "unchanged_collision_components": 458,
+    "shelf_triangles": 512,
+    "shelf_collision_flags": {
+      "6": 464,
+      "7": 48
+    },
+    "glb_bytes": 15995796
+  },
+  "signed": {
+    "motor-lodge-housekeeping.glb": "f9362dd7277dd9432afae0dc2b63b9394d11b4bcc908621d1973bf340d437d23",
+    "motor-lodge-housekeeping.hcs2": "8ec9284eea119a37be1f4e81de626c40daab596abaf6cac5be7c0a72618c6059",
+    "runtime-input.tsv": "49bf4f3f247a2c20cfc477b37af584cb48568692175dea90b024cdcb0542a2a5",
+    "door-schedule.tsv": "041c815a9f010478f2366bf2c419460d941c38a1dad48f1fec19b72cd6a3a1d0"
+  }
+}

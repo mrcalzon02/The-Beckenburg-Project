@@ -1,0 +1,2 @@
+PASS active baseline retains 502 rendered node IDs, 1087 primitives, 164935 face identities, 91 active materials, 519 active position accessors; appended 0 faces
+PASS all original and fitted geometry retains 502 rendered node IDs, 1087 primitives, 164935 face identities, 91 active materials, 519 active position accessors; appended 2778 faces

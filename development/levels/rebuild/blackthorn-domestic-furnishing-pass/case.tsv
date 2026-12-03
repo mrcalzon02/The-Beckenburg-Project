@@ -1,0 +1,10 @@
+check	result
+legacy_dispatch	PASS Default and saved legacy Manor keep their coordinate systems
+named_revision	e6e77a1bb7000c5d6a92125d5bf2e47bec11a0d274547e1bb2ade8e212f462f0-6e2ecec40bd327dc
+collision_sha256	fcde8c25c1c4690edb70b183c0f56590a583155e4bb038cefdd46426ef59b6f3
+fixtures	PASS 15 supported owner spawns, three rites and all 11 fitted thresholds passed
+context_physical_seals	PASS 0 of 10 planned thresholds permit body, sight or object transit in the exact measured export
+routes	PASS Cargo to foyer, great stair and three service flights pass in both directions and postures
+solo_dispatch	PASS Ordinary Solo selection starts on the measured Manor
+lan_morning	PASS All three peers selected the fitted source, and the hunter walked from the rotated cargo ramp to the breakfast aisle
+lan_ballroom	PASS Shared ballroom EMF, ward and BANISHED settlement for 479 credits and 146 XP

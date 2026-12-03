@@ -1,0 +1,124 @@
+name: Development Pages staging
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Deploy the bounded site from main
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/development-pages-staging.yml'
+      - 'tools/stage_development_pages.py'
+      - 'tools/verify_development_gallery.py'
+      - 'tools/test_verify_development_gallery.py'
+      - 'development/gallery/template.html'
+      - '*.html'
+      - '*.css'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beckenburg-pages-${{ github.event_name == 'workflow_dispatch' && inputs.publish && 'publish' || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check the requested publishing source
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo '::error::Publish is available only on main.'
+            exit 1
+          fi
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          if [[ "$mode" != workflow ]]; then
+            echo '::error::The repository Pages publishing source must be GitHub Actions.'
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify readback rejects stale documents and altered media
+        run: python -m unittest discover -s tools -p test_verify_development_gallery.py
+      - name: Stage the public site and validate the Pages size limit
+        run: |
+          python tools/stage_development_pages.py "$RUNNER_TEMP/beckenburg-pages" \
+            --readback "$RUNNER_TEMP/pages-readback.json"
+          tar -C "$RUNNER_TEMP/beckenburg-pages" -cf "$RUNNER_TEMP/beckenburg-pages.tar" .
+          bytes=$(stat -c %s "$RUNNER_TEMP/beckenburg-pages.tar")
+          echo "Pages tar archive is $bytes bytes."
+          test "$bytes" -lt 1000000000
+      - name: Upload the bounded Pages site
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/beckenburg-pages
+      - name: Preserve the exact readback receipt
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-readback-receipt
+          path: ${{ runner.temp }}/pages-readback.json
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy the bounded Pages site
+        id: pages
+        uses: actions/deploy-pages@v5
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/stage_development_pages.py
+            tools/verify_development_gallery.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-readback-receipt
+          path: ${{ runner.temp }}/pages-readback
+      - name: Verify the published documents and immutable media sample
+        run: |
+          python tools/verify_development_gallery.py \
+            --staged-receipt "$RUNNER_TEMP/pages-readback/pages-readback.json" \
+            --media-sample-size 32 --report "$RUNNER_TEMP/pages-verification.json"
+      - name: Preserve the published verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-pages-verification
+          path: ${{ runner.temp }}/pages-verification.json
+          if-no-files-found: error
+          retention-days: 21

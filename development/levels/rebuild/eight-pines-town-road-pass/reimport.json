@@ -1,0 +1,117 @@
+{
+  "parent_archive_sha256": "40efcae524683cf18aba91dbe1f9c3ade8fb8fecede68022a43a24c1dea478b1",
+  "parent_native_components_exact": 287,
+  "parent_render_nodes_retained": 546,
+  "terrain": {
+    "signed_terrain_triangles": 16515,
+    "exact_new_road_triangles": 7840,
+    "atlas_dimensions": [
+      1536,
+      1280
+    ],
+    "atlas_sha256": "f9c6c5372107ebbdbbd2a6f6e814dbadca4238bac64db8a6412369595c5fc56b"
+  },
+  "gate": {
+    "closed_solids": 67,
+    "exact_gate_triangles": 804,
+    "pier_contacts": {
+      "west": {
+        "minimum_foundation_burial_m": 0.52,
+        "outer_pier_probe_x": 21.72,
+        "outer_pier_ground_y": [
+          0.652664,
+          0.678589,
+          0.692566
+        ],
+        "minimum_exposed_pier_height_m": 1.575699
+      },
+      "east": {
+        "minimum_foundation_burial_m": 0.516223,
+        "outer_pier_probe_x": 30.28,
+        "outer_pier_ground_y": [
+          -0.003304,
+          1.719719,
+          1.736763
+        ],
+        "minimum_exposed_pier_height_m": 0.531509
+      }
+    },
+    "graded_opening_samples": 35,
+    "opening_grade_range_m": [
+      -1.5e-05,
+      1.5e-05
+    ],
+    "west_landing_shelf_grade_range_m": [
+      -8e-06,
+      8e-06
+    ],
+    "measured_bar_hits": 30,
+    "measured_optical_slots": 30,
+    "continuation_ground": [
+      [
+        26,
+        -0.029221,
+        75
+      ],
+      [
+        26.4,
+        -0.135086,
+        78
+      ],
+      [
+        26,
+        -0.337997,
+        83.9593
+      ],
+      [
+        25.4,
+        -0.241951,
+        87.2
+      ],
+      [
+        24.1,
+        0.034599,
+        91.5
+      ],
+      [
+        22.2,
+        0.301285,
+        95.2
+      ],
+      [
+        20.8,
+        0.716278,
+        101.1
+      ]
+    ]
+  },
+  "sign": {
+    "asset": "level_blockout_motel_sign",
+    "sha256": "3eb6702ea9073a8a1775660314fdccfda043c1b5172e71cf78a60f8cc97e8f8d",
+    "translation": [
+      20.55,
+      2.296945968824501,
+      82.3
+    ],
+    "center_ground_y": 2.388733,
+    "foot_ground_y": [
+      2.381943,
+      2.473068
+    ],
+    "minimum_post_burial_m": {
+      "west": 0.132398,
+      "east": 0.084997
+    },
+    "right_flank_clear_face_rays": {
+      "standing": 9,
+      "crouched": 9
+    }
+  },
+  "packed_images": 49,
+  "signed": {
+    "motor-lodge-town-road.glb": "2ccef00b4612974d4c268beae9cb38940671e2f3ad803fb38cd7c19298ee33f8",
+    "motor-lodge-town-road.hcs2": "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a",
+    "runtime-input.tsv": "dfcd76cdb729b0f1e755594c44012c9063413378e92aa8f4c4df6b6202e6c5a8",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  }
+}

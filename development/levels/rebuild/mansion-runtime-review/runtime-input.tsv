@@ -1,0 +1,194 @@
+ROOM	foyer	0	20	44	24	50	0	3.6	false	Entrance vestibule and guest orientation	22	0	47
+SPACE	visitor-wc	0	24	44	28	47	0	3.6	false
+SPACE	coats	0	24	47	28	50	0	3.6	false
+SPACE	hall	0	20	36	28	44	0	3.6	false
+SPACE	grand-stair	0	20	24	28	36	0	3.6	false
+ROOM	library	1	8	24	20	36	0	3.6	false	Library shelves and reading tables	14	0	33
+ROOM	drawing	5	8	36	20	50	0	3.6	false	Drawing room seated reception	14	0	43
+ROOM	dining	2	28	32	40	42	0	3.6	false	Twelve-place formal dining	34	0	39
+ROOM	morning	6	28	42	40	50	0	3.6	false	Morning room and household breakfast	34	0	45
+ROOM	ballroom	4	40	30	54	50	0	7.2	false	Clear-span ballroom without upper deck	47	0	40
+SPACE	service-pass	3	28	28	40	32	0	3.6	false
+ROOM	kitchen	3	28	20	36	28	0	3.6	false	Cooking and preparation with separate wash-up	32	0	24
+SPACE	scullery	3	36	20	40	28	0	3.6	false
+SPACE	pantry	3	28	14	34	20	0	3.6	false
+SPACE	cold-store	3	34	14	40	20	0	3.6	false
+ROOM	service	9	40	14	43	30	0	3.6	false	Rear household service distribution	41.5	0	21
+SPACE	receiving	3	43	20	49	26	0	3.6	false
+SPACE	refuse	3	49	20	53	26	0	3.6	false
+SPACE	service-stair	9	40	2	46	14	0	3.6	false
+ROOM	gallery	7	20	24	28	50	3.6	3.6	false	Upper formal gallery and stair landing	24	3.6	37
+ROOM	suite-entry	8	8	36	20	40	3.6	3.6	false	Private suite entrance and sitting lobby	14	3.6	38
+SPACE	suite-bed	8	8	40	16	50	3.6	3.6	false
+SPACE	suite-dress	8	16	40	20	46	3.6	3.6	false
+SPACE	suite-bath	8	16	46	20	50	3.6	3.6	false
+SPACE	guest-a	7	8	24	16	30	3.6	3.6	false
+SPACE	guest-a-entry	7	16	27	20	30	3.6	3.6	false
+SPACE	guest-a-bath	7	16	24	20	27	3.6	3.6	false
+SPACE	guest-b	7	8	30	16	36	3.6	3.6	false
+SPACE	guest-b-entry	7	16	33	20	36	3.6	3.6	false
+SPACE	guest-b-bath	7	16	30	20	33	3.6	3.6	false
+SPACE	upper-service-link	9	28	28	40	32	3.6	3.6	false
+SPACE	staff-corridor	9	28	20	40	24	3.6	3.6	false
+SPACE	staff-a	9	28	14	34	20	3.6	3.6	false
+SPACE	staff-b	9	34	14	40	20	3.6	3.6	false
+SPACE	staff-bath	9	28	24	34	28	3.6	3.6	false
+SPACE	linen	9	34	24	40	28	3.6	3.6	false
+SPACE	upper-service	9	40	14	43	30	3.6	3.6	false
+SPACE	upper-service-stair	9	40	2	46	14	3.6	3.6	false
+SPACE	attic-stair	10	40	2	46	14	7.2	3	false
+SPACE	attic-passage	10	40	14	43	28	7.2	3	false
+ROOM	archive	10	28	14	40	21	7.2	3	false	Estate archive: dry papers and shelving	35	7.2	18
+SPACE	attic-store	10	28	21	40	28	7.2	3	false
+SPACE	cellar-stair	11	40	2	46	14	-3	3	false
+SPACE	cellar-pass	11	40	14	43	28	-3	3	false
+SPACE	plant	11	32	14	40	20	-3	3	false
+SPACE	cellar-provisions	11	28	14	32	20	-3	3	false
+ROOM	wine	11	28	20	40	28	-3	3	false	Wine racks and retrieval aisle	34	-3	24
+ROOM	garden	12	3	0	57	50	0	12	true	Estate garden envelope: terrain not accepted	14	0.2055695503950119	14
+ROOM	entry	13	3	50	57	65	0	12	true	Entrance terrace and carriage approach	22	0	54
+SPACE	stage	13	20	65	36	78	0	3	true
+STEP	MANSION bay L58 tread 1
+STEP	MANSION bay L58 tread 2
+STEP	MANSION bay L58 tread 3
+STEP	MANSION bay L58 tread 4
+STEP	MANSION bay L58 tread 5
+STEP	MANSION bay L58 tread 6
+STEP	MANSION bay L58 tread 7
+STEP	MANSION bay L58 tread 8
+STEP	MANSION bay L58 tread 9
+STEP	MANSION bay L58 tread 10
+STEP	MANSION bay L58 tread 11
+STEP	MANSION bay L58 tread 12
+STEP	MANSION bay L58 tread 13
+STEP	MANSION bay L58 tread 14
+STEP	MANSION bay L58 tread 15
+STEP	MANSION bay L58 tread 16
+STEP	MANSION bay L58 tread 17
+STEP	MANSION bay L58 tread 18
+STEP	MANSION bay L58 tread 19
+STEP	MANSION bay L58 tread 20
+STEP	MANSION bay L59 tread 1
+STEP	MANSION bay L59 tread 2
+STEP	MANSION bay L59 tread 3
+STEP	MANSION bay L59 tread 4
+STEP	MANSION bay L59 tread 5
+STEP	MANSION bay L59 tread 6
+STEP	MANSION bay L59 tread 7
+STEP	MANSION bay L59 tread 8
+STEP	MANSION bay L59 tread 9
+STEP	MANSION bay L59 tread 10
+STEP	MANSION bay L59 tread 11
+STEP	MANSION bay L59 tread 12
+STEP	MANSION bay L59 tread 13
+STEP	MANSION bay L59 tread 14
+STEP	MANSION bay L59 tread 15
+STEP	MANSION bay L59 tread 16
+STEP	MANSION bay L59 tread 17
+STEP	MANSION bay L60 tread 1
+STEP	MANSION bay L60 tread 2
+STEP	MANSION bay L60 tread 3
+STEP	MANSION bay L60 tread 4
+STEP	MANSION bay L60 tread 5
+STEP	MANSION bay L60 tread 6
+STEP	MANSION bay L60 tread 7
+STEP	MANSION bay L60 tread 8
+STEP	MANSION bay L60 tread 9
+STEP	MANSION bay L60 tread 10
+STEP	MANSION bay L60 tread 11
+STEP	MANSION bay L60 tread 12
+STEP	MANSION bay L60 tread 13
+STEP	MANSION bay L60 tread 14
+STEP	MANSION bay L60 tread 15
+STEP	MANSION bay L60 tread 16
+STEP	MANSION bay L60 tread 17
+STEP	MANSION bay L60 tread 18
+STEP	MANSION bay L60 tread 19
+STEP	MANSION bay L60 tread 20
+STEP	MANSION bay L61 tread 1
+STEP	MANSION bay L61 tread 2
+STEP	MANSION bay L61 tread 3
+STEP	MANSION bay L61 tread 4
+STEP	MANSION bay L61 tread 5
+STEP	MANSION bay L61 tread 6
+STEP	MANSION bay L61 tread 7
+STEP	MANSION bay L61 tread 8
+STEP	MANSION bay L61 tread 9
+STEP	MANSION bay L61 tread 10
+STEP	MANSION bay L61 tread 11
+STEP	MANSION bay L61 tread 12
+STEP	MANSION bay L61 tread 13
+STEP	MANSION bay L61 tread 14
+STEP	MANSION bay L61 tread 15
+STEP	MANSION bay L61 tread 16
+STEP	MANSION bay L61 tread 17
+STEP	MANSION bay L61 tread 18
+STEP	MANSION bay L61 tread 19
+STEP	MANSION bay L61 tread 20
+RITUAL	banishment	4	47	0	40
+RITUAL	cleansing	11	34	-3	24
+RITUAL	absolution	12	14	0.2055695503950119	14
+OPEN	1707	0	5	20	0	40	1.2	x	trail
+OPEN	1709	1	5	14	0	36	1.2	z	trail
+OPEN	1710	0	2	28	0	39	1.2	x	trail
+OPEN	1711	0	6	28	0	43	1.2	x	trail
+OPEN	1712	2	6	34	0	42	1.2	z	trail
+OPEN	1713	2	4	40	0	37	1.2	x	trail
+OPEN	1714	6	4	40	0	46	1.2	x	trail
+OPEN	1715	2	3	34	0	32	1.2	z	trail
+OPEN	1721	3	9	40	0	24	1.2	x	trail
+OPEN	1722	3	9	40	0	29	1.2	x	trail
+OPEN	1724	9	3	43	0	23	1.2	x	trail
+OPEN	1731	12	13	46.5	0	53.7	1.2	z	trail
+OPEN	1732	7	8	20	3.6	38	1.2	x	trail
+OPEN	1742	7	9	28	3.6	30	1.2	x	trail
+OPEN	1758	0	7	24	0	25.05	1.8	x	stair
+OPEN	1759	11	9	41.5	0	5.75	1.1	x	stair
+OPEN	1761	9	10	41.5	7.2	5	1.1	x	stair
+OPEN	1799	13	14	25.872	0.5	71	1.32	x	trail
+POINT	24.372	0	71	arrival
+POINT	23.8	0	66	arrival
+POINT	24	0	58.6	arrival
+POINT	22	0	54	arrival
+POINT	22	0	50	arrival
+POINT	22.5	0	30	L58
+POINT	21.95	0	30	L58
+POINT	21.95	0	25.05	L58
+POINT	24	0	25.05	L58
+POINT	24	0	26	L58
+POINT	24	3.6	31.76	L58
+POINT	24	3.6	37	L58
+POINT	43	-3	8	L59
+POINT	43	-3	11.8	L59
+POINT	41.5	-3	11.8	L59
+POINT	41.5	-3	10.4	L59
+POINT	41.5	0	5.75	L59
+POINT	41.5	0	4.2	L59
+POINT	43.13	0	4.2	L59
+POINT	43.13	0	8	L59
+POINT	43.13	0	8	L60
+POINT	43.13	0	4.2	L60
+POINT	44.5	0	4.2	L60
+POINT	44.5	0	5	L60
+POINT	44.5	3.6	10.25	L60
+POINT	44.5	3.6	11.5	L60
+POINT	42.87	3.6	11.5	L60
+POINT	42.87	3.6	8	L60
+POINT	42.87	3.6	8	L61
+POINT	42.87	3.6	11.9	L61
+POINT	41.5	3.6	11.9	L61
+POINT	41.5	3.6	11	L61
+POINT	41.5	7.2	5	L61
+POINT	41.5	7.2	3.8	L61
+POINT	43.2	7.2	3.8	L61
+POINT	43.2	7.2	8	L61
+POINT	24	0	45.5	context	L03	x
+POINT	24	0	48.5	context	L04	x
+POINT	31	0	20	context	L19	z
+POINT	38	0	20	context	L20	z
+POINT	49	0	23	context	L25	x
+POINT	53	0	23	context	L27	x
+POINT	18	3.6	46	context	L35	z
+POINT	18	3.6	27	context	L38	z
+POINT	20	3.6	34.5	context	L39	x
+POINT	31	3.6	24	context	L45	z

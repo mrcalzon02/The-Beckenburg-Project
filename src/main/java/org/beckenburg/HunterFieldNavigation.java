@@ -123,6 +123,16 @@ final class HunterFieldNavigation {
                     reset();return Input.simple(Action.DOOR);
                 }
                 goal=sideOfPortal(crossing,room,.9);
+                // Nearby doors can share interaction range. Walk closer when
+                // the ordinary approach would select a different door.
+                if(!crossing.equals(map.nearestDoor(goal.x(),goal.y(),goal.z()))){
+                    var closer=sideOfPortal(crossing,room,.55);
+                    if(crossing.equals(map.nearestDoor(closer.x(),closer.y(),closer.z()))
+                            &&map.traversable(closer.x(),closer.y(),closer.z())){
+                        goal=closer;
+                        reach=.20;
+                    }
+                }
             }else if(crossing.kind().equals("stair")){
                 for(var stair:map.level().stairs())if(stair.a()==room&&stair.b()==next||stair.b()==room&&stair.a()==next){
                     var bottom=new Vec(stair.x0(),stair.y0(),stair.z0());
@@ -165,7 +175,7 @@ final class HunterFieldNavigation {
                 var step=walk(pos,goal,!approachingStair);
                 if(step!=null)return step;
             }
-            search=new Search(pos,goal,reach);stationary=0;
+            search=new Search(pos,goal,reach,approachingStair);stationary=0;
         }
         if(search!=null){
             search.advance();
@@ -236,20 +246,28 @@ final class HunterFieldNavigation {
         // door leaves. Axis-aligned neighbors also obey the host corner rule.
         private static final double GRID=.31;
         private static final int[][] DIRECTIONS={{1,0},{-1,0},{0,1},{0,-1}};
+        private static final int[][] STAIR_HEADINGS={
+            {100,0},{-100,0},{0,100},{0,-100},{71,71},{71,-71},{-71,71},{-71,-71},
+            {92,38},{92,-38},{-92,38},{-92,-38},{38,92},{38,-92},{-38,92},{-38,-92}};
+        private static final double STAIR_CELL=.075;
         final PriorityQueue<Node> open=new PriorityQueue<>(Comparator.comparingDouble(Node::estimate));
         final HashMap<Cell,Double> best=new HashMap<>();
         final Vec goal,start;
         Vec origin;
         int alignment;
         final double reach;
+        final boolean stairApproach;
         boolean finished;
-        Search(Vec start,Vec goal,double reach){
+        Search(Vec start,Vec goal,double reach,boolean stairApproach){
             this.goal=goal;this.start=start;origin=start;this.reach=reach;
+            this.stairApproach=stairApproach;
             var root=new Cell(0,0,(int)Math.round(start.y()*3));
             open.add(new Node(root,start,null,0,separation(start,goal)));best.put(root,0.0);
         }
         void advance(){
-            for(int i=0;i<40&&!open.isEmpty()&&best.size()<2200;i++){
+            int[][] headings=stairApproach?STAIR_HEADINGS:DIRECTIONS;
+            // Keep at most 160 candidate moves per decision. Diagonals also check both axes.
+            for(int i=0;i<160/headings.length&&!open.isEmpty()&&best.size()<2200;i++){
                 var node=open.remove();
                 if(node.cost()>best.get(node.cell()))continue;
                 if(node.parent()!=null&&Math.abs(node.point().y()-goal.y())<.45
@@ -257,10 +275,24 @@ final class HunterFieldNavigation {
                     for(var n=node;n.parent()!=null;n=n.parent())waypoints.addFirst(n.point());
                     finished=true;return;
                 }
-                for(var direction:DIRECTIONS){
-                    int x=node.cell().x()+direction[0],z=node.cell().z()+direction[1];
-                    double cost=node.cost()+GRID*Math.hypot(direction[0],direction[1]);
-                    double nx=origin.x()+GRID*x,nz=origin.z()+GRID*z;
+                for(var direction:headings){
+                    int x,z;
+                    double nx,nz;
+                    if(stairApproach){
+                        // Tight landings may lie between every row of a cardinal grid.
+                        // Preserve the normal host STEP length and swept corner checks.
+                        double scale=GRID/Math.hypot(direction[0],direction[1]);
+                        nx=node.point().x()+direction[0]*scale;
+                        nz=node.point().z()+direction[1]*scale;
+                        x=(int)Math.round((nx-origin.x())/STAIR_CELL);
+                        z=(int)Math.round((nz-origin.z())/STAIR_CELL);
+                    }else{
+                        x=node.cell().x()+direction[0];
+                        z=node.cell().z()+direction[1];
+                        nx=origin.x()+GRID*x;
+                        nz=origin.z()+GRID*z;
+                    }
+                    double cost=node.cost()+GRID;
                     // Most room floors are flat. Skip a known equal-cost horizontal
                     // neighbor before performing another expensive geometry sweep.
                     var sameHeight=new Cell(x,z,node.cell().height());
@@ -275,7 +307,7 @@ final class HunterFieldNavigation {
             if(!open.isEmpty()&&best.size()<2200)return;
             // A doorway can fall between all rows of this step-sized grid.
             // Retry on a shifted grid reached by one legal diagonal step.
-            while(alignment<4){
+            while(!stairApproach&&alignment<4){
                 int i=alignment++;
                 double delta=GRID/Math.sqrt(2);
                 Vec shifted=clear(start,start.x()+(i%2==0?delta:-delta),start.z()+(i<2?delta:-delta));

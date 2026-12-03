@@ -697,9 +697,9 @@ public final class InvestigationGame {
     /** Free play is never silently dispatched to the menu's previous site.
      * Campaign dispatch continues to use its fixed story site and progression. */
     private void begin(){
-        JComboBox<SiteCatalog.Location> site=new JComboBox<>(java.util.Arrays.stream(SiteCatalog.Location.values())
-            .filter(SiteCatalog.Location::playable).toArray(SiteCatalog.Location[]::new));
-        site.setSelectedItem(locationPicker.getSelectedItem());
+        JComboBox<SiteCatalog.Location> site=new JComboBox<>(SiteCatalog.freePlayLocations());
+        if(locationPicker.getSelectedItem() instanceof SiteCatalog.Location previous&&previous.listed())
+            site.setSelectedItem(previous);
         JPanel form=soloContractForm(site,rolePicker,weatherModePicker,
             weatherPicker,weatherSeverityPicker);
         JTabbedPane tabs=new JTabbedPane();PsxHorrorUi.styleTabs(tabs);
@@ -717,7 +717,6 @@ public final class InvestigationGame {
         closeLocalInvestigation();
         if(ghostPractice!=null){ghostPractice.close();cards.remove(ghostPractice);ghostPractice=null;}
         SiteCatalog.Location location=(SiteCatalog.Location)locationPicker.getSelectedItem();
-        SiteCatalog.requirePlayable(location);
         CharacterVisuals.Hunter hunter=CharacterVisuals.Hunter.valueOf(((InvestigationSession.Role)rolePicker.getSelectedItem()).name());
         MissionWeather.Mode mode=(MissionWeather.Mode)weatherModePicker.getSelectedItem();
         EvidenceSignals.Weather weather=(EvidenceSignals.Weather)weatherPicker.getSelectedItem();

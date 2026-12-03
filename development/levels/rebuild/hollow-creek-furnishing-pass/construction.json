@@ -1,0 +1,110 @@
+{
+  "base_manifest_sha256": "1b48a99c29f87f41133ab58903edee465a23391d7fba6ee3e0410b7f8221858e",
+  "base_hcs2_sha256": "0f961b9d63f826381e860837f37f21448f74d2728015c3578b6ca9b048b4c4e4",
+  "manifest_sha256": "4b0fd8361cb0d921d337eed8832d62008613a5543968f582ba6b5f8fe485d3de",
+  "hcs2_sha256": "fb7f5c376b2c3e65ac33c4dee156e06bfc3df3b4fe583693c1d302ad3328aaf7",
+  "editable_sha256": "322654ff45d373ea2e44b39d8b6b41a903faffbe07b96e41431d4f47c17e7fd1",
+  "retained_scene_instances": 598,
+  "retained_collision_records": 7070,
+  "new_collision_faces": {
+    "Hollow Creek pavilion library washstand": 124,
+    "Pavilion recessed enamel bowl": 520,
+    "Washstand lower larch support and stretcher": 36,
+    "Washstand trap under basin": 108,
+    "Washstand removable tin catch pan": 220,
+    "Pavilion washing towel and stitched folds": 48,
+    "Hollow Creek dock wall first-aid case": 48,
+    "Dock first aid wall stand-offs and hinge pins": 24,
+    "Dock fitted service shelf and bracket shoulders": 28,
+    "Dock latched spare parts tray": 60,
+    "Dock spare parts tray zinc hinges and latch": 36,
+    "Dock stubby spanner on service shelf": 48,
+    "Dock shed formed timber sill": 12
+  },
+  "fittings": [
+    {
+      "label": "Pavilion dry washstand",
+      "runtime_model": "level_hc_native_384_0",
+      "source_models": [
+        "level_blockout_refined_camp_timber_washstand"
+      ],
+      "origin": [
+        36.45,
+        0,
+        46.6
+      ],
+      "yaw": 1.5707963267948966,
+      "bounds": [
+        [
+          36.119999,
+          0.0,
+          45.954998
+        ],
+        [
+          36.780003,
+          1.06,
+          47.244999
+        ]
+      ],
+      "sha256": "d7a6c0230fe01f8e434ba3c12b32da28073f45025bcd7ccde725eb84f13aebde"
+    },
+    {
+      "label": "Boat-service first aid and repairs",
+      "runtime_model": "level_hc_native_385_0",
+      "source_models": [
+        "level_blockout_field_first_aid"
+      ],
+      "origin": [
+        27.465,
+        -0.37,
+        -7.12
+      ],
+      "yaw": 1.5707963267948966,
+      "bounds": [
+        [
+          27.254,
+          -0.745,
+          -7.385
+        ],
+        [
+          27.561001,
+          0.1031,
+          -6.855
+        ]
+      ],
+      "sha256": "be5131b3d63c5e7e5103186898b5c935e7893aa12951fb7836ebb6fe8f64b3f7"
+    },
+    {
+      "label": "Boat-service fitted threshold",
+      "runtime_model": "level_hc_native_386_0",
+      "source_models": [],
+      "origin": [
+        26.84,
+        -1.3,
+        -6.5
+      ],
+      "yaw": 0,
+      "bounds": [
+        [
+          26.23,
+          -1.35,
+          -6.5
+        ],
+        [
+          27.450001,
+          -1.21,
+          -5.74
+        ]
+      ],
+      "sha256": "39f47cf1d61c5fc9f077264b5f77f714c04a944b59c13a4ffb1d28e18022ed31"
+    }
+  ],
+  "support": {
+    "pavilion_slab_y": 0,
+    "sill_rise": 0.09,
+    "sill_run": 0.76,
+    "sill_grade": 0.11842105263157894,
+    "service_cabinet_wall_x": 27.56,
+    "incident": "vertical shed threshold blocks native capsule"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "room": "vestry",
+  "status": "passed_mounted_parish_vestry_fit_review",
+  "baseline_hashes": {
+    "fitted-approaches.glb": "e8dcdfdba4b791fd99d870eb4293d68e5efb917efa166916290618152dead98f",
+    "fitted-approaches.hcs2": "f9514ce4f84ff3df798b870ac61161e6cc7d2d663d5fe4f2ba5d1e38ad900f82",
+    "runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "authored_layout_sha256": "5fc8bd682d042ca70b84d449a4dcc2b997cdbd14ec1d07306cb4543df64577b9",
+  "fitted_identities": {
+    "parish-vestry-fit.glb": "c8b3f937d0848f0a6505356912b6f7c64b0f128685bec55f4cd22d04297ca596",
+    "parish-vestry-fit.hcs2": "c7e41d7b3c0ad5d34dad8815087938849aaf9223e262d56a38a0df6f151eee8d",
+    "runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted_blend_sha256": "99156f7df9393665acee63a7f6f23726d8258062cbbd8ab8e6c78607e09dcc94",
+  "original_native_records_preserved": 448,
+  "original_glb": {
+    "original_binary_bytes_preserved": 1418828,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  },
+  "added_native_components": [
+    "Parish vestry linen press 01",
+    "Parish vestry preparation table 01",
+    "Parish vestry mending chair 01",
+    "Parish vestry sewing tin 01"
+  ],
+  "zero_area_source_faces_omitted_from_collision": {
+    "Parish vestry linen press 01": 64,
+    "Parish vestry preparation table 01": 0,
+    "Parish vestry mending chair 01": 0,
+    "Parish vestry sewing tin 01": 16
+  },
+  "placement": [
+    {
+      "name": "linen press",
+      "function": "Store clean vestments and linens",
+      "location": [
+        26.66,
+        0,
+        7.2
+      ],
+      "nearest_route": "L12",
+      "centreline_clearance_metres": 1.25,
+      "asset": "level_lived_linen_press_worn",
+      "sha256": "0423b74fbd766023dbf207e3ba7aeb51bf7282b52dc9dca020da6ada1fbc10c4",
+      "bounds": [
+        [
+          26.354,
+          0.0,
+          6.65
+        ],
+        [
+          26.966,
+          2.04,
+          7.75
+        ]
+      ],
+      "pivot": [
+        26.61400032043457,
+        0.0,
+        7.199999809265137
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "preparation table",
+      "function": "Lay out and mend vestments",
+      "location": [
+        26.8,
+        0,
+        11.9
+      ],
+      "nearest_route": "L13",
+      "centreline_clearance_metres": 1.1499999999999986,
+      "asset": "dinner_table_1",
+      "sha256": "482303ac80e40371c9ffe2462a9fad6e946f66c7aebc8417b6b2c2c73400086a",
+      "bounds": [
+        [
+          26.25,
+          0.0,
+          11.049999
+        ],
+        [
+          27.35,
+          0.86,
+          12.75
+        ]
+      ],
+      "pivot": [
+        26.799999237060547,
+        -1.8531864043325186e-08,
+        11.900001525878906
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "mending chair",
+      "function": "Seated work at the table",
+      "location": [
+        27.69,
+        0,
+        12.5
+      ],
+      "nearest_route": "L13",
+      "centreline_clearance_metres": 0.5472970000000004,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          27.427296,
+          0.0,
+          12.242727
+        ],
+        [
+          27.952703,
+          1.008264,
+          12.757273
+        ]
+      ],
+      "pivot": [
+        27.672351837158203,
+        -7.823108383320232e-09,
+        12.500105857849121
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "sewing tin",
+      "function": "Keep hand-mending supplies together",
+      "location": [
+        26.8,
+        0.8600000739097595,
+        11.8
+      ],
+      "nearest_route": "L13",
+      "centreline_clearance_metres": 1.4800000000000004,
+      "asset": "level_story_sewing_tin_worn",
+      "sha256": "09d06dad997d55276ce497a95008ba60b3c322c170b2b51457110b89bb4dcb04",
+      "bounds": [
+        [
+          26.58,
+          0.86,
+          11.7025
+        ],
+        [
+          27.02,
+          1.027951,
+          11.8975
+        ]
+      ],
+      "pivot": [
+        26.704999923706055,
+        0.8600000739097595,
+        11.8125
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": [
+        "Mine case preparation table 01"
+      ]
+    }
+  ],
+  "route_links": [
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L18"
+  ],
+  "route_guides_sha256": "ffed52c8b37bdb5fcf93f971096e1b16aa619062f70addb7f15e103cac953f18",
+  "original_runtime_revision": "8ac198eb4050347f5b1730a006fa7bab83f4ee888b4731510337c8a936f88bf9-63acc20aba028e35",
+  "mounted_scene_revision": "a2af091d3da61c4c5c45482b9521a662bcca4b03ccdc9d0d4ebe6dc57421968f",
+  "checks": {
+    "exterior_door": "PASS Closed and open body, object, sight and acoustic states pass in both scenes",
+    "L12": "PASS Original and furnished sources pass both directions and postures",
+    "L13": "PASS Original and furnished sources pass both directions and postures",
+    "L14": "PASS Original and furnished sources pass both directions and postures",
+    "L15": "PASS Original and furnished sources pass both directions and postures",
+    "L18": "PASS Original and furnished sources pass both directions and postures",
+    "furniture_geometry": "PASS Press stops native body, equipment and sight; table supports the fitted sewing tin",
+    "mesh_orientation": "PASS Chair backrest is east of the seat (x 27.851) and chair front faces the worktop (x 27.350). Linen press pulls project east (x 26.966). Both working stances are supported and unobstructed.",
+    "matched_views": "PASS Two original and fitted player-height camera pairs rendered with identical settings"
+  },
+  "runtime_review_jar_sha256": "53c8ec843b1455ca1136fb2c167b7f67e997a66682b91c3170da71604ad074b3",
+  "source_hashes_manifest_sha256": "682b4f509a5d52fd79c0ead7c606f1236198f8657bb2f52dbba0c9bbe48e5fcb",
+  "captures": [
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/worktop-original.png",
+      "sha256": "f98a4c0606e17930f3ab668be18d5974739d38cb0b39a7fea64d81f7e5cdb9b5"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/worktop-fitted.png",
+      "sha256": "11720834a635719f0e5f832414fcfe99d15109a8c5ec761381ae59c8ebf98332"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/linen-press-original.png",
+      "sha256": "5fc771c1f8d842f1f7dd3448a6eedc7af91ff0f6abd970ac27f1164bca37cd75"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-vestry-fit-pass/linen-press-fitted.png",
+      "sha256": "f5cbf9921828cf2be2af87167280c0cd229d88c8ec547c8b02687adb57067bc6"
+    }
+  ],
+  "scope": "Native fixed furniture and worktop equipment. Original architecture, floor, room ownership, door schedules, material resources and signed original runtime packet are retained. Views use identical inspection lamps in each pair.",
+  "orientation_verification": {
+    "review_jar_sha256": "53c8ec843b1455ca1136fb2c167b7f67e997a66682b91c3170da71604ad074b3",
+    "chair": {
+      "archived_front_axis": "+Z",
+      "installed_front_axis": "-X",
+      "minimum_backrest_x_metres": 27.851,
+      "faces_table_east_edge_x_metres": 27.35
+    },
+    "linen_press": {
+      "archived_front_axis": "+Z",
+      "installed_front_axis": "+X",
+      "pulls_eastmost_x_metres": 26.966,
+      "supported_access_feet_xyz_metres": [
+        27.7,
+        0,
+        7.2
+      ]
+    },
+    "worktop": {
+      "supported_access_feet_xyz_metres": [
+        28.1,
+        0,
+        11.7
+      ]
+    },
+    "rejected_controls": [
+      "chair with 180-degree reversal",
+      "linen press with 180-degree reversal"
+    ],
+    "export_identity": "Regenerated GLB and HCS2 match the retained signed candidate bytes. All four matched player views reproduced byte for byte."
+  },
+  "standard_windows_package": {
+    "jar_sha256": "7dff0f73cbfb169732cd37a0826f1079be2baa6ea7b9f9cf55701422e8367437",
+    "selection_property": "beckenburg.review.parishVestryFit",
+    "standard_fitted_revision": "1addb06aa92345a93e5a74db62837a7af00bb2e28bbfe1e0add7e3686da137d4-35acdf03ad6d96dc",
+    "selection_check": "PASS Default and saved legacy preserved; each named review selects its own signed revision",
+    "package_entries_sha256": {
+      "org/beckenburg/sites/church/fitted-approaches.glb": "e8dcdfdba4b791fd99d870eb4293d68e5efb917efa166916290618152dead98f",
+      "org/beckenburg/sites/church/fitted-approaches.hcs2": "f9514ce4f84ff3df798b870ac61161e6cc7d2d663d5fe4f2ba5d1e38ad900f82",
+      "org/beckenburg/sites/church/runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+      "org/beckenburg/sites/church/door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+      "org/beckenburg/sites/church/electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "org/beckenburg/sites/church/source-hashes.tsv": "b14c688689b068bcd3e900e2180dcd0e27d97551dc93867b4d1c22ff0b947eec",
+      "org/beckenburg/sites/church/vestry/parish-vestry-fit.glb": "c8b3f937d0848f0a6505356912b6f7c64b0f128685bec55f4cd22d04297ca596",
+      "org/beckenburg/sites/church/vestry/parish-vestry-fit.hcs2": "c7e41d7b3c0ad5d34dad8815087938849aaf9223e262d56a38a0df6f151eee8d",
+      "org/beckenburg/sites/church/vestry/source-hashes.tsv": "682b4f509a5d52fd79c0ead7c606f1236198f8657bb2f52dbba0c9bbe48e5fcb"
+    },
+    "checks_passed": 10,
+    "matched_capture_count": 4,
+    "archive_only": true
+  }
+}

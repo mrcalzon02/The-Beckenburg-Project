@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-11-14",
+  "date": "2026-11-29",
   "timezone": "America/Anchorage",
   "status": "EXECUTION_IN_PROGRESS",
   "source_baseline": "ad9bb45c20c3754931637bdfa50968a35defeaf9",
@@ -253,16 +253,21 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/academy-runtime-review/verification.json"
+          ],
+          "defects": [
+            "DEV-829"
+          ],
+          "next_action": "Fit the Academy power, lighting and refuge to its physically sealed search envelope."
         },
         "S07": {
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
+            "development/levels/rebuild/academy-residential-furnishing-pass/README.md",
             "development/levels/rebuild/furnishings/academy/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
@@ -273,9 +278,10 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-850"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Continue remaining dorms, teaching and service rooms after the verified study, dormitory 3 and sanitary fits. Confirm local working faces and traffic before placing room wear."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -299,11 +305,16 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/academy-runtime-review/verification.json",
+            "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-829"
+          ],
+          "next_action": "Verify editor saves, installed services and final cross-floor case, encounter and performance checks."
         }
       },
       "arrival_bearing_pass": {
@@ -885,11 +896,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/verification/native-material-integration-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-823"
+          ],
+          "next_action": "Review installed journeys and sustained host and guest behavior across the courtyard and main hubs."
         }
       },
       "arrival_bearing_pass": {
@@ -1064,17 +1079,22 @@
           "next_action": "Inspect joined roof, wall, foundation and floor assemblies through the full optical and functional check."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/parish-runtime-review/verification.json"
+          ],
+          "defects": [
+            "DEV-824"
+          ],
+          "next_action": "Fit and verify installed lighting, power, controls and refuge in the measured Parish."
         },
         "S07": {
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
             "development/levels/rebuild/furnishings/church/placements.json",
+            "development/levels/rebuild/parish-music-archive-pass/README.md",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -1084,9 +1104,10 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-875"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Audit the remaining rooms for usable furniture orientation, supported items, appropriate clutter and clear working approaches."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -1110,11 +1131,18 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "70d7bf18e809e487a37de28ee775703cb28a60a6",
+          "evidence": [
+            "development/levels/rebuild/parish-runtime-review/verification.json",
+            "development/levels/rebuild/verification/native-material-integration-2026-11-30/README.md",
+            "development/levels/rebuild/parish-music-archive-pass/README.md",
+            "development/levels/rebuild/verification/parish-default-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-824"
+          ],
+          "next_action": "Verify the ordinary Parish on an exact clean-machine installation and complete the remaining perimeter and room acceptance checks."
         }
       },
       "arrival_bearing_pass": {
@@ -1532,16 +1560,21 @@
           "next_action": "Inspect joined roof, wall, foundation and floor assemblies through the full optical and functional check."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/farmhouse-runtime-review/README.md"
+          ],
+          "defects": [
+            "DEV-822"
+          ],
+          "next_action": "Fit and test the measured workyard and farmhouse services, lighting and refuge."
         },
         "S07": {
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
+            "development/levels/rebuild/farmhouse-service-furnishing-pass/README.md",
             "development/levels/rebuild/furnishings/farmhouse/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
@@ -1552,9 +1585,11 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-849",
+            "DEV-851"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Continue unfilled stall and feed work areas and correct the measured prep-room wall seam. Tie room wear to the verified household fit."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -1578,11 +1613,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/verification/farmhouse-native-2026-11-30/final-integration-receipt.json"
+          ],
+          "defects": [
+            "DEV-822"
+          ],
+          "next_action": "Complete installed review, editorial save authority and final service and presentation gates."
         }
       },
       "arrival_bearing_pass": {
@@ -1763,7 +1802,7 @@
         },
         "S06": {
           "status": "IN_PROGRESS",
-          "source_sha": "60a239ddf6cd183cd4676cef241ae70a88d5107e",
+          "source_sha": "0172c89b1ead0134df0469f66800c9466e4daa73",
           "evidence": [
             "development/levels/rebuild/house/story-construction.md",
             "development/levels/rebuild/house/story-native-verification.json",
@@ -1774,7 +1813,8 @@
             "development/levels/rebuild/house/services-contacts.json",
             "development/levels/rebuild/house/asset-use.csv",
             "development/levels/rebuild/verification/house-heating-water-2026-11-07/verification.json",
-            "development/levels/rebuild/verification/house-native-migration-2026-11-07/verification.json"
+            "development/levels/rebuild/verification/house-native-migration-2026-11-07/verification.json",
+            "development/levels/rebuild/captures/briar-kitchen-switch-2026-11-29/kitchen-switch-operating-stance.png"
           ],
           "defects": [
             "DEV-311",
@@ -1793,9 +1833,10 @@
             "DEV-338",
             "DEV-339",
             "DEV-341",
-            "DEV-342"
+            "DEV-342",
+            "DEV-677"
           ],
-          "next_action": "Verify exact365/full/native/GPU and deployed migration captures; finish fresh House default promotion, authored encounter, matched door/circuit/light/material/wear and complete location/client/mission/hardware acceptance, then continue all29packets and later unfinished maps."
+          "next_action": "Verify the integrated House encounter and current circuits in continuous solo and LAN cases. Complete native save/reopen and installed movement and visual acceptance."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -2129,28 +2170,35 @@
         },
         "S05": {
           "status": "IN_PROGRESS",
-          "source_sha": "442ee3a827d30a57c00016ac0bd23624ff11ba23",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
           "evidence": [
             "development/levels/rebuild/estate-parish-pass/checkpoint.json",
-            "development/levels/rebuild/interior-stair-landing-pass/checkpoint.json"
+            "development/levels/rebuild/interior-stair-landing-pass/checkpoint.json",
+            "development/levels/rebuild/blackthorn-fitted-door-pass/README.md"
           ],
           "defects": [
             "DEV-561",
-            "DEV-572"
+            "DEV-572",
+            "DEV-825"
           ],
-          "next_action": "Finish full roof, wall, foundation and floor inspection. Carry forward the four fitted frames and verify their jambs, lintels, sills and bearing-wall joints."
+          "next_action": "Complete permanent context barriers, surviving structure and native dispatch measurements."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/mansion-runtime-review/receipt.json"
+          ],
+          "defects": [
+            "DEV-828"
+          ],
+          "next_action": "Fit and verify estate power, controls, lighting and refuge against the measured spaces."
         },
         "S07": {
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
+            "development/levels/rebuild/blackthorn-domestic-furnishing-pass/README.md",
             "development/levels/rebuild/furnishings/mansion/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
@@ -2163,23 +2211,30 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-848"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Review the remaining library, principal suite, stores and service approach furnishings. Use the checked breakfast, ballroom, bedroom and archive layouts for their material passes."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
+          ],
+          "defects": [
+            "DEV-831"
+          ],
+          "next_action": "Review moving mip behavior and fit the adjacent wall and object materials in the same measured kitchen."
         },
         "S09": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/blackthorn-kitchen-floor-pass/manifest.json"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Inspect the baked service routes, range grime and perimeter grit in ordinary Manor lighting."
         },
         "S10": {
           "status": "NOT_AUDITED",
@@ -2189,11 +2244,16 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/mansion-runtime-review/receipt.json",
+            "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-828"
+          ],
+          "next_action": "Finish installed services, native editor and saved-state authority, and remaining final case and presentation gates."
         }
       },
       "arrival_bearing_pass": {
@@ -2762,18 +2822,24 @@
           "next_action": "Complete prerequisite stage"
         },
         "S07": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "c1c0f0b707697100a33d644357c2834d514792fd",
+          "evidence": [
+            "development/levels/rebuild/blackpine-functional-furnishing-pass/standard-receipt.json"
+          ],
+          "defects": [
+            "DEV-860",
+            "DEV-861",
+            "DEV-862"
+          ],
+          "next_action": "Audit the remaining room and outdoor furnishings before extending the occupied-room palette."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e47037a56a6847d96f16a4a30d8dbd10d94a485f",
+          "evidence": ["development/levels/rebuild/blackpine-site-finish-pass/README.md"],
+          "defects": ["DEV-866"],
+          "next_action": "Check the four occupied-room finishes on hardware and extend to remaining rooms after their functional prop fit."
         },
         "S09": {
           "status": "NOT_AUDITED",
@@ -2790,11 +2856,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "aca1b09278e727ca648aef88d8b84f37e2afe445",
+          "evidence": [
+            "development/performance/hardware/2026-11-30-blackpine-terrain/README.md"
+          ],
+          "defects": [
+            "DEV-827"
+          ],
+          "next_action": "Verify installed sustained route and investigation behavior across camp, mill and service zones."
         }
       },
       "arrival_bearing_pass": {
@@ -2887,11 +2957,19 @@
           "next_action": "Complete prerequisite stage"
         },
         "S07": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e47037a56a6847d96f16a4a30d8dbd10d94a485f",
+          "evidence": [
+            "development/levels/rebuild/hollow-creek-furnishing-pass/standard-package-review.json",
+            "development/levels/rebuild/hollow-creek-picnic-seating-pass/README.md",
+            "development/levels/rebuild/hollow-creek-wash-point-pass/README.md"
+          ],
+          "defects": [
+            "DEV-863",
+            "DEV-864",
+            "DEV-869"
+          ],
+          "next_action": "Retain the fitted wash point and audit other camp zones for supported belongings, including the remaining tent-pitch and sanitary clearing details."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -2915,11 +2993,14 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "6286ca5267ba46242e9f36ae71b74eed8644543c",
+          "evidence": [
+            "development/levels/rebuild/hollow-creek-wash-point-pass/standard-package-review.json",
+            "development/performance/hardware/2026-11-30-hollow-creek-wash-point/README.md"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Complete remaining room and encounter coverage, then qualify default dispatch and exact installed gameplay."
         }
       },
       "arrival_bearing_pass": {
@@ -3097,11 +3178,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP ABSOLVED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -3883,6 +3968,7 @@
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-06/placements.json",
+            "development/levels/rebuild/wharf-sorter-fit-pass/README.md",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -3923,14 +4009,17 @@
         },
         "S11": {
           "status": "IN_PROGRESS",
-          "source_sha": "01c6e583ad13eb6a51c398dd8a1a38b5caeec883",
+          "source_sha": "9bd6419a4a1a3d16b6381e2a6884f0758b39c3ed",
           "evidence": [
-            "development/levels/rebuild/wharf-case-pass/checkpoint.json"
+            "development/levels/rebuild/wharf-case-pass/checkpoint.json",
+            "development/levels/rebuild/wharf-sorter-fit-pass/README.md",
+            "development/levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md"
           ],
           "defects": [
-            "DEV-676"
+            "DEV-676",
+            "DEV-871"
           ],
-          "next_action": "Named exact-package and bounded LAN actions passed. Complete architecture, art, individual encounter, solo and physical-hardware acceptance."
+          "next_action": "Ordinary Castle Solo and the live LAN work bay load the signed fitting. Continue the unfitted rooms, site-specific clutter and physical-hardware and installed acceptance."
         }
       },
       "arrival_bearing_pass": {
@@ -4318,11 +4407,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP BANISHED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -4553,17 +4646,22 @@
           "next_action": "Complete the wider Dam structural, optical and fixture fit inspection around the verified hall and spillway."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP CLEANSED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
           "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-09/placements.json",
+            "development/levels/rebuild/blackwater-shift-register-pass/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -4573,23 +4671,24 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-867"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Retain the measured records table, workshop and valve fittings. Audit the remaining work faces and prop orientation against the actual stair, terrain, services and van authority."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "2b5fae697ace7bfa8766658604849af03fd2ca26",
+          "evidence": ["development/levels/rebuild/blackwater-site-finish-pass/README.md", "development/levels/rebuild/blackwater-prop-polish-pass/README.md"],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Extend the reviewed material and model refinements after the remaining per-room prop fit checks."
         },
         "S09": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "0b5e5ef2e71511b8c14109f05051770875a71b46",
+          "evidence": ["development/levels/rebuild/blackwater-shift-register-pass/README.md"],
+          "defects": ["DEV-867"],
+          "next_action": "Continue work-specific belongings and wear in the less finished spaces, then audit the remaining loose and story interactions."
         },
         "S10": {
           "status": "NOT_AUDITED",
@@ -4599,11 +4698,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "0b5e5ef2e71511b8c14109f05051770875a71b46",
+          "evidence": [
+            "development/levels/rebuild/blackwater-shift-register-pass/case.tsv",
+            "development/levels/rebuild/blackwater-shift-register-pass/native-launcher.tsv",
+            "development/performance/hardware/2026-11-30-blackwater-records/README.md"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Finish the remaining named case gates, qualify the production default and repeat installed gameplay on that exact build."
         }
       },
       "arrival_bearing_pass": {
@@ -4986,11 +5089,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP ABSOLVED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -5165,8 +5272,9 @@
         },
         "S04": {
           "status": "IN_PROGRESS",
-          "source_sha": "f8b553adf686a053ede24f95fa04750664e94e14",
+          "source_sha": "6520eabd97ff59b309564d6a923e0b7a05b14732",
           "evidence": [
+            "development/levels/rebuild/gallows-roadhead-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/BATCH.md",
@@ -5179,9 +5287,11 @@
             "development/levels/rebuild/terrain-fit-pass/verification/bearing-contact.json",
             "development/levels/rebuild/terrain-fit-pass/verification/stairs/stair-movement.json",
             "development/levels/rebuild/verification/atmosphere-all-levels/README.md",
-            "development/levels/rebuild/workyard-station-pass/checkpoint.json"
+            "development/levels/rebuild/workyard-station-pass/checkpoint.json",
+            "development/levels/rebuild/verification/gallows-roadhead-default-2026-11-30/runtime-boundary.tsv"
           ],
           "defects": [
+            "DEV-877",
             "DEV-390",
             "DEV-391",
             "DEV-392",
@@ -5194,7 +5304,7 @@
             "DEV-564",
             "DEV-565"
           ],
-          "next_action": "Complete drainage and edge containment beyond the scoped workyards and confirm the canonical roadheads in gameplay."
+          "next_action": "Ordinary Gallows closes the southern roadhead through the founded returns while retaining the depot outlook and original van. Survey the other railway edges and horizon before accepting the full boundary."
         },
         "S05": {
           "status": "IN_PROGRESS",
@@ -5210,36 +5320,47 @@
           "next_action": "Complete the full roof, wall, trestle and interior optical and load-path checks."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "6520eabd97ff59b309564d6a923e0b7a05b14732",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json",
+            "development/levels/rebuild/verification/gallows-roadhead-default-2026-11-30/case.tsv"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The ordinary closure carries the three-peer signal route, UV and EMF observations, power, refuge and absolution. Verify the remaining rite variants, railway services and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
-          "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
+          "source_sha": "6520eabd97ff59b309564d6a923e0b7a05b14732",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-12/placements.json",
+            "development/levels/rebuild/gallows-track-stores-pass/README.md",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/preservation.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-revision-routes/route-regressions.json",
-            "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json"
+            "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json",
+            "development/levels/rebuild/verification/gallows-roadhead-default-2026-11-30/preflight/acceptance.tsv"
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-868"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "The roadhead revision retains the Track Stores chest pull, spare relay, supported card and standing/crouched work faces. Check the other railway rooms."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "65f5c10829ad9a9ff20610ef11f1082dc2158377",
+          "evidence": [
+            "development/levels/rebuild/gallows-track-stores-pass/README.md",
+            "development/levels/rebuild/gallows-site-finish-pass/README.md"
+          ],
+          "defects": ["DEV-868", "DEV-872"],
+          "next_action": "Track Stores and Signal Hut have wear, floor and wall relief fitted to their measured workstations. Finish the remaining railway rooms after verifying their furnishings and working sides."
         },
         "S09": {
           "status": "NOT_AUDITED",
@@ -5256,11 +5377,17 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
+          "status": "IN_PROGRESS",
+          "source_sha": "6520eabd97ff59b309564d6a923e0b7a05b14732",
+          "evidence": [
+            "development/levels/rebuild/gallows-track-stores-pass/standard-package-receipt.json",
+            "development/levels/rebuild/gallows-track-stores-pass/case.tsv",
+            "development/levels/rebuild/gallows-site-finish-pass/README.md",
+            "development/levels/rebuild/verification/wharf-gallows-default-2026-11-30/README.md",
+            "development/levels/rebuild/verification/gallows-roadhead-default-2026-11-30/README.md"
+          ],
           "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "next_action": "Ordinary Castle Solo and LAN use the signed roadhead and the prior named dispatch paths remain available. Finish the other perimeter and room checks, encounter coverage and exact installed acceptance."
         }
       },
       "arrival_bearing_pass": {
@@ -5425,11 +5552,15 @@
           "next_action": "Complete the full roof, wall, trestle and interior optical and load-path checks."
         },
         "S06": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+          "evidence": [
+            "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json"
+          ],
+          "defects": [
+            "DEV-801"
+          ],
+          "next_action": "The current collision bytes replayed a local TCP ABSOLVED case. Verify the final integrated branch, remaining rite variants, native editor persistence and installed review."
         },
         "S07": {
           "status": "IN_PROGRESS",
@@ -5441,13 +5572,15 @@
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/preservation.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-revision-routes/route-regressions.json",
-            "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json"
+            "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json",
+            "development/levels/rebuild/greywater-refuse-pass/README.md"
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-870"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Retain the fitted working faces and supported refuse. Continue the remaining occupied-room and routine prop checks."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -5471,11 +5604,15 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "45fe78867a541e2af24fa7abceca47c8530f678f",
+          "evidence": [
+            "development/levels/rebuild/greywater-default-pass/README.md"
+          ],
+          "defects": [
+            "DEV-870"
+          ],
+          "next_action": "Preserve ordinary Solo and LAN dispatch and verify the exact installed and publicly delivered revision."
         }
       },
       "arrival_bearing_pass": {
@@ -5675,7 +5812,7 @@
         },
         "S07": {
           "status": "IN_PROGRESS",
-          "source_sha": "14b843618bd0a04d6001e2258117ade9cf6f0937",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-14/placements.json",
             "development/levels/rebuild/furnishings/verification.json",
@@ -5687,28 +5824,40 @@
             "development/levels/rebuild/verification/roster-basements-2026-11-07/preservation.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-revision-routes/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/accepted-prop-routes/route-regressions.json",
-            "development/levels/rebuild/coast-entrances-pass/checkpoint.json"
+            "development/levels/rebuild/coast-entrances-pass/checkpoint.json",
+            "development/levels/rebuild/verification/morrow-native-editor-2026-11-30/physical-overlay.md"
           ],
           "defects": [
             "DEV-370",
             "DEV-371",
-            "DEV-554"
+            "DEV-554",
+            "DEV-821"
           ],
-          "next_action": "Review supported indexed fixtures and capacity and integrate placed circuit utilities and normal host behavior."
+          "next_action": "Continue functional furniture and service fit review on the same editable measured map."
         },
         "S08": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md",
+            "development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-826",
+            "DEV-830"
+          ],
+          "next_action": "Extend the measured UV, wear and normal response method to other floors, walls and fitted objects."
         },
         "S09": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "e07f965e6f3f07a6bd7811f4293e5126c55e3bad",
+          "evidence": [
+            "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-826"
+          ],
+          "next_action": "Apply wear and exposure to adjacent rooms and verify routes, readable traces and loose debris."
         },
         "S10": {
           "status": "NOT_AUDITED",
@@ -5718,11 +5867,17 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+          "evidence": [
+            "development/levels/rebuild/verification/morrow-native-editor-2026-11-30/physical-overlay.md",
+            "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md"
+          ],
+          "defects": [
+            "DEV-821",
+            "DEV-830"
+          ],
+          "next_action": "Verify installed full case and sustained motion across all lightstation elevations."
         }
       },
       "arrival_bearing_pass": {
@@ -6070,6 +6225,15 @@
           "status": "IN_PROGRESS",
           "source_sha": "790b3cc4a9ac4fef6ad66bc54c4f6f22ece6a93d",
           "evidence": [
+            "development/levels/rebuild/eight-pines-roadhead-pass/README.md",
+            "development/levels/rebuild/eight-pines-east-verge-pass/README.md",
+            "development/levels/rebuild/eight-pines-north-ridge-pass/README.md",
+            "development/levels/rebuild/eight-pines-corner-returns-pass/README.md",
+            "development/levels/rebuild/eight-pines-west-arrival-pass/README.md",
+            "development/levels/rebuild/eight-pines-town-road-pass/README.md",
+            "development/levels/rebuild/verification/eight-pines-town-road-default-2026-12-03/README.md",
+            "development/levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/README.md",
+            "development/levels/rebuild/verification/eight-pines-default-2026-12-03/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
             "development/levels/rebuild/terrain-overall-pass/BATCH.md",
@@ -6085,6 +6249,17 @@
             "development/levels/rebuild/deck-fit-pass/verification/stair-movement.json"
           ],
           "defects": [
+            "DEV-891",
+            "DEV-892",
+            "DEV-889",
+            "DEV-882",
+            "DEV-883",
+            "DEV-884",
+            "DEV-885",
+            "DEV-886",
+            "DEV-887",
+            "DEV-888",
+            "DEV-876",
             "DEV-395",
             "DEV-396",
             "DEV-398",
@@ -6093,7 +6268,7 @@
             "DEV-405",
             "DEV-406"
           ],
-          "next_action": "Physical exterior plates now exist and retain baseline movement. Complete intermediate framing/guards and whole-site terrain/building/stair fit, real retaining/cliff/cave/water/physical boundaries and canonical van arrival before native runtime/gameplay/network/performance acceptance. Existing failures and source-only locks remain;40-space envelope/punches/source props preserved."
+          "next_action": "Finish the remaining guest and service room and encounter checks, then verify the exact install on a clean machine."
         },
         "S05": {
           "status": "NOT_AUDITED",
@@ -6111,9 +6286,15 @@
         },
         "S07": {
           "status": "IN_PROGRESS",
-          "source_sha": "b182395d759dd5edebef1e5e5217aaaa872100c1",
+          "source_sha": "a671ad77bd94db6b1f1a82f1a7c8219c952e1a7f",
           "evidence": [
             "development/levels/rebuild/furnishings/wld-16/placements.json",
+            "development/levels/rebuild/eight-pines-laundry-pass/README.md",
+            "development/levels/rebuild/verification/eight-pines-reception-jump-2026-12-03/guest-room-entry-audit.tsv",
+            "development/levels/rebuild/eight-pines-guest-bath-pass/README.md",
+            "development/levels/rebuild/eight-pines-guest-bath-roster-pass/README.md",
+            "development/levels/rebuild/eight-pines-manager-toilet-fit/README.md",
+            "development/levels/rebuild/verification/eight-pines-ordinary-gameplay-2026-12-03/ordinary-lan.tsv",
             "development/levels/rebuild/furnishings/verification.json",
             "development/levels/rebuild/verification/roster-prop-allocation-2026-11-07/route-regressions.json",
             "development/levels/rebuild/verification/roster-basements-2026-11-07/README.md",
@@ -6123,9 +6304,14 @@
           ],
           "defects": [
             "DEV-370",
-            "DEV-371"
+            "DEV-371",
+            "DEV-873",
+            "DEV-894",
+            "DEV-895",
+            "DEV-896",
+            "DEV-906"
           ],
-          "next_action": "Prioritize overall terrain layers/elevations, slopes/drainage/foundations; reshuffle blockouts/stair bays and update affected placements as appropriate. Preserve source IDs/pivots/UVs,40accessible spaces and shared geometry/owner/navigation/services/van coordinates. Current candidates remain unaccepted; full model capacities and runtime integration still open."
+          "next_action": "Review the remaining individual furnishing supports, doorway light and circulation on the ordinary fitted interior. All eight guest bathrooms and the manager service routes have a cumulative ordinary LAN receipt."
         },
         "S08": {
           "status": "NOT_AUDITED",
@@ -6149,11 +6335,16 @@
           "next_action": "Complete prerequisite stage"
         },
         "S11": {
-          "status": "NOT_AUDITED",
-          "source_sha": null,
-          "evidence": [],
-          "defects": [],
-          "next_action": "Complete prerequisite stage"
+          "status": "IN_PROGRESS",
+          "source_sha": "4d9cb0bf7165dcada2ce7329734614f6d787f9a2",
+          "evidence": [
+            "development/levels/rebuild/eight-pines-laundry-pass/README.md",
+            "development/levels/rebuild/eight-pines-east-verge-pass/standard-package-receipt.json",
+            "development/levels/rebuild/verification/eight-pines-default-2026-12-03/README.md",
+            "development/levels/rebuild/verification/eight-pines-ordinary-gameplay-2026-12-03/README.md"
+          ],
+          "defects": ["DEV-873", "DEV-876"],
+          "next_action": "Complete the room-by-room visual, lighting, and native editor review. Verify clean-machine installed gameplay on the exact promoted package."
         }
       },
       "arrival_bearing_pass": {
@@ -7415,5 +7606,188 @@
       "tcp_peers": 4
     },
     "next_action": "Fit the School plant breaker and connected fixtures to the retained rooms, then install three supported hiding candidates and test ordinary review selection."
+  },
+  "roster_resume_checkpoint": {
+    "status": "SAVED_ROSTER_MERGED_SCOPED_CASES_LOCALLY_VERIFIED",
+    "baseline": "cad0f82176d732062fd0095c98c8c9e0b3eb458d",
+    "merge": "b8dbc2e984335622cadafef05d6af7a997f1115e",
+    "case_evidence": "development/levels/rebuild/verification/native-case-replay-2026-11-29/receipt.json",
+    "performance_evidence": "development/performance/hardware/2026-11-29-map-roster/README.md",
+    "counts": {
+      "investigations": 28,
+      "headquarters": 1,
+      "replayed_collision_receipts": 6
+    },
+    "next_action": "Complete native editor/save parity and the remaining work in the 26 November map diagnostic. Verify installed and sustained performance before any final location acceptance."
+  },
+  "native_and_material_review_checkpoint": {
+    "status": "OPT_IN_ADAPTERS_AND_FIRST_FLOOR_BAKES_IN_REVIEW",
+    "baseline": "fe3553d1bed655e948b032048d7637bc8ec4a55a",
+    "integration_evidence": "development/levels/rebuild/verification/native-material-integration-2026-11-30/README.md",
+    "native_review": {
+      "farm": "development/levels/rebuild/farmhouse-runtime-review/README.md",
+      "parish": "development/levels/rebuild/parish-runtime-review/verification.json",
+      "blackthorn_doors": "development/levels/rebuild/blackthorn-fitted-door-pass/README.md",
+      "morrow_editor": "development/levels/rebuild/verification/morrow-native-editor-2026-11-30/physical-overlay.md"
+    },
+    "material_review": {
+      "morrow_keeper_entrance": "development/levels/rebuild/verification/morrow-entrance-floor-2026-11-30/README.md",
+      "blackthorn_kitchen": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md"
+    },
+    "next_action": "Hold further floor, wall and object surfacing until the relevant room's functional furnishing placement and routes are verified. Complete the remaining services, editor and acceptance work across the native roster."
+  },
+  "four_native_review_adapters_checkpoint": {
+    "status": "NAMED_REVIEW_ROUTES_AND_FIRST_MATERIALS_PACKAGED",
+    "baseline": "aca1b09278e727ca648aef88d8b84f37e2afe445",
+    "source_sha": "da4c9eadd2298749bb6f9dfab7db6bab0e1fa90d",
+    "verification": "development/levels/rebuild/verification/native-roster-materials-2026-11-30/README.md",
+    "manor": "development/levels/rebuild/mansion-runtime-review/receipt.json",
+    "academy": "development/levels/rebuild/academy-runtime-review/verification.json",
+    "blackthorn_floor": "development/levels/rebuild/blackthorn-kitchen-floor-pass/README.md",
+    "morrow_normals": "development/levels/rebuild/verification/morrow-floor-normal-2026-11-30/README.md",
+    "next_action": "Verify existing map saves and named services. Settle each room's furnishing and circulation before its broader material and encounter passes. Evaluate installed hardware and hosted publication before default promotion."
+  },
+  "furnishing_before_surface_checkpoint": {
+    "status": "SCOPED_FURNISHING_REPAIRS_VERIFIED_ROSTER_FILL_IN_PROGRESS",
+    "baseline": "8c8ef3dc791c462b9ab5b4b9343000a2d3f8b65c",
+    "evidence": "development/levels/rebuild/verification/furnishing-runtime-integration-2026-11-30/README.md",
+    "audit": "development/levels/rebuild/verification/packaged-furnishing-audit-2026-11-30/README.md",
+    "repairs": [
+      "Morrow Point keeper entry and sitting room",
+      "Blackthorn Manor kitchen, scullery and sealed pantry",
+      "St. Brigid Parish vestry",
+      "St. Alban Academy lecture room",
+      "Stock Farm parlour, Asylum day room and Manor drawing room armchairs"
+    ],
+    "next_action": "Continue S07 in the retained installed rooms. Verify the real model front, room function, standing and crouched access, approach clearance and door travel before beginning S08 or S09 for the affected rooms."
+  },
+  "second_furnishing_checkpoint": {
+    "status": "CUMULATIVE_ROOM_FITS_ROSTER_FILL_IN_PROGRESS",
+    "baseline": "92f9a06f33e9c783a90585bd1846079683e991ba",
+    "evidence": "development/levels/rebuild/verification/furnishing-runtime-second-pass/README.md",
+    "repairs": [
+      "Hollowmere Farm measured parlour and six-place dining room",
+      "Blackthorn Manor twelve-place dining room",
+      "St. Brigid Parish side chapel and backwards nave pew",
+      "St. Alban Academy twenty-place dining room, kitchen and servery"
+    ],
+    "next_action": "Continue room-by-room furnishing and orientation checks. See the following checkpoint for the measured Blackthorn drawing room and Parish nave repairs."
+  },
+  "third_furnishing_checkpoint": {
+    "status": "CUMULATIVE_ARCHITECTURE_AND_ROOM_FITS_ROSTER_FILL_IN_PROGRESS",
+    "baseline": "7b3d55c9f52efc6e9a057b6515d9d7f77b455585",
+    "evidence": "development/levels/rebuild/verification/furnishing-runtime-third-pass/README.md",
+    "performance": "development/performance/hardware/2026-11-30-furnished-rooms/README.md",
+    "repairs": [
+      "Morrow Point keeper kitchen working stations and reversed dining bench",
+      "Blackthorn Manor drawing room visitor seating and restored pedestal footprint",
+      "Mourning Marsh east stilt house and net-mending shack",
+      "St. Brigid Parish forty-place nave and chancel aperture"
+    ],
+    "next_action": "Finish the remaining room-function and prop capacity checks across the roster. Complete later stages only with each building's retained routes, services, furniture and runtime evidence established."
+  },
+  "parish_architecture_checkpoint": {
+    "status": "NAVE_VAULT_AND_CHANCEL_ELEVATION_FIRST_PASS_IN_REVIEW",
+    "baseline": "0f698541d80a0c0eeaf8b446ec3bc932bc444ec3",
+    "evidence": "development/levels/rebuild/parish-architecture-pass/README.md",
+    "next_action": "Continue the side chapel volume, other window bays, candle and coloured glass lighting, and the remaining functional parish rooms. Keep the measured forty-seat nave and clear processional routes through each pass."
+  },
+  "parish_detail_and_greywater_checkpoint": {
+    "status": "SECOND_CHURCH_ARCHITECTURE_AND_GREYWATER_PROCESSING_IN_REVIEW",
+    "baseline": "074279522ad98bc9292bb4b8f7ec3ac3181507da",
+    "parish_evidence": "development/levels/rebuild/parish-detail-pass/README.md",
+    "greywater_evidence": "development/levels/rebuild/greywater-processing-furnishing-pass/README.md",
+    "next_action": "Continue the Parish side chapel vault, the remaining service rooms, and light through stained glass. Apply the measured fitting and working-face reviews to remaining roster rooms. Complete runtime and publication acceptance at S11 using current packaged sources."
+  },
+  "parish_service_and_blackwater_checkpoint": {
+    "status": "THIRD_CHURCH_ARCHITECTURE_AND_FOUR_SERVICE_ROOMS_AND_DAM_FITTINGS_IN_REVIEW",
+    "baseline": "2abccadedeed201a2bd46c8f7eb319c332d9ae98",
+    "parish_evidence": "development/levels/rebuild/parish-service-furnishing-pass/README.md",
+    "blackwater_evidence": "development/levels/rebuild/blackwater-functional-furnishing-pass/README.md",
+    "performance": "development/levels/rebuild/verification/greywater-furnishing-performance/README.md",
+    "next_action": "Continue the remaining roster furniture and room-function reviews. Follow accepted layouts with surface refinement and complete the representative live performance and S11 acceptance results."
+  },
+  "domestic_residential_and_renderer_checkpoint": {
+    "status": "MANOR_FARM_AND_ACADEMY_ROOM_FITS_AND_RESIDENT_RENDER_PREPARATION_IN_REVIEW",
+    "baseline": "7a37102d23f7f9572c99e3741cf34fc82204ed95",
+    "manor": "development/levels/rebuild/blackthorn-domestic-furnishing-pass/README.md",
+    "farm": "development/levels/rebuild/farmhouse-service-furnishing-pass/README.md",
+    "academy": "development/levels/rebuild/academy-residential-furnishing-pass/README.md",
+    "performance": "development/performance/hardware/2026-11-30-resident-first-discovery/README.md",
+    "next_action": "Continue usable furniture and service checks across the roster, including institutional sites. Refine the surfaces of accepted layouts, repair the inherited Hollowmere seam, and gather final live and publication acceptance at the scope of each location."
+  },
+  "site_material_identity_checkpoint": {
+    "status": "THREE_LOCATION_PALETTES_IN_PACKAGED_REVIEW_ROSTER_SURFACES_IN_PROGRESS",
+    "baseline": "8ade78551ef585b596b498ffb5dca272284a0d4b",
+    "manor": "development/levels/rebuild/blackthorn-site-finish-pass/README.md",
+    "farm": "development/levels/rebuild/farmhouse-site-finish-pass/README.md",
+    "academy": "development/levels/rebuild/academy-site-finish-pass/README.md",
+    "normal_and_mip_pilot": "development/performance/hardware/2026-11-30-dense-site-materials/README.md",
+    "next_action": "Continue bespoke wall, floor and roof palettes across the roster. Integrate bounded runtime normal lighting and use measured, verified furnishing footprints for room-specific wear and debris. Audit both renderers and final game acceptance at each published revision."
+  },
+  "industrial_parish_site_finish_checkpoint": {
+    "status": "SIX_LOCATION_PALETTES_WITH_ACTIVE_NORMAL_LIGHTING_IN_PACKAGED_REVIEW",
+    "baseline": "1c2bef7bb482b4b1f5cdcd798c8f99325bd792c8",
+    "greywater": "development/levels/rebuild/greywater-site-finish-pass/README.md",
+    "blackwater": "development/levels/rebuild/blackwater-site-finish-pass/README.md",
+    "parish": "development/levels/rebuild/parish-site-finish-pass/README.md",
+    "renderer": "development/performance/hardware/2026-11-30-site-finish-relief/README.md",
+    "defects": ["DEV-855", "DEV-856", "DEV-857"],
+    "next_action": "Refine the remaining blockout props and revisit real working faces and furniture density. Add side prayer alcoves, physical wall sconces and the concealed Parish confessional pocket. Continue palettes and per-site acceptance across the roster."
+  },
+  "parish_devotional_and_dam_prop_checkpoint": {
+    "status": "DEVOTIONAL_FIT_AND_INDUSTRIAL_PROP_REFINEMENT_IN_NAMED_REVIEW",
+    "baseline": "d8354a44ccb9591ef495fbaf5f065db05245601d",
+    "parish": "development/levels/rebuild/parish-devotional-pass/README.md",
+    "blackwater": "development/levels/rebuild/blackwater-prop-polish-pass/README.md",
+    "defects": ["DEV-858"],
+    "next_action": "Continue industrial work stations and small use-driven set dressing at Greywater. Return to the remaining site-level prop and palette checks, including Blackpine and Hollow Creek. Complete default promotion and release acceptance only against the corresponding exact packaged sources."
+  },
+  "greywater_equipment_checkpoint": {
+    "status": "NATIVE_EQUIPMENT_POLISH_AND_LIVE_TRAVERSAL_IN_NAMED_REVIEW",
+    "baseline": "2b5fae697ace7bfa8766658604849af03fd2ca26",
+    "greywater": "development/levels/rebuild/greywater-production-equipment-pass/README.md",
+    "renderer": "development/performance/hardware/2026-11-30-greywater-equipment-traversal/README.md",
+    "defects": ["DEV-859"],
+    "next_action": "Verify signed reject cans, fish refuse and return tub clusters through gameplay. Complete camp furnishing and access checks and continue site-specific room finish coverage."
+  },
+  "camp_and_refuse_checkpoint": {
+    "status": "SITE_CONTEXT_CLUTTER_AND_CAMP_FURNISHINGS_IN_NAMED_REVIEW",
+    "baseline": "c1c0f0b707697100a33d644357c2834d514792fd",
+    "greywater": "development/levels/rebuild/greywater-refuse-pass/README.md",
+    "blackpine": "development/levels/rebuild/blackpine-functional-furnishing-pass/README.md",
+    "hollow_creek": "development/levels/rebuild/hollow-creek-furnishing-pass/README.md",
+    "defects": [
+      "DEV-860",
+      "DEV-861",
+      "DEV-862",
+      "DEV-863",
+      "DEV-864"
+    ],
+    "next_action": "Continue supported furniture and clutter, west picnic seating, and distinctive palettes. Complete per-site runtime promotion and release gates."
+  },
+  "camp_surfaces_picnic_and_refuse_performance": {
+    "status": "SCOPED_MAP_REFINEMENTS_AND_RTX_UPLOAD_VERIFIED",
+    "baseline": "e47037a56a6847d96f16a4a30d8dbd10d94a485f",
+    "blackpine": "development/levels/rebuild/blackpine-site-finish-pass/README.md",
+    "hollow_creek": "development/levels/rebuild/hollow-creek-picnic-seating-pass/README.md",
+    "greywater_hardware": "development/performance/hardware/2026-11-30-greywater-refuse/README.md",
+    "defects": ["DEV-864", "DEV-865", "DEV-866"],
+    "next_action": "Continue work-specific storage and refuse at the next occupied locations. Check Blackpine's remaining rooms and continue the production promotion and installation gates."
+  },
+  "blackwater_shift_register_checkpoint": {
+    "status": "MEASURED_RECORDS_TABLE_IN_NAMED_ARCHIVE",
+    "baseline": "0b5e5ef2e71511b8c14109f05051770875a71b46",
+    "blackwater": "development/levels/rebuild/blackwater-shift-register-pass/README.md",
+    "defects": ["DEV-867"],
+    "next_action": "Examine the dam's remaining occupied rooms and qualify the eventual production map and installed play."
+  },
+  "gallows_stores_and_hollow_creek_wash_checkpoint": {
+    "status": "NAMED_FURNISHING_REFINEMENTS_IN_PACKAGED_REVIEW",
+    "baseline": "6286ca5267ba46242e9f36ae71b74eed8644543c",
+    "gallows": "development/levels/rebuild/gallows-track-stores-pass/README.md",
+    "hollow_creek": "development/levels/rebuild/hollow-creek-wash-point-pass/README.md",
+    "defects": ["DEV-868", "DEV-869"],
+    "next_action": "Continue room-specific wear and clutter after the physical fit checks, and complete the production and installed gameplay gates."
   }
 }

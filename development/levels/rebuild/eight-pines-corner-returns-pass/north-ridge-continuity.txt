@@ -1,0 +1,9 @@
+Final corner collision SHA-256 1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372
+verifyMapAuthority passed
+verifyRoutes checked 4518 poses
+verifyPreservedEdges passed
+SPECTRAL northern endpoints Pose[room=12, x=26.0, y=0.0, z=17.670000000000055, heading=180] -> Pose[room=12, x=26.0, y=0.0, z=17.670000000000055, heading=180]
+verifySpectralApproach passed
+reviewWalks reviewed 26 rows, 0 findings
+reviewJumps reviewed 884 rows, 0 findings
+verifyCorridor minimum standing/crouched [2.1499999999999986, 2.2749999999999986]

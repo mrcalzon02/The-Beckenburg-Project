@@ -1,0 +1,270 @@
+{
+  "software": {
+    "parent_archive_sha256": "0b55395b07fbac2af56ba2cd1bf01259ed2f28bb2879a230a1648609a63c2e9a",
+    "exploratory_fixed_pose_timing": {
+      "parent": {
+        "cold": [
+          330.0128
+        ],
+        "warm": [
+          148.1733,
+          146.0237,
+          151.678,
+          146.3313,
+          146.3701,
+          145.523,
+          145.1319,
+          145.9657,
+          144.8775,
+          145.2167,
+          146.7439,
+          147.2251,
+          144.7778,
+          145.7188,
+          161.7298,
+          157.8763,
+          145.9503,
+          143.0516
+        ],
+        "warm_p50_ms": 145.9947,
+        "warm_p95_ms": 161.7298
+      },
+      "fitted": {
+        "cold": [
+          366.0535
+        ],
+        "warm": [
+          116.1022,
+          117.3745,
+          118.0229,
+          119.5904,
+          121.4762,
+          123.2527,
+          120.6398,
+          122.5299,
+          119.6022,
+          116.9912,
+          117.895,
+          116.6917,
+          116.8886,
+          120.0806,
+          122.6495,
+          117.5233,
+          116.8185,
+          117.2134
+        ],
+        "warm_p50_ms": 117.95895,
+        "warm_p95_ms": 123.2527
+      }
+    },
+    "matched_frames": {
+      "study": {
+        "parent_color_sha256": "937721b082dd9e1c9bf8f3f0b4d02f4af8c20920633c0829656e1eb7c4d82ee8",
+        "fitted_color_sha256": "6622944347d98bed5028a87be6cfa8113e92b0abc299b9508cc50351240c3648",
+        "shared_depth_sha256": "34dc70239294c172d5a1bec71efd0b1c17497020bdd0c3035b91de6e76a8f293",
+        "before_capture_sha256": "75db5a8f6f82cd44092e7b550b92a4995bae0f9aade0a6068633285a7957b51e",
+        "fitted_capture_sha256": "98bdaf82c3f3f2e6c9531810ca96fd9a63b751f673d8b2780c1faab16bd8296c"
+      },
+      "study-grazing": {
+        "parent_color_sha256": "965a5b4fe40fe4b5bc44fcb8d650a13539fb88ac12f2070d918e9c80c65c5feb",
+        "fitted_color_sha256": "a1532a2185db6ba45bf54423ad45adb4e1f259eab41ac31937dd79a85218ae54",
+        "shared_depth_sha256": "a5247cd4a9fd423beb08cb7cf3ff4c8b0d49467d15e9a59ad203e91c6ff56e9a"
+      },
+      "dormitory": {
+        "parent_color_sha256": "f597dcdc16bafe3873fcf3f2c68fe76525b045a5a644e99bf3c676f70ff354b0",
+        "fitted_color_sha256": "1f22a9648cd61d1bee1892f57dd6d2f7bfe3136259e218f45d5b526801dbe38e",
+        "shared_depth_sha256": "fd5e62b7ed9663bacaefa5ac29cec3e894a9924194194e89037673b35a76f394",
+        "before_capture_sha256": "1b18ff5f776022cc0de9c4fe81b1db258ebd7779155ecc4c5f9be8cd3cb13145",
+        "fitted_capture_sha256": "5b1f2f8f0a659e91db6c1650b02cb5abbd48954d7fc4fb6fa253d0c67dc43c04"
+      },
+      "student-shower": {
+        "parent_color_sha256": "c47645b270a880982f83272b9259f8f436f41bfb0238ae95ebb20dd178cbdddd",
+        "fitted_color_sha256": "bfca604a9658181b1de561c3e8ff2c901f88fc540e89f4b44a17ff1d814f0b3c",
+        "shared_depth_sha256": "996d5cb0f7f92ceee6923d8c78b4ce64d41aaabcdcd50e54f3719a83508ec3be",
+        "before_capture_sha256": "c00b2241fe9692c8838aea7d386740e1c56803da90545dc11d9c7e899fa449b4",
+        "fitted_capture_sha256": "64f0fbb7c5f71fa0451b9b63588b36ce34c48cc60ddd49f2ea928f04af4512b4"
+      },
+      "student-wc": {
+        "parent_color_sha256": "92e9dd44de7155a38cc7b451d9c9989f43c73fb24c444bda97bbd2001d231e36",
+        "fitted_color_sha256": "af0df53da68d703709e234ac92bc3000171d0e4b9a75992640b148f61f8bb47e",
+        "shared_depth_sha256": "e47a06a8e6ff89e44c301980ce6edd484485e3b7e76c0adac45b6a6e7842cf84"
+      },
+      "student-change": {
+        "parent_color_sha256": "8bc7ebc66e47b66a2f0b6cd701cc65679844392ba68205533ac856e7f39fb918",
+        "fitted_color_sha256": "faae032b02f8822650a80a627be5d39c7ffb12a3aee9da1eb74fa64c482680de",
+        "shared_depth_sha256": "f5f3b8413f7b2ab252147773316ed500e9382d2bba6a378d3388d6954819abec"
+      },
+      "visitor-wc": {
+        "parent_color_sha256": "c9013f6b362fb14bd969eea80d8607b56fc30ae1de451ee850a5f2ca2e931909",
+        "fitted_color_sha256": "5a3b6f1d9315da257f7a03e65301b9bdb999f9139c1aef45ab28c9fc0641176a",
+        "shared_depth_sha256": "56974a6166442962e9833a4b909d7fce0a230514d8cc7e7e225a32da0ecb784c",
+        "before_capture_sha256": "6d5a42b161423b90620bc6f502b9a68395c7dd43e5cc00774ef23e9b00592fe9",
+        "fitted_capture_sha256": "dcfb3a65d8e2eefa41d51cb9284555b5a45c41580f8b53ceb6bff7fc701c4ff6"
+      },
+      "cloister": {
+        "parent_color_sha256": "db2dab0416c108b5d8c9449a2d5c595d037cc0b2a5cc5e0df0ce553455122660",
+        "fitted_color_sha256": "4903cb080fbd7603328fed6beadc7ddf33c7aac77c0edeca885f705e920e26a7",
+        "shared_depth_sha256": "2fa47dc272833ca8f7c8f19f4ec8f2e79ca8fe9c28b2dc2ad369853a939e049a",
+        "before_capture_sha256": "0a0b3ead1b73744ddcb107cf31b005c0fbda10f1165a9f066efd2b01aa040f8a",
+        "fitted_capture_sha256": "cad02b154a8162b26a152e0366663cc5d4e57f433e8783bcf5f5d076ef581ef1"
+      },
+      "reception": {
+        "parent_color_sha256": "09f5b7f4234cffd6e7f6ab43dee422efa6cf120fc9a65c8b9c3c9681a3867832",
+        "fitted_color_sha256": "0be44c3234df94edc5118f509456150de58bfae2f8999be6c0bdf8653d59e513",
+        "shared_depth_sha256": "87cdeeab764a4899074e962f8373aaf209a5bd043d986df4ad6de2fef6fa0b26"
+      },
+      "facade": {
+        "parent_color_sha256": "c623ed120f4dd13bfa7b76474ba10f76c22ceb5fc1f09e9ef662263d62e66cd8",
+        "fitted_color_sha256": "2c74f4cd256cfebf3e9cc6dfb260033db65b2e95ebfba94d4f29edfadad72bab",
+        "shared_depth_sha256": "4bb02884d4f2925181fa3a83368c6c373ad5c8ae00b4e6153a1b00b0fba07132"
+      },
+      "roof": {
+        "parent_color_sha256": "92dae42bce7e9cc72e567ba242ca7d57b2df0247ddf59ace396b93b8dde3b85f",
+        "fitted_color_sha256": "b24e611c3c0ab3b16b7b362d989e80f7b13fc964df47e33869577ee05aa1b851",
+        "shared_depth_sha256": "54eedc00346898772b1f2e4adeb16ce5f5e70955f131e148d437db7f0f772075",
+        "before_capture_sha256": "dc08c3a2879c1ff28377d0fad5510c82cfc835efaf0e9c6c0fdf56dab2ab2376",
+        "fitted_capture_sha256": "c93315f0b6e407bfef123391275406b7d1acb1abec8f7ec0040e07a0d3db644b"
+      },
+      "roof-survey": {
+        "parent_color_sha256": "9b29c17252502c40f213cdee1c8bb891f4f8327dc46a55898efa45dd7d1f7674",
+        "fitted_color_sha256": "745144da348fa881e47e293984664e452ef9d6095c76fa22de64cbb38a26f3a4",
+        "shared_depth_sha256": "c1c23aefe14a9ed15d0d2105453745dd8cb88b0bef874fb0b40475d17a5b0641",
+        "before_capture_sha256": "83e9ab9f6791f2d78b051e02cee79b589eb47dc2af2b200475db7e1e24fdfbc2",
+        "fitted_capture_sha256": "3920533f091ab94e32077794f1406ceae5746bcc1ec57a7252e32f640ad11d83"
+      }
+    }
+  },
+  "opengl": {
+    "parent_archive_sha256": "50801f9ed5f9b49afa685854f0ae4c6262cc0a4754f2f1cea298fff587932329",
+    "exploratory_fixed_pose_timing": {
+      "parent": {
+        "cold": [
+          350.9707
+        ],
+        "warm": [
+          8.7495,
+          7.489,
+          8.6232,
+          7.615,
+          8.6407,
+          8.6563,
+          20.8505,
+          6.5939,
+          7.6179,
+          5.5596,
+          6.5297,
+          7.5725,
+          6.5799,
+          7.599,
+          7.5844,
+          6.5242,
+          6.626,
+          6.5729
+        ],
+        "warm_p50_ms": 7.57845,
+        "warm_p95_ms": 20.8505,
+        "renderer_stats": [
+          "OpenGL NVIDIA GeForce RTX 5070/PCIe/SSE2 / 3.3.0 NVIDIA 616.64",
+          "base_upload_bytes=13985664",
+          "mip_chains=0",
+          "mip_added_rgba_bytes=0"
+        ]
+      },
+      "fitted": {
+        "cold": [
+          313.9754
+        ],
+        "warm": [
+          6.7047,
+          7.5405,
+          7.6107,
+          7.0078,
+          7.0254,
+          6.9977,
+          6.5906,
+          6.5446,
+          7.6015,
+          10.1708,
+          7.6185,
+          5.5022,
+          7.6011,
+          6.5397,
+          6.5668,
+          6.5744,
+          7.0343,
+          6.619
+        ],
+        "warm_p50_ms": 7.00275,
+        "warm_p95_ms": 10.1708,
+        "renderer_stats": [
+          "OpenGL NVIDIA GeForce RTX 5070/PCIe/SSE2 / 3.3.0 NVIDIA 616.64",
+          "base_upload_bytes=20211568",
+          "mip_chains=0",
+          "mip_added_rgba_bytes=0"
+        ]
+      }
+    },
+    "matched_frames": {
+      "study": {
+        "parent_color_sha256": "c4575f85c00cb20fb6c69134822ab682945c0b2d41addfb9f083060b3a03d63b",
+        "fitted_color_sha256": "5c718b625568349e1c32810da75e808b826b152f09837dc99c99bcbc00c951a9",
+        "shared_depth_sha256": "e9b0c7f93381f0d9ec294a015cb2ab70184b8d282e8de195ce17b95a427e8276"
+      },
+      "study-grazing": {
+        "parent_color_sha256": "30ab342b029b6c8ff008f51fd8eba5f8b07d825830fc0c1407ba27d078230481",
+        "fitted_color_sha256": "b1de7ebbd1af615758e341332a2a9e8217e74ae10d4abe8fe1e98613e5cef75c",
+        "shared_depth_sha256": "c2ab7a06bc0e66483aa0d8707397b7b9202a0a0692a307ea4e1ec2807cbc601a"
+      },
+      "dormitory": {
+        "parent_color_sha256": "00fb75a23787c7bf1638d1f606d0cf8478ae271d287ce3f72c42af9b00e68ffa",
+        "fitted_color_sha256": "094e887b8f059ceb9402a72fedce75fc316a805a2defc359ba214d8d00a62974",
+        "shared_depth_sha256": "4d13774fe3c4691aecccc6eb06c9e50e2a59732907c3b4bae2469fcbb233165c"
+      },
+      "student-shower": {
+        "parent_color_sha256": "c701f0d28183670fc751609a4180f25ab9275192702a1601af18470af7a5ffa0",
+        "fitted_color_sha256": "5b453604e9cfa0c4ff6a4b981bf5abd879df2d6078f987cfd30d33ca8eeeb659",
+        "shared_depth_sha256": "0974fc62bd9c4391e0e6259ceedc372f268ff236036fd60ab36c67c4cf6daa7c"
+      },
+      "student-wc": {
+        "parent_color_sha256": "a626a4b2fd48cdf847f2e75520515fba02e43b2f0aedd2ca5df30805dd0abffe",
+        "fitted_color_sha256": "275251a380e128538add3e01417fa628cc7262eb937621da7f1c1b5fcd9a1359",
+        "shared_depth_sha256": "4da85a70b2397cb8d3c19aaffeabdd8f727dd2d3e74b49b985a5dc76ffb272ac"
+      },
+      "student-change": {
+        "parent_color_sha256": "5c4e8463a06ee70aee8b8876575d38b68c18ad09adfa04bb2803a4ead69913a1",
+        "fitted_color_sha256": "c8e49195a96e7627bf6ad3b1f44b9f017b8d2a23bad482107f9b64dccea4e611",
+        "shared_depth_sha256": "9c2c69ca7e1487e0a5c0245ca9393eac941c7e91bb70e13c6a726e0a84eaeb40"
+      },
+      "visitor-wc": {
+        "parent_color_sha256": "9a0b5120dc9aab47c5500814f2bae6a63783d25c92e8c361d3e993f26568c530",
+        "fitted_color_sha256": "d1bbe05adf659edc03e2ad97ff3c03fb1634e27c0d9aae1a386408313ad4f119",
+        "shared_depth_sha256": "948a90f5dafb6350ec7aaac77cdd9e1a71459a0a6a6ba0999e127676f4e74c18"
+      },
+      "cloister": {
+        "parent_color_sha256": "c2fc19c074f7de086bd02d388d92b4916a9f0a52f8d7eb0b727fd029814660bc",
+        "fitted_color_sha256": "8ebbc39c22021eda0a3994f11a6caaf7a2225430d05474db24538c0000221e41",
+        "shared_depth_sha256": "33ea5a382fadda7a81498f93ad23b17ca8bd56bfb315d29072511b455f56f94b"
+      },
+      "reception": {
+        "parent_color_sha256": "0d06f79b3d860e28f60367e0287c98b8995a5203b79d92b45b19f76834320198",
+        "fitted_color_sha256": "3fadd29c35482757514056c6e39adcca16d0811e4ee7262f6cb771b2757d6b6e",
+        "shared_depth_sha256": "49afaf6d72ae8c4c340b56cbce6492326f82aac34d46c0e00028804d22578de9"
+      },
+      "facade": {
+        "parent_color_sha256": "809a4879dbacd8c38f257326d0059a88cdf761c16b1502999ad4ff197704c16e",
+        "fitted_color_sha256": "1908b6d0e7c5e6c1b2a12a2f89f5e3b0aec8ced6937787ca4d8c3e198e3c2d33",
+        "shared_depth_sha256": "9562a4dfe47fe1522e6a2e145f57b4608a93d3f2150375fd9cf2416f6a7d8ffb"
+      },
+      "roof": {
+        "parent_color_sha256": "322729c8913a4cd82c8c3e488feaeee9f2bf877f5af4d7c3062deb6c24e49560",
+        "fitted_color_sha256": "165eda0a41a519d61718d77c9be5a87b6fcd645607d46d9af09f9d2b1a05ee06",
+        "shared_depth_sha256": "096e6b478911ccec4c0a8965a5b2a3565cc577f20c38eb296a354cb7bff2342c"
+      },
+      "roof-survey": {
+        "parent_color_sha256": "ab7de437ea9f99ba5b6676781ec3ceebdf04c634c0904c6e6a83077cd6955d8c",
+        "fitted_color_sha256": "41af7f7ece45c6e5326b8f2df09c9c03e9dee37a310d82f99e6a56115096626e",
+        "shared_depth_sha256": "6b6920b1a5de5bb0ccc35e34faf74e591937e5b9d18240ed68534b842224b46d"
+      }
+    }
+  }
+}

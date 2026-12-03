@@ -1,0 +1,15 @@
+named Town Road archive
+Exception in thread "main" java.lang.AssertionError: Insufficient authored candidates church
+	at org.beckenburg.HidingBudgetTest.check(HidingBudgetTest.java:5)
+	at org.beckenburg.HidingBudgetTest.main(HidingBudgetTest.java:12)
+church signed=b334b7383204d24e097ab9d12d33153aeecd81c8a197a7cf232463bf5fbc60ac-83e48f50d0b9c1e9 candidates=1 maximum=3
+wld-16 signed=2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284 candidates=3 maximum=3
+PASS Eight Pines supported hiding, 101 monotonic settings, zero cover
+
+ordinary Town Road archive
+Exception in thread "main" java.lang.AssertionError: Insufficient authored candidates church
+	at org.beckenburg.HidingBudgetTest.check(HidingBudgetTest.java:5)
+	at org.beckenburg.HidingBudgetTest.main(HidingBudgetTest.java:12)
+church signed=b334b7383204d24e097ab9d12d33153aeecd81c8a197a7cf232463bf5fbc60ac-83e48f50d0b9c1e9 candidates=1 maximum=3
+wld-16 signed=c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284 candidates=3 maximum=3
+PASS Eight Pines supported hiding, 101 monotonic settings, zero cover

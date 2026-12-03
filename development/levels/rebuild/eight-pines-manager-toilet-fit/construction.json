@@ -1,0 +1,51 @@
+{
+  "predecessor_archive_sha256": "e6e86010f78831a7d920aa354d195a81485a4f344e88586abfb0ee593f76caf3",
+  "predecessor_files": {
+    "motor-lodge-manager-story.glb": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+    "motor-lodge-manager-story.hcs2": "41c438f82c533ac85a9c8a32bab954af998409532bad69a017efc4edf7a28071",
+    "runtime-input.tsv": "0818b7c811dfe0f3f28c7f3b0bd1f8f6b34f905607eb35237d0abeba6c7e4ff2",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "original_asset": "toilet_mp_1",
+  "original_asset_sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+  "moved_node": "Eight Pines manager bath toilet",
+  "faces": 750,
+  "unchanged_collision_components": 483,
+  "translation_m": [
+    0.05575,
+    0.0,
+    -0.0295
+  ],
+  "pivot_before_m": [
+    11.3,
+    0.23454,
+    40.84325
+  ],
+  "pivot_after_m": [
+    11.35575,
+    0.23454,
+    40.81375
+  ],
+  "before": {
+    "lid_to_wall_m": 0.02979278564453125,
+    "waste_into_wall_m": 0.004993438720703125,
+    "pedestal_below_tile_m": 0.004004694613740867,
+    "bowl_to_partition_m": 0.5822334289550781,
+    "basin_gap_m": 0.1587991714477539,
+    "shower_gap_m": 0.2702980041503906
+  },
+  "after": {
+    "lid_to_wall_m": 0.000293731689453125,
+    "waste_into_wall_m": 0.03449249267578125,
+    "pedestal_below_tile_m": 0.004004694613740867,
+    "bowl_to_partition_m": 0.6117324829101562,
+    "basin_gap_m": 0.21454906463623047,
+    "shower_gap_m": 0.21454811096191406
+  },
+  "signed": {
+    "motor-lodge-manager-toilet-fit.glb": "268694524a91ea89805126bb94a1a07e78015d38325ce5e93fa8e4a37223ed0e",
+    "motor-lodge-manager-toilet-fit.hcs2": "cdf69bde37d60545a1034075f0873dd404d2728533265221c6ce1c951925182a",
+    "runtime-input.tsv": "b867d91aeb184c6724d6a3a5e8ddeac96ca8ec6a9065c89856838c8ef59a5f83",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  }
+}

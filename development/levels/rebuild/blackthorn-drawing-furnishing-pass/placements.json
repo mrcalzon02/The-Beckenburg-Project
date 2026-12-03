@@ -1,0 +1,415 @@
+{
+  "status": "Three table-facing visitor chairs replace the backwards memorial seat rough",
+  "baseline": {
+    "development/levels/rebuild/blackthorn-dining-furnishing-pass/blackthorn-servants-and-dining.blend": "49bd35fc4e66f496b67dfbe67be147dc4ef383b754b56df87b9f29642a6776d8",
+    "development/levels/rebuild/blackthorn-dining-furnishing-pass/blackthorn-servants-and-dining.glb": "a010d17cb436f3f55b8b108a54b55d8c39f8d788b4560f37627ada2ff7a66f31",
+    "development/levels/rebuild/blackthorn-dining-furnishing-pass/blackthorn-servants-and-dining.hcs2": "6f8a45bc7ff7cc3cb0869af3a19876e2e872f5b11035a4b4e99975df59e7a436",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/authored-layout.json": "941b29b1bfeabb850ad28bd96eb61d6f45fc618289c13542773239f01630b2e6"
+  },
+  "output_sha256": {
+    "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.blend": "81dbd9bfb62d960fa657380bc176730d9e49bc0a5aec1562e92a212213a2f5b4",
+    "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.glb": "9f162769bf0200be54f02b8d4d175354443d9769dd8ab2e2a77f1c8e9e5652b5",
+    "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.hcs2": "7dbe175bc68a0124d8547640836b0682b122bda004bcd95651c4739972dcd4b1",
+    "development/levels/rebuild/blackthorn-drawing-furnishing-pass/source-hashes.tsv": "95a008a2d7ab481296879f065eca92059aea9eeefdf630997dcaca3aecac71da"
+  },
+  "retained_records": 699,
+  "removed_record": "549:level_blockout_mortuary_viewing_seat.001",
+  "removed_rough_orientation": {
+    "old_node": "level_blockout_mortuary_viewing_seat.001",
+    "placement_id": "MANSION:drawing:1:0",
+    "chair_front_world_xz": [
+      0,
+      1
+    ],
+    "actual_backrest_z_m": [
+      37.279999,
+      37.370003
+    ],
+    "actual_seat_nose_z_m": 37.865002,
+    "actual_pedestal_z_m": [
+      36.16,
+      36.810001
+    ]
+  },
+  "added_render_collision_meshes": 6,
+  "placements": [
+    {
+      "name": "reception table",
+      "at": [
+        10.95,
+        0,
+        43.1
+      ],
+      "parts": [
+        "Blackthorn drawing reception table 01"
+      ],
+      "closest_route": "L07",
+      "closest_route_centre_m": 2.24,
+      "asset": "coffee_table_1",
+      "sha256": "45ca5f3d1a2ff6e621d514b34ec1f2f476bedaa5c125482eae0f3f60886d675c",
+      "bounds": [
+        [
+          10.139999,
+          0.0,
+          42.789997
+        ],
+        [
+          11.76,
+          0.66,
+          43.41
+        ]
+      ],
+      "pivot": [
+        10.949997901916504,
+        -1.8531864043325186e-08,
+        43.099998474121094
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "north visitor chair",
+      "at": [
+        10.95,
+        0,
+        41.42
+      ],
+      "parts": [
+        "Blackthorn drawing north visitor chair 01"
+      ],
+      "closest_route": "L09",
+      "closest_route_centre_m": 2.302547,
+      "asset": "armchair_1",
+      "sha256": "a9c0fcc00ddaca7089c3b547ede695a665f98c16c193674af9fe95b66c659597",
+      "bounds": [
+        [
+          10.202547,
+          0.0,
+          40.92498
+        ],
+        [
+          11.697453,
+          1.066523,
+          41.91502
+        ]
+      ],
+      "pivot": [
+        10.949999809265137,
+        -3.801252645985187e-09,
+        40.92498016357422
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "south visitor chair",
+      "at": [
+        10.95,
+        0,
+        44.8
+      ],
+      "parts": [
+        "Blackthorn drawing south visitor chair 01"
+      ],
+      "closest_route": "L07",
+      "closest_route_centre_m": 2.646637,
+      "asset": "armchair_1",
+      "sha256": "a9c0fcc00ddaca7089c3b547ede695a665f98c16c193674af9fe95b66c659597",
+      "bounds": [
+        [
+          10.202548,
+          0.0,
+          44.304977
+        ],
+        [
+          11.697453,
+          1.066523,
+          45.295017
+        ]
+      ],
+      "pivot": [
+        10.949999809265137,
+        -3.801252645985187e-09,
+        45.29501724243164
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "west visitor chair",
+      "at": [
+        8.95,
+        0,
+        43.1
+      ],
+      "parts": [
+        "Blackthorn drawing west visitor chair 01"
+      ],
+      "closest_route": "L07",
+      "closest_route_centre_m": 4.55498,
+      "asset": "armchair_1",
+      "sha256": "a9c0fcc00ddaca7089c3b547ede695a665f98c16c193674af9fe95b66c659597",
+      "bounds": [
+        [
+          8.454979,
+          0.0,
+          42.352547
+        ],
+        [
+          9.44502,
+          1.066523,
+          43.84745
+        ]
+      ],
+      "pivot": [
+        8.454980850219727,
+        -3.801252645985187e-09,
+        43.099998474121094
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "name": "cup for north chair",
+      "at": [
+        10.61,
+        0.6606000262260437,
+        43.03
+      ],
+      "parts": [
+        "Blackthorn drawing cup for north chair 01"
+      ],
+      "closest_route": "L07",
+      "closest_route_centre_m": 3.327736,
+      "asset": "level_loose_mug_worn",
+      "sha256": "449cdc544ed7304630ad63a128acabb03d8fb3b85182abdb04d7b50c90d3320a",
+      "bounds": [
+        [
+          10.547734,
+          0.6606,
+          42.972919
+        ],
+        [
+          10.672264,
+          0.7726,
+          43.087078
+        ]
+      ],
+      "pivot": [
+        10.597552299499512,
+        0.6606000065803528,
+        43.037261962890625
+      ],
+      "yaw": 0.7,
+      "scale": 1,
+      "support": [
+        "Blackthorn drawing reception table 01"
+      ]
+    },
+    {
+      "name": "cup for south chair",
+      "at": [
+        11.24,
+        0.6606000858306885,
+        43.17
+      ],
+      "parts": [
+        "Blackthorn drawing cup for south chair 01"
+      ],
+      "closest_route": "L07",
+      "closest_route_centre_m": 2.701912,
+      "asset": "level_loose_mug_worn",
+      "sha256": "449cdc544ed7304630ad63a128acabb03d8fb3b85182abdb04d7b50c90d3320a",
+      "bounds": [
+        [
+          11.179647,
+          0.6606,
+          43.11058
+        ],
+        [
+          11.300352,
+          0.7726,
+          43.229412
+        ]
+      ],
+      "pivot": [
+        11.229641914367676,
+        0.6606000661849976,
+        43.16057586669922
+      ],
+      "yaw": -0.77,
+      "scale": 1,
+      "support": [
+        "Blackthorn drawing reception table 01"
+      ]
+    }
+  ],
+  "working_faces": [
+    {
+      "chair": "north visitor chair",
+      "mesh": "Blackthorn drawing north visitor chair 01",
+      "world_front_xz": [
+        0.0,
+        1.0
+      ],
+      "measured_back_projection_m": -0.260408,
+      "measured_front_projection_m": 0.478945,
+      "working_path": [
+        [
+          14.0,
+          0,
+          43.0
+        ],
+        [
+          12.18,
+          0,
+          42.34
+        ],
+        [
+          10.95,
+          0,
+          42.34
+        ]
+      ],
+      "supported_reach_target": [
+        10.95,
+        0.66,
+        42.889999
+      ],
+      "horizontal_reach_m": 0.55
+    },
+    {
+      "chair": "south visitor chair",
+      "mesh": "Blackthorn drawing south visitor chair 01",
+      "world_front_xz": [
+        0.0,
+        -1.0
+      ],
+      "measured_back_projection_m": -0.260406,
+      "measured_front_projection_m": 0.478947,
+      "working_path": [
+        [
+          14.0,
+          0,
+          43.0
+        ],
+        [
+          12.18,
+          0,
+          43.87
+        ],
+        [
+          10.95,
+          0,
+          43.87
+        ]
+      ],
+      "supported_reach_target": [
+        10.95,
+        0.66,
+        43.310001
+      ],
+      "horizontal_reach_m": 0.56
+    },
+    {
+      "chair": "west visitor chair",
+      "mesh": "Blackthorn drawing west visitor chair 01",
+      "world_front_xz": [
+        1.0,
+        0.0
+      ],
+      "measured_back_projection_m": -0.260406,
+      "measured_front_projection_m": 0.478945,
+      "working_path": [
+        [
+          14.0,
+          0,
+          43.0
+        ],
+        [
+          12.18,
+          0,
+          42.34
+        ],
+        [
+          9.8,
+          0,
+          42.34
+        ],
+        [
+          9.8,
+          0,
+          43.1
+        ]
+      ],
+      "supported_reach_target": [
+        10.27,
+        0.66,
+        43.099998
+      ],
+      "horizontal_reach_m": 0.47
+    }
+  ],
+  "door_lanes": [
+    {
+      "id": "L07",
+      "a": "hall",
+      "b": "drawing",
+      "axis": "x",
+      "points": [
+        [
+          24.0,
+          0,
+          40.0
+        ],
+        [
+          20,
+          0,
+          40
+        ],
+        [
+          14.0,
+          0,
+          43.0
+        ]
+      ],
+      "threshold": [
+        20,
+        0,
+        40
+      ]
+    },
+    {
+      "id": "L09",
+      "a": "library",
+      "b": "drawing",
+      "axis": "z",
+      "points": [
+        [
+          14.0,
+          0,
+          30.0
+        ],
+        [
+          14,
+          0,
+          36
+        ],
+        [
+          14.0,
+          0,
+          43.0
+        ]
+      ],
+      "threshold": [
+        14,
+        0,
+        36
+      ]
+    }
+  ]
+}

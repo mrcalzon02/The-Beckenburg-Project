@@ -1,0 +1,31 @@
+{
+  "source": "290c0f43 exact published laundry map",
+  "seam_z": 72.0,
+  "seam_vertices": 32,
+  "atlas": [
+    -4.0,
+    72.0,
+    67.0,
+    98.0
+  ],
+  "atlas_dimensions": [
+    1536,
+    640
+  ],
+  "bank_rows": 19,
+  "new_bank_triangles": 1116,
+  "max_ground_y_m": 5.145600814015651,
+  "retained_and_clipped": {
+    "components_exact": 277,
+    "terrain_triangles_exact": 3681,
+    "nonwalkable_natural_bank_triangles": 830,
+    "terrain_candidate_triangles": 4797,
+    "terrain_source_triangles": 4177
+  },
+  "signed": {
+    "motor-lodge-south-bank.glb": "4a33772ca6e18d8f6823a32ed67bfe8fda5da7393bf2719baaa7e55e8513a1b0",
+    "motor-lodge-south-bank.hcs2": "35bbc67dd8bea8bfb498d3df35192e308933006de46b6c164f7ec934e7706687",
+    "runtime-input.tsv": "9dd6ac4c5a7d19f7489438df9cec95f27b35dd4b9f7789a50c881b3cb97db99a",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  }
+}

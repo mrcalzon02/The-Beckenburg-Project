@@ -1,0 +1,86 @@
+[
+  {
+    "variant": "before-final",
+    "scene": "center-lamp.png",
+    "sha256": "2305e5c94a7057a192e6cdd2f04bfce4f1816ab0d22f031cc1f162555b777516",
+    "bytes": 25091
+  },
+  {
+    "variant": "before-final",
+    "scene": "service-center-crouched.png",
+    "sha256": "160618d5ec90f9fd8992d4932f84f0364a70e98a26bbef560bb4609c09ce71d2",
+    "bytes": 3931
+  },
+  {
+    "variant": "before-final",
+    "scene": "service-center.png",
+    "sha256": "05f1b4042730676c6c9e4d01aaac6cce1c1b8e9a20e6e27fbd6af4a5a4a0038c",
+    "bytes": 4548
+  },
+  {
+    "variant": "before-final",
+    "scene": "service-loop.png",
+    "sha256": "a2c9750cefda2d89dc16de73bce5b5a3c7e24247fa64f89e91f8ce881e681a2c",
+    "bytes": 46944
+  },
+  {
+    "variant": "before-final",
+    "scene": "service-north.png",
+    "sha256": "72f3b4f975d09a9b3f763a673572e135a3a4c66f0c15a1448f216875cedd1ae2",
+    "bytes": 5962
+  },
+  {
+    "variant": "before-final",
+    "scene": "service-south-crouched.png",
+    "sha256": "685208ce8da4c1305d784dcb9b2121a87eb737e6d4524c3da6d453f14a43f0e6",
+    "bytes": 4930
+  },
+  {
+    "variant": "before-final",
+    "scene": "service-south.png",
+    "sha256": "37aaba44bf2a924a227c127247a12f925385e33b04a1c970866a9cf04b9cd784",
+    "bytes": 6014
+  },
+  {
+    "variant": "fitted-v3",
+    "scene": "center-lamp.png",
+    "sha256": "cebadeebd899b745fb9b4fe042a0ef7657b2f3b7d16eb0d99724a1e67382aa7d",
+    "bytes": 229767
+  },
+  {
+    "variant": "fitted-v3",
+    "scene": "service-center-crouched.png",
+    "sha256": "bc97c2967d1e83cc2e4a8f72df84051109fd73549ef50f4c2bcc88a803525cd1",
+    "bytes": 105781
+  },
+  {
+    "variant": "fitted-v3",
+    "scene": "service-center.png",
+    "sha256": "1125fb1be1ab6208af2c9b3779e06425197ac3f8986a99062aa504b7d67a9d70",
+    "bytes": 104095
+  },
+  {
+    "variant": "fitted-v3",
+    "scene": "service-loop.png",
+    "sha256": "c34e031f18d8709088fd262a2a173fd7f2689af9aa920f19de0c82dd0e1ec850",
+    "bytes": 142723
+  },
+  {
+    "variant": "fitted-v3",
+    "scene": "service-north.png",
+    "sha256": "bf2cc25565e0c1832e8379be9f49a20fea9b9baec0fb33b5eaa4bb993e52e859",
+    "bytes": 153601
+  },
+  {
+    "variant": "fitted-v3",
+    "scene": "service-south-crouched.png",
+    "sha256": "e7b8e728933fb6fa81470f13293b1994b4495f597379e267db04fc915bc9a011",
+    "bytes": 147319
+  },
+  {
+    "variant": "fitted-v3",
+    "scene": "service-south.png",
+    "sha256": "05fe0d700a4627d7d2a336c3ac06c795b87d356360e8babebc2827b6581d164d",
+    "bytes": 151857
+  }
+]

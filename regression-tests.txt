@@ -329,6 +329,7 @@ MergedMaterialMetadataTest
 BlackpineLightingTest
 BlackpineDeckDepthTest
 OpticalEvidenceTest
+MorrowNativeAuthoringTest
 HandheldSurfaceOcclusionTest
 LanOpticalEvidenceNetworkTest
 HollowCreekFacilitiesAssetTest
@@ -402,7 +403,7 @@ SourceImageSharingTest
 HouseEncounterTest
 HouseEncounterSessionTest
 HouseEncounterNetworkTest
-HouseDefaultPromotionTest
+PinesRegisterEncounterTest
 LevelAuthoringRecoveryTest
 CastleWorldTerrainTest
 CastleCellarConstructionTest

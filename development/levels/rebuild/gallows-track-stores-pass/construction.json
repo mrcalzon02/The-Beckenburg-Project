@@ -1,0 +1,72 @@
+{
+  "base": {
+    "blend": "d99691887161d3c1c35850138ac89de17d50563e9d9007ff948a39060e691178",
+    "glb": "2dfd13e282cad531908f8efaea9e456c7eec0b780f23dc8321955074b8863c78",
+    "hcs2": "7985938b07ea8512b6b80c6503c395bfb228f06e92a97ae48e7ce75c9f6307ea"
+  },
+  "assets": {
+    "development/levels/primitive-props-v1/models/level_blockout_rail_signal_relay_box.glb": "89bf549996d99d18efe52ef4146d80ff2f1c094654761ff149c4614cd0d9e635",
+    "development/levels/primitive-props-v1/models/level_blockout_rail_trackside_toolbox.glb": "5bcefd30fef8cea1d74d4bdbc2f8fde1a2ccacbf2c95494baf36e51d1e31a1e0"
+  },
+  "signed": {
+    "railway-stores.glb": "f2131f19ceb0fc18b393d12f5a23ade6a2ee25d00cab069798460a113270f9f1",
+    "railway-stores.hcs2": "fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79",
+    "runtime-input.tsv": "d7388cfb66dfa42dcf2e428f48572ca825f14b6a54cee7a1dbd863c73c4cd0cb",
+    "door-schedule.tsv": "30a07bda149d1ad338cc43e82b03cbf0c3472e3f392ba3ad0ea49040a510445c"
+  },
+  "visual": {
+    "original_binary_bytes_preserved": 9251360,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      131
+    ]
+  },
+  "kept_hcs_records": 320,
+  "floor_fits": [
+    {
+      "name": "Gallows fitted rail-tool chest",
+      "bounds": [
+        [
+          54.25,
+          0.0,
+          16.309
+        ],
+        [
+          55.540001,
+          0.747,
+          17.020021
+        ]
+      ],
+      "floor_support_contacts": 8
+    },
+    {
+      "name": "Gallows disconnected points relay spare",
+      "bounds": [
+        [
+          59.825001,
+          0.0,
+          16.5
+        ],
+        [
+          61.094997,
+          1.46,
+          17.379999
+        ]
+      ],
+      "floor_support_contacts": 8
+    }
+  ],
+  "working_stock": [
+    [
+      57.485001,
+      0.923,
+      17.356501
+    ],
+    [
+      57.9725,
+      0.937,
+      17.553499
+    ]
+  ],
+  "native_images": 54
+}

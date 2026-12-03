@@ -1,0 +1,1775 @@
+{
+  "source": {
+    "measured-architecture.glb": "b36682e0165a6d75eff1ddade636f268ed896a6ac18043b478a12d1aaa20bab7",
+    "measured-architecture.hcs2": "e40251ef006a4ed3dfbd64e3e5c1951ecf73793e931cc082fba29b0b4a57d142",
+    "runtime-input.tsv": "046f08253612494ad54da8ba3b68d8ccd2a87bc4c10a9d89ef597cc8e602e37d",
+    "door-schedule.tsv": "5341c63f640c5ac2362c687bcd071524f7480122df68692c2a6eeaa5d4d93ace",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "measured-architecture.glb": "8102848778a0d45801defa2ae5371e7b908a2d5e9f8c8cb3883bf61c4792e396",
+    "measured-architecture.hcs2": "e40251ef006a4ed3dfbd64e3e5c1951ecf73793e931cc082fba29b0b4a57d142",
+    "runtime-input.tsv": "046f08253612494ad54da8ba3b68d8ccd2a87bc4c10a9d89ef597cc8e602e37d",
+    "door-schedule.tsv": "5341c63f640c5ac2362c687bcd071524f7480122df68692c2a6eeaa5d4d93ace",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "concept_sha256": "fea8b478e6d8e0368b9c8b2972747421eaca2f441d593bb451939003297b761d",
+  "fit_from_furniture_footprints": 23,
+  "floor_bounds": {
+    "house ground": [
+      [
+        11.7,
+        9.7,
+        26.3,
+        28.3
+      ],
+      [
+        832,
+        1056
+      ],
+      0
+    ],
+    "house upper": [
+      [
+        11.7,
+        9.7,
+        26.3,
+        28.3
+      ],
+      [
+        768,
+        960
+      ],
+      3
+    ],
+    "root cellar": [
+      [
+        11.7,
+        9.7,
+        26.3,
+        28.3
+      ],
+      [
+        512,
+        672
+      ],
+      -3
+    ],
+    "barn ground": [
+      [
+        30.7,
+        8.7,
+        43.3,
+        24.3
+      ],
+      [
+        512,
+        640
+      ],
+      0
+    ],
+    "barn loft": [
+      [
+        30.7,
+        8.7,
+        43.3,
+        24.3
+      ],
+      [
+        448,
+        544
+      ],
+      3
+    ],
+    "washhouse and workshop": [
+      [
+        26.7,
+        25.7,
+        39.3,
+        33.3
+      ],
+      [
+        576,
+        352
+      ],
+      0
+    ]
+  },
+  "measurements": {
+    "source_binary_bytes_retained": 5620552,
+    "retained_node_transforms": 842,
+    "modified_architecture_nodes": [
+      "Floor mudroom",
+      "Header mudroom W",
+      "Floor parlour",
+      "Header parlour N",
+      "Wall parlour S",
+      "Wall parlour W",
+      "Floor dining",
+      "Header dining N",
+      "Wall dining W",
+      "Floor kitchen",
+      "Header kitchen N",
+      "Wall kitchen W",
+      "Floor pantry",
+      "Wall pantry N",
+      "Wall pantry S",
+      "Wall pantry W",
+      "Header pantry E",
+      "Floor prep",
+      "Floor cleaner",
+      "Ceiling cap cleaner",
+      "Wall cleaner N",
+      "Wall cleaner E",
+      "Floor barn-aisle",
+      "Ceiling cap barn-aisle",
+      "Header barn-aisle W.001",
+      "Header barn-aisle E",
+      "Floor stall-a",
+      "Ceiling cap stall-a",
+      "Wall stall-a N",
+      "Wall stall-a S",
+      "Wall stall-a W",
+      "Floor stall-b",
+      "Ceiling cap stall-b",
+      "Floor feed",
+      "Floor equipment",
+      "Ceiling cap equipment",
+      "Wall equipment N",
+      "Wall equipment E",
+      "Floor repair",
+      "Ceiling cap repair",
+      "Header repair N",
+      "Wall repair W",
+      "Header repair E",
+      "Header repair E.002",
+      "Floor parts",
+      "Ceiling cap parts",
+      "Wall parts N",
+      "Wall parts S",
+      "Wall parts E",
+      "Floor work-store",
+      "Ceiling cap work-store",
+      "Wall work-store S",
+      "Wall work-store E",
+      "Floor laundry",
+      "Ceiling cap laundry",
+      "Wall laundry N.001",
+      "Header laundry N",
+      "Floor upper-hall",
+      "Ceiling cap upper-hall",
+      "Wall upper-hall N",
+      "Wall upper-hall S",
+      "Header upper-hall W",
+      "Header upper-hall W.002",
+      "Header upper-hall W.004",
+      "Header upper-hall E.002",
+      "Header upper-hall E.004",
+      "Floor wc",
+      "Ceiling cap wc",
+      "Wall wc S",
+      "Wall wc E",
+      "Floor wash",
+      "Ceiling cap wash",
+      "Wall wash S",
+      "Wall wash E",
+      "Floor parents",
+      "Ceiling cap parents",
+      "Wall parents N",
+      "Wall parents S",
+      "Wall parents W",
+      "Floor children",
+      "Ceiling cap children",
+      "Wall children N",
+      "Wall children W",
+      "Floor linen",
+      "Ceiling cap linen",
+      "Wall linen N",
+      "Wall linen W",
+      "Ceiling cap hayloft",
+      "Wall hayloft N",
+      "Wall hayloft S",
+      "Wall hayloft W",
+      "Floor cellar-landing",
+      "Wall cellar-landing S",
+      "Header cellar-landing W",
+      "Wall cellar-landing E",
+      "Floor root-store",
+      "Header root-store N",
+      "Wall root-store S",
+      "Wall root-store W",
+      "Floor preserves",
+      "Wall preserves N",
+      "Wall preserves W",
+      "Flat route shell Wall mudroom W",
+      "Flat route shell Wall mudroom W.001",
+      "Flat route shell Wall mudroom E",
+      "Flat route shell Wall parlour N",
+      "Flat route shell Wall parlour N.001",
+      "Flat route shell Wall dining N",
+      "Flat route shell Wall dining N.001",
+      "Flat route shell Wall kitchen N",
+      "Flat route shell Wall kitchen N.001",
+      "Flat route shell Wall pantry E",
+      "Flat route shell Wall pantry E.001",
+      "Flat route shell Wall prep S",
+      "Flat route shell Wall prep E",
+      "Flat route shell Wall cleaner W",
+      "Flat route shell Wall barn-aisle W",
+      "Flat route shell Wall barn-aisle E",
+      "Flat route shell Wall stall-a E.001",
+      "Flat route shell Wall equipment W.001",
+      "Flat route shell Wall repair N",
+      "Flat route shell Wall repair N.001",
+      "Flat route shell Wall repair E",
+      "Flat route shell Wall repair E.001",
+      "Flat route shell Wall repair E.002",
+      "Flat route shell Wall parts W.001",
+      "Flat route shell Wall work-store W",
+      "Flat route shell Wall laundry N",
+      "Flat route shell Wall laundry W",
+      "Flat route shell Wall upper-hall W",
+      "Flat route shell Wall upper-hall W.001",
+      "Flat route shell Wall upper-hall W.002",
+      "Flat route shell Wall upper-hall W.003",
+      "Flat route shell Wall upper-hall E.002",
+      "Flat route shell Wall upper-hall E.003",
+      "Flat route shell Wall wc W",
+      "Flat route shell Wall wc W.001",
+      "Flat route shell Wall wash W",
+      "Flat route shell Wall parents E",
+      "Flat route shell Wall children E",
+      "Flat route shell Wall children E.001",
+      "Flat route shell Wall linen E.001",
+      "Flat route shell Wall cellar-landing W",
+      "Flat route shell Wall cellar-landing W.001",
+      "Flat route shell Wall root-store N",
+      "Flat route shell Wall root-store N.001",
+      "house roof west",
+      "house roof east",
+      "house gable north",
+      "house gable south",
+      "house eave closure west",
+      "house eave closure east",
+      "barn-stalls roof west",
+      "barn-stalls roof east",
+      "barn-stalls gable north",
+      "barn-stalls gable south",
+      "barn-stalls eave closure west",
+      "barn-stalls eave closure east",
+      "barn-loft roof west",
+      "barn-loft roof east",
+      "barn-loft gable north",
+      "barn-loft gable south",
+      "barn-loft eave closure west",
+      "barn-loft eave closure east",
+      "workshop roof west",
+      "workshop roof east",
+      "workshop gable north",
+      "workshop gable south",
+      "workshop eave closure west",
+      "workshop eave closure east",
+      "FARMHOUSE bay complete plate ([20, 12, 26, 22], -3) region0",
+      "FARMHOUSE bay complete plate ([20, 12, 26, 22], 0) region0",
+      "FARMHOUSE bay complete plate ([23, 12, 26, 22], 3) region0",
+      "FARMHOUSE bay complete plate ([23, 12, 26, 22], 6) region0",
+      "FARMHOUSE bay complete plate ([39, 16, 43, 24], 0) region0",
+      "FARMHOUSE bay complete plate ([39, 16, 43, 24], 3) region0",
+      "FARMHOUSE bay complete plate ([31, 16, 39, 24], 3) region0",
+      "FARMHOUSE bay complete plate ([39, 16, 43, 24], 6) region0",
+      "FARMHOUSE bay wall ('z', 12, 20, 26, -3, 0) end region0",
+      "FARMHOUSE bay wall ('z', 22, 20, 26, -3, 0) pier0 region0",
+      "FARMHOUSE bay wall ('z', 22, 20, 26, -3, 0) lintel0 region0",
+      "FARMHOUSE bay wall ('z', 22, 20, 26, -3, 0) end region0",
+      "FARMHOUSE retained outside wall 0",
+      "FARMHOUSE retained outside wall 1",
+      "FARMHOUSE bay wall ('x', 20, 12, 22, -3, 0) end region0",
+      "FARMHOUSE bay wall ('x', 26, 12, 22, -3, 0) end region0",
+      "FARMHOUSE bay wall ('z', 12, 20, 26, 0, 3) pier0 region0",
+      "FARMHOUSE bay wall ('z', 12, 20, 26, 0, 3) lintel0 region0",
+      "FARMHOUSE bay wall ('z', 12, 20, 26, 0, 3) end region0",
+      "FARMHOUSE bay wall ('z', 22, 20, 26, 0, 3) pier0 region0",
+      "FARMHOUSE bay wall ('z', 22, 20, 26, 0, 3) lintel0 region0",
+      "FARMHOUSE bay wall ('z', 22, 20, 26, 0, 3) end region0",
+      "FARMHOUSE retained outside wall 2",
+      "FARMHOUSE retained outside wall 3",
+      "FARMHOUSE bay wall ('x', 20, 12, 22, 0, 3) pier0 region0",
+      "FARMHOUSE bay wall ('x', 20, 12, 22, 0, 3) lintel0 region0",
+      "FARMHOUSE bay wall ('x', 20, 12, 22, 0, 3) end region0",
+      "FARMHOUSE bay wall ('x', 26, 12, 22, 0, 3) end region0",
+      "FARMHOUSE bay wall ('z', 12, 23, 26, 3, 6) end region0",
+      "FARMHOUSE bay wall ('z', 22, 23, 26, 3, 6) end region0",
+      "FARMHOUSE retained outside wall 5",
+      "FARMHOUSE retained outside wall 6",
+      "FARMHOUSE bay wall ('x', 23, 12, 22, 3, 6) pier0 region0",
+      "FARMHOUSE bay wall ('x', 23, 12, 22, 3, 6) lintel0 region0",
+      "FARMHOUSE bay wall ('x', 23, 12, 22, 3, 6) end region0",
+      "FARMHOUSE bay wall ('x', 26, 12, 22, 3, 6) end region0",
+      "FARMHOUSE bay wall ('z', 16, 39, 43, 0, 3) pier0 region0",
+      "FARMHOUSE bay wall ('z', 16, 39, 43, 0, 3) lintel0 region0",
+      "FARMHOUSE bay wall ('z', 16, 39, 43, 0, 3) end region0",
+      "FARMHOUSE bay wall ('z', 24, 39, 43, 0, 3) end region0",
+      "FARMHOUSE retained outside wall 7",
+      "FARMHOUSE bay wall ('x', 39, 16, 24, 0, 3) pier0 region0",
+      "FARMHOUSE bay wall ('x', 39, 16, 24, 0, 3) lintel0 region0",
+      "FARMHOUSE bay wall ('x', 39, 16, 24, 0, 3) end region0",
+      "FARMHOUSE bay wall ('x', 43, 16, 24, 0, 3) end region0",
+      "FARMHOUSE bay wall ('z', 16, 39, 43, 3, 6) end region0",
+      "FARMHOUSE bay wall ('z', 24, 39, 43, 3, 6) end region0",
+      "FARMHOUSE bay wall ('x', 39, 16, 24, 3, 6) pier0 region0",
+      "FARMHOUSE bay wall ('x', 39, 16, 24, 3, 6) lintel0 region0",
+      "FARMHOUSE bay wall ('x', 39, 16, 24, 3, 6) end region0",
+      "FARMHOUSE bay wall ('x', 43, 16, 24, 3, 6) end region0",
+      "FARMHOUSE seated wall cap 0",
+      "FARMHOUSE seated wall cap 1",
+      "FARMHOUSE seated wall cap 2",
+      "FARMHOUSE seated wall cap 3",
+      "FARMHOUSE seated wall cap 6",
+      "FARMHOUSE seated wall cap 7",
+      "FARMHOUSE seated wall cap 8",
+      "FARMHOUSE seated wall cap 9",
+      "FARMHOUSE seated wall cap 10",
+      "FARMHOUSE seated wall cap 11",
+      "FARMHOUSE seated wall cap 12",
+      "FARMHOUSE seated wall cap 13",
+      "FARMHOUSE seated wall cap 14",
+      "FARMHOUSE seated wall cap 15",
+      "FARMHOUSE seated wall cap 16",
+      "Hollowmere Farm mudroom S facade mudroom s exterior doorway preceding pier region0",
+      "Hollowmere Farm mudroom S facade mudroom s exterior doorway lintel region0",
+      "Hollowmere Farm mudroom s exterior doorway fitted frame",
+      "Hollowmere Farm mudroom S facade end pier region0",
+      "Hollowmere Farm prep N facade prep n exterior doorway preceding pier region0",
+      "Hollowmere Farm prep N facade prep n exterior doorway lintel region0",
+      "Hollowmere Farm prep n exterior doorway fitted frame",
+      "Hollowmere Farm prep N facade end pier region0",
+      "Hollowmere Farm barn-aisle N facade barn-aisle n exterior doorway preceding pier region0",
+      "Hollowmere Farm barn-aisle N facade barn-aisle n exterior doorway lintel region0",
+      "Hollowmere Farm barn-aisle n exterior doorway fitted frame",
+      "Hollowmere Farm barn-aisle N facade end pier region0",
+      "Hollowmere Farm barn-aisle S facade barn-aisle s exterior doorway preceding pier region0",
+      "Hollowmere Farm barn-aisle S facade barn-aisle s exterior doorway lintel region0",
+      "Hollowmere Farm barn-aisle s exterior doorway fitted frame",
+      "Hollowmere Farm barn-aisle S facade end pier region0",
+      "Hollowmere Farm repair S facade repair s exterior doorway preceding pier region0",
+      "Hollowmere Farm repair S facade repair s exterior doorway lintel region0",
+      "Hollowmere Farm repair s exterior doorway fitted frame",
+      "Hollowmere Farm repair S facade end pier region0",
+      "Hollowmere Farm laundry S facade laundry s exterior doorway preceding pier region0",
+      "Hollowmere Farm laundry S facade laundry s exterior doorway lintel region0",
+      "Hollowmere Farm laundry s exterior doorway fitted frame",
+      "Hollowmere Farm laundry S facade end pier region0"
+    ],
+    "rebound_triangles_by_material": {
+      "Beckenburg site finish / Hollowmere / barn and washhouse split shakes": 12,
+      "Beckenburg site finish / Hollowmere / barn ground": 12,
+      "Beckenburg site finish / Hollowmere / barn loft": 16,
+      "Beckenburg site finish / Hollowmere / barn sawn boards": 822,
+      "Beckenburg site finish / Hollowmere / faded bedroom distemper": 346,
+      "Beckenburg site finish / Hollowmere / house broken-coursed slate": 4,
+      "Beckenburg site finish / Hollowmere / house ground": 26,
+      "Beckenburg site finish / Hollowmere / house upper": 26,
+      "Beckenburg site finish / Hollowmere / milk paint and limewash": 412,
+      "Beckenburg site finish / Hollowmere / root cellar": 8,
+      "Beckenburg site finish / Hollowmere / root-cellar rubble": 241,
+      "Beckenburg site finish / Hollowmere / silvered clapboards": 209,
+      "Beckenburg site finish / Hollowmere / split pine ceiling lining": 90,
+      "Beckenburg site finish / Hollowmere / washhouse and workshop": 8,
+      "Beckenburg site finish / Hollowmere / weathered service siding": 378,
+      "Beckenburg site finish / Hollowmere / wheat lime plaster": 323
+    }
+  },
+  "glb_bytes": 13020700,
+  "embedded_images": 63,
+  "tangent_frames": {
+    "triangles": 2933,
+    "minimum_uv_area": 6.657387530140113e-08,
+    "minimum_absolute_handedness": 0.9999597655107283
+  },
+  "texture_bakes": {
+    "house ground": {
+      "albedo_sha256": "d8d1e102c51bd924e118779b4c7ee94bcf55030d2f3723981d5b47d3fd5ab0e0",
+      "normal_sha256": "603ce5c6e24b9dc419d0208dfdbaa54784b76dc319666daf103d1a0b6f0d3534",
+      "mip_reference": [
+        {
+          "width": 832,
+          "height": 1056,
+          "albedo_mean": 0.42278218269348145,
+          "diffuse_rms": 0.12003490328788757,
+          "minimum_normal_z": 0.9921568632125854,
+          "mean_normal_length": 1.0002273321151733
+        },
+        {
+          "width": 416,
+          "height": 528,
+          "albedo_mean": 0.42278236150741577,
+          "diffuse_rms": 0.11829691380262375,
+          "minimum_normal_z": 0.9976365566253662,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 208,
+          "height": 264,
+          "albedo_mean": 0.4227823317050934,
+          "diffuse_rms": 0.11745785176753998,
+          "minimum_normal_z": 0.9993913173675537,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 104,
+          "height": 132,
+          "albedo_mean": 0.42278236150741577,
+          "diffuse_rms": 0.11683110892772675,
+          "minimum_normal_z": 0.9998475909233093,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 52,
+          "height": 66,
+          "albedo_mean": 0.42278236150741577,
+          "diffuse_rms": 0.11622507870197296,
+          "minimum_normal_z": 0.9999744892120361,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 26,
+          "height": 33,
+          "albedo_mean": 0.42278236150741577,
+          "diffuse_rms": 0.11539939045906067,
+          "minimum_normal_z": 0.9999955296516418,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 13,
+          "height": 16,
+          "albedo_mean": 0.42315325140953064,
+          "diffuse_rms": 0.11489862203598022,
+          "minimum_normal_z": 0.9999995231628418,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 6,
+          "height": 8,
+          "albedo_mean": 0.42351385951042175,
+          "diffuse_rms": 0.11437381058931351,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 3,
+          "height": 4,
+          "albedo_mean": 0.423513799905777,
+          "diffuse_rms": 0.11395340412855148,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 2,
+          "albedo_mean": 0.4229530394077301,
+          "diffuse_rms": 0.11346013098955154,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.4229530096054077,
+          "diffuse_rms": 0.11335873603820801,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "house upper": {
+      "albedo_sha256": "ad3742d3d327a1dc89a17f3dd3d641620165d2df6d411247a56f87597cd70fa2",
+      "normal_sha256": "1887436aede1e81e3961e969a849d1f11dcb7e5dcba71f59f6b62b73fc4c29f2",
+      "mip_reference": [
+        {
+          "width": 768,
+          "height": 960,
+          "albedo_mean": 0.46697908639907837,
+          "diffuse_rms": 0.10552269965410233,
+          "minimum_normal_z": 0.9921568632125854,
+          "mean_normal_length": 1.0001471042633057
+        },
+        {
+          "width": 384,
+          "height": 480,
+          "albedo_mean": 0.4669792354106903,
+          "diffuse_rms": 0.10382410883903503,
+          "minimum_normal_z": 0.9980814456939697,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 192,
+          "height": 240,
+          "albedo_mean": 0.4669792056083679,
+          "diffuse_rms": 0.10305269062519073,
+          "minimum_normal_z": 0.9995726943016052,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 96,
+          "height": 120,
+          "albedo_mean": 0.4669792056083679,
+          "diffuse_rms": 0.10245111584663391,
+          "minimum_normal_z": 0.9998994469642639,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 48,
+          "height": 60,
+          "albedo_mean": 0.4669792056083679,
+          "diffuse_rms": 0.10182158648967743,
+          "minimum_normal_z": 0.9999843239784241,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 24,
+          "height": 30,
+          "albedo_mean": 0.4669792056083679,
+          "diffuse_rms": 0.10090348869562149,
+          "minimum_normal_z": 0.9999979734420776,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 12,
+          "height": 15,
+          "albedo_mean": 0.4669792354106903,
+          "diffuse_rms": 0.09999047219753265,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 6,
+          "height": 7,
+          "albedo_mean": 0.4672887325286865,
+          "diffuse_rms": 0.0995083823800087,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 3,
+          "height": 3,
+          "albedo_mean": 0.4667869508266449,
+          "diffuse_rms": 0.10007249563932419,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.46675801277160645,
+          "diffuse_rms": 0.10176799446344376,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "root cellar": {
+      "albedo_sha256": "c4d7fd5091a2baaa53dcd083fb3a5c0d009a613232b938aa170d0bdcf8b1ea7b",
+      "normal_sha256": "abcd1de2fc47263ba6eea89b3e619a9c6196788f445ba169da871042b9cd7ec8",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 672,
+          "albedo_mean": 0.40764299035072327,
+          "diffuse_rms": 0.07571474462747574,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.000130534172058
+        },
+        {
+          "width": 256,
+          "height": 336,
+          "albedo_mean": 0.40764304995536804,
+          "diffuse_rms": 0.07306646555662155,
+          "minimum_normal_z": 0.9988773465156555,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 168,
+          "albedo_mean": 0.40764299035072327,
+          "diffuse_rms": 0.07145307958126068,
+          "minimum_normal_z": 0.9997549057006836,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 84,
+          "albedo_mean": 0.40764299035072327,
+          "diffuse_rms": 0.07021457701921463,
+          "minimum_normal_z": 0.999957799911499,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 42,
+          "albedo_mean": 0.40764299035072327,
+          "diffuse_rms": 0.06876601278781891,
+          "minimum_normal_z": 0.9999912977218628,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 21,
+          "albedo_mean": 0.40764302015304565,
+          "diffuse_rms": 0.06735172122716904,
+          "minimum_normal_z": 0.9999988675117493,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 10,
+          "albedo_mean": 0.40796539187431335,
+          "diffuse_rms": 0.06665079295635223,
+          "minimum_normal_z": 0.9999997615814209,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 5,
+          "albedo_mean": 0.40796539187431335,
+          "diffuse_rms": 0.06618300825357437,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 2,
+          "albedo_mean": 0.40757063031196594,
+          "diffuse_rms": 0.06603427231311798,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.40757060050964355,
+          "diffuse_rms": 0.06598319858312607,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "barn ground": {
+      "albedo_sha256": "c027341f3a416ac82702df2cb8ec9ad9e74c5fae4887b0ef83b00cee129534d6",
+      "normal_sha256": "a9a835b00f73c67c4c136bf8fed7d9bd1819d61c366f5d6095cf6852b1c764b2",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 640,
+          "albedo_mean": 0.323647677898407,
+          "diffuse_rms": 0.07976487278938293,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0008430480957031
+        },
+        {
+          "width": 256,
+          "height": 320,
+          "albedo_mean": 0.3236476480960846,
+          "diffuse_rms": 0.07835826277732849,
+          "minimum_normal_z": 0.9872143268585205,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 160,
+          "albedo_mean": 0.3236476480960846,
+          "diffuse_rms": 0.07750425487756729,
+          "minimum_normal_z": 0.9965248703956604,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 80,
+          "albedo_mean": 0.3236476182937622,
+          "diffuse_rms": 0.07690081745386124,
+          "minimum_normal_z": 0.9992982745170593,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 40,
+          "albedo_mean": 0.3236476480960846,
+          "diffuse_rms": 0.07603523880243301,
+          "minimum_normal_z": 0.9998420476913452,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 20,
+          "albedo_mean": 0.3236476480960846,
+          "diffuse_rms": 0.0745164081454277,
+          "minimum_normal_z": 0.9999507069587708,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 10,
+          "albedo_mean": 0.3236476182937622,
+          "diffuse_rms": 0.07402963191270828,
+          "minimum_normal_z": 0.9999992251396179,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 5,
+          "albedo_mean": 0.3236476182937622,
+          "diffuse_rms": 0.07290931791067123,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 2,
+          "albedo_mean": 0.3234656751155853,
+          "diffuse_rms": 0.07197748869657516,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.32346561551094055,
+          "diffuse_rms": 0.07194143533706665,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "barn loft": {
+      "albedo_sha256": "49bcce7861b8ca17eefec1967f251b9de5f002b0cb148c731f5e92d39924a5cf",
+      "normal_sha256": "974f0d14b324db9b09d054668b7b5b989af24a8ab8295e134ed89a932f8147a9",
+      "mip_reference": [
+        {
+          "width": 448,
+          "height": 544,
+          "albedo_mean": 0.37476208806037903,
+          "diffuse_rms": 0.09384758025407791,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0001530647277832
+        },
+        {
+          "width": 224,
+          "height": 272,
+          "albedo_mean": 0.37476208806037903,
+          "diffuse_rms": 0.09219994395971298,
+          "minimum_normal_z": 0.9990631937980652,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 112,
+          "height": 136,
+          "albedo_mean": 0.37476205825805664,
+          "diffuse_rms": 0.09116348624229431,
+          "minimum_normal_z": 0.9998610615730286,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 56,
+          "height": 68,
+          "albedo_mean": 0.37476202845573425,
+          "diffuse_rms": 0.09048525989055634,
+          "minimum_normal_z": 0.9999711513519287,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 28,
+          "height": 34,
+          "albedo_mean": 0.37476205825805664,
+          "diffuse_rms": 0.08973890542984009,
+          "minimum_normal_z": 0.9999958276748657,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 14,
+          "height": 17,
+          "albedo_mean": 0.37476205825805664,
+          "diffuse_rms": 0.08905453979969025,
+          "minimum_normal_z": 0.9999991655349731,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 7,
+          "height": 8,
+          "albedo_mean": 0.37491121888160706,
+          "diffuse_rms": 0.0886210948228836,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 3,
+          "height": 4,
+          "albedo_mean": 0.37572309374809265,
+          "diffuse_rms": 0.08829227089881897,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 2,
+          "albedo_mean": 0.3766293525695801,
+          "diffuse_rms": 0.08807610720396042,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.3766293525695801,
+          "diffuse_rms": 0.08802229166030884,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "washhouse and workshop": {
+      "albedo_sha256": "57d039c2797e1683f0eeeab63920fa3379e4a34e8fb258993b4fd18a96d8bed7",
+      "normal_sha256": "b42b27d0b3fe19ac8e25b948fa7b0bb5f07ea6ad030144b8a235b0e1d1f7135a",
+      "mip_reference": [
+        {
+          "width": 576,
+          "height": 352,
+          "albedo_mean": 0.4425133466720581,
+          "diffuse_rms": 0.11514551192522049,
+          "minimum_normal_z": 0.9921568632125854,
+          "mean_normal_length": 1.0002626180648804
+        },
+        {
+          "width": 288,
+          "height": 176,
+          "albedo_mean": 0.44251352548599243,
+          "diffuse_rms": 0.11264627426862717,
+          "minimum_normal_z": 0.9983213543891907,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 144,
+          "height": 88,
+          "albedo_mean": 0.4425134062767029,
+          "diffuse_rms": 0.1110607236623764,
+          "minimum_normal_z": 0.9995747208595276,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 72,
+          "height": 44,
+          "albedo_mean": 0.44251346588134766,
+          "diffuse_rms": 0.10991640388965607,
+          "minimum_normal_z": 0.9999257326126099,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 36,
+          "height": 22,
+          "albedo_mean": 0.4425134062767029,
+          "diffuse_rms": 0.10893817991018295,
+          "minimum_normal_z": 0.9999901056289673,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 18,
+          "height": 11,
+          "albedo_mean": 0.44251346588134766,
+          "diffuse_rms": 0.10718683898448944,
+          "minimum_normal_z": 0.9999982118606567,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 9,
+          "height": 5,
+          "albedo_mean": 0.4441620707511902,
+          "diffuse_rms": 0.10625533759593964,
+          "minimum_normal_z": 0.9999997019767761,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 2,
+          "albedo_mean": 0.4468669891357422,
+          "diffuse_rms": 0.10120401531457901,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.4468669891357422,
+          "diffuse_rms": 0.10015793144702911,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.4468669891357422,
+          "diffuse_rms": 0.09479017555713654,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "wheat lime plaster": {
+      "albedo_sha256": "d33f90ba4f89b6d226394ea019771f47a3d1cee1a67a7483ab746cae655cd807",
+      "normal_sha256": "c3bac81fc9835cb3e6ea866035c58c659847adb1a0926a9a7c36850fe358aecf",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.5668556094169617,
+          "diffuse_rms": 0.0991462767124176,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.00005042552948
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.5668556690216064,
+          "diffuse_rms": 0.09912180155515671,
+          "minimum_normal_z": 0.9996215105056763,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.566855788230896,
+          "diffuse_rms": 0.09908778965473175,
+          "minimum_normal_z": 0.9998442530632019,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.5668557286262512,
+          "diffuse_rms": 0.09902811795473099,
+          "minimum_normal_z": 0.9999684691429138,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.566855788230896,
+          "diffuse_rms": 0.09893892705440521,
+          "minimum_normal_z": 0.9999926090240479,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.5668557286262512,
+          "diffuse_rms": 0.09880382567644119,
+          "minimum_normal_z": 0.9999967813491821,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.5705044865608215,
+          "diffuse_rms": 0.09804843366146088,
+          "minimum_normal_z": 0.999998152256012,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.5705044865608215,
+          "diffuse_rms": 0.0976272001862526,
+          "minimum_normal_z": 0.9999995231628418,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.5745747685432434,
+          "diffuse_rms": 0.09735701978206635,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.5745747685432434,
+          "diffuse_rms": 0.09723873436450958,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "faded bedroom distemper": {
+      "albedo_sha256": "ee71ab7d4ad872c11c449f545193d438e1baafde36a04aed8d54f5be6d3b9aca",
+      "normal_sha256": "c3bac81fc9835cb3e6ea866035c58c659847adb1a0926a9a7c36850fe358aecf",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.5943019390106201,
+          "diffuse_rms": 0.03976653516292572,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.00005042552948
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.5943018794059753,
+          "diffuse_rms": 0.03970557078719139,
+          "minimum_normal_z": 0.9996215105056763,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.5943018794059753,
+          "diffuse_rms": 0.03962070867419243,
+          "minimum_normal_z": 0.9998442530632019,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.5943018794059753,
+          "diffuse_rms": 0.03947115316987038,
+          "minimum_normal_z": 0.9999684691429138,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.5943018794059753,
+          "diffuse_rms": 0.03924668952822685,
+          "minimum_normal_z": 0.9999926090240479,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.5943018794059753,
+          "diffuse_rms": 0.03890535607933998,
+          "minimum_normal_z": 0.9999967813491821,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.5979505181312561,
+          "diffuse_rms": 0.03606146574020386,
+          "minimum_normal_z": 0.999998152256012,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.5979505181312561,
+          "diffuse_rms": 0.03490014746785164,
+          "minimum_normal_z": 0.9999995231628418,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.6020248532295227,
+          "diffuse_rms": 0.03305616229772568,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.6020248532295227,
+          "diffuse_rms": 0.03270748257637024,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "milk paint and limewash": {
+      "albedo_sha256": "346ba311478c59a4edfa614034f415f462daa65ef12466b7a59dbd2a7983e20e",
+      "normal_sha256": "c3bac81fc9835cb3e6ea866035c58c659847adb1a0926a9a7c36850fe358aecf",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.53914475440979,
+          "diffuse_rms": 0.065825916826725,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.00005042552948
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.5391448140144348,
+          "diffuse_rms": 0.06578438729047775,
+          "minimum_normal_z": 0.9996215105056763,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.5391448140144348,
+          "diffuse_rms": 0.06571725010871887,
+          "minimum_normal_z": 0.9998442530632019,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.53914475440979,
+          "diffuse_rms": 0.06555047631263733,
+          "minimum_normal_z": 0.9999684691429138,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.5391448736190796,
+          "diffuse_rms": 0.06527475267648697,
+          "minimum_normal_z": 0.9999926090240479,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.5391448140144348,
+          "diffuse_rms": 0.06499017775058746,
+          "minimum_normal_z": 0.9999967813491821,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.5461487770080566,
+          "diffuse_rms": 0.061020296066999435,
+          "minimum_normal_z": 0.999998152256012,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.5461488366127014,
+          "diffuse_rms": 0.06030219420790672,
+          "minimum_normal_z": 0.9999995231628418,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.5720282196998596,
+          "diffuse_rms": 0.05131343752145767,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.5720282196998596,
+          "diffuse_rms": 0.05108896642923355,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "split pine ceiling lining": {
+      "albedo_sha256": "d89dd298bb31edba49f54503bef7ba4d7db76b9fa05808b0635d70700deefb1a",
+      "normal_sha256": "0ee409c21cb8ac097528589ffcc5970cb7f14b9129abb80be5230313b80e53ca",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.388135701417923,
+          "diffuse_rms": 0.09561081975698471,
+          "minimum_normal_z": 0.9843137264251709,
+          "mean_normal_length": 1.0001283884048462
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.388135701417923,
+          "diffuse_rms": 0.09435516595840454,
+          "minimum_normal_z": 0.9903698563575745,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.388135701417923,
+          "diffuse_rms": 0.09180775284767151,
+          "minimum_normal_z": 0.9963254332542419,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.388135701417923,
+          "diffuse_rms": 0.09042631089687347,
+          "minimum_normal_z": 0.998758852481842,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.388135701417923,
+          "diffuse_rms": 0.08932387083768845,
+          "minimum_normal_z": 0.9997237324714661,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.388135701417923,
+          "diffuse_rms": 0.08866947889328003,
+          "minimum_normal_z": 0.99998939037323,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.3915029466152191,
+          "diffuse_rms": 0.08719709515571594,
+          "minimum_normal_z": 0.999995768070221,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.3915029764175415,
+          "diffuse_rms": 0.08662255108356476,
+          "minimum_normal_z": 0.9999970197677612,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.3969499170780182,
+          "diffuse_rms": 0.0856008306145668,
+          "minimum_normal_z": 0.9999992847442627,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.3969498872756958,
+          "diffuse_rms": 0.08559787273406982,
+          "minimum_normal_z": 0.9999998211860657,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "silvered clapboards": {
+      "albedo_sha256": "cd42ea8f2c934c4c81240e1e1d864c9368d81208987e7fa3ebb7a0bd5c395498",
+      "normal_sha256": "522a8d3de2b22b091b5eef32cf47ad48f30ba3dfb9eeed23cfd0695d7e8f29f2",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.3853016793727875,
+          "diffuse_rms": 0.06387132406234741,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0002026557922363
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.3853016793727875,
+          "diffuse_rms": 0.061766792088747025,
+          "minimum_normal_z": 0.988095223903656,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.3853016495704651,
+          "diffuse_rms": 0.058383628726005554,
+          "minimum_normal_z": 0.9980891942977905,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.3853016793727875,
+          "diffuse_rms": 0.05611719563603401,
+          "minimum_normal_z": 0.9995332360267639,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.3853016793727875,
+          "diffuse_rms": 0.05508480593562126,
+          "minimum_normal_z": 0.9998871684074402,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.3853016793727875,
+          "diffuse_rms": 0.05391077324748039,
+          "minimum_normal_z": 0.9999840259552002,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.3890480697154999,
+          "diffuse_rms": 0.05156266689300537,
+          "minimum_normal_z": 0.9999973773956299,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.3890480697154999,
+          "diffuse_rms": 0.051033783704042435,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.39485636353492737,
+          "diffuse_rms": 0.047546204179525375,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.39485636353492737,
+          "diffuse_rms": 0.0473799854516983,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "barn sawn boards": {
+      "albedo_sha256": "22e43e8c562510eda580cf326720d475dba50d4ca2cb507d4c55ac995514fc0e",
+      "normal_sha256": "0ee409c21cb8ac097528589ffcc5970cb7f14b9129abb80be5230313b80e53ca",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.3345468044281006,
+          "diffuse_rms": 0.08454351127147675,
+          "minimum_normal_z": 0.9843137264251709,
+          "mean_normal_length": 1.0001283884048462
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.3345467448234558,
+          "diffuse_rms": 0.08312053233385086,
+          "minimum_normal_z": 0.9903698563575745,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.3345467448234558,
+          "diffuse_rms": 0.08021682500839233,
+          "minimum_normal_z": 0.9963254332542419,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.3345467150211334,
+          "diffuse_rms": 0.07863127440214157,
+          "minimum_normal_z": 0.998758852481842,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.3345467448234558,
+          "diffuse_rms": 0.07735981792211533,
+          "minimum_normal_z": 0.9997237324714661,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.3345467150211334,
+          "diffuse_rms": 0.07660333812236786,
+          "minimum_normal_z": 0.99998939037323,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.3379146158695221,
+          "diffuse_rms": 0.07483427226543427,
+          "minimum_normal_z": 0.999995768070221,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.3379146158695221,
+          "diffuse_rms": 0.0741649866104126,
+          "minimum_normal_z": 0.9999970197677612,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.34336236119270325,
+          "diffuse_rms": 0.07286712527275085,
+          "minimum_normal_z": 0.9999992847442627,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.34336236119270325,
+          "diffuse_rms": 0.07286366820335388,
+          "minimum_normal_z": 0.9999998211860657,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "weathered service siding": {
+      "albedo_sha256": "d0984d3687df48984c639f7b50ca7d765823a539254ef5363c8967685e9745f7",
+      "normal_sha256": "522a8d3de2b22b091b5eef32cf47ad48f30ba3dfb9eeed23cfd0695d7e8f29f2",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.34347257018089294,
+          "diffuse_rms": 0.07784626632928848,
+          "minimum_normal_z": 0.9764705896377563,
+          "mean_normal_length": 1.0002026557922363
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.3434726595878601,
+          "diffuse_rms": 0.07612929493188858,
+          "minimum_normal_z": 0.988095223903656,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.34347259998321533,
+          "diffuse_rms": 0.07341109961271286,
+          "minimum_normal_z": 0.9980891942977905,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.34347259998321533,
+          "diffuse_rms": 0.0716201514005661,
+          "minimum_normal_z": 0.9995332360267639,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.3434726297855377,
+          "diffuse_rms": 0.07081151753664017,
+          "minimum_normal_z": 0.9998871684074402,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.34347259998321533,
+          "diffuse_rms": 0.0699024572968483,
+          "minimum_normal_z": 0.9999840259552002,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.34721872210502625,
+          "diffuse_rms": 0.06821132451295853,
+          "minimum_normal_z": 0.9999973773956299,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.34721866250038147,
+          "diffuse_rms": 0.06781187653541565,
+          "minimum_normal_z": 0.9999999403953552,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.3530259132385254,
+          "diffuse_rms": 0.06539861857891083,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.3530259132385254,
+          "diffuse_rms": 0.065278060734272,
+          "minimum_normal_z": 1.0,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "root-cellar rubble": {
+      "albedo_sha256": "db431cabe2e123f068c077a4f730b290a6d4b9be44633492eadf2a13bfb80a99",
+      "normal_sha256": "33d91ef5d238599ba7ef36f60e958505e3bc772479d3b1219a13df7501f706b4",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.3621182441711426,
+          "diffuse_rms": 0.08256525546312332,
+          "minimum_normal_z": 0.9843137264251709,
+          "mean_normal_length": 1.0002003908157349
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.3621181845664978,
+          "diffuse_rms": 0.08147284388542175,
+          "minimum_normal_z": 0.9865884184837341,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.3621182441711426,
+          "diffuse_rms": 0.07863572239875793,
+          "minimum_normal_z": 0.993243396282196,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.3621182441711426,
+          "diffuse_rms": 0.07443499565124512,
+          "minimum_normal_z": 0.9974257349967957,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.3621182143688202,
+          "diffuse_rms": 0.07046949863433838,
+          "minimum_normal_z": 0.9995192289352417,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.3621182441711426,
+          "diffuse_rms": 0.06688118726015091,
+          "minimum_normal_z": 0.999943733215332,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.36598095297813416,
+          "diffuse_rms": 0.06279537826776505,
+          "minimum_normal_z": 0.9999805688858032,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.36598095297813416,
+          "diffuse_rms": 0.06015513837337494,
+          "minimum_normal_z": 0.9999958276748657,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.36951228976249695,
+          "diffuse_rms": 0.05909426137804985,
+          "minimum_normal_z": 0.9999989867210388,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.36951231956481934,
+          "diffuse_rms": 0.05724124610424042,
+          "minimum_normal_z": 0.9999990463256836,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "house broken-coursed slate": {
+      "albedo_sha256": "2c8c1dd61c7d023267dc92771e0a5ccc63e2fb728c74d2d4bf6e53fdea1e1d95",
+      "normal_sha256": "3767c0b654a85a624b841dc0ba1223592ab69eb738a8f50ad93a4bb7bb1b8480",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.2864716947078705,
+          "diffuse_rms": 0.054554395377635956,
+          "minimum_normal_z": 0.9686274528503418,
+          "mean_normal_length": 1.0001600980758667
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.2864716947078705,
+          "diffuse_rms": 0.05164635181427002,
+          "minimum_normal_z": 0.9805731773376465,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.2864716947078705,
+          "diffuse_rms": 0.04664048179984093,
+          "minimum_normal_z": 0.9936750531196594,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.2864716649055481,
+          "diffuse_rms": 0.042022932320833206,
+          "minimum_normal_z": 0.9977554082870483,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.2864716649055481,
+          "diffuse_rms": 0.037449710071086884,
+          "minimum_normal_z": 0.9995338320732117,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.2864716947078705,
+          "diffuse_rms": 0.03273344784975052,
+          "minimum_normal_z": 0.9999551773071289,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.28738096356391907,
+          "diffuse_rms": 0.024942850694060326,
+          "minimum_normal_z": 0.9999858140945435,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.28738096356391907,
+          "diffuse_rms": 0.020101599395275116,
+          "minimum_normal_z": 0.9999960064888,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.2854582965373993,
+          "diffuse_rms": 0.0157216377556324,
+          "minimum_normal_z": 0.9999989867210388,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.2854582667350769,
+          "diffuse_rms": 0.013590830378234386,
+          "minimum_normal_z": 0.9999990463256836,
+          "mean_normal_length": 1.0
+        }
+      ]
+    },
+    "barn and washhouse split shakes": {
+      "albedo_sha256": "b4f5b71a56d90874d97bc133d2d2087e826bddd295f2a679939d8dd87868bcb5",
+      "normal_sha256": "e381b4fff4fe7696b7cee6299836ac5386b3f1cdd7fbb99ea48d597a4c2b51b4",
+      "mip_reference": [
+        {
+          "width": 512,
+          "height": 416,
+          "albedo_mean": 0.3034757077693939,
+          "diffuse_rms": 0.07388268411159515,
+          "minimum_normal_z": 0.9686274528503418,
+          "mean_normal_length": 1.0002620220184326
+        },
+        {
+          "width": 256,
+          "height": 208,
+          "albedo_mean": 0.30347564816474915,
+          "diffuse_rms": 0.07157709449529648,
+          "minimum_normal_z": 0.9804747104644775,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 128,
+          "height": 104,
+          "albedo_mean": 0.30347564816474915,
+          "diffuse_rms": 0.06816606223583221,
+          "minimum_normal_z": 0.9933232665061951,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 64,
+          "height": 52,
+          "albedo_mean": 0.3034757077693939,
+          "diffuse_rms": 0.06457903981208801,
+          "minimum_normal_z": 0.9975416660308838,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 32,
+          "height": 26,
+          "albedo_mean": 0.30347567796707153,
+          "diffuse_rms": 0.061647929251194,
+          "minimum_normal_z": 0.9995085597038269,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 16,
+          "height": 13,
+          "albedo_mean": 0.30347564816474915,
+          "diffuse_rms": 0.058463409543037415,
+          "minimum_normal_z": 0.9999030232429504,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 8,
+          "height": 6,
+          "albedo_mean": 0.30374911427497864,
+          "diffuse_rms": 0.05548543110489845,
+          "minimum_normal_z": 0.9999791979789734,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 4,
+          "height": 3,
+          "albedo_mean": 0.30374911427497864,
+          "diffuse_rms": 0.05363297834992409,
+          "minimum_normal_z": 0.9999959468841553,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 2,
+          "height": 1,
+          "albedo_mean": 0.3007100224494934,
+          "diffuse_rms": 0.05168960988521576,
+          "minimum_normal_z": 0.9999990463256836,
+          "mean_normal_length": 1.0
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "albedo_mean": 0.300709992647171,
+          "diffuse_rms": 0.05121849104762077,
+          "minimum_normal_z": 0.9999990463256836,
+          "mean_normal_length": 1.0
+        }
+      ]
+    }
+  }
+}

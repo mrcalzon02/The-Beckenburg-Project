@@ -1,0 +1,8 @@
+check	result
+dispatch	PASS Legacy, dining and drawing selections keep their own geometry and measured mission rooms
+collision_sha256	7dbe175bc68a0124d8547640836b0682b122bda004bcd95651c4739972dcd4b1
+collision	PASS Original pedestal footprint clears, 699 records stay exact and six new meshes match the fitting
+doors	PASS Hall and library thresholds and their three lanes each remain passable both ways in both postures
+reception	PASS Three actual armchair fronts face the shared table with unobstructed sight and reachable tabletop
+render_drawing	PASS 26160 pixels changed at the same supported game camera
+render_drawing-reception	PASS 69754 pixels changed at the same supported game camera

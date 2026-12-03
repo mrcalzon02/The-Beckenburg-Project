@@ -231,7 +231,7 @@ public final class NativeSchoolInteriorReview {
             while(System.nanoTime()<until){
                 String row=input.poll(100,java.util.concurrent.TimeUnit.MILLISECONDS);
                 if(row==null)continue;
-                // Keep only gameplay diagnostics, never JOIN/reconnect credentials or private chat.
+                // Keep gameplay diagnostics free of JOIN/reconnect credentials and private chat.
                 if(row.startsWith("ACCEPT|")||row.startsWith("REJECT|")||row.startsWith("RESULT|")
                     ||row.startsWith("RITUAL|")||row.startsWith("INFO|")||row.startsWith("SOURCE|")
                     ||row.startsWith("LIGHTS|")||row.startsWith("PEER|")||row.startsWith("DOORS|")
@@ -239,8 +239,10 @@ public final class NativeSchoolInteriorReview {
                     if(recent.size()==24)recent.removeFirst();
                     recent.addLast(row);
                 }
-                if(match.test(row)||row.startsWith("REJECT|")){
-                    require(match.test(row),"Expected "+expected+" but host sent "+row+"; recent "+recent);
+                boolean matched=match.test(row);
+                if(matched||row.startsWith("REJECT|")||row.equals("INFO|network connection ended")
+                        ||row.equals("INFO|host simulation stopped")){
+                    require(matched,"Expected "+expected+" but host sent "+row+"; recent "+recent);
                     return row;
                 }
             }
@@ -251,8 +253,7 @@ public final class NativeSchoolInteriorReview {
         @Override public void close(){client.close();}
     }
 
-    /** Use the real production rite duration; do not accelerate the host or award a fake result. */
-    static void awaitCaseSettlement(LanHost host,Peer scout,Peer witness,Peer ghost,String outcome)throws Exception{
+    static int awaitRiteResult(LanHost host,Peer investigator,LanCase.Outcome outcome)throws Exception {
         var mission=(LanCase)field(host,"mission");
         int ticks=mission.requiredRitualTicks();
         int tickMillis=(Integer)field(host,"tickPeriodMillis");
@@ -260,8 +261,18 @@ public final class NativeSchoolInteriorReview {
         System.out.println("RITE waiting for "+outcome+"; required="+ticks+" ticks at "+tickMillis+
             "ms; deadline="+timeout+"ms");
         String expected="RESULT|"+outcome;
-        for(var peer:List.of(scout,witness,ghost)){
-            String result=peer.await("RESULT|",peer==scout?timeout:20_000L);
+        String frame=investigator.awaitMatching(row->row.startsWith("RESULT|")
+            ||row.equals("RITUAL|BROKEN")||row.equals("RITUAL|DISPROVED"),
+            expected+" after the configured "+ticks+" host ticks",timeout);
+        require(frame.equals(expected),"Expected "+expected+" after "+ticks+" host ticks but received "+frame);
+        return ticks;
+    }
+
+    static void awaitCaseSettlement(LanHost host,Peer scout,Peer witness,Peer ghost,String outcome)throws Exception{
+        awaitRiteResult(host,scout,LanCase.Outcome.valueOf(outcome));
+        String expected="RESULT|"+outcome;
+        for(var peer:List.of(witness,ghost)){
+            String result=peer.await("RESULT|",20_000L);
             require(expected.equals(result),"Unexpected case settlement: "+result+" expected "+expected);
         }
     }

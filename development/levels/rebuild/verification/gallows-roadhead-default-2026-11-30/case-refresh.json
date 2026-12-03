@@ -1,0 +1,30 @@
+{
+  "source_commit": "0805f8329450ef58b1086682f0e7b51e446487c7",
+  "tracked_worktree_changes": [
+    "development/RECOVERY_PLAN_2026-10-25.md",
+    "development/levels/rebuild/verification/parish-default-2026-11-30/README.md",
+    "src/main/java/org/beckenburg/GallowsNativeLevel.java",
+    "src/test/map-cases/refresh_cases.py",
+    "tools/java/GallowsRoadheadReview.java",
+    "tools/java/GallowsSiteFinishReview.java"
+  ],
+  "jar_sha256": "aea23f084662af6b85f79ed35734766f2b4598ee52cc426f05f7a5b6d52b84a8",
+  "scope": "packaged TCP case replay only",
+  "cases": [
+    {
+      "site": "WLD-12",
+      "entrypoint": "GallowsInvestigationReview",
+      "expected_outcome": "ABSOLVED",
+      "status": "PASS",
+      "source_file": "development/levels/rebuild/gallows-roadhead-pass/railway-arrival-closure.hcs2",
+      "source_sha256": "1e4b55c88bab48bb0fa07f1f6c57d4025ca44f1f58667325aa4fb18acc59b250",
+      "historical_receipt_sha256": "f0e0659079aaa246b7ebe382b11698847e908d349c036c77d5e1d5506c252f1e",
+      "packaged_entry": "org/beckenburg/sites/wld-12/roadhead/railway-arrival-closure.hcs2",
+      "packaged_sha256": "1e4b55c88bab48bb0fa07f1f6c57d4025ca44f1f58667325aa4fb18acc59b250",
+      "compile_exit": 0,
+      "replay_exit": 0,
+      "runtime_collision_sha256": "1e4b55c88bab48bb0fa07f1f6c57d4025ca44f1f58667325aa4fb18acc59b250",
+      "named_revision": "449c31ca20f8cc641ef808b356144deeb2c21976607edf6b95187310fa837711-38616998adde8fae"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "source_commit": "45fe78867a541e2af24fa7abceca47c8530f678f",
+  "tracked_worktree_changes": [
+    "src/main/java/org/beckenburg/GreywaterNativeLevel.java",
+    "src/test/java/org/beckenburg/BeckenburgDesktopE2ETest.java",
+    "src/test/map-cases/refresh_cases.py",
+    "tools/java/GreywaterGpuTraversalReview.java",
+    "tools/java/GreywaterProcessingReview.java",
+    "tools/java/GreywaterRefuseGameplayReview.java"
+  ],
+  "jar_sha256": "12093d56c697e2f37776a5f2bd6b57d928b22a14046f27089e189e9c5c9da043",
+  "scope": "packaged TCP case replay only",
+  "cases": [
+    {
+      "site": "WLD-13",
+      "entrypoint": "GreywaterInvestigationReview",
+      "expected_outcome": "ABSOLVED",
+      "status": "PASS",
+      "source_file": "development/levels/rebuild/greywater-refuse-pass/greywater-review.hcs2",
+      "source_sha256": "481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df",
+      "historical_receipt_sha256": "d398a515907a3da1b244ca784c0569a7f65a4741f4ebae153bf4cdacbad3c9ae",
+      "packaged_entry": "org/beckenburg/sites/wld-13/refuse/greywater-review.hcs2",
+      "packaged_sha256": "481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df",
+      "compile_exit": 0,
+      "replay_exit": 0,
+      "runtime_collision_sha256": "481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df",
+      "named_revision": "0af61527caea10c7284effc7b402c9a61369caf5578dab8ee7be174ef0bc3108-71b299ecd25a6dee"
+    }
+  ]
+}

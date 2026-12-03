@@ -1,0 +1,358 @@
+{
+  "predecessor_archive_sha256": "bf7b1ceb76cd93bb0fe4d83c37c6b3255e9c03da4cb20e9f3e1bcd556da676e4",
+  "predecessor_files": {
+    "motor-lodge-housekeeping.glb": "f9362dd7277dd9432afae0dc2b63b9394d11b4bcc908621d1973bf340d437d23",
+    "motor-lodge-housekeeping.hcs2": "8ec9284eea119a37be1f4e81de626c40daab596abaf6cac5be7c0a72618c6059",
+    "runtime-input.tsv": "49bf4f3f247a2c20cfc477b37af584cb48568692175dea90b024cdcb0542a2a5",
+    "door-schedule.tsv": "041c815a9f010478f2366bf2c419460d941c38a1dad48f1fec19b72cd6a3a1d0"
+  },
+  "retained_collision_components": 459,
+  "added_collision_components": 13,
+  "compaction": {
+    "retained_live_views": 2392,
+    "discarded_unreferenced_views": 9,
+    "compacted_binary_bytes": 150944
+  },
+  "glb_bytes": 15885856,
+  "glb_limit_bytes": 16000000,
+  "manager_bath_space": [
+    "manager-bath",
+    9,
+    10.04,
+    40.246,
+    12.754,
+    41.72,
+    0,
+    2.84,
+    "false"
+  ],
+  "light": [
+    "pines-manager-bath-light",
+    "light",
+    9,
+    11.48,
+    2.35,
+    40.424,
+    0,
+    "native-string"
+  ],
+  "door": [
+    1422,
+    "WLD-16-bath-manager",
+    "manager",
+    "manager-bath",
+    9,
+    9,
+    9.98,
+    0.007,
+    41.07,
+    0.88,
+    "x",
+    9.92,
+    10.04,
+    2.1,
+    1,
+    -1,
+    -1,
+    "f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9"
+  ],
+  "floor_y": 0.004,
+  "components": [
+    {
+      "component": "Eight Pines manager bath south partition",
+      "node": "Eight Pines manager bath south partition",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 12
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          9.920000076293945,
+          -0.006000000052154064,
+          41.720001220703125
+        ],
+        [
+          12.779999732971191,
+          2.8480000495910645,
+          41.81999969482422
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath side return south pier",
+      "node": "Eight Pines manager bath side return south pier",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 12
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          9.920000076293945,
+          -0.006000000052154064,
+          41.51300048828125
+        ],
+        [
+          10.039999961853027,
+          2.8480000495910645,
+          41.720001220703125
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath side return north pier",
+      "node": "Eight Pines manager bath side return north pier",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 12
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          9.920000076293945,
+          -0.006000000052154064,
+          40.220001220703125
+        ],
+        [
+          10.015000343322754,
+          2.8480000495910645,
+          40.59700012207031
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath wet side hinge seat",
+      "node": "Eight Pines manager bath wet side hinge seat",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 12
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          10.015000343322754,
+          -0.006000000052154064,
+          40.220001220703125
+        ],
+        [
+          10.039999961853027,
+          2.8480000495910645,
+          40.62999725341797
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath door lintel",
+      "node": "Eight Pines manager bath door lintel",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 12
+      },
+      "original_registration_error_m": 0.0,
+      "bounds": [
+        [
+          9.920000076293945,
+          2.1089999675750732,
+          40.59700012207031
+        ],
+        [
+          10.039999961853027,
+          2.8480000495910645,
+          41.51300048828125
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath north tile facing",
+      "node": "Eight Pines manager bath north tile facing",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 12
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          10.039999961853027,
+          -0.006000000052154064,
+          40.237998962402344
+        ],
+        [
+          12.760000228881836,
+          2.8399999141693115,
+          40.246002197265625
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath east wall tile facing",
+      "node": "Eight Pines manager bath east wall tile facing",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 12
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          12.753999710083008,
+          -0.006000000052154064,
+          40.246002197265625
+        ],
+        [
+          12.76200008392334,
+          2.8399999141693115,
+          41.720001220703125
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath supported tile floor",
+      "node": "Eight Pines manager bath supported tile floor",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 10,
+        "7": 2
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          10.039999961853027,
+          -0.009999999776482582,
+          40.246002197265625
+        ],
+        [
+          12.753999710083008,
+          0.004000000189989805,
+          41.720001220703125
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath flush threshold",
+      "node": "Eight Pines manager bath flush threshold",
+      "original_asset": null,
+      "collision_triangles": 12,
+      "collision_flags": {
+        "6": 10,
+        "7": 2
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          9.920000076293945,
+          -0.009999999776482582,
+          40.62999725341797
+        ],
+        [
+          10.039999961853027,
+          0.004000000189989805,
+          41.51000213623047
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath basin",
+      "node": "Eight Pines manager bath basin",
+      "original_asset": "level_bath_basin",
+      "collision_triangles": 618,
+      "collision_flags": {
+        "6": 618
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          10.199999809265137,
+          0.0,
+          40.24100112915039
+        ],
+        [
+          10.859999656677246,
+          1.1360000371932983,
+          40.74100112915039
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath toilet",
+      "node": "Eight Pines manager bath toilet",
+      "original_asset": "toilet_mp_1",
+      "collision_triangles": 750,
+      "collision_flags": {
+        "6": 750
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          11.018798828125,
+          -4.694423751061549e-06,
+          40.24100875854492
+        ],
+        [
+          11.581201553344727,
+          1.0063519477844238,
+          41.13776779174805
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath shower",
+      "node": "Eight Pines manager bath shower",
+      "original_asset": "level_bath_shower",
+      "collision_triangles": 1720,
+      "collision_flags": {
+        "2": 24,
+        "6": 1638,
+        "7": 58
+      },
+      "original_registration_error_m": 2.2125244072412897e-06,
+      "bounds": [
+        [
+          11.851499557495117,
+          -0.014999999664723873,
+          40.68000030517578
+        ],
+        [
+          12.758500099182129,
+          2.200000047683716,
+          41.64149856567383
+        ]
+      ]
+    },
+    {
+      "component": "Eight Pines manager bath light fitting",
+      "node": "pines-manager-bath-light 01",
+      "original_asset": null,
+      "collision_triangles": 176,
+      "collision_flags": {
+        "6": 176
+      },
+      "original_registration_error_m": 1.9073486328125e-06,
+      "bounds": [
+        [
+          10.899999618530273,
+          2.2249999046325684,
+          40.240699768066406
+        ],
+        [
+          12.059999465942383,
+          2.4749999046325684,
+          40.396697998046875
+        ]
+      ]
+    }
+  ],
+  "signed": {
+    "motor-lodge-manager-bath.glb": "8aecdc4d6374e579f1c0f1a7c7d8c8e1fc04f3a925d0191131886a3b0b7def13",
+    "motor-lodge-manager-bath.hcs2": "5b68221b8e063bc44fb37fe47d09cf036a3b038d5f1bff9fae5e65aa0d8ea485",
+    "runtime-input.tsv": "6d46d51b9a28ef17eefade65e9bcb6f86941cc1ee3cc2cb9398dd4825f599cbe",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  }
+}

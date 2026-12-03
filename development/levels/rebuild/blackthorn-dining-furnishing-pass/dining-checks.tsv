@@ -1,0 +1,9 @@
+check	result
+dispatch	PASS Legacy and servants-only remain accessible alongside a distinct dining revision
+collision_sha256	6f8a45bc7ff7cc3cb0869af3a19876e2e872f5b11035a4b4e99975df59e7a436
+door_lanes	PASS Four thresholds, 12 side/centre lanes and all approach paths pass both ways in both postures
+working_seats	PASS All 12 actual chairs face their tables and have clear work approaches
+sideboard	PASS Three real drawer faces are accessible from supported aisle positions
+retained_fittings	PASS All 685 original parts retained and 15 fitted meshes added
+render_dining	PASS 9117 pixels changed at the same supported camera
+render_dining-work-aisle	PASS 16152 pixels changed at the same supported camera

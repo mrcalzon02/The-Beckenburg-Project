@@ -28,10 +28,24 @@ final class PackagedInvestigationLevel {
     private PackagedInvestigationLevel() {}
 
     static Source load(Profile profile) {
+        return load(profile, "");
+    }
+
+    /** A fitted derivative ships geometry and its manifest alongside the same room schedules. */
+    static Source load(Profile profile, String geometryDirectory) {
+        return load(profile, geometryDirectory, "");
+    }
+
+    /** A derivative with changed physical openings carries its own verified runtime layout. */
+    static Source loadWithLocalLayout(Profile profile, String geometryDirectory) {
+        return load(profile, geometryDirectory, geometryDirectory);
+    }
+
+    private static Source load(Profile profile, String geometryDirectory, String layoutDirectory) {
         String stem = profile.stem();
-        try (var manifest = resource(profile, "source-hashes.tsv");
-             var model = resource(profile, stem + ".glb");
-             var physics = resource(profile, stem + ".hcs2")) {
+        try (var manifest = resource(profile, geometryDirectory + "source-hashes.tsv");
+             var model = resource(profile, geometryDirectory + stem + ".glb");
+             var physics = resource(profile, geometryDirectory + stem + ".hcs2")) {
             Map<String, String> hashes = new LinkedHashMap<>();
             for (var row : WharfNativeLevel.rows(manifest)) {
                 check(row.length == 2 && row[1].matches("[0-9a-f]{64}"), "Invalid native resource identity");
@@ -43,13 +57,13 @@ final class PackagedInvestigationLevel {
             check(hashes.keySet().equals(expected), "Incomplete native resource identity for " + profile.id());
             var water = WorldWater.defaults(profile.id());
             if (profile.waterResource() != null) {
-                try (var stream = verified(profile, profile.waterResource(), hashes)) {
+                try (var stream = verified(profile, "", profile.waterResource(), hashes)) {
                     water = WaterDocument.read(stream);
                 }
             }
-            return read(profile, WharfNativeLevel.rows(verified(profile, "runtime-input.tsv", hashes)),
-                WharfNativeLevel.rows(verified(profile, "door-schedule.tsv", hashes)),
-                WharfNativeLevel.rows(verified(profile, "electrical-schedule.tsv", hashes)),
+            return read(profile, WharfNativeLevel.rows(verified(profile, layoutDirectory, "runtime-input.tsv", hashes)),
+                WharfNativeLevel.rows(verified(profile, "", "door-schedule.tsv", hashes)),
+                WharfNativeLevel.rows(verified(profile, "", "electrical-schedule.tsv", hashes)),
                 water, model, hashes.get(stem + ".glb"), physics, hashes.get(stem + ".hcs2"));
         } catch (IOException error) {
             throw new IllegalStateException("Cannot load " + profile.id(), error);
@@ -63,8 +77,8 @@ final class PackagedInvestigationLevel {
         return stream;
     }
 
-    private static InputStream verified(Profile profile, String name, Map<String, String> hashes) throws IOException {
-        try (var stream = resource(profile, name)) {
+    private static InputStream verified(Profile profile, String directory, String name, Map<String, String> hashes) throws IOException {
+        try (var stream = resource(profile, directory + name)) {
             byte[] bytes = stream.readNBytes(2_000_001);
             check(bytes.length <= 2_000_000, "Oversized native schedule " + name);
             var actual = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
@@ -85,8 +99,9 @@ final class PackagedInvestigationLevel {
         var doors = new ArrayList<NativeInvestigationDoor.Spec>();
         var portals = new ArrayList<Portal>();
         var sockets = new ArrayList<Socket>();
-        var looseSupports = new LinkedHashMap<Socket,String>();
-        var looseIds = new HashSet<String>();
+        var loose = new LooseClutter.NativePlacements();
+        var candleGroups = new HashSet<String>();
+        int chancelCandles=0;
         for (var row : layout) {
             switch (row[0]) {
                 case "ROOM", "SPACE" -> {
@@ -105,8 +120,16 @@ final class PackagedInvestigationLevel {
                 case "GRATE" -> check(row.length == 2 && grates.add(row[1]), "Invalid native walking grate");
                 case "RITUAL" -> sockets.add(new Socket(profile.ritualPrefix() + row[1], "ritual", integer(row, 2),
                     number(row, 3), number(row, 4), number(row, 5), 0, row[1]));
-                case "COVER" -> sockets.add(new Socket(row[1], "hide", integer(row, 2),
-                    number(row, 3), number(row, 4), number(row, 5), number(row, 6), "walk-in-cupboard"));
+                case "COVER" -> {
+                    check(row.length==7||row.length==8,"Invalid native cover placement");
+                    int owner=integer(row,2);
+                    String style=row.length==7?"walk-in-cupboard":row[7];
+                    check(style.equals("walk-in-cupboard")
+                        ||style.equals("confessional")&&profile.id().equals("church")&&owner==3,
+                        "Unknown native cover type");
+                    sockets.add(new Socket(row[1],"hide",owner,number(row,3),number(row,4),
+                        number(row,5),number(row,6),style));
+                }
                 case "STORY" -> {
                     check(row.length == 12, "Invalid native story placement");
                     SiteStories.document(profile.id(), row[2]);
@@ -119,18 +142,19 @@ final class PackagedInvestigationLevel {
                     sockets.add(new Socket(row[1],HauntedFixtures.NATIVE_DEVICE_SOCKET,integer(row,3),
                         number(row,4),number(row,5),number(row,6),number(row,7),kind.name()));
                 }
-                case "LOOSE" -> {
-                    check(row.length==9 && looseIds.add(row[1]) && looseIds.size()<=120,"Invalid native belonging");
-                    int owner=integer(row,2);
-                    var kind=LooseClutter.Kind.valueOf(row[3]);
-                    var at=point(row,5);
-                    double yaw=number(row,8);
-                    check(owner>=0 && owner<HouseMap.ROOM_COUNT && Double.isFinite(yaw),"Invalid native belonging placement");
-                    SiteStories.nativeBelonging(profile.id(),row[1]);
-                    var socket=new Socket(row[1],"native_loose",owner,at.x(),at.y(),at.z(),yaw,kind.name());
-                    sockets.add(socket);
-                    looseSupports.put(socket,row[4]);
+                case "CANDLE" -> {
+                    check(profile.id().equals("church") && row.length == 6 && row[1].matches("parish-[a-z0-9-]{1,64}")
+                        && candleGroups.add(row[1]) && candleGroups.size() <= 10, "Invalid native candle group");
+                    int owner = integer(row, 2);
+                    var position = point(row, 3);
+                    if(owner==4)chancelCandles++;
+                    check((owner==0||owner==4||owner==5)&&chancelCandles<=2
+                        &&Double.isFinite(position.x())&&Double.isFinite(position.y())
+                        &&Double.isFinite(position.z()),"Invalid Parish candle position");
+                    sockets.add(new Socket(row[1],"light",owner,position.x(),position.y(),position.z(),0,
+                        FixtureLighting.CANDLE_GROUP_STYLE));
                 }
+                case "LOOSE" -> sockets.add(loose.add(profile.id(),row));
                 case "OPEN" -> portals.add(new Portal(integer(row, 1), integer(row, 2), integer(row, 3), number(row, 4),
                     number(row, 5), number(row, 6), number(row, 7), row[8].equals("z"), row[9], 1));
                 case "POINT" -> { /* Survey paths are review input. Geometry governs movement. */ }
@@ -155,19 +179,22 @@ final class PackagedInvestigationLevel {
             dock.z() + 2.4, van.floorY(), VanStaging.INTERIOR_HEIGHT, "van", "metal",
             new Vec(dock.x(), van.floorY(), dock.z()));
         for (int i = 0; i < rooms.length; i++) check(rooms[i] != null, "Missing native room owner " + i);
+        for (var socket : sockets) if (candleGroups.contains(socket.id()))
+            check(spaces.stream().anyMatch(space->space.owner()==socket.room()&&space.accessible()
+                &&space.contains(socket.x(),socket.y(),socket.z())),"Candle group outside its authored room");
         var scene = NativeInvestigationScene.read(model, modelHash, collision, collisionHash, treads, spaces, doors, grates);
+        for(var socket:sockets)if(LevelClosets.confessional(socket)){
+            var feet=new Vec(socket.x(),socket.y(),socket.z());
+            check(spaces.stream().anyMatch(space->space.id().equals("confessional")&&space.contains(feet.x(),feet.y(),feet.z()))
+                &&scene.ownerAt(feet.x(),feet.y(),feet.z())==socket.room()
+                &&scene.physics().traversable(feet,HunterPosture.STANDING_HEIGHT),
+                "Confessional cover has no supported standing position");
+        }
         var nativeComponents = new HashSet<String>();
         for (int i = 0; i < scene.physics().componentCount(); i++) nativeComponents.add(scene.physics().componentName(i));
         for (var socket : sockets) if (socket.type().equals("native_story")||socket.type().equals(HauntedFixtures.NATIVE_DEVICE_SOCKET))
             check(nativeComponents.contains(socket.id()), "Missing native interaction component " + socket.id());
-        for (var entry : looseSupports.entrySet()) {
-            var item=entry.getKey();
-            var bearing=scene.physics().support(item.x(),item.z(),item.y(),.006);
-            check(bearing!=null && scene.physics().componentName(scene.physics().triangle(bearing.triangle()).component())
-                .equals(entry.getValue()),"Missing physical support for "+item.id());
-            check(scene.spaces().stream().anyMatch(s->s.accessible() && s.owner()==item.room()
-                && s.contains(item.x(),item.y(),item.z())),"Belonging outside its authored space "+item.id());
-        }
+        loose.verify(scene);
         var level = new LevelDefinition(profile.id(), scene.revision(), profile.title(), List.of(rooms), portals, List.of(),
             List.of(), List.of(), sockets, List.of(), dock, "highland", water);
         return new Source(level, scene);

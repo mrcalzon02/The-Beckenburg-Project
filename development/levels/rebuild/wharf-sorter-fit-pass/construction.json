@@ -1,0 +1,131 @@
+{
+  "old_bench_bounds": [
+    [
+      38.835011,
+      0.0,
+      12.444
+    ],
+    [
+      39.840012,
+      1.075,
+      14.704
+    ]
+  ],
+  "new_bench_bounds": [
+    [
+      38.669983,
+      0.0,
+      12.443999
+    ],
+    [
+      39.674984,
+      1.075,
+      14.704
+    ]
+  ],
+  "turn_radians": 3.141592653589793,
+  "old_aisle_splash_x": [
+    38.835,
+    38.945
+  ],
+  "new_wall_splash_x": [
+    39.565,
+    39.675
+  ],
+  "old_ledge_y": 1.06,
+  "new_ledge_y": 0.84,
+  "attached_cleat_contacts": [
+    [
+      38.669983,
+      0.797,
+      13.985
+    ],
+    [
+      38.669983,
+      0.861,
+      13.985
+    ],
+    [
+      38.669983,
+      0.797,
+      14.27
+    ],
+    [
+      38.669983,
+      0.861,
+      14.27
+    ]
+  ],
+  "crossing_sheet_aim": [
+    38.514999,
+    0.85205,
+    14.147
+  ],
+  "working_stance": [
+    37.64,
+    0,
+    14.13
+  ],
+  "crate": {
+    "asset": "level_blockout_wharf_open_fish_crates",
+    "sha256": "460d3c0c3465387fc59f03ffe60a83ee4913274fbb1ac3501c008d03039c0f86",
+    "bounds": [
+      [
+        38.8876,
+        0.0,
+        15.544399
+      ],
+      [
+        39.492397,
+        0.672,
+        17.375599
+      ]
+    ],
+    "pivot": [
+      39.189998626708984,
+      -0.020999999716877937,
+      16.459999084472656
+    ],
+    "yaw": 1.5707963267948966,
+    "scale": 0.84,
+    "support": "measured existing slab",
+    "retains_box_geometry_replaces_placeholder_contents": true,
+    "net_line_asset": "level_blockout_mooring_rope_coils",
+    "net_line_source_sha256": "9637a7e8a41de8c1d02992bfb828a7602dd2d606e739e5e7da909f9d7e682be5",
+    "net_line_bounds": [
+      [
+        38.977337,
+        0.1433,
+        16.754559
+      ],
+      [
+        39.40266,
+        0.173853,
+        17.17144
+      ]
+    ]
+  },
+  "retained_native_parts": 912,
+  "prior_count": 914,
+  "glb_sha256": "187b4359df851a9fd3b7366247fb921bcfd3a7ac09aa79edb1734e2d44f07f0f",
+  "hcs2_sha256": "1f3dd259ee5a72f8b2107b3589d5151785183fdb8a7a5e346392fe134bfe7cbe",
+  "exact_static_geometry": {
+    "original_binary_bytes_preserved": 5462560,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      119,
+      1499
+    ]
+  },
+  "reimported_render_native_faces": {
+    "level_blockout_fish_sorting_bench.001": 120,
+    "Wharf case crossing_sheet 01": 264,
+    "Wharf sorting station attached reading ledge": 36,
+    "Wharf sorting station two mounted ledger cleats": 48,
+    "Wharf sorting station ledge bolts": 112,
+    "Wharf fish house nested-use line and return crates": 120,
+    "Wharf returned net lines in north crate": 672,
+    "Wharf crate lettered tag LINE": 12,
+    "Wharf crate lettered tag EMPTY": 12
+  }
+}

@@ -1,0 +1,4 @@
+Archive SHA-256 40efcae524683cf18aba91dbe1f9c3ade8fb8fecede68022a43a24c1dea478b1
+Named West Arrival 7c0128ed6c26c270cd368d7162ee179f2193014d0f7b89a4300e7c5761939829-9397893568f4d284
+West out-and-back and fitted laundry door passed.
+Expected ACCEPT|INTERACT|Washing machine but host sent REJECT|Washing machine has no mains power; recent [DOORS|1404, REJECT|Washing machine has no mains power]

@@ -141,7 +141,6 @@ final class RecordedSfx {
             byte[] recorded=original(vocal);
             if(recorded!=null)return recorded;
         }
-        String stem=cue.name().toLowerCase(java.util.Locale.ROOT);
         if(cue==LanSound.Cue.STEP_STONE){
             // Curated owner's Drive archive: three distinct real rock footsteps.
             // Ticks are chosen by the host in multiplayer and locally for castle steps.
@@ -158,7 +157,12 @@ final class RecordedSfx {
                 if(candidate!=null)return candidate;
             }
         }
-        return original(stem+".wav");
+        return original(recordingName(cue));
+    }
+
+    private static String recordingName(LanSound.Cue cue) {
+        return cue == LanSound.Cue.PINES_REGISTER_RUSTLE ? "book.wav"
+                : cue.name().toLowerCase(java.util.Locale.ROOT) + ".wav";
     }
     /** Return a fresh, attenuated/panned buffer; never modify the cached clean master. */
     static byte[] render(LanSound.CueEvent event,int effectsVolume){
@@ -206,6 +210,6 @@ final class RecordedSfx {
             for(int i=0;i<STING_VARIANTS;i++)
                 if(original(variantName(cue,i))!=null)return true;
         }
-        return original(cue.name().toLowerCase(java.util.Locale.ROOT)+".wav")!=null;
+        return original(recordingName(cue))!=null;
     }
 }

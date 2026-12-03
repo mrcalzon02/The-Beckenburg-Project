@@ -15,15 +15,24 @@ final class GreywaterInvestigationReview {
     private GreywaterInvestigationReview(){}
 
     public static void main(String[] args)throws Exception{
+        run(Path.of(args[0]),null);
+    }
+
+    @FunctionalInterface
+    interface ProcessingTraversal {
+        void sample(LanHost host,HouseMap replica,Peer scout,RoomLighting lighting,Vec feet)throws Exception;
+    }
+
+    static void run(Path output,ProcessingTraversal traversal)throws Exception{
         require(SiteCatalog.playable(SITE),"Greywater must be available in the ordinary mission picker");
         var named=new HouseMap(SITE);
         var report=new ArrayList<>(List.of("check\tresult","named_revision\t"+named.level().revision(),
             "collision_sha256\t"+named.nativeInvestigation().physics().sha256()));
-        try { review(named,report); }
-        finally { Files.write(Path.of(args[0]),report); }
+        try { review(named,report,traversal); }
+        finally { Files.write(output,report); }
     }
 
-    private static void review(HouseMap named,List<String> report)throws Exception{
+    private static void review(HouseMap named,List<String> report,ProcessingTraversal traversal)throws Exception{
         var replica=HouseMap.forNetworkRevision(SITE,named.level().revision());
         var contract=new CustomContract(2,100,150,100,100,100,100,100,CustomContract.Sprint.LIMITED,100,true,true);
         try(var host=new LanHost("127.0.0.1",0,TYPE,contract,false,false,SITE);
@@ -74,6 +83,12 @@ final class GreywaterInvestigationReview {
             require(mark.room()==4&&Math.abs(mark.y()-map.groundHeight(mark.x(),mark.z(),4))<.03,
                 "UV mark is not on the processing floor "+mark);
             pass(report,"ghost_and_uv","The Spirit spawned on the processing floor and the equipped UV light revealed its live footprint");
+            if(traversal!=null){
+                var lighting=(RoomLighting)NativeSchoolInteriorReview.field(host,"lights");
+                traversal.sample(host,replica,scout,lighting,at);
+                pass(report,"processing_route_check","Completed the live check at the signed processing work aisle");
+                return;
+            }
             // The live cadence may already have spent energy or started a cooldown.
             // Request an actual legal whisper from the ghost's own current action menu.
             whisperWhenReady(ghost,4);
@@ -102,17 +117,26 @@ final class GreywaterInvestigationReview {
             var generator=map.level().socket("generator",2);
             var breaker=RoomLighting.breaker(map);
             var lights=(RoomLighting)NativeSchoolInteriorReview.field(host,"lights");
-            at=walk(scout,at,new Vec(16,0,35),new Vec(generator.x(),0,generator.z()+1.18));
+            var generatorApproach=new Vec(generator.x(),0,generator.z()+1.18);
+            var breakerApproach=new Vec(breaker.x(),0,breaker.z()+1.18);
+            at=walk(scout,at,new Vec(16,0,35),generatorApproach);
             WharfPowerChecks.use(map,scout,at,generator);
             witness.awaitExact("SOURCE|0");
             require(!lights.sourceRunning()&&!lights.supplied(),"The generator stop left power on");
+            // A real ghost electrical event can trip the breaker independently
+            // of the source. Reconnect it at its panel while the source is off.
+            if(!lights.breaker()){
+                at=walk(scout,at,breakerApproach);
+                WharfPowerChecks.use(map,scout,at,breaker);
+                require(witness.await("LIGHTS|").endsWith("|1")&&lights.breaker()&&!lights.supplied(),
+                    "Reconnecting the breaker alone did not preserve the generator outage");
+                at=walk(scout,at,generatorApproach);
+            }
             Thread.sleep(400);
             WharfPowerChecks.use(map,scout,at,generator);
             witness.awaitExact("SOURCE|1");
             require(lights.sourceRunning(),"The generator failed to restart");
-            // A legitimate electrical haunt can leave the separate breaker tripped.
-            // Verify and restore that panel at its actual operating position.
-            at=walk(scout,at,new Vec(breaker.x(),0,breaker.z()+1.18));
+            at=walk(scout,at,breakerApproach);
             NativeSchoolInteriorReview.verifyBreakerCycle(map,host,scout,witness,at,breaker);
             pass(report,"boiler_controls","Operated the generator and breaker at their physical panels and witnessed source replication");
 

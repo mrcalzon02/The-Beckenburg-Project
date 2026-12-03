@@ -1,0 +1,36 @@
+{
+  "jar_sha256": "42862933fa86a77fdd5dbfdc5265b116eec79fac7ea4b8f5b4745b3c8abadfb5",
+  "resources": {
+    "runtime-input.tsv": "64e0af737417ffcca2bcedf8aedc887fa3dca8c1bd0ec6583feef079469e5998",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-hashes.tsv": "a8d9e1d1cfa38ea3ff43ec3535ff246aed94fe2e5864f5fa0d096e5fd8b06d1a",
+    "interior-stair-landings.glb": "38637985f51a5b79639a62d67c990e259992bfefa0b20a2c0dc8a30bd9034093",
+    "interior-stair-landings.hcs2": "667917ce7806310b8d44c63418bf4066a5e6ea68771c4e42f53d57650e173dee",
+    "door-schedule.tsv": "b9d7d57b72a18acce09a9c7b786bcf4473034acdd4a36f4f71d5c05a9c2138a2"
+  },
+  "evidence": {
+    "case.tsv": "33e1a75e5a1eca8e8ab07fe760a86e5f67053211b08cfa2f2fc7aae7b2ddddd3",
+    "context-routes.tsv": "f458287ea3f5b190b0cf1ea568f9bf27afb2ec7875f91d0346a0ba2cb6f545d6",
+    "blackthorn-native-arrival.png": "22d00054c097757d3102bbe16914819686c049114f77592ebb4d2fd2e172356a"
+  },
+  "case": {
+    "legacy_dispatch": "PASS Default and saved legacy Manor keep their coordinate systems",
+    "named_revision": "291dd2eb5917dc3456c15abc532176c4493381125d128c293dd9dcd380c7d25b-a42468dba3c55931",
+    "collision_sha256": "667917ce7806310b8d44c63418bf4066a5e6ea68771c4e42f53d57650e173dee",
+    "fixtures": "PASS 15 supported owner spawns, three rites and all 11 fitted thresholds passed",
+    "context_physical_seals": "PASS 0 of 10 planned thresholds permit body, sight or object transit in the exact measured export",
+    "routes": "PASS Cargo to foyer, great stair and three service flights pass in both directions and postures",
+    "solo_dispatch": "PASS Ordinary Solo selection starts on the measured Manor",
+    "lan_arrival": "PASS Three TCP peers shared the revision, crossed the rotated ramp and two doors, and observed EMF"
+  },
+  "standard_windows_package": {
+    "jar_sha256": "53c8ec843b1455ca1136fb2c167b7f67e997a66682b91c3170da71604ad074b3",
+    "verifier_receipt_sha256": "13fc6f670e94a6a5be1f91813aca914cba8595b677f5aa5ebc5a90a631d56214",
+    "native_resources_match_isolated_archive": true,
+    "case_output_and_arrival_capture_match_isolated_archive": true,
+    "kitchen_textures": {
+      "org/beckenburg/level-textures/blackthorn_kitchen_albedo.png": "bd43464d0579c92b7554c2116b4d954ec63d5be7e928560afda82d4ed633fb2c",
+      "org/beckenburg/level-textures/blackthorn_kitchen_normal.png": "3d9e05d49cc0d8687a12c45eabec31017c589d8230d85c070194adbc96be4598"
+    }
+  }
+}

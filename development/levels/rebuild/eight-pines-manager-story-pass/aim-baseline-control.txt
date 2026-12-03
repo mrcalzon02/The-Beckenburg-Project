@@ -1,0 +1,7 @@
+Intermediate Windows archive SHA-256 aeb73a7a115ff2ab8fbca1233f4b19995980af3fcaf6283cf7ac30053e04f1f7
+Exact adjacent-object aim control on the signed Manager Story layout:
+2026-12-03T18:39:24.793893400Z [main] RENDER SLOW stage=idle faces=170735 visible_faces=1327 culled_faces=169408 target=900x600 build_ms=72 lighting_raster_ms=345
+Exception in thread "main" java.lang.AssertionError: Before pickup the mesh and examination must select PINES_MANAGER_SHIFT_MUG crouched=false but found State[id=1, kind=BOOK, x=10.57, y=0.6630001645088196, z=49.405, yaw=-0.21, roll=0.0, holder=-1] The manager kept this clothbound register when road traffic stopped in late 2022. Room numbers stand beside the names of travellers who could not continue.  [F5 pick up]
+	at org.beckenburg.EightPinesManagerStoryReview.check(EightPinesManagerStoryReview.java:542)
+	at org.beckenburg.EightPinesManagerStoryReview.verifyBelongings(EightPinesManagerStoryReview.java:348)
+	at org.beckenburg.EightPinesManagerStoryReview.main(EightPinesManagerStoryReview.java:78)

@@ -12,7 +12,9 @@ import org.beckenburg.LevelDefinition.Vec;
  * invisible containment OBBs are consulted only by actor movement.
  */
 public final class AuthoredSitePhysics {
-    public static final int SUPPORT=1,OPTICAL=2,BODY=4;
+    public static final int SUPPORT=1,OPTICAL=2,BODY=4,LOOSE_SUPPORT=8;
+    private static final int LOOSE_BEARING=SUPPORT|LOOSE_SUPPORT;
+    private static final int SURFACE_FLAGS=OPTICAL|BODY|LOOSE_BEARING;
     public static final double MAX_GRADE=.20,RADIUS=.22,MAX_STEP=.25;
     private static final int MAX_BYTES=32_000_000,MAX_TRIANGLES=500_000,MAX_PARTS=16384,MAX_REFS=8_000_000;
     private static final double CELL=2,CONTACT=.005,GRATE_REACH=.022;
@@ -133,7 +135,9 @@ public final class AuthoredSitePhysics {
                         float v=in.readFloat();if(!Float.isFinite(v)||Math.abs(v)>=256)throw new IOException("Nonfinite/out-of-domain native vertex");xyz[cursor*9+k]=v;
                         int a=k%3;bounds[a]=Math.min(bounds[a],v);bounds[a+3]=Math.max(bounds[a+3],v);
                     }
-                    int f=in.readUnsignedByte();if(f==0||(f&~7)!=0||((f&SUPPORT)!=0&&(f&BODY)==0)||closed==1&&(f&BODY)==0)throw new IOException("Invalid native surface flags");
+                    int f=in.readUnsignedByte();
+                    if(f==0||(f&~SURFACE_FLAGS)!=0||((f&LOOSE_BEARING)!=0||closed==1)&&(f&BODY)==0)
+                        throw new IOException("Invalid native surface flags");
                     flags[cursor]=(byte)f;owner[cursor]=p;
                     Vec a=vertex(xyz,cursor,0),b=vertex(xyz,cursor,1),c=vertex(xyz,cursor,2);if(norm2(cross(sub(b,a),sub(c,a)))<1e-24)throw new IOException("Degenerate native triangle");
                 }
@@ -153,6 +157,14 @@ public final class AuthoredSitePhysics {
     public String sha256(){return sha256;}
     public int triangleCount(){return flags.length;}
     public int componentCount(){return parts.length;}
+    double minimumSupportY(){
+        double lowest=Double.POSITIVE_INFINITY;
+        for(int i=0;i<flags.length;i++)if((flags[i]&SUPPORT)!=0){
+            int y=i*9+1;
+            lowest=Math.min(lowest,Math.min(xyz[y],Math.min(xyz[y+3],xyz[y+6])));
+        }
+        return lowest;
+    }
     public int movementBlockerCount(){return blockers.size();}
     public Triangle triangle(int index){if(index<0||index>=flags.length)throw new IndexOutOfBoundsException();return new Triangle(v(index,0),v(index,1),v(index,2),flags[index],owner[index]);}
     public String componentName(int component){return parts[component].name();}
@@ -182,10 +194,17 @@ public final class AuthoredSitePhysics {
 
     /** Highest intended walking triangle close to previous feet Y; never a fake flat pad. */
     public Support support(double x,double z,double previousY,double maxDelta){
+        return support(x,z,previousY,maxDelta,SUPPORT);
+    }
+    /** Loose objects can also rest on authored furniture tops. */
+    Support supportForLooseObject(double x,double z,double previousY,double maxDelta){
+        return support(x,z,previousY,maxDelta,LOOSE_BEARING);
+    }
+    private Support support(double x,double z,double previousY,double maxDelta,int mask){
         if(!finite(x,z,previousY,maxDelta)||maxDelta<0||maxDelta>4||Math.abs(x)>=256||Math.abs(z)>=256)return null;
         int[] list=bins.get(key(cell(x),cell(z)));if(list==null)return null;Support best=null;
         for(int i:list){
-            if((flags[i]&SUPPORT)==0)continue;Vec a=v(i,0),b=v(i,1),c=v(i,2);double abx=b.x()-a.x(),abz=b.z()-a.z(),acx=c.x()-a.x(),acz=c.z()-a.z(),den=abx*acz-abz*acx;
+            if((flags[i]&mask)==0)continue;Vec a=v(i,0),b=v(i,1),c=v(i,2);double abx=b.x()-a.x(),abz=b.z()-a.z(),acx=c.x()-a.x(),acz=c.z()-a.z(),den=abx*acz-abz*acx;
             if(Math.abs(den)<1e-14)continue;double dx=x-a.x(),dz=z-a.z(),u=(dx*acz-dz*acx)/den,w=(abx*dz-abz*dx)/den;
             // Independently transformed GLB tread solids can round a shared
             // join a few micrometres apart in float32. Bound this seam allowance
@@ -233,8 +252,16 @@ public final class AuthoredSitePhysics {
         }throw new IllegalStateException("Bounded native ray grid did not terminate");
     }
     public boolean clearSight(Vec a,Vec b){
+        return clearSegment(a,b,OPTICAL);
+    }
+
+    boolean clearEquipmentSegment(Vec a,Vec b){
+        return clearSegment(a,b,OPTICAL|BODY);
+    }
+
+    private boolean clearSegment(Vec a,Vec b,int surfaces){
         if(!point(a)||!point(b)||norm2(sub(b,a))>128*128)return false;Vec d=sub(b,a);if(norm2(d)<1e-16)return true;
-        return rayCells(a,b,i->{if((flags[i]&OPTICAL)==0)return true;double t=ray(i,a,d);return !Double.isFinite(t)||t<=1e-6||t>=1-1e-6;});
+        return rayCells(a,b,i->{if((flags[i]&surfaces)==0)return true;double t=ray(i,a,d);return !Double.isFinite(t)||t<=1e-6||t>=1-1e-6;});
     }
     record OpticalHit(String component, double fraction) {}
 

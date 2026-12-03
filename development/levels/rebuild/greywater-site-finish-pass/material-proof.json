@@ -1,0 +1,339 @@
+{
+  "source_binary_bytes_retained": 6874000,
+  "retained_node_transforms": 844,
+  "modified_architecture_nodes": [
+    "Ceiling cap processing",
+    "Header processing N",
+    "Header processing N.002",
+    "Header processing S",
+    "Header processing W",
+    "Floor cold",
+    "Ceiling cap cold",
+    "Header cold S",
+    "Floor boiler",
+    "Ceiling cap boiler",
+    "Header boiler S",
+    "Header boiler W",
+    "Header boiler E",
+    "Floor wash",
+    "Ceiling cap wash",
+    "Header wash S",
+    "Header wash W",
+    "Floor office",
+    "Ceiling cap office",
+    "Header office N",
+    "Header office S",
+    "Header office E",
+    "Floor stores",
+    "Ceiling cap stores",
+    "Header stores N",
+    "Header stores S",
+    "Floor bunk",
+    "Ceiling cap bunk",
+    "Header bunk N",
+    "Header bunk W",
+    "Floor mess",
+    "Ceiling cap mess",
+    "Header mess W",
+    "Floor gallery",
+    "Floor gallery.001",
+    "Floor gallery.003",
+    "Ceiling cap gallery",
+    "Wall gallery N",
+    "Wall gallery S",
+    "Wall gallery W",
+    "Opened stair shell Wall gallery E",
+    "processing-hall roof west",
+    "processing-hall roof east",
+    "cold-store roof west",
+    "cold-store roof east",
+    "boiler-and-wash roof west",
+    "boiler-and-wash roof east",
+    "office-and-stores roof north",
+    "office-and-stores roof south",
+    "crew-mess-and-bunks roof west",
+    "crew-mess-and-bunks roof east",
+    "Bayed shell Floor gallery.002",
+    "Bayed shell Floor gallery.004",
+    "Restored bay WLD-13 gallery floor region0",
+    "Cannery continuous processing ground floor",
+    "WLD-13 cannery service yard structural surface region0",
+    "WLD-13 clean processing N pier0",
+    "WLD-13 clean processing N lintel0",
+    "WLD-13 clean processing N pier1",
+    "WLD-13 clean processing N lintel1",
+    "WLD-13 clean processing N end",
+    "WLD-13 clean processing S pier0",
+    "WLD-13 clean processing S lintel0",
+    "WLD-13 clean processing S end",
+    "WLD-13 clean processing W pier0",
+    "WLD-13 clean processing W lintel0",
+    "WLD-13 clean processing W end",
+    "WLD-13 clean processing E pier0",
+    "WLD-13 clean processing E lintel0",
+    "WLD-13 clean processing E end",
+    "WLD-13 clean cold N end",
+    "WLD-13 clean cold S pier0",
+    "WLD-13 clean cold S lintel0",
+    "WLD-13 clean cold S end",
+    "WLD-13 clean cold W pier0",
+    "WLD-13 clean cold W lintel0",
+    "WLD-13 clean cold W end",
+    "WLD-13 clean cold E end",
+    "WLD-13 clean boiler N end",
+    "WLD-13 clean boiler S pier0",
+    "WLD-13 clean boiler S lintel0",
+    "WLD-13 clean boiler S end",
+    "WLD-13 clean boiler W pier0",
+    "WLD-13 clean boiler W lintel0",
+    "WLD-13 clean boiler W end",
+    "WLD-13 clean boiler E pier0",
+    "WLD-13 clean boiler E lintel0",
+    "WLD-13 clean boiler E end",
+    "WLD-13 clean wash N pier0",
+    "WLD-13 clean wash N lintel0",
+    "WLD-13 clean wash N end",
+    "WLD-13 clean wash S pier0",
+    "WLD-13 clean wash S lintel0",
+    "WLD-13 clean wash S end",
+    "WLD-13 clean wash W pier0",
+    "WLD-13 clean wash W lintel0",
+    "WLD-13 clean wash W end",
+    "WLD-13 clean wash E end",
+    "WLD-13 clean office N pier0",
+    "WLD-13 clean office N lintel0",
+    "WLD-13 clean office N end",
+    "WLD-13 clean office S pier0",
+    "WLD-13 clean office S lintel0",
+    "WLD-13 clean office S end",
+    "WLD-13 clean office W end",
+    "WLD-13 clean office E pier0",
+    "WLD-13 clean office E lintel0",
+    "WLD-13 clean office E end",
+    "WLD-13 clean stores N pier0",
+    "WLD-13 clean stores N lintel0",
+    "WLD-13 clean stores N end",
+    "WLD-13 clean stores S pier0",
+    "WLD-13 clean stores S lintel0",
+    "WLD-13 clean stores S end",
+    "WLD-13 clean stores W pier0",
+    "WLD-13 clean stores W lintel0",
+    "WLD-13 clean stores W end",
+    "WLD-13 clean stores E end",
+    "WLD-13 clean bunk N pier0",
+    "WLD-13 clean bunk N lintel0",
+    "WLD-13 clean bunk N end",
+    "WLD-13 clean bunk S end",
+    "WLD-13 clean bunk E pier0",
+    "WLD-13 clean bunk E lintel0",
+    "WLD-13 clean bunk E end",
+    "WLD-13 clean mess N end",
+    "WLD-13 clean mess S pier0",
+    "WLD-13 clean mess S lintel0",
+    "WLD-13 clean mess S end",
+    "WLD-13 clean mess E pier0",
+    "WLD-13 clean mess E lintel0",
+    "WLD-13 clean mess E end"
+  ],
+  "rebound_triangles_by_material": {
+    "Beckenburg site finish / Greywater / cold and wash enamel brick": 64,
+    "Beckenburg site finish / Greywater / cold receiving blue tile": 2,
+    "Beckenburg site finish / Greywater / damp processing quarry tile": 2,
+    "Beckenburg site finish / Greywater / ivory salt-marked ceiling": 18,
+    "Beckenburg site finish / Greywater / salt-dried crew and gallery pine": 33,
+    "Beckenburg site finish / Greywater / salt-green painted factory block": 734,
+    "Beckenburg site finish / Greywater / staggered graphite slate": 20,
+    "Beckenburg site finish / Greywater / wash and steam red quarry tile": 4,
+    "Beckenburg site finish / Greywater / weathered loading concrete": 6
+  },
+  "base_glb_sha256": "79b602039a48ea94f1550eca020ca678d1ca08d788343e6cc5381a45dd173773",
+  "candidate_glb_sha256": "06af5387d20bc81992f6404ffea5a2d5300afb3342c8005617c422aa80bd087d",
+  "candidate_bytes": 11676324,
+  "collision_sha256": "efae3593f5503f9da3306cec072725f339b5080776feb8af9ecb09344fbb3bba",
+  "finishes": {
+    "damp processing quarry tile": {
+      "width": 1024,
+      "height": 1280,
+      "repeat": false,
+      "world_texel_metres": [
+        0.0234375,
+        0.0234375
+      ],
+      "albedo": {
+        "file": "damp-processing-quarry-tile-albedo.png",
+        "sha256": "6ed6660ad6599f78909cd370073498f2e8e95f833634f86517d01281dbb85e90"
+      },
+      "normal": {
+        "file": "damp-processing-quarry-tile-normal.png",
+        "sha256": "df52dba2e28553ecec6a951d184a14dfaaa95b9a338361820f6ab15290b477a6"
+      },
+      "normal_tilt_fraction": 0.377447509765625,
+      "route_wear": {
+        "wet_texels": 63124,
+        "paint_texels": 1237,
+        "bounds_xz_metres": [
+          24.0,
+          26.0,
+          48.0,
+          56.0
+        ]
+      }
+    },
+    "cold receiving blue tile": {
+      "width": 640,
+      "height": 720,
+      "repeat": false,
+      "world_texel_metres": [
+        0.025,
+        0.025
+      ],
+      "albedo": {
+        "file": "cold-receiving-blue-tile-albedo.png",
+        "sha256": "2970101baa978d6658ea75f96b32a830e9a1891f79e4496cd026e0e0c8e0013c"
+      },
+      "normal": {
+        "file": "cold-receiving-blue-tile-normal.png",
+        "sha256": "5931fe2d70daa612e578b120f6c62d8612284789ce7e686d84638f6fc341da6c"
+      },
+      "normal_tilt_fraction": 0.48056206597222223,
+      "route_wear": {
+        "wet_texels": 43293,
+        "paint_texels": 0,
+        "bounds_xz_metres": [
+          48.0,
+          26.0,
+          64.0,
+          44.0
+        ]
+      }
+    },
+    "wash and steam red quarry tile": {
+      "width": 384,
+      "height": 384,
+      "repeat": true,
+      "world_texel_metres": [
+        0.0062499999999999995,
+        0.0062499999999999995
+      ],
+      "albedo": {
+        "file": "wash-and-steam-red-quarry-tile-albedo.png",
+        "sha256": "f83f817ce02a8d8a0399299f3707c2748b7c5b58635a4965bd2734a962fcf72c"
+      },
+      "normal": {
+        "file": "wash-and-steam-red-quarry-tile-normal.png",
+        "sha256": "2a25a9057b83fb913e64d1b3278cbec72368bcb5403dc35652b947e6dc3a7c0b"
+      },
+      "normal_tilt_fraction": 0.9122517903645834
+    },
+    "salt-green painted factory block": {
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "world_texel_metres": [
+        0.0078125,
+        0.01171875
+      ],
+      "albedo": {
+        "file": "salt-green-painted-factory-block-albedo.png",
+        "sha256": "faa3a36744df72050d7e0a3b8f9f7db8b65757b2d45ef46f059d6ebf26084ef8"
+      },
+      "normal": {
+        "file": "salt-green-painted-factory-block-normal.png",
+        "sha256": "18c31b1c026d5787901cce212a2f6d7f0a9620ea6cb9f78e6723c406142b1c16"
+      },
+      "normal_tilt_fraction": 0.8167343139648438
+    },
+    "cold and wash enamel brick": {
+      "width": 384,
+      "height": 384,
+      "repeat": true,
+      "world_texel_metres": [
+        0.0062499999999999995,
+        0.0078125
+      ],
+      "albedo": {
+        "file": "cold-and-wash-enamel-brick-albedo.png",
+        "sha256": "ac7bd2f5a5f2a9a433e7bf60312209ed30fb42a0c75d93108a80651d3e622ff4"
+      },
+      "normal": {
+        "file": "cold-and-wash-enamel-brick-normal.png",
+        "sha256": "3b107cf9a336c6d9ddf57fc6f9819a9d0685e9a685c9859e562fbd55d08d159d"
+      },
+      "normal_tilt_fraction": 0.7912936740451388
+    },
+    "staggered graphite slate": {
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "world_texel_metres": [
+        0.0078125,
+        0.00703125
+      ],
+      "albedo": {
+        "file": "staggered-graphite-slate-albedo.png",
+        "sha256": "2311e2eb5551c8c6f9883239ed4a1163de0d8f98ebfd59ef3d6bdd2b9b343a6b"
+      },
+      "normal": {
+        "file": "staggered-graphite-slate-normal.png",
+        "sha256": "09625e8507ae913bb0fcdeacf809d4327516c65ebfac397b16e4f7356e1088a9"
+      },
+      "normal_tilt_fraction": 0.8463478088378906
+    },
+    "salt-dried crew and gallery pine": {
+      "width": 384,
+      "height": 384,
+      "repeat": true,
+      "world_texel_metres": [
+        0.0062499999999999995,
+        0.009375
+      ],
+      "albedo": {
+        "file": "salt-dried-crew-and-gallery-pine-albedo.png",
+        "sha256": "2a97a3376a5f0d410e0291097284b9ee960c2dca7616e13dc1a9ded425181758"
+      },
+      "normal": {
+        "file": "salt-dried-crew-and-gallery-pine-normal.png",
+        "sha256": "e8566e94160f39ec72e44df1709dbcc6d2e79370f4ea02b35dd2c301183e172b"
+      },
+      "normal_tilt_fraction": 0.8698323567708334
+    },
+    "weathered loading concrete": {
+      "width": 384,
+      "height": 384,
+      "repeat": true,
+      "world_texel_metres": [
+        0.0062499999999999995,
+        0.0062499999999999995
+      ],
+      "albedo": {
+        "file": "weathered-loading-concrete-albedo.png",
+        "sha256": "c5869ffcd5bf520830f6717aeff58483588266bbce9fc4abe0adec4c79388733"
+      },
+      "normal": {
+        "file": "weathered-loading-concrete-normal.png",
+        "sha256": "31eb229dd5395c2156d8542ab575f3fb7e9e1421f50c78ad145eff065a4ab175"
+      },
+      "normal_tilt_fraction": 0.9845987955729166
+    },
+    "ivory salt-marked ceiling": {
+      "width": 256,
+      "height": 256,
+      "repeat": true,
+      "world_texel_metres": [
+        0.01171875,
+        0.01171875
+      ],
+      "albedo": {
+        "file": "ivory-salt-marked-ceiling-albedo.png",
+        "sha256": "056e681ea3ff841735e22dffe3a85f7f998edaa47154836ab81d0e2727a2bec5"
+      },
+      "normal": {
+        "file": "ivory-salt-marked-ceiling-normal.png",
+        "sha256": "6bf8bd9b1d122371a4e29cbe20bdb80374c9e5c15cda1261265e6db18ebeda5e"
+      },
+      "normal_tilt_fraction": 0.7146453857421875
+    }
+  },
+  "base_scene": "development/levels/rebuild/greywater-processing-furnishing-pass",
+  "atlas_seed": 8026319
+}

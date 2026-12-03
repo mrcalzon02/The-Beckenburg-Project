@@ -102,7 +102,7 @@ public final class DeveloperLevelEditor extends JPanel {
         var names=new ArrayList<String>();
         names.add("CASTLE BECKENBURG");
         for(var site:HouseMap.Site.values())
-            if(LevelPlans.editableTemplate(site))
+            if(LevelPlans.editableMission(site))
                 names.add(editableLevelLabel(site));
         for(var site:NativeMapReview.sites())
             names.add("NATIVE INSPECT: "+site.name());
@@ -186,6 +186,7 @@ public final class DeveloperLevelEditor extends JPanel {
         catch(NumberFormatException ignored){return -1;}
     }
     private int missionRoom(double px,double py,double pz){
+        if(mission.surveyedPropsOnly())return MorrowNativeLevel.ownerAt(px,py,pz);
         var levels=mission.level().rooms();
         for(var room:levels)if(px>=room.x0()&&px<=room.x1()
             &&pz>=room.z0()&&pz<=room.z1()
@@ -612,9 +613,7 @@ public final class DeveloperLevelEditor extends JPanel {
         add(split,BorderLayout.CENTER);
         status.setForeground(new Color(181,218,199));
         add(status,BorderLayout.SOUTH);
-        List<String> names=new ArrayList<>(GlbProps.availableModels());names.sort(String::compareTo);
-        for(String name:names)library.addItem(name);
-        library.setSelectedItem("sofa_1");
+        refreshModelChoices();
         navInfo.setEditable(false);navInfo.setFont(new Font(Font.MONOSPACED,Font.PLAIN,11));
         refresh();
         timer=new Timer(90,e->frame());timer.start();
@@ -671,6 +670,10 @@ public final class DeveloperLevelEditor extends JPanel {
     }
 
     private void openAssetImport(){
+        if(mission!=null&&mission.surveyedPropsOnly()){
+            status.setText("Choose a supported lightstation floor prop from the asset palette");
+            return;
+        }
         AssetImportDialog.show(window,id->{
             boolean listed=false;
             for(int i=0;i<library.getItemCount();i++)
@@ -686,6 +689,16 @@ public final class DeveloperLevelEditor extends JPanel {
 
     private void refreshAssetPalette(){
         if(assetPalette!=null)assetPalette.reload(mission==null?project:mission);
+        refreshModelChoices();
+    }
+    private void refreshModelChoices(){
+        String selected=(String)library.getSelectedItem();
+        var names=new ArrayList<>(mission!=null&&mission.surveyedPropsOnly()
+            ?MorrowNativeLevel.PROP_MODELS:GlbProps.availableModels());
+        names.sort(String::compareTo);
+        library.setModel(new DefaultComboBoxModel<>(names.toArray(String[]::new)));
+        if(names.contains(selected))library.setSelectedItem(selected);
+        else if(names.contains("sofa_1"))library.setSelectedItem("sofa_1");
     }
     private static JButton button(String name){return new JButton(name);}
     void rebuildCastle(CastleRebuildUpgrade.Baseline baseline){
@@ -1119,13 +1132,14 @@ public final class DeveloperLevelEditor extends JPanel {
     }
     private void updateNav(){
         doorSockets.setEnabled(mission==null);
-        missionWallOpening.setEnabled(mission!=null);
-        missionBuildRoom.setEnabled(mission!=null);
+        missionWallOpening.setEnabled(mission!=null&&mission.canEditStructure());
+        missionBuildRoom.setEnabled(mission!=null&&mission.canEditStructure());
         if(mission!=null){
             navInfo.setText("LEVEL  "+mission.title()
                 +"\nAuthoritative game scene: "+mission.documentPath()
                 +"\n"+mission.size()+" editable props; same GLBs and collision as live game."
-                +"\nCastle-only floor tiles, stations and walls are not applied to investigation maps."
+                +(mission.surveyedPropsOnly()?"\nPlace supported floor props on the measured lightstation floor."
+                    :"\nCastle-only floor tiles, stations and walls are not applied to investigation maps.")
                 +"\nChanges require SAVE and a new case load.");
             navInfo.setCaretPosition(0);return;
         }

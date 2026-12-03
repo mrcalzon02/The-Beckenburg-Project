@@ -12,6 +12,7 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.BitSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -86,10 +87,14 @@ public final class GlbProps {
         if(readableCover)image=readableBookCover(image);
         // Convert through the source color model once. All materials sharing this PNG
         // then sample the same straight-alpha sRGB pixels, including transparent RGB.
+        var packed=packedPicture(image);
+        sourcePictures.put(key,new java.lang.ref.WeakReference<>(packed));return packed;
+    }
+    private static BufferedImage packedPicture(BufferedImage image){
         var packed=new BufferedImage(image.getWidth(),image.getHeight(),BufferedImage.TYPE_INT_ARGB);
         int[] pixels=((java.awt.image.DataBufferInt)packed.getRaster().getDataBuffer()).getData();
         image.getRGB(0,0,image.getWidth(),image.getHeight(),pixels,0,image.getWidth());
-        sourcePictures.put(key,new java.lang.ref.WeakReference<>(packed));return packed;
+        return packed;
     }
     // glTF 2.0 origin is upper-left. Apply it to vehicles and new authored
     // surface atlases; legacy art keeps its previously reviewed mapping.
@@ -190,7 +195,7 @@ public final class GlbProps {
     static int imageRow(double v,int height,boolean gltfTopLeft){
         return imageRow(v,height,gltfTopLeft,10497);
     }
-    private static int imageColumn(double u,int width,int wrap){
+    static int imageColumn(double u,int width,int wrap){
         return Math.min(width-1,(int)(wrapUv(u,wrap)*width));
     }
     static int imageRow(double v,int height,boolean gltfTopLeft,int wrap){
@@ -257,6 +262,13 @@ public final class GlbProps {
         Integer cached=surfaceMaterials.get(name);if(cached!=null)return cached;
         if(image==null||image.getWidth()>2048||image.getHeight()>2048)throw new IllegalArgumentException("terrain diffuse budget");
         int id=TEXTURE_BASE+textures.size();textures.add(image);staticSamplers.add(null);vehicleUvMaterials.add(false);samplerWrapS.add(10497);samplerWrapT.add(10497);materialNames.add(name);diffuseFactors.add(new double[]{1,1,1,1});surfaceMaterials.put(name,id);return id;
+    }
+    static synchronized int bakedLevelMaterial(String name,BufferedImage image){
+        var packed=packedPicture(image);
+        int id=surfaceMaterial(name,packed),index=id-TEXTURE_BASE;
+        samplerWrapS.set(index,33071);samplerWrapT.set(index,33071);
+        staticSamplers.set(index,new StaticSampler(packed,false,33071,33071,new double[]{1,1,1,1},false,-1,false,null));
+        return id;
     }
     /** Sixteen bounded texel variants per leaf material. Source UVs and shared source pixels remain intact. */
     public static synchronized int foliageMaterial(int original,long seed){
@@ -364,6 +376,35 @@ public final class GlbProps {
             return m;
         }catch(IOException failure){throw new IllegalStateException("Model unavailable: "+name,failure);}
     }
+
+    /** Resolve one uniquely named node on the signed packaged source and verify its runtime face ordering. */
+    static BitSet signedNodeFaces(String asset,String expectedSha,String nodeName,Model model)throws IOException{
+        if(!asset.matches("[A-Za-z0-9_-]{1,90}"))throw new IOException("Invalid packaged GLB source ID");
+        try(var in=GlbProps.class.getResourceAsStream("/org/beckenburg/models/"+asset+".glb")){
+            if(in==null)throw new IOException("Missing packaged GLB source "+asset);
+            var source=org.beckenburg.editor.EditorGlbReader.read(in.readNBytes(4_000_001));
+            if(!source.fingerprint().equals(expectedSha)||source.faces().size()!=model.triangles().size())
+                throw new IOException("Runtime faces do not match signed GLB source "+asset);
+            var result=new BitSet();
+            int matchedNode=-1;
+            for(int index=0;index<source.faces().size();index++){
+                var face=source.faces().get(index);
+                var current=model.triangles().get(index);
+                if(!current.equals(sourceTriangle(face,current.material())))
+                    throw new IOException("Runtime face ordering differs from signed GLB source "+asset);
+                int node=face.primitive().node();
+                if(nodeName.equals(source.nodeName(node))){
+                    if(matchedNode>=0&&matchedNode!=node)throw new IOException("Ambiguous signed GLB node "+nodeName);
+                    matchedNode=node;
+                    result.set(index);
+                }
+            }
+            if(result.isEmpty()||result.cardinality()==source.faces().size())
+                throw new IOException("Signed GLB node has no usable face subset "+nodeName);
+            return result;
+        }
+    }
+
     /** Preserve authored atlas resolution during GPU upload; tightly packed UV
      * islands cannot survive an unconditional 128px nearest downsample. */
     public static synchronized int textureWidth(int material){if(material==VAN_MAP_MATERIAL)return vanMapImage.getWidth();int i=material-TEXTURE_BASE;return i>=0&&i<textures.size()?textures.get(i).getWidth():128;}
@@ -377,11 +418,15 @@ public final class GlbProps {
         private final int[] tint;
         final boolean blended;
         final double maskCutoff;
+        public final boolean authoredSiteFinish;
+        public final SiteNormalMap normalMap;
 
         private StaticSampler(BufferedImage image,boolean topLeft,int wrapS,int wrapT,double[] factor,
-                boolean blended,double maskCutoff) {
+                boolean blended,double maskCutoff,boolean authoredSiteFinish,SiteNormalMap normalMap) {
             this.blended=blended;
             this.maskCutoff=maskCutoff;
+            this.authoredSiteFinish=authoredSiteFinish;
+            this.normalMap=normalMap;
             this.image=image;
             pixels=((java.awt.image.DataBufferInt)image.getRaster().getDataBuffer()).getData();
             width=image.getWidth();
@@ -400,6 +445,9 @@ public final class GlbProps {
                 }
             }
         }
+
+        public int wrapS(){return wrapS;}
+        public int wrapT(){return wrapT;}
         public int argb(double u,double v) {
             if(!Double.isFinite(u)||!Double.isFinite(v))throw new IllegalArgumentException("Invalid imported UV");
             int pixel=pixels[imageRow(v,height,topLeft,wrapT)*width+imageColumn(u,width,wrapS)];
@@ -578,28 +626,37 @@ public final class GlbProps {
             boolean external=resourceName==null||ImportedAssetLibrary.approved(resourceName);
             vehicleUvMaterials.add(external?material.defaultOrigin().equals("TOP_LEFT"):(resourceName!=null&&(resourceName.startsWith("ggbot_car")||resourceName.startsWith("level_hc_native_")||LevelAssets.AUTHORED_SURFACES.contains(resourceName)||LevelAssets.TAILORED_FABRIC.contains(resourceName)||LevelAssets.FITTED_TENTS.contains(resourceName)||LevelAssets.SITE_ART.contains(resourceName)||LevelAssets.GROUNDED_BERMS.contains(resourceName)||LevelAssets.GREEN_GROUND.contains(resourceName)||LevelAssets.NATIVE_SITE_TERRAIN.contains(resourceName)||fluorescentGltfUv(resourceName)||reviewedSourceGltfUv(resourceName)||diagnosticBookUvOrigin(resourceName)||diagnosticRemainingUvOrigin(resourceName)) && !diagnosticLegacyUvOrigin(resourceName)));
             if(material.explicitOrigin()!=null)vehicleUvMaterials.set(vehicleUvMaterials.size()-1,material.explicitOrigin().equals("TOP_LEFT"));
-            staticSamplers.add(new StaticSampler(picture,vehicleUvMaterials.get(textures.size()-1),
+            boolean topLeft=vehicleUvMaterials.get(textures.size()-1);
+            var normal=material.normal();
+            var normalMap=normal==null||normal.scale()==0?null:new SiteNormalMap(normal,topLeft);
+            staticSamplers.add(new StaticSampler(picture,topLeft,
                 material.wrapS(),material.wrapT(),material.color(),material.alpha().equals("BLEND"),
-                material.alpha().equals("MASK")?material.cutoff():-1));
+                material.alpha().equals("MASK")?material.cutoff():-1,material.siteFinish(),normalMap));
             materialNames.add(material.name());diffuseFactors.add(material.color());if("monitoring_screen_mp_1".equals(resourceName)&&"crt_screen_mp_2".equals(material.name()))vanCrtMaterial=materialIds[i];
         }
         var finishes=new java.util.IdentityHashMap<org.beckenburg.editor.EditorGlbReader.Primitive,LevelSurfaceFinish.Selection>();
+        var floorBake=resourceName==null?BakedLevelFloor.active(source):null;
+        java.util.Set<org.beckenburg.editor.EditorGlbReader.Primitive> bakedFloors=null;
         if(resourceName==null){
             boolean ship=source.materials().stream().anyMatch(material->material.name().equals("Saint Elara painted bulkheads"));
+            if(floorBake!=null)bakedFloors=java.util.Collections.newSetFromMap(
+                new java.util.IdentityHashMap<org.beckenburg.editor.EditorGlbReader.Primitive,Boolean>());
             for(var primitive:source.primitives()){
-                var finish=LevelSurfaceFinish.finish(source.nodeName(primitive.node()),source.materials().get(primitive.material()),ship);
+                String name=source.nodeName(primitive.node());
+                if(floorBake!=null&&floorBake.usesNode(name))bakedFloors.add(primitive);
+                var finish=LevelSurfaceFinish.finish(name,source.materials().get(primitive.material()),ship);
                 if(finish!=null)finishes.put(primitive,finish);
             }
         }
         var result=new ArrayList<Triangle>(source.faces().size());
         for(var face:source.faces()){
             var primitive=face.primitive();
-            int i=face.triangle()*3;
-            var a=primitive.world().get(primitive.indices().get(i));
-            var b=primitive.world().get(primitive.indices().get(i+1));
-            var c=primitive.world().get(primitive.indices().get(i+2));
             int material=primitive.material();
-            var triangle=new Triangle(runtimeCorner(a),runtimeCorner(b),runtimeCorner(c),materialIds[material]);
+            var triangle=sourceTriangle(face,materialIds[material]);
+            if(bakedFloors!=null&&bakedFloors.contains(primitive)){
+                var baked=floorBake.apply(triangle);
+                if(baked!=triangle){result.add(baked);continue;}
+            }
             var finish=finishes.get(primitive);
             result.add(finish==null?triangle:LevelSurfaceFinish.apply(triangle,finish,source.materials().get(material)));
         }
@@ -621,5 +678,15 @@ public final class GlbProps {
         }
         return new Model(List.copyOf(result));
     }
+
+    private static Triangle sourceTriangle(org.beckenburg.editor.EditorGlbReader.Face face,int material){
+        var primitive=face.primitive();
+        int i=face.triangle()*3;
+        var a=primitive.world().get(primitive.indices().get(i));
+        var b=primitive.world().get(primitive.indices().get(i+1));
+        var c=primitive.world().get(primitive.indices().get(i+2));
+        return new Triangle(runtimeCorner(a),runtimeCorner(b),runtimeCorner(c),material);
+    }
+
     private static Vertex runtimeCorner(org.beckenburg.editor.EditorMeshPipeline.Vertex v){var n=v.normal();return new Vertex(v.x(),v.y(),v.z(),v.u(),v.v(),n==null?0:n.x(),n==null?0:n.y(),n==null?0:n.z());}
 }

@@ -1,0 +1,40 @@
+{
+  "archive": "beckenburg-picnic-review.jar",
+  "archive_sha256": "43b7258540b3e2b61c8a2890ebea4fa1891f9379731fd51dbb7cf8fd9b0b40c3",
+  "archive_kind": "Isolated archive assembled from the verified standard parent and compiled Hollow Creek sources",
+  "parent_archive_sha256": "3da15f36590ae26aba6f2849871e20e5f211d54ab1ff70c8895ed2b2a0551e69",
+  "packaged_resources_byte_identical": {
+    "org/beckenburg/sites/hollow-creek/picnic-seating/hollow-creek-scene.tsv": "cb3b8e6a17510480bc9cd7ed1bf6c4ab2a73b78570a7cd3a1ce840d2224a59ad",
+    "org/beckenburg/sites/hollow-creek/picnic-seating/hollow-creek-physics.bin": "d215ed6d8a82e1f2ff3ba4d7b1a5dd22c85e3a1fe067b08a6d32853d8b35b0ce",
+    "org/beckenburg/sites/hollow-creek/picnic-seating/source-hashes.tsv": "a0d482f375e3362afd8810e5e66b2e1dc07b88bb885d4ae34cbfbfcaa961ecc7",
+    "org/beckenburg/models/level_hc_native_387_0.glb": "4579b67dd600e1b6c686c4e12c541ba69cdc5c926e7e6812134c350b07db5389",
+    "org/beckenburg/models/level_hc_native_388_0.glb": "6869a13c4379c416020debb8e05cf81d67e3f0f54aafc0031d0202d3dd457886",
+    "org/beckenburg/models/level_hc_native_389_0.glb": "2ec7b7912a34f57bf54318cccb7d49181b132604f75dd9536b595027e3b5ff47"
+  },
+  "legacy_revision": "native-site-v1-91bcce0d098df35d",
+  "furnishing_revision": "native-site-v1-e982a6e5e9ec43ae",
+  "picnic_revision": "native-site-v1-c4abb588a6feb1ea",
+  "native_foot_contacts": 8,
+  "measured_table_rail_bearings": 4,
+  "retained_standing_crouched_route_points": 656,
+  "retained_bidirectional_standing_crouched_route_sweeps": 641,
+  "parallel_trail_tracks": 11,
+  "previous_native_check": {
+    "supports": 1041,
+    "optical_rays": 346,
+    "route_points": 969,
+    "sweeps": 939
+  },
+  "four_tcp_peers_verified_named_revision_and_return": true,
+  "named_picnic_loaded_only_active_collision_packet_during_all_six_review_mesh_loads": true,
+  "camera_png_sha256": {
+    "inward-east-chair-before.png": "fec1b321784d717fc9b9f463eaf469c228645205c49bb198a13e63a4b59c3c5d",
+    "picnic-overview-before.png": "28ebf96e5747657d5b096319f960ab83f9e21dd859ef5d1f20130b07d06f0931",
+    "table-tray-before.png": "4fb3000a651c1b06c322969c7e5aa9611bfe917c135196fee842f1797066b8a3",
+    "west-foot-contact-before.png": "1e737912b822de9e91c53787f17e7e6ed3054ee4f2ee21ce1b37d5177ac3ac5d",
+    "inward-east-chair-fitted.png": "5f0369be229a634e959a836ba9982f1b258fc286d8f567df4bcfbf7b66a62a6d",
+    "picnic-overview-fitted.png": "4a1ddb2795a7ff7bc2207890895da63ea124ad931557ee19422bb0824ac24a20",
+    "table-tray-fitted.png": "8a733d53cca3dc28371f6cbeeac898847d9932d1f46f06fab410f6a1e5697052",
+    "west-foot-contact-fitted.png": "06a2f8044b7179ff40844da2353a76df2b1182e62ba64fc8538fbbeb815f4408"
+  }
+}

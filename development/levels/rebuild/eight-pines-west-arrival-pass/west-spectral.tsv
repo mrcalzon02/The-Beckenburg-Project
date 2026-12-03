@@ -1,0 +1,7 @@
+probe	parent_end_x	parent_end_z	parent_room	parent_contact	fitted_end_x	fitted_end_z	fitted_room	fitted_contact
+office-drive	17.02600	52.30517	13		17.33600	52.30517	13	Eight Pines west arrival return|inside-solid
+crossover-north	18.28655	57.03260	13		17.97655	57.03260	13	Eight Pines west arrival return|inside-solid
+crossover-south	18.25035	57.04375	13		17.94035	57.04375	13	Eight Pines west arrival return|inside-solid
+west-stage	18.28112	64.87883	13		18.59112	64.87883	13	Eight Pines west arrival return|inside-solid
+west-van-flank	18.25939	68.00814	13		18.56939	68.00814	13	Eight Pines west arrival return|inside-solid
+south-toe-approach	18.26535	71.74533	13		18.57535	71.74533	13	Eight Pines west arrival return|inside-solid

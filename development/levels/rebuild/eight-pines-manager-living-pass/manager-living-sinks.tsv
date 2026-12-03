@@ -1,0 +1,14 @@
+control	device	crouched	footing	target_or_result
+spout	Eight Pines manager kitchen sink	false	Vec[x=11.42, y=0.0, z=42.45]	Target[kind=FIXTURE, id=2, name=Kitchen sink, distance=1.1526623472291992]
+spout	Eight Pines manager bath basin	false	Vec[x=10.54, y=0.004, z=41.09]	Target[kind=FIXTURE, id=3, name=Wash basin, distance=0.8277513253417175]
+cabinet control	Eight Pines manager kitchen sink	false	Vec[x=11.42, y=0.0, z=42.45]	null
+hob control	Eight Pines manager kitchen sink	false	Vec[x=11.42, y=0.0, z=43.65]	null
+closed leaf control	Eight Pines manager bath basin	false	Vec[x=9.5, y=0.0, z=41.07]	Target[kind=DOOR, id=1422, name=Open door, distance=0.5753548236486226]
+spout	Eight Pines manager kitchen sink	true	Vec[x=11.42, y=0.0, z=42.45]	Target[kind=FIXTURE, id=2, name=Kitchen sink, distance=1.0639198432926922]
+spout	Eight Pines manager bath basin	true	Vec[x=10.54, y=0.004, z=41.09]	Target[kind=FIXTURE, id=3, name=Wash basin, distance=0.6343765657668993]
+cabinet control	Eight Pines manager kitchen sink	true	Vec[x=11.42, y=0.0, z=42.45]	null
+hob control	Eight Pines manager kitchen sink	true	Vec[x=11.42, y=0.0, z=43.65]	null
+closed leaf control	Eight Pines manager bath basin	true	Vec[x=9.5, y=0.0, z=41.07]	Target[kind=DOOR, id=1422, name=Open door, distance=0.5385744026742183]
+open bowl	Eight Pines manager kitchen sink	-	-	OpticalHit[component=Eight Pines manager kitchen sink, fraction=0.914999932050705]
+fill, shutoff and remote state with electrical supply off	Eight Pines manager kitchen sink	false	Vec[x=11.42, y=0.0, z=42.45]	810 -> 0, 22 water cues, 7294 changed pixels
+fill, shutoff and remote state with electrical supply off	Eight Pines manager bath basin	false	Vec[x=10.54, y=0.004, z=41.09]	810 -> 0, 22 water cues, 11093 changed pixels

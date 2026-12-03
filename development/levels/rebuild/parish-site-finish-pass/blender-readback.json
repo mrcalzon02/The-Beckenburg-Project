@@ -1,0 +1,190 @@
+{
+  "embedded_tangent_normal_pairs": {
+    "Beckenburg site finish / Parish / altar paving": [
+      [
+        512,
+        384
+      ],
+      [
+        512,
+        384
+      ]
+    ],
+    "Beckenburg site finish / Parish / basin quarry tile": [
+      [
+        192,
+        256
+      ],
+      [
+        192,
+        256
+      ]
+    ],
+    "Beckenburg site finish / Parish / belfry slate": [
+      [
+        512,
+        384
+      ],
+      [
+        512,
+        384
+      ]
+    ],
+    "Beckenburg site finish / Parish / carved limestone dressings": [
+      [
+        384,
+        304
+      ],
+      [
+        384,
+        304
+      ]
+    ],
+    "Beckenburg site finish / Parish / chapel quarry tile": [
+      [
+        512,
+        704
+      ],
+      [
+        512,
+        704
+      ]
+    ],
+    "Beckenburg site finish / Parish / consultation oak": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "Beckenburg site finish / Parish / crypt rubble stone": [
+      [
+        384,
+        320
+      ],
+      [
+        384,
+        320
+      ]
+    ],
+    "Beckenburg site finish / Parish / honey limestone ashlar": [
+      [
+        512,
+        336
+      ],
+      [
+        512,
+        336
+      ]
+    ],
+    "Beckenburg site finish / Parish / lime plaster vault web": [
+      [
+        384,
+        352
+      ],
+      [
+        384,
+        352
+      ]
+    ],
+    "Beckenburg site finish / Parish / office oak": [
+      [
+        320,
+        256
+      ],
+      [
+        320,
+        256
+      ]
+    ],
+    "Beckenburg site finish / Parish / old oak boards": [
+      [
+        384,
+        384
+      ],
+      [
+        384,
+        384
+      ]
+    ],
+    "Beckenburg site finish / Parish / processional paving": [
+      [
+        512,
+        704
+      ],
+      [
+        512,
+        704
+      ]
+    ],
+    "Beckenburg site finish / Parish / service quarry tile": [
+      [
+        384,
+        384
+      ],
+      [
+        384,
+        384
+      ]
+    ],
+    "Beckenburg site finish / Parish / vestment oak": [
+      [
+        192,
+        256
+      ],
+      [
+        192,
+        256
+      ]
+    ],
+    "Beckenburg site finish / Parish / vestry oak": [
+      [
+        320,
+        512
+      ],
+      [
+        320,
+        512
+      ]
+    ],
+    "Beckenburg site finish / Parish / worn limestone flags": [
+      [
+        384,
+        352
+      ],
+      [
+        384,
+        352
+      ]
+    ]
+  },
+  "reimported_faces": {
+    "Beckenburg site finish / Parish / honey limestone ashlar": 5476,
+    "Beckenburg site finish / Parish / lime plaster vault web": 1356,
+    "Beckenburg site finish / Parish / processional paving": 4,
+    "Beckenburg site finish / Parish / worn limestone flags": 172,
+    "Beckenburg site finish / Parish / office oak": 2,
+    "Beckenburg site finish / Parish / old oak boards": 6,
+    "Beckenburg site finish / Parish / service quarry tile": 2,
+    "Beckenburg site finish / Parish / consultation oak": 2,
+    "Beckenburg site finish / Parish / altar paving": 2,
+    "Beckenburg site finish / Parish / chapel quarry tile": 2,
+    "Beckenburg site finish / Parish / vestry oak": 2,
+    "Beckenburg site finish / Parish / basin quarry tile": 2,
+    "Beckenburg site finish / Parish / vestment oak": 2,
+    "Beckenburg site finish / Parish / crypt rubble stone": 624,
+    "Beckenburg site finish / Parish / belfry slate": 32,
+    "Beckenburg site finish / Parish / carved limestone dressings": 4460
+  },
+  "model_sha256": "9fc4e3ac82e9bf832ac19989a38a0938694d63dfbeab9b30e5d7b7259fee4d1a",
+  "editable_sha256": "4317cca2198986124c7ee1f464871f0aafcf48bb47dd695225059e1a64a887fe",
+  "decoded_uv_basis_proof": {
+    "verified_uv_tangent_frames": 12146,
+    "min_absolute_uv_determinant": 1.3735201283004983e-06,
+    "max_normal_dot_tangent": 1.1102230246251565e-16,
+    "payload_sha256": "9fc4e3ac82e9bf832ac19989a38a0938694d63dfbeab9b30e5d7b7259fee4d1a"
+  }
+}

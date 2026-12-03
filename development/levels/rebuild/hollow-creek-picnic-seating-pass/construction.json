@@ -1,0 +1,225 @@
+{
+  "source_manifest_sha256": "4b0fd8361cb0d921d337eed8832d62008613a5543968f582ba6b5f8fe485d3de",
+  "source_physics_sha256": "fb7f5c376b2c3e65ac33c4dee156e06bfc3df3b4fe583693c1d302ad3328aaf7",
+  "manifest_sha256": "cb3b8e6a17510480bc9cd7ed1bf6c4ab2a73b78570a7cd3a1ce840d2224a59ad",
+  "physics_sha256": "d215ed6d8a82e1f2ff3ba4d7b1a5dd22c85e3a1fe067b08a6d32853d8b35b0ce",
+  "retained_native_regions": 7047,
+  "replaced_native_regions": 36,
+  "unchanged_scene_rows": 599,
+  "chairs": [
+    {
+      "object": "Camp folding chair 2",
+      "prior_asset": "level_hc_native_044_0",
+      "new_asset": "level_hc_native_387_0",
+      "original_asset_sha256": "4f5aac1166824bb8e6a2f5da40ce0f3cbbb5495c7303b612c4a24086e72ce80c",
+      "new_asset_sha256": "4579b67dd600e1b6c686c4e12c541ba69cdc5c926e7e6812134c350b07db5389",
+      "pivot": [
+        15.7,
+        -0.412667855,
+        30.4
+      ],
+      "yaw_radians": 0.37596143846098123,
+      "foot_contact": [
+        {
+          "local_quadrant": [
+            -1,
+            -1
+          ],
+          "actual_contact": [
+            15.325471823893436,
+            -0.42668280005455017,
+            30.228230327594137
+          ],
+          "receiver_height": -0.42668280005455017,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 22
+        },
+        {
+          "local_quadrant": [
+            -1,
+            1
+          ],
+          "actual_contact": [
+            15.54377962648625,
+            -0.39521530270576477,
+            30.781275976105693
+          ],
+          "receiver_height": -0.39521530270576477,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 22
+        },
+        {
+          "local_quadrant": [
+            1,
+            -1
+          ],
+          "actual_contact": [
+            15.854421317323382,
+            -0.4385787844657898,
+            30.01610991527467
+          ],
+          "receiver_height": -0.4385787844657898,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 26
+        },
+        {
+          "local_quadrant": [
+            1,
+            1
+          ],
+          "actual_contact": [
+            16.06466645301133,
+            -0.4079357087612152,
+            30.57566246336171
+          ],
+          "receiver_height": -0.4079357087612152,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 22
+        }
+      ],
+      "original_collider_components": 18,
+      "exact_render_collision_triangles": 2648,
+      "collision_flags": {
+        "6": 2648
+      },
+      "mesh_facing_to_table_dot": 1.0
+    },
+    {
+      "object": "Camp folding chair 3",
+      "prior_asset": "level_hc_native_045_0",
+      "new_asset": "level_hc_native_388_0",
+      "original_asset_sha256": "9391f9d016b01be0bb9ede40f5a50798b44ae831493bef08bd9af5fc07eac196",
+      "new_asset_sha256": "6869a13c4379c416020debb8e05cf81d67e3f0f54aafc0031d0202d3dd457886",
+      "pivot": [
+        18.42,
+        -0.295183497,
+        30.94
+      ],
+      "yaw_radians": -0.9665727476043582,
+      "foot_contact": [
+        {
+          "local_quadrant": [
+            -1,
+            -1
+          ],
+          "actual_contact": [
+            18.510726598019183,
+            -0.29543188214302063,
+            30.542698867401885
+          ],
+          "receiver_height": -0.29543188214302063,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 27
+        },
+        {
+          "local_quadrant": [
+            -1,
+            1
+          ],
+          "actual_contact": [
+            18.019286933361347,
+            -0.2842635214328766,
+            30.882833915551128
+          ],
+          "receiver_height": -0.2842635214328766,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 21
+        },
+        {
+          "local_quadrant": [
+            1,
+            -1
+          ],
+          "actual_contact": [
+            18.823663079198166,
+            -0.3290882408618927,
+            30.995996643150608
+          ],
+          "receiver_height": -0.3290882408618927,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 24
+        },
+        {
+          "local_quadrant": [
+            1,
+            1
+          ],
+          "actual_contact": [
+            18.33141260396086,
+            -0.3208432197570801,
+            31.33495720812409
+          ],
+          "receiver_height": -0.3208432197570801,
+          "contact_error_m": 0.0,
+          "checked_source_end_vertices": 16
+        }
+      ],
+      "original_collider_components": 18,
+      "exact_render_collision_triangles": 2648,
+      "collision_flags": {
+        "6": 2648
+      },
+      "mesh_facing_to_table_dot": 1.0
+    }
+  ],
+  "cleanup_tray": {
+    "runtime_model": "level_hc_native_389_0",
+    "sha256": "2ec7b7912a34f57bf54318cccb7d49181b132604f75dd9536b595027e3b5ff47",
+    "pivot": [
+      16.92,
+      0.41,
+      32.3
+    ],
+    "extent": [
+      [
+        16.705999,
+        0.41,
+        32.167999
+      ],
+      [
+        17.134001,
+        0.5785,
+        32.431999
+      ]
+    ],
+    "table_contacts": [
+      {
+        "point": [
+          16.75,
+          0.4099999964237213,
+          32.196998596191406
+        ],
+        "plate": "west-table#3"
+      },
+      {
+        "point": [
+          16.75,
+          0.4099999964237213,
+          32.40299987792969
+        ],
+        "plate": "west-table#1"
+      },
+      {
+        "point": [
+          17.09000015258789,
+          0.4099999964237213,
+          32.196998596191406
+        ],
+        "plate": "west-table#3"
+      },
+      {
+        "point": [
+          17.09000015258789,
+          0.4100000262260437,
+          32.40299987792969
+        ],
+        "plate": "west-table#1"
+      }
+    ],
+    "retained_library_tin": "level_loose_tin_worn",
+    "retained_library_sha256": "fef263a52b924f87a3aaccc1a4cbf7064de1f77abe278c8478080f83c682a40e",
+    "triangle_count": 288,
+    "tint": "Chipped sage enamel with abrasion under the retained paper-labelled tin"
+  },
+  "editable_sha256": "0cf767e5d1afce020db0c5414e9eacfa319834d02e54bce23e4c494a7c71d3d6"
+}

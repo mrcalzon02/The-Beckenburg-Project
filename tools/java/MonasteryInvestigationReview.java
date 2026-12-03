@@ -121,7 +121,7 @@ final class MonasteryInvestigationReview {
             scout.await("ACCEPT|BANISH|RITUAL STARTED");
             witness.awaitExact("RITUAL|STARTED|BANISHMENT");
             require(host.running(),"Host resolved the ritual before it ran");
-            scout.await("RESULT|BANISHED",15000);
+            NativeSchoolInteriorReview.awaitRiteResult(host,scout,LanCase.Outcome.BANISHED);
             witness.awaitExact("RESULT|BANISHED");
             ghost.awaitExact("RESULT|BANISHED");
             require(!host.running(),"The host remained active after the result");

@@ -1,0 +1,44 @@
+archive_sha	9dd61916d1d1692c877de387960b8e2807570aee45402536fd5c9c97cfe62262
+source_sha	src\main\java\org\beckenburg\editor\DefaultPlayerMotion.java	14b5b9e4891c0706394dc469eb0da34a26a3d3e5f235787d48222cb64592f73e
+source_sha	src\main\java\org\beckenburg\HouseMap.java	716450d63f803e6eb79b69ec8942ab3c8202eb60525c10d96fd65f6812ab95b8
+source_sha	src\main\java\org\beckenburg\NativeInvestigationDoor.java	cca2127d72a74f6d74766785713ca664402318c62bc6022e5986fabe76edf23e
+source_sha	assets\runtime\models\door_1_loose.glb	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+signed_revision	c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284	9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a
+leaf_split	1401	door_1_loose_handle	168	door_1_loose	544
+launch	start_x	18.650	start_z	50.350|50.400	dx	-1.000	dz	-0.500	yaw_deg	-116.565051177	vx	-4.159086438	vz	-2.079543219	speed	4.65	dt	0.01	ticks	250
+endpoint_fields	control	start_z	x	feet_y	z	room	airborne
+ground_fields	start_z	y	grade	triangle	crouch_fit	standing_fit
+contact_fields	start_z	capsule_height	feet_y	world_clear	static_native_blockers	handle_faces	panel_trim_faces	materials	indices
+endpoint	closed-proper	50.350	17.735000984	0.940600006	50.142045678	13	true
+ground	50.350	0.000000007	0.000000003	3846	true	false
+contact	50.350	1.05	0.940600006	true	[]	0	0	-	[]
+contact	50.350	1.05	0.938600006	true	[]	0	0	-	[]
+contact	50.350	1.05	0.920600006	false	[]	21	0	door_handle_1	[14, 15, 16, 17, 20, 21, 28, 29, 30, 31, 34, 35, 36, 37, 38, 40, 41, 68, 69, 72, 73]
+contact	50.350	1.05	0.500000000	false	[]	42	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+contact	50.350	1.05	0.100000000	true	[]	0	0	-	[]
+contact	50.350	1.05	0.000000007	true	[]	0	0	-	[]
+contact	50.350	1.78	0.940600006	false	[WLD-16 clean office S lintel0, WLD-16-z-50-18-y0 indexed jambs and head]	0	0	-	[]
+contact	50.350	1.78	0.938600006	false	[WLD-16 clean office S lintel0, WLD-16-z-50-18-y0 indexed jambs and head]	0	0	-	[]
+contact	50.350	1.78	0.920600006	false	[WLD-16 clean office S lintel0, WLD-16-z-50-18-y0 indexed jambs and head]	21	0	door_handle_1	[14, 15, 16, 17, 20, 21, 28, 29, 30, 31, 34, 35, 36, 37, 38, 40, 41, 68, 69, 72, 73]
+contact	50.350	1.78	0.500000000	false	[WLD-16-z-50-18-y0 indexed jambs and head]	42	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+contact	50.350	1.78	0.100000000	false	[]	42	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+contact	50.350	1.78	0.000000007	false	[]	42	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+endpoint	closed-static-only-airborne	50.350	17.693410119	0.010000006	50.121250246	13	true
+endpoint	closed-proper	50.400	17.610228390	0.922000006	50.171250246	13	true
+ground	50.400	0.000000006	0.000000003	3846	true	false
+contact	50.400	1.05	0.922000006	true	[]	0	0	-	[]
+contact	50.400	1.05	0.920000006	true	[]	0	0	-	[]
+contact	50.400	1.05	0.902000006	false	[]	5	0	door_handle_1	[36, 37, 38, 40, 41]
+contact	50.400	1.05	0.500000000	false	[]	41	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77]
+contact	50.400	1.05	0.100000000	true	[]	0	0	-	[]
+contact	50.400	1.05	0.000000006	true	[]	0	0	-	[]
+contact	50.400	1.78	0.922000006	false	[WLD-16 clean office S lintel0, WLD-16-z-50-18-y0 indexed jambs and head]	0	0	-	[]
+contact	50.400	1.78	0.920000006	false	[WLD-16 clean office S lintel0, WLD-16-z-50-18-y0 indexed jambs and head]	0	0	-	[]
+contact	50.400	1.78	0.902000006	false	[WLD-16 clean office S lintel0, WLD-16-z-50-18-y0 indexed jambs and head]	5	0	door_handle_1	[36, 37, 38, 40, 41]
+contact	50.400	1.78	0.500000000	false	[WLD-16-z-50-18-y0 indexed jambs and head]	41	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77]
+contact	50.400	1.78	0.100000000	false	[]	41	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77]
+contact	50.400	1.78	0.000000006	false	[]	41	0	door_handle_1	[14, 15, 16, 17, 18, 19, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77]
+endpoint	closed-static-only-airborne	50.400	17.610228390	0.000000006	50.171250246	13	false
+endpoint	open-proper	50.350	17.693410119	0.000000007	50.121250246	13	false
+endpoint	open-proper	50.400	17.610228390	0.000000006	50.171250246	13	false
+PASS DEV-889 exact reproduction and leaf/handle isolation

@@ -185,7 +185,11 @@ class GallerySources:
 def classify_capture(path):
     p = Path(path)
     kind='Development review'
-    if '/map-integration-2026-11-26/' in path:
+    if '/blackpine-loft-lighting-2026-11-30/' in path:
+        kind='Runtime software Blackpine loft stair lighting'
+    elif '/house-fence-clearance-2026-11-30/' in path:
+        kind='Runtime software House parcel fence clearance'
+    elif '/map-integration-2026-11-26/' in path:
         if p.name == 'diagnostic-first-frame-after-open-command.png':
             subject='House porch first frame after open command (450 ms door animation; not an open-leaf image)'
         elif '/house-porch/' in path:
@@ -749,6 +753,42 @@ def classify_capture(path):
     elif '/castle-closeout/castle/' in path:kind='Runtime room review baseline'
     elif '/rebuild/captures/house-graybox/' in path:kind='Runtime graybox capture'
     elif '/rebuild/captures/baseline/' in path:kind='Runtime baseline capture'
+    elif '/rebuild/captures/site-finish-relief/' in path:kind='Runtime OpenGL flashlight relief comparison'
+    elif '/rebuild/captures/parish-devotional-pass/' in path:kind='Runtime Parish devotional fit and candle shadow comparison'
+    elif '/rebuild/captures/parish-music-archive-pass/' in path:kind='Runtime Parish choir archive furnishings and evensong score'
+    elif '/rebuild/captures/blackwater-prop-polish-pass/' in path:kind='Runtime Blackwater workshop and valve fixture comparison'
+    elif '/rebuild/captures/blackwater-shift-register-pass/' in path:kind='Runtime Blackwater shift records table and south work aisle'
+    elif '/rebuild/captures/greywater-production-equipment-pass/' in path:
+        kind='Greywater equipment inspection in Blender' if p.stem.endswith('-studio') else 'Runtime Greywater conveyor and seamer review'
+    elif '/rebuild/captures/greywater-refuse-pass/' in path:kind='Runtime Greywater worksite refuse and label review'
+    elif '/rebuild/captures/greywater-default-pass/' in path:kind='Runtime Greywater through ordinary dispatch'
+    elif '/rebuild/captures/blackpine-functional-furnishing-pass/' in path:kind='Runtime Blackpine usable furnishings and camp clutter'
+    elif '/rebuild/captures/blackpine-site-finish-pass/' in path:kind='Runtime Blackpine fitted room floors, walls and flashlight relief'
+    elif '/rebuild/captures/hollow-creek-furnishing-pass/' in path:kind='Runtime Hollow Creek service access and furnishing review'
+    elif '/rebuild/captures/hollow-creek-picnic-seating-pass/' in path:kind='Runtime Hollow Creek supported picnic chairs and camp table belongings'
+    elif '/rebuild/captures/hollow-creek-wash-point-pass/' in path:kind='Runtime Hollow Creek wash point and clearing access'
+    elif '/rebuild/captures/gallows-track-stores-pass/' in path:kind='Runtime Gallows Pass track stores, service bench and working faces'
+    elif '/rebuild/captures/gallows-site-finish-pass/' in path:kind='Runtime Gallows Track Stores and Signal Hut floor and wall finishes'
+    elif '/rebuild/captures/wharf-sorter-fit-pass/' in path:kind='Runtime Wharf sorter, Crossing Sheet and labeled returns crates'
+    elif '/rebuild/captures/eight-pines-laundry-pass/' in path:kind='Runtime Eight Pines washer and folding aisle fit'
+    elif '/rebuild/captures/eight-pines-roadhead-pass/' in path:kind='Runtime Eight Pines south bank and van approach'
+    elif '/rebuild/captures/eight-pines-east-verge-pass/' in path:kind='Runtime Eight Pines east service cut and returns'
+    elif '/rebuild/captures/eight-pines-north-ridge-pass/' in path:kind='Runtime Eight Pines north walk and pine ridge'
+    elif '/rebuild/captures/eight-pines-corner-returns-pass/' in path:kind='Runtime Eight Pines northwest and northeast terrain joins'
+    elif '/rebuild/captures/eight-pines-west-arrival-pass/' in path:kind='Runtime Eight Pines west arrival from office to south bank'
+    elif '/rebuild/captures/eight-pines-town-road-pass/' in path:kind='Runtime Eight Pines road toward town and south closure'
+    elif '/rebuild/captures/eight-pines-town-road-default/' in path:kind='Runtime Eight Pines town road in ordinary play'
+    elif '/rebuild/captures/eight-pines-reception-jump/' in path:kind='Runtime Eight Pines reception door and approach'
+    elif '/rebuild/captures/eight-pines-guest-bath-pass/' in path:kind='Runtime Eight Pines private bathrooms and guest room approaches'
+    elif '/rebuild/captures/eight-pines-guest-bath-roster-pass/' in path:kind='Runtime Eight Pines bathrooms across both guest wings'
+    elif '/rebuild/captures/eight-pines-housekeeping-pass/' in path:kind='Runtime Eight Pines laundry shelf placement and working approaches'
+    elif '/rebuild/captures/eight-pines-manager-bath-pass/' in path:kind='Runtime Eight Pines manager bathroom and lodging approaches'
+    elif '/rebuild/captures/eight-pines-manager-living-pass/' in path:kind='Runtime Eight Pines manager kitchenette and sitting area'
+    elif '/rebuild/captures/eight-pines-heating-plant-pass/' in path:kind='Runtime Eight Pines heating room, pipework and roof flue'
+    elif '/rebuild/captures/eight-pines-manager-story-pass/' in path:kind='Runtime Eight Pines manager register and mug interactions'
+    elif '/rebuild/captures/eight-pines-manager-toilet-fit/' in path:kind='Runtime Eight Pines manager bathroom placement and circulation'
+    elif '/rebuild/captures/eight-pines-ordinary-gameplay/' in path:kind='Runtime Eight Pines reception register encounter and witness caption'
+    elif '/rebuild/captures/gallows-roadhead-pass/' in path:kind='Runtime Gallows rail cut, gate and road continuation'
     elif '/rebuild/captures/' in path:kind='Runtime capture'
     elif '/castle-survey/' in path:kind='Runtime GPU capture'
     elif '/lighting-camera-audit/' in path or '/van-castle-repair/' in path or '/metal-refinement/' in path or '/van-unification/' in path or '/safe-area-barrier/' in path:kind='Runtime capture'

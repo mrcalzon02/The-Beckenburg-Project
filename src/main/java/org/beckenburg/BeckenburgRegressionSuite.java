@@ -25,6 +25,10 @@ public final class BeckenburgRegressionSuite {
     // The real four-seat Wraith banishment alone needs 900 authoritative 100 ms ticks.
     // Allow time for lobby setup, evidence, travel and the final network result.
     private static final long LAN_RITE_TIMEOUT_SECONDS=150;
+    // The submission recorder still prepares and lights the full authored
+    // roster through Castle, UV, portable lights, door and edit transitions.
+    // Keep a bounded process deadline for the full per-map matrix.
+    private static final long WORLD_RESIDENCY_TIMEOUT_SECONDS=180;
     private static final int MAX_FAILURES=12;
     public static void main(String[] args)throws Exception{
         Path manifest=Path.of("regression-tests.txt");
@@ -72,6 +76,7 @@ public final class BeckenburgRegressionSuite {
             long timeoutSeconds=switch(test){
                 case "PreparedLightBatchParityTest"->LIGHT_BATCH_PARITY_TIMEOUT_SECONDS;
                 case "LanRiteNetworkTest"->LAN_RITE_TIMEOUT_SECONDS;
+                case "WorldResidencyTest"->WORLD_RESIDENCY_TIMEOUT_SECONDS;
                 default->TEST_TIMEOUT_SECONDS;
             };
             boolean exited=p.waitFor(timeoutSeconds,TimeUnit.SECONDS);

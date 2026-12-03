@@ -1,4 +1,5 @@
 package org.beckenburg;
+import java.io.IOException;
 import java.util.*;
 import org.beckenburg.LevelDefinition.*;
 
@@ -12,10 +13,62 @@ public final class LooseClutter {
         BOWL(.10,.041,.45,"A blue pottery bowl, worn around the foot and rim."),
         TOY(.105,.08,.18,"A small wooden locomotive with four carved wheels."),
         FRAME(.11,.111,.40,"An inherited easel frame containing a faded blank mount."),
-        CANDLESTICK(.067,.165,.85,"A tarnished brass candlestick and an unlit wax stump.");
+        CANDLESTICK(.067,.165,.85,"A tarnished brass candlestick and an unlit wax stump."),
+        FISH_TIN(.05,.045,.085,"A rusty cannery tin from the rejects.");
         final double radius,half,mass;public final String description;
         Kind(double radius,double half,double mass,String description){this.radius=radius;this.half=half;this.mass=mass;this.description=description;}
         public String mesh(){return "level_loose_"+name().toLowerCase(Locale.ROOT)+"_worn";}
+    }
+    private static final int DOMESTIC_KINDS=Kind.CANDLESTICK.ordinal()+1;
+
+    /** A packaged loose object declares the exact physical component under its pivot. */
+    static final class NativePlacements {
+        private record Placement(Socket socket,Kind kind,String bearing){}
+        private final Map<String,Placement> byId=new LinkedHashMap<>();
+
+        Socket add(String site,String[] row)throws IOException{
+            if(row.length!=9||byId.size()>=120||byId.containsKey(row[1])||row[4].isBlank())
+                throw new IOException("Invalid native belonging");
+            try{
+                int owner=Integer.parseInt(row[2]);
+                var kind=Kind.valueOf(row[3]);
+                double x=Double.parseDouble(row[5]),y=Double.parseDouble(row[6]),z=Double.parseDouble(row[7]);
+                double yaw=Double.parseDouble(row[8]);
+                if(owner<0||owner>=HouseMap.ROOM_COUNT||!Double.isFinite(x+y+z+yaw))
+                    throw new IllegalArgumentException("Invalid measured placement");
+                SiteStories.nativeBelonging(site,row[1]);
+                var socket=new Socket(row[1],"native_loose",owner,x,y,z,yaw,kind.name());
+                byId.put(socket.id(),new Placement(socket,kind,row[4]));
+                return socket;
+            }catch(IllegalArgumentException invalid){
+                throw new IOException("Invalid native belonging "+row[1],invalid);
+            }
+        }
+
+        void verify(NativeInvestigationScene scene)throws IOException{
+            for(var placement:byId.values()){
+                var s=placement.socket();
+                requireBearing(scene,placement,s.x(),s.z());
+                if(placement.kind()==Kind.FISH_TIN){
+                    double edge=placement.kind().radius*.92;
+                    requireBearing(scene,placement,s.x()-edge,s.z());
+                    requireBearing(scene,placement,s.x()+edge,s.z());
+                    requireBearing(scene,placement,s.x(),s.z()-edge);
+                    requireBearing(scene,placement,s.x(),s.z()+edge);
+                }
+                if(scene.spaces().stream().noneMatch(space->space.accessible()&&space.owner()==s.room()
+                        &&space.contains(s.x(),s.y(),s.z())))
+                    throw new IOException("Belonging outside its authored space "+s.id());
+            }
+        }
+
+        private static void requireBearing(NativeInvestigationScene scene,Placement placement,double x,double z)
+            throws IOException{
+            var physics=scene.physics();
+            var bearing=physics.supportForLooseObject(x,z,placement.socket().y(),.006);
+            if(bearing==null||!physics.componentName(physics.triangle(bearing.triangle()).component()).equals(placement.bearing()))
+                throw new IOException("Missing physical support for "+placement.socket().id());
+        }
     }
     public record Observer(int seat,double x,double y,double z,double yaw,double pitch,boolean exposed,double eye){
         public Observer(int seat,double x,double y,double z,double yaw,double pitch,boolean exposed){this(seat,x,y,z,yaw,pitch,exposed,HunterPosture.STANDING_EYE);}
@@ -84,7 +137,7 @@ public final class LooseClutter {
             if(top<0||p.room()>=12)continue;
             int count=p.mesh().equals("bedside_table_1")?1:p.mesh().equals("wooden_crate_2")?3:4;
             for(int i=0;i<count;i++){
-                Kind k=count==1?Kind.MUG:count==3?(i==0?Kind.TIN:i==1?Kind.BOTTLE:Kind.BOWL):Kind.values()[n++%Kind.values().length];
+                Kind k=count==1?Kind.MUG:count==3?(i==0?Kind.TIN:i==1?Kind.BOTTLE:Kind.BOWL):Kind.values()[n++%DOMESTIC_KINDS];
                 double side=count==1?-.19:count==3?-.29+i*.29:(i<2?-.63:.63),depth=count==1?.18:count==3?(i==1?-.24:.23):(i%2==0?-.32:.32);
                 double x=p.x()+Math.cos(p.yaw())*side-Math.sin(p.yaw())*depth;
                 double z=p.z()+Math.sin(p.yaw())*side+Math.cos(p.yaw())*depth;
@@ -144,6 +197,11 @@ public final class LooseClutter {
                 if(Double.isFinite(d)){best=d;blocked=i.state();}}
             if(blocked!=null&&clearSight(o.x,o.eyeY(),o.z,o.x+dx*(best-.001),o.eyeY()+dy*(best-.001),o.z+dz*(best-.001)))result=blocked;
             return result;
+        }
+        if(nativeContacts){
+            var target=InteractionFocus.pick(map,o,List.of());
+            return target!=null&&target.kind()==InteractionFocus.Kind.CLUTTER
+                ?item(Integer.parseInt(target.id())).state():null;
         }
         double best=2.0;State result=null;
         for(Item i:items)if(i.holder==-1){
@@ -225,7 +283,7 @@ public final class LooseClutter {
     private double nativeSupport(double x,double z,double before,double after){
         double top=before+.003, bottom=after-.003;
         var deck=map.van().supportHeight(x,z);
-        var bearing=map.nativeInvestigation().physics().support(x,z,(top+bottom)*.5,(top-bottom)*.5);
+        var bearing=map.nativeInvestigation().physics().supportForLooseObject(x,z,(top+bottom)*.5,(top-bottom)*.5);
         double surface=bearing==null?-100:bearing.y();
         return deck!=null&&deck>=bottom&&deck<=top?Math.max(surface,deck):surface;
     }
@@ -355,4 +413,5 @@ public final class LooseClutter {
     }
     public synchronized String hint(Observer o){int id=held(o.seat);State s=id>=0?item(id).state():aimed(o);
         return s==null?"F5 pick up clutter / F12 throw":authoredDescriptions.getOrDefault(s.id,s.kind.description)+"  [F5 "+(id>=0?"drop / ] rotate / F12 throw":"pick up")+"]";}
+    synchronized String authoredDescription(int id){return authoredDescriptions.get(id);}
 }

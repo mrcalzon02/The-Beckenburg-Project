@@ -1,0 +1,6 @@
+check	result
+named_revision	2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284
+collision_sha256	133272714c9449d343298f56dc4abd43b9a32db81750585e2c9b15c385bd0e1b
+served_laundry_route	PASS Named map replicated to all three peers. Van, court, east walk and fitted laundry door passed.
+washer_standing_and_crouched	PASS Aimed at the new visible working face. Powered start and stop accepted in both postures and replicated to the witness.
+folding_approach	PASS Traversed from washer to open side of the supported folding table.

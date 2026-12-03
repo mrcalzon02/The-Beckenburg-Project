@@ -120,7 +120,7 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
     public List<String> operations(){
         var ops=new java.util.ArrayList<>(List.of("move-prop","place-prop","transform-prop",
             "duplicate-prop","remove-prop"));
-        if(!HollowCreekLevel.is(session.sourceLevel())){
+        if(session.canEditStructure()){
             ops.add("resize-door");
             ops.add("place-wall");
             ops.add("extend-wall");
@@ -167,7 +167,7 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
         result.put("transform-prop",TRANSFORM_FIELDS);
         result.put("duplicate-prop",DUPLICATE_FIELDS);
         result.put("remove-prop",REMOVE_FIELDS);
-        if(!HollowCreekLevel.is(session.sourceLevel())){
+        if(session.canEditStructure()){
             result.put("resize-door",DOOR_FIELDS);
             result.put("place-wall",WALL_FIELDS);
             result.put("extend-wall",EXTEND_WALL_FIELDS);
@@ -198,6 +198,10 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
     }
     private void safeFloorPlacement(Prop prop,String ignoreId,boolean newObject){
         floorOnly(prop);
+        if(session.surveyedPropsOnly()){
+            MorrowNativeLevel.validateProp(prop);
+            return;
+        }
         var level=session.sourceLevel();
         if(prop.room()<0||prop.room()>=level.rooms().size())
             throw new IllegalArgumentException("Unknown mission room");
@@ -242,6 +246,7 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
     }
     private static boolean approvedLooseMesh(LevelDefinition level,String mesh){
         if(mesh==null||!GlbProps.availableModels().contains(mesh))return false;
+        if(MorrowNativeLevel.is(level))return MorrowNativeLevel.PROP_MODELS.contains(mesh);
         // Do not create apparent stand-alone copies of authored service devices.
         return level.props().stream().noneMatch(p->p.mesh().equals(mesh)
             &&HouseAuthoringAttachments.required(level,p));
@@ -267,7 +272,8 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
                 if(!args.keySet().equals(MOVE_FIELDS.keySet()))throw new IllegalArgumentException("Expected id, x, y, z");
                 int index=session.indexOf(args.get("id"));
                 var p=session.prop(index);
-                session.put(index,new Prop(p.mesh(),p.room(),number(args,"x"),number(args,"y"),number(args,"z"),
+                double x=number(args,"x"),y=number(args,"y"),z=number(args,"z");
+                session.put(index,new Prop(p.mesh(),placementOwner(p,x,y,z),x,y,z,
                     p.scale(),p.yaw(),p.halfX(),p.halfZ(),p.height(),p.support()));
             }
             case "place-prop" -> {
@@ -280,7 +286,8 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
                 if(!args.keySet().equals(TRANSFORM_FIELDS.keySet()))throw new IllegalArgumentException("Expected native transform-prop fields");
                 int index=session.indexOf(args.get("id"));var old=session.prop(index);floorOnly(old);
                 double scale=number(args,"scale"),ratio=scale/old.scale();
-                var candidate=new Prop(old.mesh(),old.room(),number(args,"x"),number(args,"y"),number(args,"z"),
+                double x=number(args,"x"),y=number(args,"y"),z=number(args,"z");
+                var candidate=new Prop(old.mesh(),placementOwner(old,x,y,z),x,y,z,
                     scale,yaw(args),old.halfX()*ratio,old.halfZ()*ratio,old.height()*ratio,old.support());
                 safeFloorPlacement(candidate,args.get("id"),false);
                 session.put(index,candidate);
@@ -290,7 +297,8 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
                 var old=session.prop(session.indexOf(args.get("id")));floorOnly(old);
                 if(HouseAuthoringAttachments.required(session.sourceLevel(),old))
                     throw new IllegalArgumentException("Cannot duplicate an authored service/story assembly");
-                var duplicate=new Prop(old.mesh(),old.room(),number(args,"x"),number(args,"y"),number(args,"z"),
+                double x=number(args,"x"),y=number(args,"y"),z=number(args,"z");
+                var duplicate=new Prop(old.mesh(),placementOwner(old,x,y,z),x,y,z,
                     old.scale(),old.yaw(),old.halfX(),old.halfZ(),old.height(),old.support());
                 safeFloorPlacement(duplicate,null,true);
                 session.add(duplicate);
@@ -390,6 +398,9 @@ public final class LevelEditorAgent implements EditorAgentService.Host<LevelAuth
             }
             default -> throw new IllegalArgumentException("Unsupported mission operation: "+operation);
         }
+    }
+    private int placementOwner(Prop prior,double x,double y,double z){
+        return session.surveyedPropsOnly()?MorrowNativeLevel.ownerAt(x,y,z):prior.room();
     }
     public EditorChange.Details changes(LevelAuthoringSession.Snapshot before,LevelAuthoringSession.Snapshot after){
         if(!session.id().equals(before.sceneId())||!session.id().equals(after.sceneId()))

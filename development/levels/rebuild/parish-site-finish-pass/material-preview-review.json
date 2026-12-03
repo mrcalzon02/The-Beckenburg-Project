@@ -1,0 +1,95 @@
+{
+  "archive_sha256": "4307c6e10f1ef0d21586733d3c8f0293dc20c086e093a942cd3f0021ac90753b",
+  "mount": "Named Service Furnishings selector with staged signed review assets in a private classpath overlay",
+  "parent_revision": "07f62232bbd51eb3c03bedcc07aa4dab7b8e19b01826e4987555276c8c2e09ea-81927a3e92957bca",
+  "fitted_revision": "cc1905b0a98aed1be76d5d589391f3542e58623fbdfde0e53808cb7e8a5b58fa-f541cc59f4ed95bc",
+  "native_triangles": 38325,
+  "authored_triangles": 12146,
+  "fitted_estimated_albedo_rgba_bytes": 10002432,
+  "matched_frames": {
+    "nave": {
+      "shared_depth": "d877fc36215aa300d560ada98ea8a3ab09dc53458a2657625437cb919cffaa7e",
+      "before_rgb": "df52b2fc0bf74c3cdbab32c3d2d45c7df0d56d561331c92f9827bdd2d0e547dc",
+      "fitted_rgb": "6e69e34be79e19d393d3999cd488565f10e0c15f9d2d3121e5d36011e3bd1169",
+      "before_png": "4330f17dbaf214fa21ce02593fa57cac79398b2b77f967dbbd689a59f0c3f19e",
+      "fitted_png": "04e4b351ed41296e04d527a4d2fa6fb39e92781ea8168a3272b681322c7cdfa8"
+    },
+    "nave-vault": {
+      "shared_depth": "914a72d0942a94ab85edcc3cdeb378e3c8de5cd8a8eb84530502306da7072608",
+      "before_rgb": "6114391160bd47ca3d695636558c8ca71a2484549858db5de257f51f8c231d15",
+      "fitted_rgb": "1c66e7104edcd523334f44e2dc9623b01f193ac1d22dbd708c807bb3068b1292",
+      "before_png": "cb83eca0c6a44fdf2328a79f18b83a6fb54851d2442b454a74b993c8fdf6e123",
+      "fitted_png": "df3b18415e143602f615b7e56d12574e803c76d24341c118697908e448a2018f"
+    },
+    "chancel-candles": {
+      "shared_depth": "4b6902a895a69c22ecc0efb3cf08855c0c69907d574ef1567f38358b544745b5",
+      "before_rgb": "db8e43a25d37883bd5c0860ab02cdf307ae5aad323011937a3bbeeceb95f8824",
+      "fitted_rgb": "243e05ade09b7fdf6b4d974dfe096723b770292ca437ccb0a99c040f1977c5d8",
+      "before_png": "8e2707141b709ba349e8dc89229135a0389a86bfffeef8369ab0db0e4008bcdc",
+      "fitted_png": "8779fcf6b3dd99f9f126fa7d97addba4068656288a184187654ba877cfff2b41"
+    },
+    "chancel-blackout": {
+      "shared_depth": "4b6902a895a69c22ecc0efb3cf08855c0c69907d574ef1567f38358b544745b5",
+      "before_rgb": "dda1f78a4403b58603b6f97834b0162e26207111e952906c823adbe0d85a9e22",
+      "fitted_rgb": "c8b2574d529368841be0513e4becb50f8534816b69565e1ae1db0f6f72100da8",
+      "before_png": "6de99aabbe97f71d2e88311ed528a8fba74bd41250fc6039ce2758d9682f2b34",
+      "fitted_png": "60e141d7246444e68a0f4820134a718e5003e95edc8c27f6ad85f177a3f0b2a0"
+    },
+    "chapel": {
+      "shared_depth": "5ce6661e8eeeb700108cf03c28d15f5b247f666ca886c4344dc840be0f0525e0",
+      "before_rgb": "80f6649d0adab0b5b754f15d415bd8f80a4760c16f50c95110f18e3452785a31",
+      "fitted_rgb": "5b72039cbb0cd25cd35cb07cc2eaec6e9ff9212ce624ff9366e3222acaf6d1e4",
+      "before_png": "d69566a13bdac02ea39af5821ce69c35f7d33ac4c026a2e67cbdc21f7c4ef232",
+      "fitted_png": "7ed9d43004a4aa356df58f16dd2c968a2c0de6bf8f2ca5aa749fb0ab63085312"
+    },
+    "chapel-glass": {
+      "shared_depth": "49717d9edc43b58024b8a6d5a450e959639d4aa9a7ca97d7dc0d3816ae0b3cdb",
+      "before_rgb": "2ed8e5e8835ce1bb33072a2dcaf42ad26fa51f04701a691e9f2cf6ffbdebb6cf",
+      "fitted_rgb": "a333d892b851c33ef2893bb3c30385c25e378af0c74abd8155877b790a17c92e",
+      "before_png": "bae3de3e61dbe93dcddcb821b98801b6807fae23c4c032425cf51f430df59fbb",
+      "fitted_png": "68e829ec23841ada1c7f4eb76542368dba54d57f7a1d0c639f45865182321d9d"
+    },
+    "garden-facade": {
+      "shared_depth": "bf24f13a50f6a1da3b33c216c46d8978d4a55086ef4fd161d996d5ae9c591734",
+      "before_rgb": "2d576e603841d71ad6619fd6ad76b6df9311398768914f35445aa45735cb86ce",
+      "fitted_rgb": "a337f31dc324fda750c980effe1ec0631b326df7b6be178b5492c9094118d261",
+      "before_png": "a7630b0b4af6f0684389d4563a0a2fe2158e65d6c586f88f371bc6bcffcd71d6",
+      "fitted_png": "22036ab880d2fb19abc3c2d7cb2b1b45bd11688bb62dc0e559401aa91f262b3c"
+    },
+    "office": {
+      "shared_depth": "f67df7cc35ea24836f1f11f90935e4a7fea9d170f90fc45b92d4f05836f7eb92",
+      "before_rgb": "1428382b4710020747a5a6024ad2fbd06755be78b0f61fe43d96d3e821dab93c",
+      "fitted_rgb": "d115a6a6af7f905a6cee4f12b37e1d55f4d241361aec8ded4067e7d2f6dd9645",
+      "before_png": "d506c9c634dca2267f15bbfb66e34db5d9e841bec952c4a72b8119ce61e062ea",
+      "fitted_png": "f78a99d5994d1f5539497a09b4d7b9e07f4787b53ca3587ee8fc5e866785123f"
+    },
+    "consultation": {
+      "shared_depth": "6f4cc0eef86c9d5780b69731b7f8e331b19c14bbfb78d0103e38d42c15532d91",
+      "before_rgb": "3bc38bb3fa36d10debabe09384352ddc3b66239025055f1161001ec89a422d9c",
+      "fitted_rgb": "2cbd2ec593f139f1202b24c454c2b0b3163c22c2a0b17facff66c8c154b8f899",
+      "before_png": "f13b490fabbc497d1f98698394143bf71287066c9973b4b8a9ec4c065461c4ea",
+      "fitted_png": "fafb3a0696bf81f4f1cdad8447b4517ac62a38f218b8445629e5090b6b3c2d9a"
+    },
+    "vestry-wash": {
+      "shared_depth": "9ae5d27e849c4a2c2f47ba4428c7c0b13ffe8593bcf43a50d2d7523c900432ee",
+      "before_rgb": "bdaa05cca5e6fb11d8912dac06d3554214ba5f84da8e027578d3861032733bea",
+      "fitted_rgb": "9856475ed04987711781cabfd79f92d3d970f96ccb59242e9ea74f15d7bb0006",
+      "before_png": "ad199c8f1800496e18f432c81cbccd45721b151b70e5fcb76280fd3e4cb09bf0",
+      "fitted_png": "79bfb67ed43928c1c57dde98e30cc5a03eb87575ca25d1dc8b8adab0aef4a9ec"
+    },
+    "crypt": {
+      "shared_depth": "0b88d242ac7c8829bc8fff2900f7682e9397004325e7c8d0547c353516039b0d",
+      "before_rgb": "e12cc5a09a97752b74aa8f573a4582406e21c48b718582d717c582281fed3322",
+      "fitted_rgb": "906b78ee9db9257e83652119f6d8fed3bd9560b5de2a542855d099e7d3196a0e",
+      "before_png": "71e8981a8bc120acee2124e2ef68ad83153bd3186c3a64d384f42155e324c674",
+      "fitted_png": "d2de7904caf97fe397ad408b38431c1b184858abab1627dc096d3a716d6955d1"
+    },
+    "roof-survey": {
+      "shared_depth": "3ec03dc71e903c826821588ec19985830d1072951a9a3fbbab00d18f987525a3",
+      "before_rgb": "8de575e6a85353a2307283aad17d3834ced62ddeb5073c4ec4b8d5c27e8ed9ac",
+      "fitted_rgb": "c7acdbeeba9ec912bd099b75ba1c7a730211ec17efe0a5747804de6dd2d330ac",
+      "before_png": "b95a341982ceab1865d3c022123623537438f5e08220c08b6919ac3c17ee8870",
+      "fitted_png": "91fcde97a53a905bdd8d9b493a4851d7a8599efa3939ec15e74bbe401f9686a5"
+    }
+  }
+}

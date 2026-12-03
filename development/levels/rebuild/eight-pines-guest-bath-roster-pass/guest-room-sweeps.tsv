@@ -1,0 +1,177 @@
+map	route	door_open	crouch	return	complete	x	y	z	owners	first_blocked_target
+ordinary	route-05	false	false	false	false	13.277778	0.000000	45.000000	[4]	Vec[x=13.232804232804233, y=0.0, z=45.0]
+ordinary	route-05	false	false	true	false	12.738095	0.000000	45.000000	[9]	Vec[x=12.783068783068783, y=0.0, z=45.0]
+ordinary	route-05	false	true	false	false	13.277778	0.000000	45.000000	[4]	Vec[x=13.232804232804233, y=0.0, z=45.0]
+ordinary	route-05	false	true	true	false	12.738095	0.000000	45.000000	[9]	Vec[x=12.783068783068783, y=0.0, z=45.0]
+ordinary	route-05	true	false	false	true	9.500000	0.000000	45.000000	[4, 9]	null
+ordinary	route-05	true	false	true	true	18.000000	0.000000	46.000000	[9, 4]	null
+ordinary	route-05	true	true	false	true	9.500000	0.000000	45.000000	[4, 9]	null
+ordinary	route-05	true	true	true	true	18.000000	0.000000	46.000000	[9, 4]	null
+ordinary	route-11	false	false	false	false	42.500000	0.000000	45.686567	[10]	Vec[x=42.5, y=0.0, z=45.73134328358209]
+ordinary	route-11	false	false	true	false	42.500000	0.000000	46.313433	[11]	Vec[x=42.5, y=0.0, z=46.26865671641791]
+ordinary	route-11	false	true	false	false	42.500000	0.000000	45.731343	[10]	Vec[x=42.5, y=0.0, z=45.776119402985074]
+ordinary	route-11	false	true	true	false	42.500000	0.000000	46.268657	[11]	Vec[x=42.5, y=0.0, z=46.223880597014926]
+ordinary	route-11	true	false	false	true	42.500000	0.000000	49.000000	[10, 11]	null
+ordinary	route-11	true	false	true	true	42.500000	0.000000	43.000000	[11, 10]	null
+ordinary	route-11	true	true	false	true	42.500000	0.000000	49.000000	[10, 11]	null
+ordinary	route-11	true	true	true	true	42.500000	0.000000	43.000000	[11, 10]	null
+ordinary	route-12	false	false	false	false	45.558201	0.000000	49.000000	[11]	Vec[x=45.6031746031746, y=0.0, z=49.0]
+ordinary	route-12	false	false	true	false	46.187831	0.000000	49.000000	[12]	Vec[x=46.142857142857146, y=5.685185294903872E-9, z=49.0]
+ordinary	route-12	false	true	false	false	45.603175	0.000000	49.000000	[11]	Vec[x=45.648148148148145, y=0.0, z=49.0]
+ordinary	route-12	false	true	true	false	46.142857	0.000000	49.000000	[12]	Vec[x=46.097883597883595, y=6.000000115794311E-9, z=49.0]
+ordinary	route-12	true	false	false	true	51.000000	-0.000000	37.000000	[11, 12]	null
+ordinary	route-12	true	false	true	true	42.500000	0.000000	49.000000	[12, 11]	null
+ordinary	route-12	true	true	false	true	51.000000	-0.000000	37.000000	[11, 12]	null
+ordinary	route-12	true	true	true	true	42.500000	0.000000	49.000000	[12, 11]	null
+ordinary	route-15	false	false	false	false	13.160714	0.000000	22.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=22.5]
+ordinary	route-15	false	false	true	false	12.625000	0.000000	22.500000	[0]	Vec[x=12.669642857142858, y=0.0, z=22.5]
+ordinary	route-15	false	true	false	false	13.160714	0.000000	22.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=22.5]
+ordinary	route-15	false	true	true	false	12.625000	0.000000	22.500000	[0]	Vec[x=12.669642857142858, y=0.0, z=22.5]
+ordinary	route-15	true	false	false	true	9.500000	0.000000	22.500000	[12, 0]	null
+ordinary	route-15	true	false	true	true	14.500000	0.000000	22.500000	[0, 12]	null
+ordinary	route-15	true	true	false	true	9.500000	0.000000	22.500000	[12, 0]	null
+ordinary	route-15	true	true	true	true	14.500000	0.000000	22.500000	[0, 12]	null
+ordinary	route-16	false	false	false	false	13.160714	0.000000	27.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=27.5]
+ordinary	route-16	false	false	true	false	12.625000	0.000000	27.500000	[1]	Vec[x=12.669642857142858, y=0.0, z=27.5]
+ordinary	route-16	false	true	false	false	13.160714	0.000000	27.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=27.5]
+ordinary	route-16	false	true	true	false	12.625000	0.000000	27.500000	[1]	Vec[x=12.669642857142858, y=0.0, z=27.5]
+ordinary	route-16	true	false	false	true	9.500000	0.000000	27.500000	[12, 1]	null
+ordinary	route-16	true	false	true	true	14.500000	0.000000	27.500000	[1, 12]	null
+ordinary	route-16	true	true	false	true	9.500000	0.000000	27.500000	[12, 1]	null
+ordinary	route-16	true	true	true	true	14.500000	0.000000	27.500000	[1, 12]	null
+ordinary	route-17	false	false	false	false	13.160714	0.000000	32.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=32.5]
+ordinary	route-17	false	false	true	false	12.625000	0.000000	32.500000	[2]	Vec[x=12.669642857142858, y=0.0, z=32.5]
+ordinary	route-17	false	true	false	false	13.160714	0.000000	32.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=32.5]
+ordinary	route-17	false	true	true	false	12.625000	0.000000	32.500000	[2]	Vec[x=12.669642857142858, y=0.0, z=32.5]
+ordinary	route-17	true	false	false	true	9.500000	0.000000	32.500000	[12, 2]	null
+ordinary	route-17	true	false	true	true	14.500000	0.000000	32.500000	[2, 12]	null
+ordinary	route-17	true	true	false	true	9.500000	0.000000	32.500000	[12, 2]	null
+ordinary	route-17	true	true	true	true	14.500000	0.000000	32.500000	[2, 12]	null
+ordinary	route-18	false	false	false	false	13.160714	0.000000	37.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=37.5]
+ordinary	route-18	false	false	true	false	12.625000	0.000000	37.500000	[3]	Vec[x=12.669642857142858, y=0.0, z=37.5]
+ordinary	route-18	false	true	false	false	13.160714	0.000000	37.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=37.5]
+ordinary	route-18	false	true	true	false	12.625000	0.000000	37.500000	[3]	Vec[x=12.669642857142858, y=0.0, z=37.5]
+ordinary	route-18	true	false	false	true	9.500000	0.000000	37.500000	[12, 3]	null
+ordinary	route-18	true	false	true	true	14.500000	0.000000	37.500000	[3, 12]	null
+ordinary	route-18	true	true	false	true	9.500000	0.000000	37.500000	[12, 3]	null
+ordinary	route-18	true	true	true	true	14.500000	0.000000	37.500000	[3, 12]	null
+ordinary	route-19	false	false	false	false	38.839286	0.000000	22.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=22.5]
+ordinary	route-19	false	false	true	false	39.375000	0.000000	22.500000	[5]	Vec[x=39.330357142857146, y=0.0, z=22.5]
+ordinary	route-19	false	true	false	false	38.839286	0.000000	22.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=22.5]
+ordinary	route-19	false	true	true	false	39.375000	0.000000	22.500000	[5]	Vec[x=39.330357142857146, y=0.0, z=22.5]
+ordinary	route-19	true	false	false	true	42.500000	0.000000	22.500000	[12, 5]	null
+ordinary	route-19	true	false	true	true	37.500000	0.000000	22.500000	[5, 12]	null
+ordinary	route-19	true	true	false	true	42.500000	0.000000	22.500000	[12, 5]	null
+ordinary	route-19	true	true	true	true	37.500000	0.000000	22.500000	[5, 12]	null
+ordinary	route-20	false	false	false	false	38.839286	0.000000	27.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=27.5]
+ordinary	route-20	false	false	true	false	39.375000	0.000000	27.500000	[6]	Vec[x=39.330357142857146, y=0.0, z=27.5]
+ordinary	route-20	false	true	false	false	38.839286	0.000000	27.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=27.5]
+ordinary	route-20	false	true	true	false	39.375000	0.000000	27.500000	[6]	Vec[x=39.330357142857146, y=0.0, z=27.5]
+ordinary	route-20	true	false	false	true	42.500000	0.000000	27.500000	[12, 6]	null
+ordinary	route-20	true	false	true	true	37.500000	0.000000	27.500000	[6, 12]	null
+ordinary	route-20	true	true	false	true	42.500000	0.000000	27.500000	[12, 6]	null
+ordinary	route-20	true	true	true	true	37.500000	0.000000	27.500000	[6, 12]	null
+ordinary	route-21	false	false	false	false	38.839286	0.000000	32.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=32.5]
+ordinary	route-21	false	false	true	false	39.375000	0.000000	32.500000	[7]	Vec[x=39.330357142857146, y=0.0, z=32.5]
+ordinary	route-21	false	true	false	false	38.839286	0.000000	32.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=32.5]
+ordinary	route-21	false	true	true	false	39.375000	0.000000	32.500000	[7]	Vec[x=39.330357142857146, y=0.0, z=32.5]
+ordinary	route-21	true	false	false	true	42.500000	0.000000	32.500000	[12, 7]	null
+ordinary	route-21	true	false	true	true	37.500000	0.000000	32.500000	[7, 12]	null
+ordinary	route-21	true	true	false	true	42.500000	0.000000	32.500000	[12, 7]	null
+ordinary	route-21	true	true	true	true	37.500000	0.000000	32.500000	[7, 12]	null
+ordinary	route-22	false	false	false	false	38.839286	0.000000	37.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=37.5]
+ordinary	route-22	false	false	true	false	39.375000	0.000000	37.500000	[8]	Vec[x=39.330357142857146, y=0.0, z=37.5]
+ordinary	route-22	false	true	false	false	38.839286	0.000000	37.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=37.5]
+ordinary	route-22	false	true	true	false	39.375000	0.000000	37.500000	[8]	Vec[x=39.330357142857146, y=0.0, z=37.5]
+ordinary	route-22	true	false	false	true	42.500000	0.000000	37.500000	[12, 8]	null
+ordinary	route-22	true	false	true	true	37.500000	0.000000	37.500000	[8, 12]	null
+ordinary	route-22	true	true	false	true	42.500000	0.000000	37.500000	[12, 8]	null
+ordinary	route-22	true	true	true	true	37.500000	0.000000	37.500000	[8, 12]	null
+fitted	route-05	false	false	false	false	13.277778	0.000000	45.000000	[4]	Vec[x=13.232804232804233, y=0.0, z=45.0]
+fitted	route-05	false	false	true	false	12.738095	0.000000	45.000000	[9]	Vec[x=12.783068783068783, y=0.0, z=45.0]
+fitted	route-05	false	true	false	false	13.277778	0.000000	45.000000	[4]	Vec[x=13.232804232804233, y=0.0, z=45.0]
+fitted	route-05	false	true	true	false	12.738095	0.000000	45.000000	[9]	Vec[x=12.783068783068783, y=0.0, z=45.0]
+fitted	route-05	true	false	false	true	9.500000	0.000000	45.000000	[4, 9]	null
+fitted	route-05	true	false	true	true	18.000000	0.000000	46.000000	[9, 4]	null
+fitted	route-05	true	true	false	true	9.500000	0.000000	45.000000	[4, 9]	null
+fitted	route-05	true	true	true	true	18.000000	0.000000	46.000000	[9, 4]	null
+fitted	route-11	false	false	false	false	42.500000	0.000000	45.686567	[10]	Vec[x=42.5, y=0.0, z=45.73134328358209]
+fitted	route-11	false	false	true	false	42.500000	0.000000	46.313433	[11]	Vec[x=42.5, y=0.0, z=46.26865671641791]
+fitted	route-11	false	true	false	false	42.500000	0.000000	45.731343	[10]	Vec[x=42.5, y=0.0, z=45.776119402985074]
+fitted	route-11	false	true	true	false	42.500000	0.000000	46.268657	[11]	Vec[x=42.5, y=0.0, z=46.223880597014926]
+fitted	route-11	true	false	false	true	42.500000	0.000000	49.000000	[10, 11]	null
+fitted	route-11	true	false	true	true	42.500000	0.000000	43.000000	[11, 10]	null
+fitted	route-11	true	true	false	true	42.500000	0.000000	49.000000	[10, 11]	null
+fitted	route-11	true	true	true	true	42.500000	0.000000	43.000000	[11, 10]	null
+fitted	route-12	false	false	false	false	45.558201	0.000000	49.000000	[11]	Vec[x=45.6031746031746, y=0.0, z=49.0]
+fitted	route-12	false	false	true	false	46.187831	0.000000	49.000000	[12]	Vec[x=46.142857142857146, y=5.685185294903872E-9, z=49.0]
+fitted	route-12	false	true	false	false	45.603175	0.000000	49.000000	[11]	Vec[x=45.648148148148145, y=0.0, z=49.0]
+fitted	route-12	false	true	true	false	46.142857	0.000000	49.000000	[12]	Vec[x=46.097883597883595, y=6.000000115794311E-9, z=49.0]
+fitted	route-12	true	false	false	true	51.000000	-0.000000	37.000000	[11, 12]	null
+fitted	route-12	true	false	true	true	42.500000	0.000000	49.000000	[12, 11]	null
+fitted	route-12	true	true	false	true	51.000000	-0.000000	37.000000	[11, 12]	null
+fitted	route-12	true	true	true	true	42.500000	0.000000	49.000000	[12, 11]	null
+fitted	route-15	false	false	false	false	13.160714	0.000000	22.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=22.5]
+fitted	route-15	false	false	true	false	12.625000	0.000000	22.500000	[0]	Vec[x=12.669642857142858, y=0.0, z=22.5]
+fitted	route-15	false	true	false	false	13.160714	0.000000	22.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=22.5]
+fitted	route-15	false	true	true	false	12.625000	0.000000	22.500000	[0]	Vec[x=12.669642857142858, y=0.0, z=22.5]
+fitted	route-15	true	false	false	true	9.500000	0.000000	22.500000	[12, 0]	null
+fitted	route-15	true	false	true	true	14.500000	0.000000	22.500000	[0, 12]	null
+fitted	route-15	true	true	false	true	9.500000	0.000000	22.500000	[12, 0]	null
+fitted	route-15	true	true	true	true	14.500000	0.000000	22.500000	[0, 12]	null
+fitted	route-16	false	false	false	false	13.160714	0.000000	27.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=27.5]
+fitted	route-16	false	false	true	false	12.625000	0.000000	27.500000	[1]	Vec[x=12.669642857142858, y=0.0, z=27.5]
+fitted	route-16	false	true	false	false	13.160714	0.000000	27.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=27.5]
+fitted	route-16	false	true	true	false	12.625000	0.000000	27.500000	[1]	Vec[x=12.669642857142858, y=0.0, z=27.5]
+fitted	route-16	true	false	false	true	9.500000	0.000000	27.500000	[12, 1]	null
+fitted	route-16	true	false	true	true	14.500000	0.000000	27.500000	[1, 12]	null
+fitted	route-16	true	true	false	true	9.500000	0.000000	27.500000	[12, 1]	null
+fitted	route-16	true	true	true	true	14.500000	0.000000	27.500000	[1, 12]	null
+fitted	route-17	false	false	false	false	13.160714	0.000000	32.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=32.5]
+fitted	route-17	false	false	true	false	12.625000	0.000000	32.500000	[2]	Vec[x=12.669642857142858, y=0.0, z=32.5]
+fitted	route-17	false	true	false	false	13.160714	0.000000	32.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=32.5]
+fitted	route-17	false	true	true	false	12.625000	0.000000	32.500000	[2]	Vec[x=12.669642857142858, y=0.0, z=32.5]
+fitted	route-17	true	false	false	true	9.500000	0.000000	32.500000	[12, 2]	null
+fitted	route-17	true	false	true	true	14.500000	0.000000	32.500000	[2, 12]	null
+fitted	route-17	true	true	false	true	9.500000	0.000000	32.500000	[12, 2]	null
+fitted	route-17	true	true	true	true	14.500000	0.000000	32.500000	[2, 12]	null
+fitted	route-18	false	false	false	false	13.160714	0.000000	37.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=37.5]
+fitted	route-18	false	false	true	false	12.625000	0.000000	37.500000	[3]	Vec[x=12.669642857142858, y=0.0, z=37.5]
+fitted	route-18	false	true	false	false	13.160714	0.000000	37.500000	[12]	Vec[x=13.116071428571429, y=0.0, z=37.5]
+fitted	route-18	false	true	true	false	12.625000	0.000000	37.500000	[3]	Vec[x=12.669642857142858, y=0.0, z=37.5]
+fitted	route-18	true	false	false	true	9.500000	0.000000	37.500000	[12, 3]	null
+fitted	route-18	true	false	true	true	14.500000	0.000000	37.500000	[3, 12]	null
+fitted	route-18	true	true	false	true	9.500000	0.000000	37.500000	[12, 3]	null
+fitted	route-18	true	true	true	true	14.500000	0.000000	37.500000	[3, 12]	null
+fitted	route-19	false	false	false	false	38.839286	0.000000	22.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=22.5]
+fitted	route-19	false	false	true	false	39.375000	0.000000	22.500000	[5]	Vec[x=39.330357142857146, y=0.0, z=22.5]
+fitted	route-19	false	true	false	false	38.839286	0.000000	22.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=22.5]
+fitted	route-19	false	true	true	false	39.375000	0.000000	22.500000	[5]	Vec[x=39.330357142857146, y=0.0, z=22.5]
+fitted	route-19	true	false	false	true	42.500000	0.000000	22.500000	[12, 5]	null
+fitted	route-19	true	false	true	true	37.500000	0.000000	22.500000	[5, 12]	null
+fitted	route-19	true	true	false	true	42.500000	0.000000	22.500000	[12, 5]	null
+fitted	route-19	true	true	true	true	37.500000	0.000000	22.500000	[5, 12]	null
+fitted	route-20	false	false	false	false	38.839286	0.000000	27.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=27.5]
+fitted	route-20	false	false	true	false	39.375000	0.000000	27.500000	[6]	Vec[x=39.330357142857146, y=0.0, z=27.5]
+fitted	route-20	false	true	false	false	38.839286	0.000000	27.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=27.5]
+fitted	route-20	false	true	true	false	39.375000	0.000000	27.500000	[6]	Vec[x=39.330357142857146, y=0.0, z=27.5]
+fitted	route-20	true	false	false	true	42.500000	0.000000	27.500000	[12, 6]	null
+fitted	route-20	true	false	true	true	37.500000	0.000000	27.500000	[6, 12]	null
+fitted	route-20	true	true	false	true	42.500000	0.000000	27.500000	[12, 6]	null
+fitted	route-20	true	true	true	true	37.500000	0.000000	27.500000	[6, 12]	null
+fitted	route-21	false	false	false	false	38.839286	0.000000	32.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=32.5]
+fitted	route-21	false	false	true	false	39.375000	0.000000	32.500000	[7]	Vec[x=39.330357142857146, y=0.0, z=32.5]
+fitted	route-21	false	true	false	false	38.839286	0.000000	32.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=32.5]
+fitted	route-21	false	true	true	false	39.375000	0.000000	32.500000	[7]	Vec[x=39.330357142857146, y=0.0, z=32.5]
+fitted	route-21	true	false	false	true	42.500000	0.000000	32.500000	[12, 7]	null
+fitted	route-21	true	false	true	true	37.500000	0.000000	32.500000	[7, 12]	null
+fitted	route-21	true	true	false	true	42.500000	0.000000	32.500000	[12, 7]	null
+fitted	route-21	true	true	true	true	37.500000	0.000000	32.500000	[7, 12]	null
+fitted	route-22	false	false	false	false	38.839286	0.000000	37.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=37.5]
+fitted	route-22	false	false	true	false	39.375000	0.000000	37.500000	[8]	Vec[x=39.330357142857146, y=0.0, z=37.5]
+fitted	route-22	false	true	false	false	38.839286	0.000000	37.500000	[12]	Vec[x=38.88392857142857, y=0.0, z=37.5]
+fitted	route-22	false	true	true	false	39.375000	0.000000	37.500000	[8]	Vec[x=39.330357142857146, y=0.0, z=37.5]
+fitted	route-22	true	false	false	true	42.500000	0.000000	37.500000	[12, 8]	null
+fitted	route-22	true	false	true	true	37.500000	0.000000	37.500000	[8, 12]	null
+fitted	route-22	true	true	false	true	42.500000	0.000000	37.500000	[12, 8]	null
+fitted	route-22	true	true	true	true	37.500000	0.000000	37.500000	[8, 12]	null

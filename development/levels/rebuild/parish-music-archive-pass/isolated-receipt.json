@@ -1,0 +1,47 @@
+{
+  "frozen_archive_sha256": "6c5fcd715c99fc494a1a83158b735a7f120243b6fe5567ae5c2729b994aa5432",
+  "isolated_archive_sha256": "57b4dad9b9ce6457e92a3881199d3c5718c117b688ed6851783a32426be16bf5",
+  "named_selector": "beckenburg.review.parishMusicArchive",
+  "named_revision": "b334b7383204d24e097ab9d12d33153aeecd81c8a197a7cf232463bf5fbc60ac-83e48f50d0b9c1e9",
+  "inherited_devotional_revision": "12966e3e8f1f75d941eb0da6cffb5a49b27d3fad7d3be4d68e78333fbd2397b6-0174b45490207b1a",
+  "inherited_church_resources_byte_identical": 36,
+  "added_archive_members": [
+    "parish-music-archive.glb",
+    "parish-music-archive.hcs2",
+    "runtime-input.tsv",
+    "source-hashes.tsv"
+  ],
+  "signed_manifest_digest": "18e44e715e86152296be3b08661ee8a513be387dcd4401bce45de8fe6b061b6b",
+  "preserved_native_components": 586,
+  "new_native_components": 5,
+  "fitted_native_faces": 888,
+  "wrapped_music_page_faces": {
+    "top_face_count": 16,
+    "image_sha256": "f2be9a9d3e3bbd8849828dd44dea02c9f10958c77931c1209091ddbd96e15488",
+    "reads_from": "positive world Z"
+  },
+  "closed_and_open_door_ids": [
+    1501,
+    1504,
+    1505,
+    1506
+  ],
+  "site_route": "Both ways in standing and crouched postures over L33, archive, organ service and two working stances",
+  "retained_confessional": "Both directions and both postures, 3 historic eye occlusions, actual hide/reveal and outside rejection",
+  "reproduced_authoring_members": 6,
+  "signed": {
+    "parish-music-archive.glb": "9f07e5f3b0b1fa5186b316f388e81dd160a23af6ac33baa6f302f01b3f4cecfb",
+    "parish-music-archive.hcs2": "4131a2619b4b7ee0d3df1676f1aa3df7df587de4ab85a6475e7db6e42c3e684c",
+    "runtime-input.tsv": "43454300259133b72ef4c55a7cea74f22b654bd922e288da06b974ad59954e09",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "captures": {
+    "music-archive-cabinet-before.png": "d3acfe6693eb7aef0a915572b3c4f9c657492191a37451533454487239cbaa7a",
+    "music-archive-cabinet-fitted.png": "e255ea3e135a29713cbad526964e0591a6f0ba7929d4d02a84c886ba5f586f07",
+    "music-archive-from-entry-before.png": "d1d3dbe99eb282c869aa05699b3bc0fd673a8f4838e59291d8d0d85169d73703",
+    "music-archive-from-entry-fitted.png": "6325be825708952d39143467509075ba070fe0c2598eae1194baf53588aa4248",
+    "music-archive-working-score-before.png": "5ac89f8a2e0b19f168617b495530ba081a0d378087f3e49df03522900113187f",
+    "music-archive-working-score-fitted.png": "37c16655f8d360b59554984cf6b05192a5d7c0603ef6c6e60f03f97da701af16"
+  }
+}

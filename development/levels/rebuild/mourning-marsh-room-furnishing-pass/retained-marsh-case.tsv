@@ -1,0 +1,9 @@
+check	result
+named_revision	980ea98f9a2f854fb1df486af15f5d985dfb4a19bb40064db99be0e9d5b8c0fb-3c73c132302dfd09
+collision_sha256	6bcbf7ae915a239ec38b9a3da7408484be717314df022a870ccf626a7e25860d
+levee_stair	PASS The cargo ramp and supported seven-riser levee stair reached the +1.20 m deck
+marsh-house-b-cupboard	PASS Walk-in protection at two interior depths standing and crouched; hide, reveal and exit verified
+warehouse_anchor	PASS Warehouse evidence replicated, and the host accepted the anchor ward and refused the remote rite
+marsh-house-a-cupboard	PASS Walk-in protection at two interior depths standing and crouched; hide, reveal and exit verified
+marsh-chapel-cupboard	PASS Walk-in protection at two interior depths standing and crouched; hide, reveal and exit verified
+chapel_rite	PASS ABSOLVED reported to all three peers; 479 credits and 146 XP

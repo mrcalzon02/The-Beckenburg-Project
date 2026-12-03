@@ -1,0 +1,15 @@
+check	result
+ordinary_revision	c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284
+collision_sha256	9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a
+review_selector	none
+town_road_gate	PASS Walked the east van flank to the gate. The host blocked a step toward the road, the witness received the hunter on owned ground, and the hunter returned to the apron.
+west_arrival_approach	PASS Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.
+reception_closed_jump_50.35	PASS Sprint-jumped to the closed south reception jamb from Vec[x=18.65, y=0.0, z=50.349]. The host and witness received the same supported outdoor landing Vec[x=17.763, y=0.0, z=50.153].
+reception_closed_jump_50.4	PASS Sprint-jumped to the closed south reception jamb from Vec[x=18.65, y=0.0, z=50.4]. The host and witness received the same supported outdoor landing Vec[x=17.624, y=0.0, z=50.186].
+served_laundry_route	PASS Ordinary map replicated to all three peers. Van, court, east walk and fitted laundry door passed.
+west_arrival_plant_power	PASS Entered the plant through its live door (initially source running, breaker closed), operated the authored generator and breaker, and saw the replicated supply states before returning to the washer.
+washer_standing_and_crouched	PASS Aimed at the new visible working face. Powered start and stop accepted in both postures and replicated to the witness.
+folding_approach	PASS Traversed from washer to open side of the supported folding table.
+reception_arrival	PASS Returned through the fitted laundry doorway and operated the south reception leaf from the drive.
+reception_anchor	PASS The supported Spirit produced observed EMF that replicated to the witness. The host accepted the hypothesis and anchor ward.
+reception_rite	PASS All three peers received ABSOLVED after 1050 configured host ticks. Investigator received 534 credits and 154 XP. Witness received 534 credits and 154 XP.

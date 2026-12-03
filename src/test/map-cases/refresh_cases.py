@@ -23,6 +23,14 @@ CASES = (
     ("WLD-13", "GreywaterInvestigationReview", "ABSOLVED"),
 )
 
+# Keep the historical receipt's source identity when an ordinary scene is promoted.
+DEFAULT_COLLISION = {
+    "WLD-12": ("development/levels/rebuild/gallows-roadhead-pass/railway-arrival-closure.hcs2",
+               "org/beckenburg/sites/wld-12/roadhead/railway-arrival-closure.hcs2"),
+    "WLD-13": ("development/levels/rebuild/greywater-refuse-pass/greywater-review.hcs2",
+               "org/beckenburg/sites/wld-13/refuse/greywater-review.hcs2"),
+}
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -69,7 +77,9 @@ def main():
     diagnostic = json.loads((ROOT / "development/levels/MAP_DEVELOPMENT_DIAGNOSTIC_2026-11-26.json").read_text(encoding="utf-8"))
     prior = {row["id"]: row for row in diagnostic["case_source_checks"]}
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    summary = {"source_commit": revision, "jar_sha256": sha(jar), "scope": "packaged TCP case replay only",
+    changes = subprocess.check_output(["git", "diff", "--name-only", "HEAD"], cwd=ROOT, text=True).splitlines()
+    summary = {"source_commit": revision, "tracked_worktree_changes": changes,
+               "jar_sha256": sha(jar), "scope": "packaged TCP case replay only",
                "selected_sites": [case[0] for case in selected], "cases": []}
     summary_path = output / "summary.json"
     write_summary(summary_path, summary)
@@ -86,6 +96,7 @@ def main():
         shutil.copyfile(src, package / src.name)
     shutil.copyfile(Path(__file__).with_name("GallowsInvestigationReview.java"),
                     package / "GallowsInvestigationReview.java")
+    preferences = ROOT / "src/test/java/org/beckenburg/VerificationPreferencesFactory.java"
     compile_cmd = ["javac", "--release", "17", "-encoding", "UTF-8",
                    "-cp", str(jar), "-sourcepath",
                    os.pathsep.join((str(work / "source"), str(ROOT / "src/test/java"))),
@@ -101,9 +112,11 @@ def main():
             summary["cases"].append(row)
             try:
                 historical = prior[site]
-                source = ROOT / historical["source_file"]
-                packaged = "org/beckenburg/sites/" + site.lower() + "/" + source.name
-                row.update(source_file=historical["source_file"], source_sha256=sha(source),
+                source_name = historical["source_file"]
+                packaged = "org/beckenburg/sites/" + site.lower() + "/" + Path(source_name).name
+                source_name, packaged = DEFAULT_COLLISION.get(site, (source_name, packaged))
+                source = ROOT / source_name
+                row.update(source_file=source_name, source_sha256=sha(source),
                            historical_receipt_sha256=historical["receipt_collision_sha256"],
                            packaged_entry=packaged, packaged_sha256=digest(archive.read(packaged)))
                 if row["source_sha256"] != row["packaged_sha256"]:
@@ -114,14 +127,16 @@ def main():
                 case_classes.mkdir()
                 cmd = compile_cmd.copy()
                 cmd[cmd.index("-d")+1] = str(case_classes)
-                rc = run(cmd + [str(package / (entrypoint + ".java"))], folder / "compile.log", 180)
+                rc = run(cmd + [str(package / (entrypoint + ".java")), str(preferences)], folder / "compile.log", 180)
                 row["compile_exit"] = rc
                 if rc:
                     raise ValueError("review compilation failed; inspect compile.log")
                 receipt = folder / "case.tsv"
                 home = folder / "home"
                 home.mkdir()
-                rc = run(["java", "-ea", "-Djava.awt.headless=true", "-Duser.home=" + str(home),
+                rc = run(["java", "-ea", "-Xmx1024m", "-Djava.awt.headless=true",
+                          "-Djava.util.prefs.PreferencesFactory=org.beckenburg.VerificationPreferencesFactory",
+                          "-Duser.home=" + str(home),
                           "-cp", os.pathsep.join((str(jar), str(case_classes))),
                           "org.beckenburg." + entrypoint, str(receipt)],
                          folder / "case.log", 480)

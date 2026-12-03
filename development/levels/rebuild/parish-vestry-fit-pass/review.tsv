@@ -1,0 +1,13 @@
+check	result
+original_revision	8ac198eb4050347f5b1730a006fa7bab83f4ee888b4731510337c8a936f88bf9-63acc20aba028e35
+fitted_scene_revision	a2af091d3da61c4c5c45482b9521a662bcca4b03ccdc9d0d4ebe6dc57421968f
+fitted_collision_sha256	c7e41d7b3c0ad5d34dad8815087938849aaf9223e262d56a38a0df6f151eee8d
+exterior_door	PASS Closed and open body, object, sight and acoustic states pass in both scenes
+L12	PASS Original and furnished sources pass both directions and postures
+L13	PASS Original and furnished sources pass both directions and postures
+L14	PASS Original and furnished sources pass both directions and postures
+L15	PASS Original and furnished sources pass both directions and postures
+L18	PASS Original and furnished sources pass both directions and postures
+furniture_geometry	PASS Press stops native body, equipment and sight; table supports the fitted sewing tin
+mesh_orientation	PASS Chair backrest is east of the seat (x 27.851) and chair front faces the worktop (x 27.350). Linen press pulls project east (x 26.966). Both working stances are supported and unobstructed.
+matched_views	PASS Two original and fitted player-height camera pairs rendered with identical settings

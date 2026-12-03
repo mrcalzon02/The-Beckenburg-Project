@@ -1,0 +1,34 @@
+{
+  "source_commit": "9bd6419a4a1a3d16b6381e2a6884f0758b39c3ed",
+  "tracked_worktree_changes": [
+    "development/levels/rebuild/gallows-site-finish-pass/README.md",
+    "development/levels/rebuild/wharf-sorter-fit-pass/README.md",
+    "src/main/java/org/beckenburg/GallowsNativeLevel.java",
+    "src/main/java/org/beckenburg/WharfNativeLevel.java",
+    "src/test/java/org/beckenburg/BeckenburgDesktopE2ETest.java",
+    "src/test/map-cases/refresh_cases.py",
+    "tools/java/GallowsSiteFinishReview.java",
+    "tools/java/GallowsTrackStoresReview.java",
+    "tools/java/WharfCaseChecks.java",
+    "tools/java/WharfSorterFitReview.java"
+  ],
+  "jar_sha256": "d8db96943b6b5c2a7f489dc1dce6ff42e68fcb16c23955f6f358428ab83cc08f",
+  "scope": "packaged TCP case replay only",
+  "cases": [
+    {
+      "site": "WLD-12",
+      "entrypoint": "GallowsInvestigationReview",
+      "expected_outcome": "ABSOLVED",
+      "status": "PASS",
+      "source_file": "development/levels/rebuild/gallows-site-finish-pass/railway-site-finishes.hcs2",
+      "source_sha256": "fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79",
+      "historical_receipt_sha256": "f0e0659079aaa246b7ebe382b11698847e908d349c036c77d5e1d5506c252f1e",
+      "packaged_entry": "org/beckenburg/sites/wld-12/site-finishes/railway-site-finishes.hcs2",
+      "packaged_sha256": "fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79",
+      "compile_exit": 0,
+      "replay_exit": 0,
+      "runtime_collision_sha256": "fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79",
+      "named_revision": "ec9db9368e0433ff5702ea68c026c76a5f1d0c51c2379dde6a3915f4adefd53a-38616998adde8fae"
+    }
+  ]
+}

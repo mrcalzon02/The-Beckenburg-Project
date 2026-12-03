@@ -46,6 +46,8 @@ public final class CastleRooms {
     private static long structureRevision=-1;
     private static List<CastleHubArchitecturalPlan.Deck> cachedStructure=List.of();
     private static List<CastleLevelEdits.Surface> cachedFloors=List.of();
+    record ShadowSlab(CastleHubArchitecturalPlan.Deck deck,double bottom){}
+    private static List<ShadowSlab> cachedShadowSlabs=List.of();
     public static synchronized List<CastleHubArchitecturalPlan.Deck> structuralDecks(){
         if(structureRevision==CastleLevelEdits.current().revision())return cachedStructure;
         cachedFloors=CastleLevelEdits.current().surfaces().stream().filter(s->s.kind()==CastleLevelEdits.Kind.FLOOR).toList();
@@ -57,11 +59,22 @@ public final class CastleRooms {
         }
         var cut=new ArrayList<CastleHubArchitecturalPlan.Deck>();
         for(var d:out)cut.addAll(CastleCellar.cut(d));
+        var shadowSlabs=new ArrayList<ShadowSlab>(cut.size());
+        for(var d:cut)shadowSlabs.add(new ShadowSlab(d,
+            floorBottom((d.x0()+d.x1())/2,(d.z0()+d.z1())/2,d.height())));
+        cachedShadowSlabs=List.copyOf(shadowSlabs);
         structureRevision=CastleLevelEdits.current().revision();return cachedStructure=List.copyOf(cut);
+    }
+    static synchronized List<ShadowSlab> shadowSlabs(){
+        structuralDecks();
+        return cachedShadowSlabs;
     }
     /** Native floor depth is part of the solid, including the filled stone stair masses. */
     public static double slabBottom(double x,double z,double top){
         structuralDecks();
+        return floorBottom(x,z,top);
+    }
+    private static double floorBottom(double x,double z,double top){
         for(var s:cachedFloors)if(Math.abs(s.base()-top)<1e-8&&x>=s.x0()&&x<=s.x1()&&z>=s.z0()&&z<=s.z1())
             return s.base()-s.height();
         return top-SLAB;

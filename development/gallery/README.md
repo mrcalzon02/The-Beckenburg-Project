@@ -1,7 +1,6 @@
 # Shared development gallery
 
-Published on the project's existing main/root GitHub Pages site:
-https://mrcalzon02.github.io/The-Beckenburg-Project/beckenburg-development-gallery.html
+Published on the project's [GitHub Pages site](https://mrcalzon02.github.io/The-Beckenburg-Project/beckenburg-development-gallery.html).
 
 The concept-art gallery remains on the project landing page. This linked gallery
 indexes original development PNGs from previews, captures, screenshots and rough
@@ -16,11 +15,19 @@ After every new map/model screenshot:
 2. Run `python tools/build_development_gallery.py` and `--check`.
 3. Commit the PNGs, root gallery HTML and `development/gallery/index.json` with
    the implementation; reconcile and push main without force.
-4. Wait for the normal Pages build, then run
-   `python tools/verify_development_gallery.py` and commit its report.
+4. Run **Development Pages staging** for the verified `main` commit. Its
+   default dispatch validates the artifact. Select `publish` once the repository's
+   Pages publishing source is GitHub Actions and the deployment is authorized.
+5. Read the `published-pages-verification` artifact. The deployment check verifies
+   every staged HTML and CSS file, the gallery index and a bounded media sample.
 
-CI rejects a stale index so future captures cannot silently be omitted. It does
-not upload uncommitted files or claim a failed deployment succeeded. The live
-verifier reads the page, manifest, every PNG URL/header/dimensions and full hashes
-for the current worklight/defect/Hollow Creek batches. Add new batch paths to its
-full-hash list as work advances. No separate scheduled automation is required.
+The staged site keeps the original image index and serves gallery PNGs and videos
+from immutable GitHub commit URLs. The Pages archive must stay below 1 GB. The
+staging receipt binds every staged document to the checked-out commit and the
+verifier checks the published bytes against it.
+
+For full readback, download `pages-readback-receipt` from the deployment run and
+run `python tools/verify_development_gallery.py --staged-receipt pages-readback.json`
+from the deployed commit. This checks every PNG header and dimensions, all video
+hashes, and full PNG hashes for the worklight, defect and Hollow Creek evidence
+batches. Add new evidence to the full-hash list as work advances.

@@ -1,0 +1,10 @@
+check	result
+baseline_revision	1addb06aa92345a93e5a74db62837a7af00bb2e28bbfe1e0add7e3686da137d4-35acdf03ad6d96dc
+fitted_scene_revision	68fde4fa85deb89509bc3ffa63f382c25bd0c2cd88ca94b29129f80b6010ffe7
+collision_sha256	d852075f5344192887ee5acdf2967bb2a1c3333ebb86b1e862203ecbcfe1a822
+doors	PASS The chapel garden and crypt leaves pass their sweep and closed/open state checks
+route_access	PASS Eight signed approaches and seven aisle and furniture access paths pass both directions and postures
+fitted_fronts	PASS The reversed nave pew was replaced, three pews face north, the chapel altar faces south, and the votive rows face the aisle
+furniture_collision	PASS Pew, altar and votive fixtures physically occupy their installed space and stop swept equipment
+altar_sight	PASS All nine sampled seating positions see their actual altar at both seated and standing eye height
+matched_views	PASS Three pairs share supported player feet, gaze and inspection lighting

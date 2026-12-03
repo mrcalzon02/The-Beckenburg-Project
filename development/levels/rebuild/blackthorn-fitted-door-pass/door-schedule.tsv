@@ -1,0 +1,11 @@
+1600	MANSION bay indexed door 0	hall	grand-stair	0	0	24	0	36	2	z	35.88	36.12	2.1	2	1	1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1601	MANSION bay indexed door 1	grand-stair	library	0	1	20	0	30	1.05	x	19.88	20.12	2.1	1	1	-1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1602	MANSION bay indexed door 2	cellar-stair	cellar-pass	11	11	41.5	-3	14	1.35	z	13.88	14.12	2.1	1	1	1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1603	MANSION bay indexed door 4	service	service-stair	9	9	41.5	0	14	1.35	z	13.88	14.12	2.1	1	1	1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1604	MANSION bay indexed door 5	upper-service	upper-service-stair	9	9	41.5	3.6	14	1.35	z	13.88	14.12	2.1	1	1	1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1605	MANSION bay indexed door 6	attic-stair	attic-passage	10	10	41.5	7.2	14	1.35	z	13.88	14.12	2.1	1	1	1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1606	foyer s exterior doorway	entry	foyer	13	0	22	0	50	1.52	z	49.88	50.12	2.2	2	1	-1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1607	receiving n exterior doorway	receiving	garden	3	12	46	0	20	1.9	z	19.88	20.12	2.2	2	1	1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1608	service-stair n exterior doorway	service-stair	garden	9	12	43	0	2	1.3	z	1.88	2.12	2.2	1	-1	-1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1609	library w exterior doorway	library	garden	1	12	8	0	30	1.38	x	7.88	8.12	2.2	1	1	1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9
+1610	ballroom e exterior doorway	ballroom	garden	4	12	54	0	40	1.95	x	53.88	54.12	2.2	2	1	-1	f1f0c2d39023e8c172fc8c85e20520f9a7d1d9d4ee8b380c57aacf4ce4530ed9

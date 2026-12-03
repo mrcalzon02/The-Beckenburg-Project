@@ -1,0 +1,128 @@
+{
+  "predecessor_archive_sha256": "2e04c199524f619a2f9cb180aa82294beca215a7e4a8e0a1989e9ccbbece7db5",
+  "predecessor_files": {
+    "motor-lodge-manager-bath.glb": "8aecdc4d6374e579f1c0f1a7c7d8c8e1fc04f3a925d0191131886a3b0b7def13",
+    "motor-lodge-manager-bath.hcs2": "5b68221b8e063bc44fb37fe47d09cf036a3b038d5f1bff9fae5e65aa0d8ea485",
+    "runtime-input.tsv": "6d46d51b9a28ef17eefade65e9bcb6f86941cc1ee3cc2cb9398dd4825f599cbe",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "wet_active_compaction": {
+    "old_counts": {
+      "meshes": 549,
+      "accessors": 2491,
+      "materials": 109,
+      "textures": 84,
+      "samplers": 20,
+      "images": 63,
+      "bufferViews": 2554
+    },
+    "retained_counts": {
+      "meshes": 338,
+      "accessors": 1748,
+      "materials": 91,
+      "textures": 72,
+      "samplers": 19,
+      "images": 57,
+      "bufferViews": 1805
+    },
+    "dormant_view_bytes": 1846102,
+    "retained_active_node_ids": 512
+  },
+  "final_active_compaction": {
+    "old_counts": {
+      "meshes": 342,
+      "accessors": 1788,
+      "materials": 100,
+      "textures": 81,
+      "samplers": 22,
+      "images": 60,
+      "bufferViews": 1854
+    },
+    "retained_counts": {
+      "meshes": 342,
+      "accessors": 1788,
+      "materials": 100,
+      "textures": 81,
+      "samplers": 22,
+      "images": 60,
+      "bufferViews": 1848
+    },
+    "dormant_view_bytes": 746470,
+    "retained_active_node_ids": 519
+  },
+  "glb_bytes": 14665132,
+  "retained_native_components": 472,
+  "living_collision_triangles": {
+    "Eight Pines manager kitchenette 01": 1270,
+    "Eight Pines manager kitchen sink": 422,
+    "Eight Pines manager armchair 01": 592,
+    "Eight Pines manager side table 01": 470
+  },
+  "placements": [
+    [
+      "Eight Pines manager kitchenette 01",
+      "level_kitchen_counter",
+      [
+        12.435,
+        0,
+        43.05
+      ],
+      -90,
+      "a554b18711ba31848a55a28be3674d7e7d1a11a595e21bb70d9466dc6cdeca53"
+    ],
+    [
+      "Eight Pines manager armchair 01",
+      "armchair_1",
+      [
+        9.6,
+        0,
+        49.75
+      ],
+      180,
+      "a9c0fcc00ddaca7089c3b547ede695a665f98c16c193674af9fe95b66c659597"
+    ],
+    [
+      "Eight Pines manager side table 01",
+      "bedside_table_1",
+      [
+        10.68,
+        0,
+        49.47
+      ],
+      180,
+      "89f2a871791cd9388fd04035ea35ef6197978a96d840cf00eeb4ce254e55bc80"
+    ]
+  ],
+  "native_devices": [
+    [
+      "SERVICE",
+      "Eight Pines manager kitchen sink",
+      "native-device",
+      9,
+      "12.435",
+      "0.92",
+      "42.45",
+      "1.5707963267948966",
+      "SINK_KITCHEN"
+    ],
+    [
+      "SERVICE",
+      "Eight Pines manager bath basin",
+      "native-device",
+      9,
+      "10.53",
+      "0.86",
+      "40.491",
+      "0",
+      "SINK_BATH"
+    ]
+  ],
+  "hidden_sink_roof_faces_removed": 2,
+  "reviewed_collision_payload_sha256": "e588ee0ecb931f082e9dc903c52e7da08864f17f5a570830e3fbe82bad13528e",
+  "signed": {
+    "motor-lodge-manager-living.glb": "f3e00f91b692ca2235cf01f0bb9c52f2cc36b3232039d8274a85f16881a537ad",
+    "motor-lodge-manager-living.hcs2": "9e1695a700e64414eddb930509b29790e2c14586144adfe68b974d2462d70a8e",
+    "runtime-input.tsv": "23fa30728a98f15c1d549642f791cf3ab1affd13bd292869238b514e09b8134b",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  }
+}

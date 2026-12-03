@@ -1,0 +1,1260 @@
+{
+  "source": {
+    "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.blend": "81dbd9bfb62d960fa657380bc176730d9e49bc0a5aec1562e92a212213a2f5b4",
+    "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.glb": "9f162769bf0200be54f02b8d4d175354443d9769dd8ab2e2a77f1c8e9e5652b5",
+    "development/levels/rebuild/blackthorn-drawing-furnishing-pass/blackthorn-servants-dining-and-drawing.hcs2": "7dbe175bc68a0124d8547640836b0682b122bda004bcd95651c4739972dcd4b1",
+    "development/levels/rebuild/interior-stair-landing-pass/mansion/authored-layout.json": "941b29b1bfeabb850ad28bd96eb61d6f45fc618289c13542773239f01630b2e6"
+  },
+  "fitted": {
+    "blackthorn-domestic-furnishings.blend": "88def5f0515e9d1b4537c0991a8b8302c53cd6af60c5d7e9e6d48ebb0e172c2e",
+    "blackthorn-domestic-furnishings.glb": "a5edfe9a5215661820e7cd937b9c152a33ad42f9c6cf5cc842cd955aa1ceb8cc",
+    "blackthorn-domestic-furnishings.hcs2": "fcde8c25c1c4690edb70b183c0f56590a583155e4bb038cefdd46426ef59b6f3",
+    "source-hashes.tsv": "c31ada3c41487714e4c8925862054175c8a0a50d69b51215d45210e9e71cf999",
+    "routes.tsv": "9f845a55a92e186e644feb76949e035906905fb54eb4c69ce6949982bc5475e3"
+  },
+  "preserved_records": 705,
+  "added_records": 42,
+  "preserved_render": {
+    "original_binary_bytes_preserved": 5038260,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  },
+  "placements": {
+    "breakfast table": {
+      "room": "morning",
+      "at": [
+        36.7,
+        0.0,
+        48.1
+      ],
+      "nodes": [
+        "Blackthorn breakfast table 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 1.55,
+      "asset": "dinner_table_1",
+      "sha256": "482303ac80e40371c9ffe2462a9fad6e946f66c7aebc8417b6b2c2c73400086a",
+      "bounds": [
+        [
+          35.849998,
+          0.0,
+          47.549999
+        ],
+        [
+          37.549999,
+          0.86,
+          48.649998
+        ]
+      ],
+      "pivot": [
+        36.69999694824219,
+        -1.8531864043325186e-08,
+        48.099998474121094
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "breakfast north chair": {
+      "room": "morning",
+      "at": [
+        36.7,
+        0.0,
+        46.78
+      ],
+      "nodes": [
+        "Blackthorn breakfast north chair 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 0.5173,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          36.44273,
+          0.0,
+          46.517296
+        ],
+        [
+          36.957275,
+          1.008264,
+          47.042702
+        ]
+      ],
+      "pivot": [
+        36.70010757446289,
+        -7.823108383320232e-09,
+        46.797645568847656
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "breakfast south chair": {
+      "room": "morning",
+      "at": [
+        36.7,
+        0.0,
+        49.52
+      ],
+      "nodes": [
+        "Blackthorn breakfast south chair 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 3.2573,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          36.442726,
+          0.0,
+          49.257298
+        ],
+        [
+          36.957272,
+          1.008264,
+          49.782703
+        ]
+      ],
+      "pivot": [
+        36.699893951416016,
+        -7.823108383320232e-09,
+        49.50235366821289
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "breakfast west chair": {
+      "room": "morning",
+      "at": [
+        34.96,
+        0.0,
+        48.1
+      ],
+      "nodes": [
+        "Blackthorn breakfast west chair 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 1.84272,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          34.697296,
+          0.0,
+          47.842724
+        ],
+        [
+          35.222702,
+          1.008264,
+          48.357269
+        ]
+      ],
+      "pivot": [
+        34.97764587402344,
+        -7.823108383320232e-09,
+        48.099891662597656
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "breakfast east chair": {
+      "room": "morning",
+      "at": [
+        38.44,
+        0.0,
+        48.1
+      ],
+      "nodes": [
+        "Blackthorn breakfast east chair 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 1.84273,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          38.177296,
+          0.0,
+          47.842728
+        ],
+        [
+          38.702702,
+          1.008264,
+          48.357273
+        ]
+      ],
+      "pivot": [
+        38.4223518371582,
+        -7.823108383320232e-09,
+        48.10010528564453
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "breakfast sideboard": {
+      "room": "morning",
+      "at": [
+        30.25,
+        0.0,
+        49.44
+      ],
+      "nodes": [
+        "Blackthorn breakfast sideboard 01"
+      ],
+      "nearest_retained_route": "L11",
+      "route_centre_gap_m": 4.27878,
+      "asset": "level_lived_sideboard_worn",
+      "sha256": "e8b8c49566cf79f525007920b043668f31bc0ea7a1e25753200401adc2560a4f",
+      "bounds": [
+        [
+          29.485001,
+          0.0,
+          49.161499
+        ],
+        [
+          31.014999,
+          1.14,
+          49.718498
+        ]
+      ],
+      "pivot": [
+        30.25,
+        0.0,
+        49.45349884033203
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "northwest ballroom sofa": {
+      "room": "ballroom",
+      "at": [
+        44.8,
+        0.0,
+        31.2
+      ],
+      "nodes": [
+        "Blackthorn northwest ballroom sofa 01"
+      ],
+      "nearest_retained_route": "L13",
+      "route_centre_gap_m": 6.24798,
+      "asset": "sofa_1",
+      "sha256": "153b629a26d0d104424781ff4d260932bb70b5821cc9dd6d6a4806d2594c11d3",
+      "bounds": [
+        [
+          43.5,
+          0.0,
+          30.697578
+        ],
+        [
+          46.099998,
+          1.159567,
+          31.702421
+        ]
+      ],
+      "pivot": [
+        44.79999923706055,
+        3.4436307139174005e-09,
+        30.702421188354492
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "northeast ballroom sofa": {
+      "room": "ballroom",
+      "at": [
+        49.25,
+        0.0,
+        31.2
+      ],
+      "nodes": [
+        "Blackthorn northeast ballroom sofa 01"
+      ],
+      "nearest_retained_route": "L30",
+      "route_centre_gap_m": 4.6,
+      "asset": "sofa_1",
+      "sha256": "153b629a26d0d104424781ff4d260932bb70b5821cc9dd6d6a4806d2594c11d3",
+      "bounds": [
+        [
+          47.950001,
+          0.0,
+          30.697578
+        ],
+        [
+          50.549999,
+          1.159567,
+          31.702421
+        ]
+      ],
+      "pivot": [
+        49.25,
+        3.4436307139174005e-09,
+        30.702421188354492
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "southwest ballroom sofa": {
+      "room": "ballroom",
+      "at": [
+        45.0,
+        0.0,
+        48.83
+      ],
+      "nodes": [
+        "Blackthorn southwest ballroom sofa 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 4.17516,
+      "asset": "sofa_1",
+      "sha256": "153b629a26d0d104424781ff4d260932bb70b5821cc9dd6d6a4806d2594c11d3",
+      "bounds": [
+        [
+          43.700001,
+          0.0,
+          48.327579
+        ],
+        [
+          46.299999,
+          1.159567,
+          49.33242
+        ]
+      ],
+      "pivot": [
+        45.0,
+        3.4436307139174005e-09,
+        49.327579498291016
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "southeast ballroom sofa": {
+      "room": "ballroom",
+      "at": [
+        49.55,
+        0.0,
+        48.83
+      ],
+      "nodes": [
+        "Blackthorn southeast ballroom sofa 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 7.13627,
+      "asset": "sofa_1",
+      "sha256": "153b629a26d0d104424781ff4d260932bb70b5821cc9dd6d6a4806d2594c11d3",
+      "bounds": [
+        [
+          48.25,
+          0.0,
+          48.327579
+        ],
+        [
+          50.849998,
+          1.159567,
+          49.33242
+        ]
+      ],
+      "pivot": [
+        49.54999923706055,
+        3.4436307139174005e-09,
+        49.327579498291016
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "north ballroom side table": {
+      "room": "ballroom",
+      "at": [
+        47.03,
+        0.0,
+        31.48
+      ],
+      "nodes": [
+        "Blackthorn north ballroom side table 01"
+      ],
+      "nearest_retained_route": "L13",
+      "route_centre_gap_m": 7.56854,
+      "asset": "level_event_side_table_worn",
+      "sha256": "6a81b4430a905d8a261d63cba0b6c85cfe09a5d756222579b133d59a842a86f4",
+      "bounds": [
+        [
+          46.799999,
+          0.0,
+          31.279999
+        ],
+        [
+          47.259998,
+          0.755,
+          31.68
+        ]
+      ],
+      "pivot": [
+        47.029998779296875,
+        0.0,
+        31.479999542236328
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "south ballroom side table": {
+      "room": "ballroom",
+      "at": [
+        47.28,
+        0.0,
+        48.54
+      ],
+      "nodes": [
+        "Blackthorn south ballroom side table 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 6.36474,
+      "asset": "level_event_side_table_worn",
+      "sha256": "6a81b4430a905d8a261d63cba0b6c85cfe09a5d756222579b133d59a842a86f4",
+      "bounds": [
+        [
+          47.049999,
+          0.0,
+          48.34
+        ],
+        [
+          47.509998,
+          0.755,
+          48.740002
+        ]
+      ],
+      "pivot": [
+        47.279998779296875,
+        0.0,
+        48.540000915527344
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "guest double bed": {
+      "room": "guest-a",
+      "at": [
+        9.65,
+        3.6,
+        26.05
+      ],
+      "nodes": [
+        "Blackthorn guest double bed 01"
+      ],
+      "nearest_retained_route": "L37",
+      "route_centre_gap_m": 0.97966,
+      "asset": "bed_4",
+      "sha256": "94f268d58290ff7500d44ab2dcfc49684607db9546f6c519fc46aa90e549ab82",
+      "bounds": [
+        [
+          8.279663,
+          3.6,
+          24.904663
+        ],
+        [
+          11.020336,
+          4.562134,
+          27.195335
+        ]
+      ],
+      "pivot": [
+        9.65000057220459,
+        3.5999999046325684,
+        26.044998168945312
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "guest nightstand": {
+      "room": "guest-a",
+      "at": [
+        8.91,
+        3.6,
+        27.82
+      ],
+      "nodes": [
+        "Blackthorn guest nightstand 01",
+        "Blackthorn guest nightstand 02"
+      ],
+      "nearest_retained_route": "L37",
+      "route_centre_gap_m": 2.8819,
+      "asset": "bedside_table_1",
+      "sha256": "89f2a871791cd9388fd04035ea35ef6197978a96d840cf00eeb4ce254e55bc80",
+      "bounds": [
+        [
+          8.650855,
+          3.6,
+          27.539999
+        ],
+        [
+          9.169146,
+          4.24,
+          28.1
+        ]
+      ],
+      "pivot": [
+        8.900853157043457,
+        3.5999996662139893,
+        27.819997787475586
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "guest wardrobe": {
+      "room": "guest-a",
+      "at": [
+        14.68,
+        3.6,
+        24.57
+      ],
+      "nodes": [
+        "Blackthorn guest wardrobe 01",
+        "Blackthorn guest wardrobe 02",
+        "Blackthorn guest wardrobe 03",
+        "Blackthorn guest wardrobe 04"
+      ],
+      "nearest_retained_route": "L37",
+      "route_centre_gap_m": 2.68141,
+      "asset": "wardrobe_mp_1",
+      "sha256": "37af12c6fce0f2a5083a4a65fa51d5af69147d94a594a011f121a053d2cd5851",
+      "bounds": [
+        [
+          14.009995,
+          3.6,
+          24.25
+        ],
+        [
+          15.350005,
+          5.700001,
+          24.889999
+        ]
+      ],
+      "pivot": [
+        14.680000305175781,
+        3.6000001430511475,
+        24.57000160217285
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "second staff A bed": {
+      "room": "staff-a",
+      "at": [
+        32.55,
+        3.6,
+        15.18
+      ],
+      "nodes": [
+        "Blackthorn second staff A bed 01"
+      ],
+      "nearest_retained_route": "L46",
+      "route_centre_gap_m": 1.38004,
+      "asset": "level_blockout_ward_bed",
+      "sha256": "d3fc0a942ab53019935cac7c3a90ab62344eb888e25389c633b862d7f62a1553",
+      "bounds": [
+        [
+          32.110001,
+          3.6,
+          14.18
+        ],
+        [
+          32.989998,
+          4.87,
+          16.18
+        ]
+      ],
+      "pivot": [
+        32.54999923706055,
+        3.5999999046325684,
+        15.180000305175781
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "staff A nightstand": {
+      "room": "staff-a",
+      "at": [
+        31.03,
+        3.6,
+        14.55
+      ],
+      "nodes": [
+        "Blackthorn staff A nightstand 01",
+        "Blackthorn staff A nightstand 02"
+      ],
+      "nearest_retained_route": "L46",
+      "route_centre_gap_m": 2.19085,
+      "asset": "bedside_table_1",
+      "sha256": "89f2a871791cd9388fd04035ea35ef6197978a96d840cf00eeb4ce254e55bc80",
+      "bounds": [
+        [
+          30.75,
+          3.6,
+          14.290855
+        ],
+        [
+          31.310001,
+          4.24,
+          14.809146
+        ]
+      ],
+      "pivot": [
+        31.03000259399414,
+        3.5999996662139893,
+        14.540853500366211
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "west staff B bed": {
+      "room": "staff-b",
+      "at": [
+        35.3,
+        3.6,
+        15.67
+      ],
+      "nodes": [
+        "Blackthorn west staff B bed 01"
+      ],
+      "nearest_retained_route": "L47",
+      "route_centre_gap_m": 0.95466,
+      "asset": "bed_5",
+      "sha256": "402cd296a440fd6b6e0320acba190c1f6773f1fc3c4622c2a524725d1278652c",
+      "bounds": [
+        [
+          34.554665,
+          3.6,
+          14.299664
+        ],
+        [
+          36.045338,
+          4.562134,
+          17.040337
+        ]
+      ],
+      "pivot": [
+        35.30500030517578,
+        3.5999999046325684,
+        15.670001029968262
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "east staff B bed": {
+      "room": "staff-b",
+      "at": [
+        38.7,
+        3.6,
+        15.67
+      ],
+      "nodes": [
+        "Blackthorn east staff B bed 01"
+      ],
+      "nearest_retained_route": "L47",
+      "route_centre_gap_m": 0.95467,
+      "asset": "bed_5",
+      "sha256": "402cd296a440fd6b6e0320acba190c1f6773f1fc3c4622c2a524725d1278652c",
+      "bounds": [
+        [
+          37.954666,
+          3.6,
+          14.299664
+        ],
+        [
+          39.445339,
+          4.562134,
+          17.040337
+        ]
+      ],
+      "pivot": [
+        38.70500183105469,
+        3.5999999046325684,
+        15.670001029968262
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "staff B nightstand": {
+      "room": "staff-b",
+      "at": [
+        37.0,
+        3.6,
+        14.55
+      ],
+      "nodes": [
+        "Blackthorn staff B nightstand 01",
+        "Blackthorn staff B nightstand 02"
+      ],
+      "nearest_retained_route": "L47",
+      "route_centre_gap_m": 2.19085,
+      "asset": "bedside_table_1",
+      "sha256": "89f2a871791cd9388fd04035ea35ef6197978a96d840cf00eeb4ce254e55bc80",
+      "bounds": [
+        [
+          36.719997,
+          3.6,
+          14.290855
+        ],
+        [
+          37.279999,
+          4.24,
+          14.809146
+        ]
+      ],
+      "pivot": [
+        37.0,
+        3.5999996662139893,
+        14.540853500366211
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "staff B wardrobe": {
+      "room": "staff-b",
+      "at": [
+        35.18,
+        3.6,
+        19.24
+      ],
+      "nodes": [
+        "Blackthorn staff B wardrobe 01",
+        "Blackthorn staff B wardrobe 02",
+        "Blackthorn staff B wardrobe 03",
+        "Blackthorn staff B wardrobe 04"
+      ],
+      "nearest_retained_route": "L47",
+      "route_centre_gap_m": 1.14999,
+      "asset": "wardrobe_mp_1",
+      "sha256": "37af12c6fce0f2a5083a4a65fa51d5af69147d94a594a011f121a053d2cd5851",
+      "bounds": [
+        [
+          34.509995,
+          3.6,
+          18.92
+        ],
+        [
+          35.850006,
+          5.700001,
+          19.559999
+        ]
+      ],
+      "pivot": [
+        35.18000030517578,
+        3.6000001430511475,
+        19.23999786376953
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "estate archive cabinet west": {
+      "room": "archive",
+      "at": [
+        29.35,
+        7.2,
+        14.59
+      ],
+      "nodes": [
+        "Blackthorn estate archive cabinet west 01"
+      ],
+      "nearest_retained_route": "L52",
+      "route_centre_gap_m": 4.88836,
+      "asset": "level_blockout_archive_cabinet",
+      "sha256": "e4b5e2e6f085980a68b8d151aa4fdbec3ee359f5e7a8ccf02d6c3a0d4f6583ec",
+      "bounds": [
+        [
+          28.809999,
+          7.2,
+          14.326501
+        ],
+        [
+          29.890001,
+          9.2,
+          14.8535
+        ]
+      ],
+      "pivot": [
+        29.350000381469727,
+        7.199999809265137,
+        14.561500549316406
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "estate archive cabinet centre": {
+      "room": "archive",
+      "at": [
+        30.85,
+        7.2,
+        14.59
+      ],
+      "nodes": [
+        "Blackthorn estate archive cabinet centre 01"
+      ],
+      "nearest_retained_route": "L52",
+      "route_centre_gap_m": 3.717,
+      "asset": "level_blockout_archive_cabinet",
+      "sha256": "e4b5e2e6f085980a68b8d151aa4fdbec3ee359f5e7a8ccf02d6c3a0d4f6583ec",
+      "bounds": [
+        [
+          30.309999,
+          7.2,
+          14.326501
+        ],
+        [
+          31.390001,
+          9.2,
+          14.8535
+        ]
+      ],
+      "pivot": [
+        30.850000381469727,
+        7.199999809265137,
+        14.561500549316406
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "estate archive cabinet east": {
+      "room": "archive",
+      "at": [
+        32.35,
+        7.2,
+        14.59
+      ],
+      "nodes": [
+        "Blackthorn estate archive cabinet east 01"
+      ],
+      "nearest_retained_route": "L52",
+      "route_centre_gap_m": 2.86985,
+      "asset": "level_blockout_archive_cabinet",
+      "sha256": "e4b5e2e6f085980a68b8d151aa4fdbec3ee359f5e7a8ccf02d6c3a0d4f6583ec",
+      "bounds": [
+        [
+          31.809998,
+          7.2,
+          14.326501
+        ],
+        [
+          32.889999,
+          9.2,
+          14.8535
+        ]
+      ],
+      "pivot": [
+        32.349998474121094,
+        7.199999809265137,
+        14.561500549316406
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "archive indexing desk": {
+      "room": "archive",
+      "at": [
+        31.1,
+        7.2,
+        19.29
+      ],
+      "nodes": [
+        "Blackthorn archive indexing desk 01"
+      ],
+      "nearest_retained_route": "L52",
+      "route_centre_gap_m": 2.15412,
+      "asset": "level_blockout_headmaster_desk",
+      "sha256": "0c5e6f6383716091ccd60c36337dc6bae4fa2b0d9b0320e7b46c55c04516a617",
+      "bounds": [
+        [
+          30.175001,
+          7.2,
+          18.860001
+        ],
+        [
+          32.025002,
+          8.005,
+          19.720001
+        ]
+      ],
+      "pivot": [
+        31.100000381469727,
+        7.134999752044678,
+        19.290000915527344
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "archive indexing chair": {
+      "room": "archive",
+      "at": [
+        31.1,
+        7.2,
+        18.28
+      ],
+      "nodes": [
+        "Blackthorn archive indexing chair 01"
+      ],
+      "nearest_retained_route": "L52",
+      "route_centre_gap_m": 2.64278,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          30.842728,
+          7.2,
+          18.017298
+        ],
+        [
+          31.357275,
+          8.208263,
+          18.542706
+        ]
+      ],
+      "pivot": [
+        31.100107192993164,
+        7.199999809265137,
+        18.297649383544922
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "breakfast crockery": {
+      "room": "morning",
+      "at": [
+        36.71,
+        0.8606,
+        48.11
+      ],
+      "nodes": [
+        "Blackthorn breakfast crockery 01"
+      ],
+      "nearest_retained_route": "L14",
+      "route_centre_gap_m": 1.8775,
+      "asset": "level_lived_kitchenware_worn",
+      "sha256": "8f31cfcee5d4dad028013c8d3bef0d480dd2a0055ece30b3e8dc4771fde650a7",
+      "bounds": [
+        [
+          36.381863,
+          0.8606,
+          47.877499
+        ],
+        [
+          37.038136,
+          1.131668,
+          48.342499
+        ]
+      ],
+      "pivot": [
+        36.70686340332031,
+        0.8606000542640686,
+        48.11750030517578
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": [
+        "Blackthorn breakfast table 01"
+      ]
+    },
+    "guest bedside book": {
+      "room": "guest-a",
+      "at": [
+        8.91,
+        4.2406,
+        27.78
+      ],
+      "nodes": [
+        "Blackthorn guest bedside book 01"
+      ],
+      "nearest_retained_route": "L37",
+      "route_centre_gap_m": 3.05913,
+      "asset": "level_loose_book_worn",
+      "sha256": "cbeb20e3f7d0575e196cc3c14c6b16607a2c9d1623cb22301b62f523126a3bc8",
+      "bounds": [
+        [
+          8.808722,
+          4.2406,
+          27.652559
+        ],
+        [
+          9.011277,
+          4.2816,
+          27.907444
+        ]
+      ],
+      "pivot": [
+        8.912829399108887,
+        4.240599632263184,
+        27.77947998046875
+      ],
+      "yaw": 0.21,
+      "scale": 1,
+      "support": [
+        "Blackthorn guest nightstand 01",
+        "Blackthorn guest nightstand 02"
+      ]
+    },
+    "estate index book": {
+      "room": "archive",
+      "at": [
+        31.43,
+        7.9906,
+        19.17
+      ],
+      "nodes": [
+        "Blackthorn estate index book 01"
+      ],
+      "nearest_retained_route": "L52",
+      "route_centre_gap_m": 2.56496,
+      "asset": "open_book_mp_1",
+      "sha256": "1b7199f26c1313f661f025dff618535752ae40ddb9626f083b7f449cf8aa5795",
+      "bounds": [
+        [
+          31.212275,
+          7.9906,
+          19.022652
+        ],
+        [
+          31.647726,
+          8.036418,
+          19.31735
+        ]
+      ],
+      "pivot": [
+        31.43000030517578,
+        7.9911909103393555,
+        19.170001983642578
+      ],
+      "yaw": 0.06,
+      "scale": 1,
+      "support": [
+        "Blackthorn archive indexing desk 01"
+      ]
+    },
+    "guest double bed linen": {
+      "room": "guest-a",
+      "asset": "level_bedding_double",
+      "sha256": "69346abcbaebde6399e890a7771582fbd0a0d2e0811643d4103fc9bba839055a",
+      "support": "guest double bed",
+      "nodes": [
+        "Blackthorn guest double bed linen 01"
+      ],
+      "measured_quilt_m": [
+        -0.0008,
+        0.02,
+        0.0375
+      ],
+      "yaw": 6.283185307179586
+    },
+    "east staff B bed linen": {
+      "room": "staff-b",
+      "asset": "level_bedding_single",
+      "sha256": "67a4d28479636bc0bfc0e7b86fd410110a0389075f3928af2cb754c80beec0a0",
+      "support": "east staff B bed",
+      "nodes": [
+        "Blackthorn east staff B bed linen 01"
+      ],
+      "measured_quilt_m": [
+        0.02901,
+        0.04973,
+        0.06714
+      ],
+      "yaw": 4.71238898038469
+    },
+    "west staff B bed linen": {
+      "room": "staff-b",
+      "asset": "level_bedding_single",
+      "sha256": "67a4d28479636bc0bfc0e7b86fd410110a0389075f3928af2cb754c80beec0a0",
+      "support": "west staff B bed",
+      "nodes": [
+        "Blackthorn west staff B bed linen 01"
+      ],
+      "measured_quilt_m": [
+        0.02901,
+        0.04973,
+        0.06714
+      ],
+      "yaw": 4.71238898038469
+    }
+  },
+  "orientation": {
+    "breakfast north chair": {
+      "front_xz": [
+        0,
+        1
+      ],
+      "highest_back_projection_m": -0.1836,
+      "forward_edge_m": 0.2627
+    },
+    "breakfast south chair": {
+      "front_xz": [
+        0,
+        -1
+      ],
+      "highest_back_projection_m": -0.1836,
+      "forward_edge_m": 0.2627
+    },
+    "breakfast west chair": {
+      "front_xz": [
+        1,
+        0
+      ],
+      "highest_back_projection_m": -0.1836,
+      "forward_edge_m": 0.2627
+    },
+    "breakfast east chair": {
+      "front_xz": [
+        -1,
+        0
+      ],
+      "highest_back_projection_m": -0.1836,
+      "forward_edge_m": 0.2627
+    },
+    "northwest ballroom sofa": {
+      "front_xz": [
+        0,
+        1
+      ],
+      "highest_back_projection_m": -0.2998,
+      "forward_edge_m": 0.5024
+    },
+    "northeast ballroom sofa": {
+      "front_xz": [
+        0,
+        1
+      ],
+      "highest_back_projection_m": -0.2998,
+      "forward_edge_m": 0.5024
+    },
+    "southwest ballroom sofa": {
+      "front_xz": [
+        0,
+        -1
+      ],
+      "highest_back_projection_m": -0.2998,
+      "forward_edge_m": 0.5024
+    },
+    "southeast ballroom sofa": {
+      "front_xz": [
+        0,
+        -1
+      ],
+      "highest_back_projection_m": -0.2998,
+      "forward_edge_m": 0.5024
+    },
+    "archive indexing chair": {
+      "front_xz": [
+        0,
+        1
+      ],
+      "highest_back_projection_m": -0.1836,
+      "forward_edge_m": 0.2627
+    },
+    "guest double bed": {
+      "head_toward_xz": [
+        -1,
+        0
+      ],
+      "headboard_extent_m": [
+        1.2797,
+        1.3703
+      ],
+      "pillow_toward_head_m": [
+        0.65,
+        1.15
+      ]
+    },
+    "east staff B bed": {
+      "head_toward_xz": [
+        0,
+        -1
+      ],
+      "headboard_extent_m": [
+        1.2797,
+        1.3703
+      ],
+      "pillow_toward_head_m": [
+        0.65,
+        1.15
+      ]
+    },
+    "west staff B bed": {
+      "head_toward_xz": [
+        0,
+        -1
+      ],
+      "headboard_extent_m": [
+        1.2797,
+        1.3703
+      ],
+      "pillow_toward_head_m": [
+        0.65,
+        1.15
+      ]
+    }
+  },
+  "chandelier": {
+    "node": "Blackthorn ballroom chandelier",
+    "asset": "development/levels/primitive-props-v1/models/level_blockout_ballroom_chandelier.glb",
+    "sha256": "4405e2faa78f50cd5b48a44ddfa6b37f5d02c4464a3e1fab1fb9302614f5acb7",
+    "bounds": [
+      [
+        46.169998,
+        5.502,
+        39.169998
+      ],
+      [
+        47.830002,
+        7.042,
+        40.830002
+      ]
+    ],
+    "ceiling_bearings": [
+      [
+        47.0,
+        7.04,
+        40.0
+      ],
+      [
+        46.919998,
+        7.04,
+        39.919998
+      ],
+      [
+        47.080002,
+        7.04,
+        39.919998
+      ],
+      [
+        46.919998,
+        7.04,
+        40.080002
+      ],
+      [
+        47.080002,
+        7.04,
+        40.080002
+      ]
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source": "development/levels/primitive-props-v1/models/level_blockout_timber_offcut_pile.glb",
+  "source_sha256": "31477d7c859b107417fcf26b211f1dbabf1b5de41b60c8c97a90e4c3747c685c",
+  "source_asset_id": "level_blockout_timber_offcut_pile",
+  "runtime_asset_id": "level_work_timber_offcuts",
+  "runtime_model_sha256": "66b172b049673713c9c0e1d8b6cdc4171a4ef7d146ebfc2c2a5d6ae8f262094c",
+  "removed_unsupported_canvas_mm": 55,
+  "source_binary_bytes_retained": 14600,
+  "retained_node_transforms": 1,
+  "modified_architecture_nodes": [
+    "level_blockout_timber_offcut_pile"
+  ],
+  "rebound_triangles_by_material": {
+    "Beckenburg site finish / Blackpine / sawn timber end": 28,
+    "Beckenburg site finish / Blackpine / worn longitudinal wood": 56
+  }
+}

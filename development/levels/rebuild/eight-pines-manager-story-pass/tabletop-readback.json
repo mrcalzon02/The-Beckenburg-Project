@@ -1,0 +1,36 @@
+{
+  "signed": {
+    "motor-lodge-manager-story.glb": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+    "motor-lodge-manager-story.hcs2": "41c438f82c533ac85a9c8a32bab954af998409532bad69a017efc4edf7a28071",
+    "runtime-input.tsv": "0818b7c811dfe0f3f28c7f3b0bd1f8f6b34f905607eb35237d0abeba6c7e4ff2",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "exact_tested_scratch_packet_match": true,
+  "retained_hcs_components": 483,
+  "changed_table_triangles": [
+    120,
+    121
+  ],
+  "changed_native_flag_offsets": [
+    [
+      3310299,
+      6,
+      14
+    ],
+    [
+      3310336,
+      6,
+      14
+    ]
+  ],
+  "retained_glb_and_door_bytes": true,
+  "retained_existing_runtime_authority": true,
+  "registered_story_rows": [
+    "LOOSE\tPINES_MANAGER_TRAVELLER_REGISTER\t9\tBOOK\tEight Pines manager side table 01\t10.57\t0.6400001645088196\t49.405\t-0.21",
+    "LOOSE\tPINES_MANAGER_SHIFT_MUG\t9\tMUG\tEight Pines manager side table 01\t10.815\t0.6400001645088196\t49.57\t-0.48"
+  ],
+  "stock_renderer_capture_sha256": "8086d9d41768c33187b5f5491d8b32d7f3331d8c6ced3acdee0d35224058acc2",
+  "inherited_native_route_sweeps": 246,
+  "inherited_table_adjacent_jump_sweeps": 54,
+  "confirmed_native_mesh_pickup_and_releases": 4
+}

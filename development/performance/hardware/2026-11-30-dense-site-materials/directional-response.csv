@@ -1,0 +1,7 @@
+backend,role,samples,mean_abs_left,mean_abs_right,raw_correlation,patch_correlation,left_changed,right_changed
+gpu,floor,4225,1.449,1.439,-0.60717,-0.71183,3654,3667
+gpu,wall,4225,1.693,1.522,-0.82146,-0.88021,3715,3650
+gpu,roof,4225,0.634,1.382,-0.57248,-0.76463,2827,3469
+software,floor,4225,1.654,1.589,-0.66373,-0.76444,3802,3743
+software,wall,4225,1.713,1.673,-0.65786,-0.79096,3696,3702
+software,roof,4225,0.701,1.630,-0.53794,-0.62586,2943,3631

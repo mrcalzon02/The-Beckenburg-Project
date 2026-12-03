@@ -1,0 +1,152 @@
+{
+  "source": {
+    "parish-architecture.glb": "89b83b96f1bb8837b7f5277f48e6970dc310e87d2ad3288e5631191724db6000",
+    "parish-architecture.hcs2": "6caf8fe037817322bfd86050a0061409fb7327d8b747d93b8f0abd1947d905f2",
+    "runtime-input.tsv": "2e719ae24418f50b992089cd25565ad8318eda750723a2e4ee497c1855548d3d",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-chancel-vault.glb": "379efc0aaecb77b5c367b6994947ed17c75b4413492d717d66a18cff2933a2a1",
+    "parish-chancel-vault.hcs2": "f781e96cf9154acf6779a70cb0e072fe57879f9dc2a47dc99f6cbc6b9b5c1f2c",
+    "runtime-input.tsv": "71072de76be203520bcac18083e6634c6805a465c4599c4ea3ae81784002fbd4",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "5bc0c2b5bf1df88dbc17e08ee3e27727cdef3271fe7d0dc74d040d11c60723c3",
+  "replaced": [
+    "Ceiling cap chancel"
+  ],
+  "original_glb": {
+    "original_binary_bytes_preserved": 2257972,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      81
+    ]
+  },
+  "retained_physics": 502,
+  "structural": [
+    "Parish chancel pointed vault web",
+    "Parish chancel transverse rib 01",
+    "Entrance rebuild Parish chancel north corbel 01",
+    "Entrance rebuild Parish chancel south corbel 01",
+    "Parish chancel transverse rib 02",
+    "Entrance rebuild Parish chancel north corbel 02",
+    "Entrance rebuild Parish chancel south corbel 02",
+    "Parish chancel transverse rib 03",
+    "Entrance rebuild Parish chancel north corbel 03",
+    "Entrance rebuild Parish chancel south corbel 03"
+  ],
+  "ridge": "X at Z9",
+  "section_zy": [
+    [
+      6.06,
+      4.81
+    ],
+    [
+      6.305,
+      4.9873611111111105
+    ],
+    [
+      6.55,
+      5.161111111111111
+    ],
+    [
+      6.795,
+      5.33125
+    ],
+    [
+      7.039999999999999,
+      5.497777777777777
+    ],
+    [
+      7.284999999999999,
+      5.660694444444444
+    ],
+    [
+      7.529999999999999,
+      5.82
+    ],
+    [
+      7.7749999999999995,
+      5.975694444444444
+    ],
+    [
+      8.02,
+      6.127777777777778
+    ],
+    [
+      8.265,
+      6.27625
+    ],
+    [
+      8.51,
+      6.421111111111111
+    ],
+    [
+      8.754999999999999,
+      6.5623611111111115
+    ],
+    [
+      9.0,
+      6.7
+    ],
+    [
+      9.245,
+      6.5623611111111115
+    ],
+    [
+      9.489999999999998,
+      6.421111111111111
+    ],
+    [
+      9.735,
+      6.27625
+    ],
+    [
+      9.98,
+      6.127777777777778
+    ],
+    [
+      10.225,
+      5.975694444444444
+    ],
+    [
+      10.469999999999999,
+      5.82
+    ],
+    [
+      10.715,
+      5.660694444444444
+    ],
+    [
+      10.959999999999999,
+      5.497777777777777
+    ],
+    [
+      11.205,
+      5.33125
+    ],
+    [
+      11.45,
+      5.161111111111111
+    ],
+    [
+      11.695,
+      4.9873611111111105
+    ],
+    [
+      11.94,
+      4.81
+    ]
+  ],
+  "rib_stations_x": [
+    19.1,
+    22.0,
+    24.9
+  ],
+  "roof_probes": 175,
+  "minimum_roof_gap_m": 0.114,
+  "retained_north_window_apex_m": 4.58,
+  "retained_south_arch_apex_m": 4.56
+}

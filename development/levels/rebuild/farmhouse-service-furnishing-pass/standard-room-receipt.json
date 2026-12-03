@@ -1,0 +1,48 @@
+{
+  "archive_sha256": "0b55395b07fbac2af56ba2cd1bf01259ed2f28bb2879a230a1648609a63c2e9a",
+  "network_revision": "1ee86964c4a1056435d4b436e121777abd99e9e14c96ec41731c8e7241eb35f0-8ffc996e7124b8dc",
+  "collision_sha256": "e40251ef006a4ed3dfbd64e3e5c1951ecf73793e931cc082fba29b0b4a57d142",
+  "packaged_manifest_sha256": "91fce95bfd46e3879a20e4c0bb7ba670c4615d7f7f5eaf01007721e08dd830b7",
+  "clear_widths_sha256": "2458116661dbd1e4efd70588aa5d353f2f247f76040d890d160213fa5fb8992c",
+  "checks": [
+    "Actual embedded resources exactly match the signed manifest",
+    "Named network revision and prior domestic/legacy revisions verified",
+    "Two fitted exterior doors and four retained floor links swept in both directions while standing and crouching",
+    "Bed and service fixture working approaches, collision and widths verified",
+    "Four paired supported software runtime views"
+  ],
+  "images": {
+    "children-original.png": {
+      "sha256": "b418617c7a761285bf1dd7cc06706d7a31ed21368adb6e86202d8417a6b6c6c1",
+      "matches_isolated_overlay": true
+    },
+    "children-fitted.png": {
+      "sha256": "7230dbb5766dd8bec94727aa88760f0511652c3d582eb0bf271ab5af2b5f241e",
+      "matches_isolated_overlay": true
+    },
+    "prep-original.png": {
+      "sha256": "db80b1f708b8bab672f1838712d2364e136638b14c4fd8ec25f5deb54c673fb3",
+      "matches_isolated_overlay": true
+    },
+    "prep-fitted.png": {
+      "sha256": "cff24362a4404ae1648f8a9c9a4b3dfed88e89699b00bea71e1b1f71fe718b74",
+      "matches_isolated_overlay": true
+    },
+    "pantry-original.png": {
+      "sha256": "7732138d1f9c66992803f94cf6f2447815fb10ec0630841276a921222bbc3a76",
+      "matches_isolated_overlay": true
+    },
+    "pantry-fitted.png": {
+      "sha256": "d104d523f0f45b9b44b4ad4b87fae3e81a73e4b1410ed27d0d9f109c845521a9",
+      "matches_isolated_overlay": true
+    },
+    "laundry-original.png": {
+      "sha256": "246e747ba1a86e5950a870b864c11833bf7dfcf2176a9b955db446a44f634c8f",
+      "matches_isolated_overlay": true
+    },
+    "laundry-fitted.png": {
+      "sha256": "409850bcf127bdf343872663f3e358a6edbcbddf408703fb6336b9e7f68d339d",
+      "matches_isolated_overlay": true
+    }
+  }
+}

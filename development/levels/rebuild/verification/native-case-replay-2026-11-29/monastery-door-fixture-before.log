@@ -1,0 +1,6 @@
+Exception in thread "main" java.lang.AssertionError: Northwatch door 930 did not open with Open door / ACCEPT|INTERACT|Open door
+	at org.beckenburg.NorthwatchDoorRuntime.require(NorthwatchDoorRuntime.java:181)
+	at org.beckenburg.NorthwatchDoorRuntime.open(NorthwatchDoorRuntime.java:161)
+	at org.beckenburg.MonasteryInvestigationReview.open(MonasteryInvestigationReview.java:173)
+	at org.beckenburg.MonasteryInvestigationReview.review(MonasteryInvestigationReview.java:58)
+	at org.beckenburg.MonasteryInvestigationReview.main(MonasteryInvestigationReview.java:24)

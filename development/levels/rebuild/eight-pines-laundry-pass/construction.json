@@ -1,0 +1,206 @@
+{
+  "source_members": {
+    "motor-lodge.glb": "6e29fa9ba05f23bf298c46ef15bfc4946f3a33d64558ede05c1e23609f3a6d58",
+    "motor-lodge.hcs2": "50f94be7ba2df82006958f429181526842a79bc629e2581bf04b0282b29a543d",
+    "runtime-input.tsv": "7dc826ebced0d35b572f975811c2dd8deb17cd550d67e74a83b0416fd80429cc",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  },
+  "preserved_collision_records": 275,
+  "collision_triangles": 40859,
+  "washer_triangles_transformed": 1656,
+  "existing_component_id": "Eight Pines laundry washer 01",
+  "gltf_node": 474,
+  "washer_before_world_material_bounds": {
+    "Rebuild Original enamel worn.001": [
+      [
+        43.427442,
+        0.009956,
+        40.741349
+      ],
+      [
+        44.061667,
+        0.846297,
+        41.358649
+      ]
+    ],
+    "Rebuild Original ivory worn": [
+      [
+        43.422464,
+        0.375856,
+        40.736371
+      ],
+      [
+        44.1,
+        0.868699,
+        41.363627
+      ]
+    ],
+    "Rebuild Original black worn": [
+      [
+        43.3,
+        0.0,
+        40.781176
+      ],
+      [
+        44.077598,
+        0.816428,
+        41.318823
+      ]
+    ],
+    "Rebuild Original steel worn.002": [
+      [
+        44.029807,
+        0.163396,
+        40.810159
+      ],
+      [
+        44.074113,
+        0.643076,
+        41.28995
+      ]
+    ],
+    "Rebuild Original iron worn.001": [
+      [
+        44.056689,
+        0.74275,
+        40.831953
+      ],
+      [
+        44.066646,
+        0.760672,
+        41.078873
+      ]
+    ]
+  },
+  "washer_after_world_material_bounds": {
+    "Rebuild Original enamel worn.001": [
+      [
+        43.391351,
+        0.009956,
+        40.637442
+      ],
+      [
+        44.008651,
+        0.846297,
+        41.271667
+      ]
+    ],
+    "Rebuild Original ivory worn": [
+      [
+        43.386373,
+        0.375856,
+        40.632464
+      ],
+      [
+        44.013629,
+        0.868699,
+        41.31
+      ]
+    ],
+    "Rebuild Original black worn": [
+      [
+        43.431177,
+        0.0,
+        40.51
+      ],
+      [
+        43.968824,
+        0.816428,
+        41.287598
+      ]
+    ],
+    "Rebuild Original steel worn.002": [
+      [
+        43.46005,
+        0.163396,
+        41.239807
+      ],
+      [
+        43.939841,
+        0.643076,
+        41.284113
+      ]
+    ],
+    "Rebuild Original iron worn.001": [
+      [
+        43.671127,
+        0.74275,
+        41.266689
+      ],
+      [
+        43.918047,
+        0.760672,
+        41.276646
+      ]
+    ]
+  },
+  "socket_unchanged": [
+    43.700001,
+    0.57,
+    41.40365,
+    0.0
+  ],
+  "scoped_translation_and_rotation": [
+    [
+      0.0,
+      0.0,
+      -1.0,
+      84.75
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      -2.7900000000000063
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "signed": {
+    "motor-lodge-laundry.glb": "5f184f31e60cbbce643689cfc3ac89c97037854c490d9468f71060b7e9ccd34d",
+    "motor-lodge-laundry.hcs2": "2badc642c6113fc986a929f4a4ce8411f59f22ef2ce3627fce18f863c9b3befc",
+    "runtime-input.tsv": "5034e45ad413250f37146bf63ec42d4953dceaab4e7f9a77f62d824b49e17dde",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  },
+  "folding_station": {
+    "source_table_node": "Eight Pines office reception counter 01 / table_large_2",
+    "source_towels_node": "Eight Pines laundry linen shelf 01 / level_laundry_shelf_worn",
+    "table_bounds": [
+      [
+        45.06525,
+        0.0,
+        43.315666
+      ],
+      [
+        45.63475,
+        0.906667,
+        44.664334
+      ]
+    ],
+    "towels_bounds": [
+      [
+        45.1935,
+        0.907167,
+        44.05225
+      ],
+      [
+        45.4465,
+        1.061267,
+        44.24775
+      ]
+    ],
+    "body_open_side": "west / negative X",
+    "new_faces": 224,
+    "runtime_added_sockets": 0
+  }
+}

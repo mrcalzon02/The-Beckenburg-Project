@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "3da15f36590ae26aba6f2849871e20e5f211d54ab1ff70c8895ed2b2a0551e69",
+  "ordinary_source_revision": "blackpine-graded-terrain-v1-525b8d237f87fc0c",
+  "furnished_revision": "blackpine-camp-furnishings-v1-305b1ad2437e78f0",
+  "bundled_offcut_sha256": "66b172b049673713c9c0e1d8b6cdc4171a4ef7d146ebfc2c2a5d6ae8f262094c",
+  "bundled_offcut_byte_identical": true,
+  "named_dispatch_and_network_revision": "pass",
+  "previous_default_revision": "pass",
+  "room_portal_void_stair_water_and_sound_parity": "pass",
+  "other_story_electrical_and_ritual_sockets": "pass",
+  "facing_desk_chairs": 8,
+  "facing_mess_benches": 4,
+  "rite_and_mess_route_posture_samples": 1540,
+  "timber_store_route_posture_samples": 330,
+  "genuine_service_story_focus_samples": 299,
+  "exterior_barrel_grounding_and_tap_approaches": 3,
+  "matched_software_render_count": 16,
+  "matched_software_render_bytes_identical_to_native_review": true,
+  "default_regressions": {
+    "BlackpineGrayboxTest": "pass",
+    "BlackpineDressingTest": "pass",
+    "BlackpineLightingTest": "pass",
+    "BlackpineRitualAcceptanceTest": "pass"
+  }
+}

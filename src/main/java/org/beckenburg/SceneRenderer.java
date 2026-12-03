@@ -14,6 +14,8 @@ import dev.mrcalzon.lighting.LightingFrameProfiler;
 public final class SceneRenderer {
     public static final int W=320,H=200;
     private static final double NEAR=.065;
+    private final boolean morrowFloorNormal=MorrowFloorNormal.enabled();
+    private final boolean siteFinishNormals=SiteNormalMap.enabled();
     private final boolean worldResidentEnabled=!Boolean.getBoolean("beckenburg.world.resident.disabled");
     private LightingModule.Settings lightingSettings=LightingModule.current();
     private final LightingFrameProfiler lightingProfiler=new LightingFrameProfiler(120);
@@ -1476,7 +1478,8 @@ public final class SceneRenderer {
         long started=System.nanoTime();
         String revision=map.level().revision()+":"+map.hidingDensity();
         boolean sameShell=map==shellSourceMap&&revision.equals(shellSourceRevision);
-        boolean sameScenery=map==scenerySourceMap&&revision.equals(sceneryRevision);
+        boolean sameScenery=map==scenerySourceMap&&map.level().revision().equals(sceneryRevision)
+            &&map.hidingDensity()==sceneryHidingDensity;
         // Native sites have a separate terrain owner and cache lifecycle.
         // Do not report stale House geometry from an earlier renderer scene
         // as though it had been prebaked for a native level.
@@ -1510,6 +1513,7 @@ public final class SceneRenderer {
     private boolean instancedScenery=true;
     private SceneryInstances sceneryInstances;
     private String sceneryRevision;
+    private int sceneryHidingDensity;
     private HouseMap scenerySourceMap;
     private List<Face> expandedScenery;
     private static final long PREPARED_SCENERY_TRIANGLE_LIMIT=120_000;
@@ -1534,19 +1538,21 @@ public final class SceneRenderer {
     }
     private Point[] instancePoints=new Point[0];
     public record InstanceStats(int instances,int visible,int culled,int templates,long expandedTriangles,long sharedTriangles,long submittedTriangles){}
-    private InstanceStats instanceStats=new InstanceStats(0,0,0,0,0,0,0);
+    private static final InstanceStats NO_SCENERY_STATS=new InstanceStats(0,0,0,0,0,0,0);
+    private InstanceStats instanceStats=NO_SCENERY_STATS;
     public InstanceStats instanceStats(){return instanceStats;}
     /** Reference path for visual/performance comparison; UI and authoritative world state are unaffected. */
     public void setInstancedScenery(boolean enabled){instancedScenery=enabled;if(enabled)expandedScenery=null;}
     private SceneryInstances scenery(HouseMap map){
-        String key=map.level().revision()+":"+map.hidingDensity();
-        if(map!=scenerySourceMap||!key.equals(sceneryRevision)){
+        String revision=map.level().revision();
+        int hidingDensity=map.hidingDensity();
+        if(map!=scenerySourceMap||!revision.equals(sceneryRevision)||hidingDensity!=sceneryHidingDensity){
             for(var chunk:residentScenery.values())releaseWorldChunk(chunk);
             residentScenery.clear();
             for(var auxiliary:auxiliaryWorld.values())for(var chunk:auxiliary.chunks())releaseWorldChunk(chunk);
             auxiliaryWorld.clear();authoredFixtureGeometry.clear();
-            sceneryInstances=new SceneryInstances(map.level(),map.hidingDensity());
-            scenerySourceMap=map;sceneryRevision=key;expandedScenery=null;
+            sceneryInstances=new SceneryInstances(map.level(),hidingDensity);
+            scenerySourceMap=map;sceneryRevision=revision;sceneryHidingDensity=hidingDensity;expandedScenery=null;
             preparedScenery.clear();preparedSceneryTriangles=0;
         }
         return sceneryInstances;
@@ -1656,6 +1662,12 @@ public final class SceneRenderer {
             levelWallPatchPlain(out,alongX,plane,from,to,Math.max(bottom,r.y()+.15),Math.min(top,r.y()+.88),LevelMaterials.WOOD);
             levelWallPatchPlain(out,alongX,plane,from,to,Math.max(bottom,r.y()+.88),Math.min(top,r.y()+.925),LevelMaterials.WOOD);
             levelWallPatchPlain(out,alongX,plane,from,to,Math.max(bottom,r.y()+.925),top,material);
+        }else if(BlackpineRoomFinishes.isWall(material)){
+            double u0=BlackpineRoomFinishes.wallU(r,alongX,plane,from),u1=BlackpineRoomFinishes.wallU(r,alongX,plane,to);
+            double v0=1-(bottom-r.y())/r.height(),v1=1-(top-r.y())/r.height();
+            texturedQuad(out,new Point(alongX?from:plane,bottom,alongX?plane:from),
+                new Point(alongX?to:plane,bottom,alongX?plane:to),new Point(alongX?to:plane,top,alongX?plane:to),
+                new Point(alongX?from:plane,top,alongX?plane:from),material,u0,v0,u1,v0,u1,v1,u0,v1,0xffffff);
         }else levelWallPatchPlain(out,alongX,plane,from,to,bottom,top,material);
         if(bottom<=r.y()+.01){
             double length=to-from,xx=alongX?from:plane-.025,zz=alongX?plane-.025:from;
@@ -1722,7 +1734,7 @@ public final class SceneRenderer {
             levelTallWall(out,r,alongX,plane,facePlane,from,to,openings);
             return;
         }
-        double at=from;int mat=LevelMaterials.wall(r);
+        double at=from;int mat=BlackpineRoomFinishes.wall(level,r);
         for(var p:openings){
             double mid=alongX?p.x():p.z(),lo=Math.max(from,mid-p.width()/2),hi=Math.min(to,mid+p.width()/2);
             if(hi<=from||lo>=to)continue;
@@ -1801,6 +1813,7 @@ public final class SceneRenderer {
             if(indoor.x0()>r.x0()&&indoor.x0()<r.x1())xs.add(indoor.x0());if(indoor.x1()>r.x0()&&indoor.x1()<r.x1())xs.add(indoor.x1());
             if(indoor.z0()>r.z0()&&indoor.z0()<r.z1())zs.add(indoor.z0());if(indoor.z1()>r.z0()&&indoor.z1()<r.z1())zs.add(indoor.z1());
         }
+        int roomFinish=ceiling?-1:BlackpineRoomFinishes.floor(level,r);
         var floorPatches=level.sockets().stream().filter(p->p.room()==r.id()&&(p.type().equals("floor_finish")||p.type().equals("floor_cutout"))).toList();
         if(!ceiling)for(var patch:floorPatches){String[] shape=patch.style().split(":");double w=Double.parseDouble(shape[0])/2,d=Double.parseDouble(shape[1])/2;
             for(double edge:new double[]{patch.x()-w,patch.x()+w})if(edge>r.x0()&&edge<r.x1())xs.add(edge);
@@ -1820,7 +1833,12 @@ public final class SceneRenderer {
             boolean cut=false;if(!ceiling)for(var patch:floorPatches){String[] shape=patch.style().split(":");if(Math.abs(mx-patch.x())<Double.parseDouble(shape[0])/2&&Math.abs(mz-patch.z())<Double.parseDouble(shape[1])/2){if(patch.type().equals("floor_cutout"))cut=true;else mat=LevelMaterials.TILE;}}
             if(cut)continue;
             if(ceiling)texturedQuad(out,new Point(x0,surface,z0),new Point(x1,surface,z0),new Point(x1,surface,z1),new Point(x0,surface,z1),mat,x0/4,z0/4,x1/4,z0/4,x1/4,z1/4,x0/4,z1/4,0xffffff);
-            else texturedQuad(out,new Point(x0,surface,z1),new Point(x1,surface,z1),new Point(x1,surface,z0),new Point(x0,surface,z0),mat,x0/4,z1/4,x1/4,z1/4,x1/4,z0/4,x0/4,z0/4,0xffffff);
+            else if(roomFinish>=0 && mat==LevelMaterials.floor(r)){
+                double width=r.x1()-r.x0(),length=r.z1()-r.z0();
+                double u0=(x0-r.x0())/width,u1=(x1-r.x0())/width,v0=(z0-r.z0())/length,v1=(z1-r.z0())/length;
+                texturedQuad(out,new Point(x0,surface,z1),new Point(x1,surface,z1),new Point(x1,surface,z0),new Point(x0,surface,z0),
+                    roomFinish,u0,v1,u1,v1,u1,v0,u0,v0,0xffffff);
+            }else texturedQuad(out,new Point(x0,surface,z1),new Point(x1,surface,z1),new Point(x1,surface,z0),new Point(x0,surface,z0),mat,x0/4,z1/4,x1/4,z1/4,x1/4,z0/4,x0/4,z0/4,0xffffff);
         }
         if(!ceiling)for(var cell:DeckSlabs.cells(level,r)){
             double x0=cell.x0(),x1=cell.x1(),z0=cell.z0(),z1=cell.z1(),bottom=cell.bottom(),top=cell.top();
@@ -2019,14 +2037,23 @@ public final class SceneRenderer {
         float[] values=new float[192];
         int count;
         final List<WorldVertexLight> lights=new ArrayList<>();
-        void vertex(Vertex v,int tint){
+        private void position(Point point,double u,double v){
             if(count+8>values.length)values=Arrays.copyOf(values,values.length*2);
-            values[count++]=(float)v.p.x;values[count++]=(float)v.p.y;
-            values[count++]=(float)v.p.z;values[count++]=(float)v.u;
-            values[count++]=(float)v.v;
+            values[count++]=(float)point.x;values[count++]=(float)point.y;
+            values[count++]=(float)point.z;values[count++]=(float)u;
+            values[count++]=(float)v;
+        }
+        void vertex(Vertex v,int tint){
+            position(v.p,v.u,v.v);
             values[count++]=(float)(Math.max(.03,v.r)*((tint>>16)&255)/255.0);
             values[count++]=(float)(Math.max(.03,v.g)*((tint>>8)&255)/255.0);
             values[count++]=(float)(Math.max(.03,v.b)*(tint&255)/255.0);
+        }
+        void vertex(Point point,double u,double v,FixtureLighting.VertexProbe probe,int tint){
+            int offset=count;
+            position(point,u,v);
+            probe.writeTinted(values,offset,tint);
+            count+=3;
         }
         void append(float[] prepared){
             if(prepared.length==0)return;
@@ -2054,7 +2081,7 @@ public final class SceneRenderer {
         if(preparingWorldProbes){
             var probe=fixtureLighting.prepareVertex(room,material,p.x,p.y,p.z,
                 normal==null?0:normal.x,normal==null?0:normal.y,normal==null?0:normal.z,normal!=null);
-            var rgb=probe.sample();dst.vertex(new Vertex(p,u,v,rgb.r(),rgb.g(),rgb.b()),tint);
+            dst.vertex(p,u,v,probe,tint);
             // Constant ambient probes never depend on source factors. Retain
             // only live receivers, with their actual material-buffer offsets.
             if(!changedOnlyLighting()||!probe.constant())
@@ -2624,7 +2651,14 @@ public final class SceneRenderer {
     }
 
     private void levelArchitecture(List<Face> out,HouseMap map){
-        if(map.nativeSite()){nativeArchitecture(out,map);return;}
+        if(map.nativeSite()){
+            boolean props=map.hasNativePropOverlay();
+            // Resolve the overlay cache before appending native resident chunks.
+            if(props)scenery(map);
+            nativeArchitecture(out,map);
+            if(props)appendSceneryInstances(out,map);
+            return;
+        }
         // Scene/source revision invalidation must precede *all* new resident
         // submissions. Previously we appended the map's services first and
         // then scenery(map) cleared auxiliaryWorld mid-frame: the first frame
@@ -2669,7 +2703,7 @@ public final class SceneRenderer {
         shellChunkStats=new ShellChunkStats(preparedShellChunks.size(),rejected,
             candidateFaces,skippedFaces,preparedShellFaces.size(),shellPreparedRoomCount);
         appendSceneryInstances(out,map);
-        for(var s:map.level().sockets())if(s.type().equals("hide")
+        for(var s:map.level().sockets())if(LevelClosets.cupboard(s)
             &&objectInView(s.x(),s.z(),3,26)
             &&LevelClosets.available(map.level(),s.room(),map.hidingDensity())){
             var closet=authoredFixtureGeometry.computeIfAbsent(s,k->{
@@ -2786,7 +2820,7 @@ public final class SceneRenderer {
             }
             if(s.type().equals("device")&&s.style().equals("LIGHT_SWITCH"))imported(part,"light_switch_1",s.x(),s.y(),s.z(),1,s.yaw());
             if(s.type().equals("switch"))imported(part,"light_switch_1",s.x(),s.y(),s.z(),1,-s.yaw());
-            if(s.type().equals("light")){
+            if(s.type().equals("light")&&!s.style().equals(FixtureLighting.CANDLE_GROUP_STYLE)){
                 String mesh=s.style().equals("bare-bulb")?"level_light_bare_bulb_worn":s.style().equals("candle-chandelier")?"level_light_candle_chandelier_worn":s.style().contains("utility")||s.style().contains("industrial")?"level_utility_light":s.style().contains("sconce")||s.style().contains("porch")?"level_wall_sconce":"level_domestic_light";
                 imported(part,mesh,s.x(),s.y(),s.z(),1,-s.yaw());
             }
@@ -2860,7 +2894,7 @@ public final class SceneRenderer {
         }
         nativeWaterBed(out,map);
         generatorControls(out,map);
-        for(var instance:HollowCreekScene.instances()){
+        for(var instance:HollowCreekScene.instances(map.level())){
             if(!objectInView(instance.x(),instance.z(),instance.radius(),100))continue;
             var retained=auxiliaryWorld.get(instance);
             List<Face> faces=instance.billboard()?null:retained!=null?retained.source():nativeCache.get(instance);
@@ -3307,6 +3341,7 @@ public final class SceneRenderer {
         }
         if(scenerySourceMap!=owner){
             scenerySourceMap=null;sceneryRevision=null;sceneryInstances=null;expandedScenery=null;
+            instanceStats=NO_SCENERY_STATS;
             preparedScenery.clear();preparedSceneryTriangles=0;
         }
         if(stableGpuMap!=null&&stableGpuMap!=owner)releaseStableGpuCache();
@@ -3376,10 +3411,14 @@ public final class SceneRenderer {
         for(var e:residentScenery.entrySet())
             for(var batch:e.getValue().batches.entrySet())
                 owners.put(batch.getValue().id(),"scenery "+e.getKey().mesh+" material "+batch.getKey());
-        for(var e:auxiliaryWorld.entrySet())
+        for(var e:auxiliaryWorld.entrySet()){
+            var key=e.getKey();
+            // The native scene record contains the full mesh. Identify it by its bound revision.
+            String owner=key instanceof NativeInvestigationScene scene?"native scene "+scene.revision():String.valueOf(key);
             for(var chunk:e.getValue().chunks())
                 for(var batch:chunk.batches.entrySet())
-                    owners.put(batch.getValue().id(),"aux "+e.getKey()+" material "+batch.getKey());
+                    owners.put(batch.getValue().id(),"aux "+owner+" material "+batch.getKey());
+        }
         for(var chunk:castleStaticChunks)
             for(var batch:chunk.batches.entrySet())
                 owners.put(batch.getValue().id(),"castle-static material "+batch.getKey());
@@ -4392,12 +4431,52 @@ public final class SceneRenderer {
     private void triangle(Vertex va,Vertex vb,Vertex vc,int tint,int material,double roomLevel){
         triangle(va,vb,vc,tint,material,roomLevel,0,0);
     }
+    private record SiteNormalBasis(Point tangent,Point bitangent,Point normal) {
+        private static SiteNormalBasis from(Vertex a,Vertex b,Vertex c){
+            double ex=b.p.x-a.p.x,ey=b.p.y-a.p.y,ez=b.p.z-a.p.z;
+            double fx=c.p.x-a.p.x,fy=c.p.y-a.p.y,fz=c.p.z-a.p.z;
+            double du1=b.u-a.u,dv1=b.v-a.v,du2=c.u-a.u,dv2=c.v-a.v;
+            double determinant=du1*dv2-du2*dv1;
+            if(Math.abs(determinant)<1e-12)return null;
+            double sign=Math.copySign(1,determinant);
+            Point tangent=unit((ex*dv2-fx*dv1)*sign,(ey*dv2-fy*dv1)*sign,(ez*dv2-fz*dv1)*sign);
+            if(tangent==null)return null;
+            double bx=(fx*du1-ex*du2)*sign,by=(fy*du1-ey*du2)*sign,bz=(fz*du1-ez*du2)*sign;
+            double parallel=dot(tangent,bx,by,bz);
+            Point bitangent=unit(bx-tangent.x*parallel,by-tangent.y*parallel,bz-tangent.z*parallel);
+            Point normal=unit(ey*fz-ez*fy,ez*fx-ex*fz,ex*fy-ey*fx);
+            return bitangent==null||normal==null?null:new SiteNormalBasis(tangent,bitangent,normal);
+        }
+
+        private static Point unit(double x,double y,double z){
+            double length=Math.sqrt(x*x+y*y+z*z);
+            return length<1e-12?null:new Point(x/length,y/length,z/length);
+        }
+
+        private static double dot(Point point,double x,double y,double z){
+            return point.x*x+point.y*y+point.z*z;
+        }
+
+        private double lampFactor(int rgb,SiteNormalMap map,double lightX,double lightY){
+            double nx=(((rgb>>>16)&255)-128)*map.xyWeight();
+            double ny=(((rgb>>>8)&255)-128)*map.xyWeight();
+            double nz=((rgb&255)-128)*map.zWeight();
+            double localLength=Math.sqrt(nx*nx+ny*ny+nz*nz);
+            if(localLength==0)return 1;
+            double flat=Math.abs(dot(normal,lightX,lightY,-1));
+            double mapped=nx*dot(tangent,lightX,lightY,-1)+ny*dot(bitangent,lightX,lightY,-1)+nz*flat;
+            double lightLength=Math.sqrt(1+lightX*lightX+lightY*lightY);
+            return 1+(Math.max(0,mapped/localLength)-flat)/lightLength;
+        }
+    }
     private void triangle(Vertex va,Vertex vb,Vertex vc,int tint,int material,
             double roomLevel,double wet,double snow){
         Point a=va.p,b=vb.p,c=vc.p;
         int color=tint;
         // Information screens should not inherit PSX vertex jitter or affine UV skew.
         boolean readableSurface=material>=GlbProps.TEXTURE_BASE&&GlbProps.isVanDisplayMaterial(material);
+        boolean bakedFloor=RuntimeTextureMipPolicy.bakedFloor(material);
+        boolean normalFloor=morrowFloorNormal&&RuntimeTextureMipPolicy.morrowFloor(material);
         double x0=renderWidth*.5+a.x/a.z*focal,y0=renderHeight*.5-a.y/a.z*focal;
         double x1=renderWidth*.5+b.x/b.z*focal,y1=renderHeight*.5-b.y/b.z*focal;
         double x2=renderWidth*.5+c.x/c.z*focal,y2=renderHeight*.5-c.y/c.z*focal;
@@ -4412,12 +4491,17 @@ public final class SceneRenderer {
         // Ordinary opaque meshes retain their original fast depth-tested path.
         boolean imported=material>=GlbProps.TEXTURE_BASE;
         var sampler=imported?GlbProps.staticSampler(material):null;
+        boolean registeredUv=readableSurface||bakedFloor||sampler!=null&&sampler.authoredSiteFinish;
         boolean gltfBlend=sampler!=null?sampler.blended:imported&&GlbProps.gltfBlended(material);
         double gltfCutoff=sampler!=null?sampler.maskCutoff:imported?GlbProps.gltfMaskCutoff(material):-1;
         int lowX=Math.max(0,(int)Math.floor(Math.min(x0,Math.min(x1,x2))));
         int highX=Math.min(renderWidth-1,(int)Math.ceil(Math.max(x0,Math.max(x1,x2))));
         int lowY=Math.max(0,(int)Math.floor(Math.min(y0,Math.min(y1,y2))));
         int highY=Math.min(renderHeight-1,(int)Math.ceil(Math.max(y0,Math.max(y1,y2))));
+        var normalMap=siteFinishNormals&&lamp&&!normalFloor&&sampler!=null&&lowX<=highX&&lowY<=highY
+            ?sampler.normalMap:null;
+        var normalBasis=normalMap==null?null:SiteNormalBasis.from(va,vb,vc);
+        var normalPixels=normalBasis==null?null:normalMap.pixels();
         for(int py=lowY;py<=highY;py++)for(int px=lowX;px<=highX;px++){
             double xx=px+.5,yy=py+.5;
             double u=((y1-y2)*(xx-x2)+(x2-x1)*(yy-y2))/denom;
@@ -4426,14 +4510,15 @@ public final class SceneRenderer {
             double inv=u/a.z+v/b.z+w/c.z,d=1/inv;int k=py*renderWidth+px;
             if(d>=depths[k])continue;
             int sampledAlpha=255;
+            double uu=0,vv=0;
             if(material>=0) {
                 // Perspective-correct material lookup. Screen-space UV interpolation
                 // distorts strongly at PS-era FOV and is unsuitable for room walls.
                 double perspU=(u*va.u/a.z + v*vb.u/b.z + w*vc.u/c.z)/inv;
                 double perspV=(u*va.v/a.z + v*vb.v/b.z + w*vc.v/c.z)/inv;
-                double uu=readableSurface?perspU:PsxPipeline.uv(
+                uu=registeredUv?perspU:PsxPipeline.uv(
                     perspU,u*va.u+v*vb.u+w*vc.u,psxPreset);
-                double vv=readableSurface?perspV:PsxPipeline.uv(
+                vv=registeredUv?perspV:PsxPipeline.uv(
                     perspV,u*va.v+v*vb.v+w*vc.v,psxPreset);
                 if(material==UV_RESIDUE&&GlbProps.sampleAlpha(material,uu,vv)<.5)continue;
                 int texel;
@@ -4477,6 +4562,9 @@ public final class SceneRenderer {
                 double aim=flameLamp?0:Math.hypot((px+.5-renderWidth*.5)/focal,
                     (py+.5-renderHeight*.5)/focal);
                 beam=lampBeam(d,aim);
+                if(normalFloor&&beam>0)beam*=MorrowFloorNormal.lampFactor(uu,vv,x,eyeHeight,z);
+                if(normalPixels!=null&&beam>0)beam*=normalBasis.lampFactor(normalPixels.sampleRgb(uu,vv),normalMap,
+                    (renderWidth*.5-xx)/focal,(yy-renderHeight*.5)/focal);
             }
             double light=(.075+.98*roomLevel+beam)*environmentLight*weatherLightScale*Math.max(.22,1-d/26.0);
             double lr=light,lg=light,lb=light;

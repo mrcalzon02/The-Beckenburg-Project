@@ -1,0 +1,65 @@
+{
+  "archive": "beckenburg-game.jar",
+  "archive_sha256": "3da15f36590ae26aba6f2849871e20e5f211d54ab1ff70c8895ed2b2a0551e69",
+  "named_property": "beckenburg.review.hollowCreekFurnishings",
+  "revisions": {
+    "legacy": "native-site-v1-91bcce0d098df35d",
+    "named": "native-site-v1-e982a6e5e9ec43ae"
+  },
+  "unchanged_named_rooms_portals_power_anchors": true,
+  "network_lookup_binds_matching_scene_and_physics": true,
+  "packaged_resources_byte_identical": {
+    "org/beckenburg/sites/hollow-creek/furnishings/hollow-creek-scene.tsv": "4b0fd8361cb0d921d337eed8832d62008613a5543968f582ba6b5f8fe485d3de",
+    "org/beckenburg/sites/hollow-creek/furnishings/hollow-creek-physics.bin": "fb7f5c376b2c3e65ac33c4dee156e06bfc3df3b4fe583693c1d302ad3328aaf7",
+    "org/beckenburg/sites/hollow-creek/furnishings/source-hashes.tsv": "6829d82d5b423d8311568a8c0e8e36bcbd970182ccc74dd59631b6247f28346a",
+    "org/beckenburg/models/level_hc_native_384_0.glb": "d7a6c0230fe01f8e434ba3c12b32da28073f45025bcd7ccde725eb84f13aebde",
+    "org/beckenburg/models/level_hc_native_385_0.glb": "be5131b3d63c5e7e5103186898b5c935e7893aa12951fb7836ebb6fe8f64b3f7",
+    "org/beckenburg/models/level_hc_native_386_0.glb": "39f47cf1d61c5fc9f077264b5f77f714c04a944b59c13a4ffb1d28e18022ed31",
+    "org/beckenburg/sites/hollow-creek-scene.tsv": "f92f37746d3bcd0292f58e8272b5adacc16f45811000f5dd7c23b2d79496246c",
+    "org/beckenburg/sites/hollow-creek-physics.bin": "0f961b9d63f826381e860837f37f21448f74d2728015c3578b6ca9b048b4c4e4"
+  },
+  "physical_named": {
+    "forward_and_reverse_standing_and_crouching_dock_access": 4,
+    "pavilion_washstand_and_retained_aisle_routes_each_direction_and_posture": 8,
+    "ramp_profile_probes": 7,
+    "blocked_legacy_threshold_xyz": [
+      26.68,
+      -1.3,
+      -6.3474576271
+    ],
+    "fitted_workface_and_shelf_hits": 4,
+    "retained_starter_sightline": true
+  },
+  "legacy_and_named_original_native_oracle": {
+    "support_points": 1041,
+    "non_walkable_roofs": 8,
+    "optical_rays": 346,
+    "bank_interiors": 14,
+    "standing_zone_anchors": 12,
+    "source_route_points": 969,
+    "source_route_sweeps": 939
+  },
+  "named_power": {
+    "supported_starter_and_breaker_actual_aim": true,
+    "loads": 10,
+    "powered_energy": 3.9021750048551307,
+    "generator_off_energy": 0.9,
+    "tripped_breaker_stays_off_after_restart": true
+  },
+  "named_four_peer_tcp": {
+    "verified_site_revision": true,
+    "host_van_exit_and_return_received_by_peer": true
+  },
+  "exact_matched_capture_sha256": {
+    "legacy/pavilion-approach.png": "73ea59d24877210640a138a6ba629e04519867b664801e17506a877356e984cf",
+    "legacy/pavilion-washstand.png": "f929778d4f01e456972a0765ad5806b406d93728145425e9a6e82d52d1ffc670",
+    "legacy/shed-exterior.png": "881d642470668eb98b968dc10c7582f6cce8fd14e2bbaa582b0313ae570703b3",
+    "legacy/shed-service.png": "9f02e8ae222f95168503705cab5b245b1d60e0be4c50f478d37ea6a7f859c946",
+    "legacy/west-table-seating.png": "3666dd1db46a79bd596c576f6255fd7c72c4b5e9775fcac7770a40bd8a6a3d85",
+    "named/pavilion-approach.png": "81dde695115afce496be98a5b2e649de196a63e3432bac6bcf04497199ffed72",
+    "named/pavilion-washstand.png": "1c5dbfc2311c3c295752173b233a5a9dccb22592f56f00d85aecd1cf4429a891",
+    "named/shed-exterior.png": "d17dfba31d3ea6ca9d7d3af13cad85bc0c0c1aa68cf408b171a47185f4632c71",
+    "named/shed-service.png": "a8835ea400b583846919e993809cc08eb58d3fb038231db44fb3601206606561",
+    "named/west-table-seating.png": "3666dd1db46a79bd596c576f6255fd7c72c4b5e9775fcac7770a40bd8a6a3d85"
+  }
+}

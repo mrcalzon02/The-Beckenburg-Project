@@ -1,0 +1,1263 @@
+{
+  "rooms": [
+    "dining",
+    "kitchen",
+    "serving"
+  ],
+  "owner": 4,
+  "retained_lecture_stations": 16,
+  "dining_seats": [
+    {
+      "table": "four-seat table 1",
+      "side": -1,
+      "passenger": 1,
+      "seat": [
+        23.6299995,
+        0.525,
+        9.9199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        22.5999995,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 1",
+      "side": -1,
+      "passenger": 2,
+      "seat": [
+        24.6699995,
+        0.525,
+        9.9199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        25.6999995,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 1",
+      "side": 1,
+      "passenger": 1,
+      "seat": [
+        23.6299995,
+        0.525,
+        11.3799995
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        22.5999995,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 1",
+      "side": 1,
+      "passenger": 2,
+      "seat": [
+        24.6699995,
+        0.525,
+        11.3799995
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        25.6999995,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 2",
+      "side": -1,
+      "passenger": 1,
+      "seat": [
+        27.48,
+        0.525,
+        9.9199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        26.45,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 2",
+      "side": -1,
+      "passenger": 2,
+      "seat": [
+        28.52,
+        0.525,
+        9.9199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        29.55,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 2",
+      "side": 1,
+      "passenger": 1,
+      "seat": [
+        27.48,
+        0.525,
+        11.3799995
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        26.45,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 2",
+      "side": 1,
+      "passenger": 2,
+      "seat": [
+        28.52,
+        0.525,
+        11.3799995
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        29.55,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 3",
+      "side": -1,
+      "passenger": 1,
+      "seat": [
+        31.330001499999998,
+        0.525,
+        9.9199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        30.300001499999997,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 3",
+      "side": -1,
+      "passenger": 2,
+      "seat": [
+        32.3700015,
+        0.525,
+        9.9199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        33.400001499999995,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 3",
+      "side": 1,
+      "passenger": 1,
+      "seat": [
+        31.330001499999998,
+        0.525,
+        11.3799995
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        30.300001499999997,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 3",
+      "side": 1,
+      "passenger": 2,
+      "seat": [
+        32.3700015,
+        0.525,
+        11.3799995
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        33.400001499999995,
+        0,
+        10.6499995
+      ]
+    },
+    {
+      "table": "four-seat table 4",
+      "side": -1,
+      "passenger": 1,
+      "seat": [
+        23.6299995,
+        0.525,
+        12.7199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        22.5999995,
+        0,
+        13.4499995
+      ]
+    },
+    {
+      "table": "four-seat table 4",
+      "side": -1,
+      "passenger": 2,
+      "seat": [
+        24.6699995,
+        0.525,
+        12.7199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        25.6999995,
+        0,
+        13.4499995
+      ]
+    },
+    {
+      "table": "four-seat table 4",
+      "side": 1,
+      "passenger": 1,
+      "seat": [
+        23.6299995,
+        0.525,
+        14.179999500000001
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        22.5999995,
+        0,
+        13.4499995
+      ]
+    },
+    {
+      "table": "four-seat table 4",
+      "side": 1,
+      "passenger": 2,
+      "seat": [
+        24.6699995,
+        0.525,
+        14.179999500000001
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        25.6999995,
+        0,
+        13.4499995
+      ]
+    },
+    {
+      "table": "four-seat table 5",
+      "side": -1,
+      "passenger": 1,
+      "seat": [
+        31.330001499999998,
+        0.525,
+        12.7199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        30.300001499999997,
+        0,
+        13.4499995
+      ]
+    },
+    {
+      "table": "four-seat table 5",
+      "side": -1,
+      "passenger": 2,
+      "seat": [
+        32.3700015,
+        0.525,
+        12.7199995
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        33.400001499999995,
+        0,
+        13.4499995
+      ]
+    },
+    {
+      "table": "four-seat table 5",
+      "side": 1,
+      "passenger": 1,
+      "seat": [
+        31.330001499999998,
+        0.525,
+        14.179999500000001
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        30.300001499999997,
+        0,
+        13.4499995
+      ]
+    },
+    {
+      "table": "four-seat table 5",
+      "side": 1,
+      "passenger": 2,
+      "seat": [
+        32.3700015,
+        0.525,
+        14.179999500000001
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "top_y": 0.865,
+      "open_slot_m": 0.19,
+      "near_aisle": [
+        33.400001499999995,
+        0,
+        13.4499995
+      ]
+    }
+  ],
+  "baseline": {
+    "surveyed-thresholds.blend": "adaf88fe79756ba1b3d7e480429e473c93f3edc08278dc291785a46ac93746ea",
+    "surveyed-thresholds.glb": "5c74773fd28a9aeec7acf4078dcb1f059b6f9d4dc90f96e6fa61524d90afd204",
+    "surveyed-thresholds.hcs2": "ae5c775f0bd673126b0d7ef7363313d0a4487fd606b5addde40a3ceb8e4681c8"
+  },
+  "retained_collision_records": 726,
+  "appended_collision_records": 11,
+  "output_sha256": {
+    "surveyed-thresholds.glb": "0c6d163893f3f3c2a38cd7ac02b77cbd921b13f58c107ae406d5eec0e7715de5",
+    "surveyed-thresholds.hcs2": "2d5822a796abd873683a896379115e30e77ab5265778aac80b2dd3afa544719a",
+    "runtime-input.tsv": "f2c53ff7ee5e3e293d669b159a70ff0e346a6daaeb0a7deda90e16097459a443",
+    "door-schedule.tsv": "2c2c85c2599fcde98e5b3f4b4065df89ce2a874862c43ee10e2f9fb409be31c8",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "surveyed-thresholds.blend": "03113aae677a0defc826c798c963e6cb16113b76aa29b51723386e27776f7f01"
+  },
+  "placements": {
+    "four-seat table 1": {
+      "node": "Academy four-seat table 1",
+      "id": "ACADEMY:dining:four-seat-table-1",
+      "room": "dining",
+      "owner": 4,
+      "at": [
+        24.15,
+        0,
+        10.65
+      ],
+      "route_clearance_m": 0.41,
+      "nearest_route": "table 1 end -1",
+      "asset": "level_blockout_school_cafeteria_table",
+      "sha256": "019b3d3218e8b1e740e206fb7859fe549a24ff82c92ec88ea82f94f09081d849",
+      "bounds": [
+        [
+          23.01,
+          0.0,
+          9.754999
+        ],
+        [
+          25.289999,
+          0.865,
+          11.545
+        ]
+      ],
+      "pivot": [
+        24.149999618530273,
+        0.0,
+        10.649999618530273
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "four-seat table 2": {
+      "node": "Academy four-seat table 2",
+      "id": "ACADEMY:dining:four-seat-table-2",
+      "room": "dining",
+      "owner": 4,
+      "at": [
+        28,
+        0,
+        10.65
+      ],
+      "route_clearance_m": 0.410001,
+      "nearest_route": "table 2 end -1",
+      "asset": "level_blockout_school_cafeteria_table",
+      "sha256": "019b3d3218e8b1e740e206fb7859fe549a24ff82c92ec88ea82f94f09081d849",
+      "bounds": [
+        [
+          26.860001,
+          0.0,
+          9.754999
+        ],
+        [
+          29.139999,
+          0.865,
+          11.545
+        ]
+      ],
+      "pivot": [
+        28.0,
+        0.0,
+        10.649999618530273
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "four-seat table 3": {
+      "node": "Academy four-seat table 3",
+      "id": "ACADEMY:dining:four-seat-table-3",
+      "room": "dining",
+      "owner": 4,
+      "at": [
+        31.85,
+        0,
+        10.65
+      ],
+      "route_clearance_m": 0.409998,
+      "nearest_route": "table 3 end 1",
+      "asset": "level_blockout_school_cafeteria_table",
+      "sha256": "019b3d3218e8b1e740e206fb7859fe549a24ff82c92ec88ea82f94f09081d849",
+      "bounds": [
+        [
+          30.710001,
+          0.0,
+          9.754999
+        ],
+        [
+          32.990002,
+          0.865,
+          11.545
+        ]
+      ],
+      "pivot": [
+        31.850000381469727,
+        0.0,
+        10.649999618530273
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "four-seat table 4": {
+      "node": "Academy four-seat table 4",
+      "id": "ACADEMY:dining:four-seat-table-4",
+      "room": "dining",
+      "owner": 4,
+      "at": [
+        24.15,
+        0,
+        13.45
+      ],
+      "route_clearance_m": 0.41,
+      "nearest_route": "table 4 end -1",
+      "asset": "level_blockout_school_cafeteria_table",
+      "sha256": "019b3d3218e8b1e740e206fb7859fe549a24ff82c92ec88ea82f94f09081d849",
+      "bounds": [
+        [
+          23.01,
+          0.0,
+          12.555
+        ],
+        [
+          25.289999,
+          0.865,
+          14.344999
+        ]
+      ],
+      "pivot": [
+        24.149999618530273,
+        0.0,
+        13.449999809265137
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "four-seat table 5": {
+      "node": "Academy four-seat table 5",
+      "id": "ACADEMY:dining:four-seat-table-5",
+      "room": "dining",
+      "owner": 4,
+      "at": [
+        31.85,
+        0,
+        13.45
+      ],
+      "route_clearance_m": 0.409998,
+      "nearest_route": "table 5 end 1",
+      "asset": "level_blockout_school_cafeteria_table",
+      "sha256": "019b3d3218e8b1e740e206fb7859fe549a24ff82c92ec88ea82f94f09081d849",
+      "bounds": [
+        [
+          30.710001,
+          0.0,
+          12.555
+        ],
+        [
+          32.990002,
+          0.865,
+          14.344999
+        ]
+      ],
+      "pivot": [
+        31.850000381469727,
+        0.0,
+        13.449999809265137
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "cooking range": {
+      "node": "Academy cooking range",
+      "id": "ACADEMY:kitchen:cooking-range",
+      "room": "kitchen",
+      "owner": 4,
+      "at": [
+        35.45,
+        0,
+        9.54
+      ],
+      "route_clearance_m": 0.855,
+      "nearest_route": "cooking range: oven panel",
+      "asset": "level_blockout_domestic_kitchen_range",
+      "sha256": "9a024553c055d319ecbe298eaf4868045c7ed7ec3d6dfffd8912b452183ef396",
+      "bounds": [
+        [
+          34.970001,
+          0.0,
+          9.165
+        ],
+        [
+          35.93,
+          1.535,
+          9.915
+        ]
+      ],
+      "pivot": [
+        35.45000076293945,
+        0.0,
+        9.53499984741211
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "wash trough": {
+      "node": "Academy wash trough",
+      "id": "ACADEMY:kitchen:wash-trough",
+      "room": "kitchen",
+      "owner": 4,
+      "at": [
+        38.65,
+        0,
+        9.48
+      ],
+      "route_clearance_m": 0.822501,
+      "nearest_route": "wash trough: left tap",
+      "asset": "level_trace_wash_trough",
+      "sha256": "3e3d1a03206fd3724a17f6d258951bf0a7d0a710ed94f21813c6e1793b0865bb",
+      "bounds": [
+        [
+          37.800003,
+          0.0,
+          9.1825
+        ],
+        [
+          39.5,
+          1.153856,
+          9.777499
+        ]
+      ],
+      "pivot": [
+        38.650001525878906,
+        0.0,
+        9.479999542236328
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "preparation table": {
+      "node": "Academy preparation table",
+      "id": "ACADEMY:kitchen:preparation-table",
+      "room": "kitchen",
+      "owner": 4,
+      "at": [
+        39.32,
+        0,
+        12.25
+      ],
+      "route_clearance_m": 0.542385,
+      "nearest_route": "wash trough: right tap",
+      "asset": "table_large_2",
+      "sha256": "4752307917e8b5e6532aff42c779ddb99c967527f9bb7ff111d5be60dd23b279",
+      "bounds": [
+        [
+          38.870003,
+          0.0,
+          11.4
+        ],
+        [
+          39.77,
+          0.96,
+          13.1
+        ]
+      ],
+      "pivot": [
+        39.320003509521484,
+        -1.8531864043325186e-08,
+        12.250001907348633
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "ingredient cupboard": {
+      "node": "Academy ingredient cupboard",
+      "id": "ACADEMY:kitchen:ingredient-cupboard",
+      "room": "kitchen",
+      "owner": 4,
+      "at": [
+        34.4,
+        0,
+        12.75
+      ],
+      "route_clearance_m": 0.725,
+      "nearest_route": "ingredient cupboard: provision label",
+      "asset": "level_lived_pantry_worn",
+      "sha256": "941273b6a4c428fac053bc9659d03bd15b1827239a32b1c36ae45a08439a672b",
+      "bounds": [
+        [
+          34.175003,
+          0.0,
+          12.0825
+        ],
+        [
+          34.625,
+          1.8625,
+          13.4175
+        ]
+      ],
+      "pivot": [
+        34.400001525878906,
+        0.0,
+        12.75
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "pickup table": {
+      "node": "Academy pickup table",
+      "id": "ACADEMY:serving:pickup-table",
+      "room": "serving",
+      "owner": 4,
+      "at": [
+        38.1,
+        0,
+        18.39
+      ],
+      "route_clearance_m": 0.609999,
+      "nearest_route": "pickup table: left pickup edge",
+      "asset": "table_large_2",
+      "sha256": "4752307917e8b5e6532aff42c779ddb99c967527f9bb7ff111d5be60dd23b279",
+      "bounds": [
+        [
+          37.249996,
+          0.0,
+          17.939999
+        ],
+        [
+          38.949997,
+          0.96,
+          18.84
+        ]
+      ],
+      "pivot": [
+        38.09999465942383,
+        -1.8531864043325186e-08,
+        18.39000129699707
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "pickup dishes": {
+      "node": "Academy pickup dishes",
+      "id": "ACADEMY:serving:pickup-dishes",
+      "room": "serving",
+      "owner": 4,
+      "at": [
+        37.92,
+        0.9606000381469727,
+        18.38
+      ],
+      "asset": "level_lived_kitchenware_worn",
+      "sha256": "8f31cfcee5d4dad028013c8d3bef0d480dd2a0055ece30b3e8dc4771fde650a7",
+      "bounds": [
+        [
+          37.591862,
+          0.9606,
+          18.147499
+        ],
+        [
+          38.248135,
+          1.231668,
+          18.612499
+        ]
+      ],
+      "pivot": [
+        37.91686248779297,
+        0.9606000185012817,
+        18.38749885559082
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": [
+        "Academy pickup table"
+      ]
+    }
+  },
+  "routes": {
+    "L26": [
+      [
+        32.0,
+        20.5
+      ],
+      [
+        28,
+        20.5
+      ],
+      [
+        28,
+        19
+      ],
+      [
+        28,
+        14.0
+      ]
+    ],
+    "L27": [
+      [
+        28.0,
+        14.0
+      ],
+      [
+        34,
+        17
+      ],
+      [
+        37.0,
+        17.0
+      ]
+    ],
+    "L28": [
+      [
+        37.0,
+        17.0
+      ],
+      [
+        37,
+        15
+      ],
+      [
+        37.0,
+        12.0
+      ]
+    ],
+    "dining access": [
+      [
+        28,
+        14
+      ],
+      [
+        28,
+        12.05
+      ],
+      [
+        22.6,
+        12.05
+      ]
+    ],
+    "dining cross aisle": [
+      [
+        22.6,
+        12.05
+      ],
+      [
+        33.4,
+        12.05
+      ]
+    ],
+    "cooking range: oven panel": [
+      [
+        37,
+        12
+      ],
+      [
+        35.45,
+        10.77
+      ]
+    ],
+    "wash trough: left tap": [
+      [
+        37,
+        12
+      ],
+      [
+        38.21,
+        10.6
+      ]
+    ],
+    "wash trough: right tap": [
+      [
+        37,
+        12
+      ],
+      [
+        39.09,
+        10.6
+      ]
+    ],
+    "preparation table: long work edge": [
+      [
+        37,
+        12
+      ],
+      [
+        38.18,
+        12.25
+      ]
+    ],
+    "ingredient cupboard: provision label": [
+      [
+        37,
+        12
+      ],
+      [
+        35.35,
+        12.77
+      ]
+    ],
+    "pickup table: left pickup edge": [
+      [
+        37,
+        17
+      ],
+      [
+        37.55,
+        17.33
+      ]
+    ],
+    "pickup table: middle pickup edge": [
+      [
+        37,
+        17
+      ],
+      [
+        38.1,
+        17.33
+      ]
+    ],
+    "pickup table: right pickup edge": [
+      [
+        37,
+        17
+      ],
+      [
+        38.65,
+        17.33
+      ]
+    ],
+    "table 1 end -1": [
+      [
+        22.599999999999998,
+        12.05
+      ],
+      [
+        22.599999999999998,
+        10.65
+      ]
+    ],
+    "table 1 end 1": [
+      [
+        25.7,
+        12.05
+      ],
+      [
+        25.7,
+        10.65
+      ]
+    ],
+    "table 2 end -1": [
+      [
+        26.45,
+        12.05
+      ],
+      [
+        26.45,
+        10.65
+      ]
+    ],
+    "table 2 end 1": [
+      [
+        29.55,
+        12.05
+      ],
+      [
+        29.55,
+        10.65
+      ]
+    ],
+    "table 3 end -1": [
+      [
+        30.3,
+        12.05
+      ],
+      [
+        30.3,
+        10.65
+      ]
+    ],
+    "table 3 end 1": [
+      [
+        33.4,
+        12.05
+      ],
+      [
+        33.4,
+        10.65
+      ]
+    ],
+    "table 4 end -1": [
+      [
+        22.599999999999998,
+        12.05
+      ],
+      [
+        22.599999999999998,
+        13.45
+      ]
+    ],
+    "table 4 end 1": [
+      [
+        25.7,
+        12.05
+      ],
+      [
+        25.7,
+        13.45
+      ]
+    ],
+    "table 5 end -1": [
+      [
+        30.3,
+        12.05
+      ],
+      [
+        30.3,
+        13.45
+      ]
+    ],
+    "table 5 end 1": [
+      [
+        33.4,
+        12.05
+      ],
+      [
+        33.4,
+        13.45
+      ]
+    ]
+  },
+  "working_faces": [
+    {
+      "name": "cooking range",
+      "feature": "oven panel",
+      "room": "kitchen",
+      "mesh": "Academy cooking range",
+      "stance": [
+        35.45,
+        0,
+        10.77
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        35.450001,
+        0.45,
+        9.915
+      ],
+      "material": "blockout_industrial.001",
+      "reach_m": 0.855
+    },
+    {
+      "name": "wash trough",
+      "feature": "left tap",
+      "room": "kitchen",
+      "mesh": "Academy wash trough",
+      "stance": [
+        38.21,
+        0,
+        10.6
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        38.209999,
+        1.14,
+        9.429999
+      ],
+      "material": "Rebuild Original brass",
+      "reach_m": 1.170001
+    },
+    {
+      "name": "wash trough",
+      "feature": "right tap",
+      "room": "kitchen",
+      "mesh": "Academy wash trough",
+      "stance": [
+        39.09,
+        0,
+        10.6
+      ],
+      "facing_xz": [
+        0,
+        1
+      ],
+      "hit": [
+        39.09,
+        1.14,
+        9.429999
+      ],
+      "material": "Rebuild Original brass",
+      "reach_m": 1.170001
+    },
+    {
+      "name": "preparation table",
+      "feature": "long work edge",
+      "room": "kitchen",
+      "mesh": "Academy preparation table",
+      "stance": [
+        38.18,
+        0,
+        12.25
+      ],
+      "facing_xz": [
+        -1,
+        0
+      ],
+      "hit": [
+        38.870003,
+        0.95,
+        12.25
+      ],
+      "material": "wood_1.016",
+      "reach_m": 0.690003
+    },
+    {
+      "name": "ingredient cupboard",
+      "feature": "provision label",
+      "room": "kitchen",
+      "mesh": "Academy ingredient cupboard",
+      "stance": [
+        35.35,
+        0,
+        12.77
+      ],
+      "facing_xz": [
+        1,
+        0
+      ],
+      "hit": [
+        34.505001,
+        1.16,
+        12.77
+      ],
+      "material": "Rebuild Original paper worn",
+      "reach_m": 0.844997
+    },
+    {
+      "name": "pickup table",
+      "feature": "left pickup edge",
+      "room": "serving",
+      "mesh": "Academy pickup table",
+      "stance": [
+        37.55,
+        0,
+        17.33
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        37.549999,
+        0.95,
+        17.939999
+      ],
+      "material": "wood_1.017",
+      "reach_m": 0.609999
+    },
+    {
+      "name": "pickup table",
+      "feature": "middle pickup edge",
+      "room": "serving",
+      "mesh": "Academy pickup table",
+      "stance": [
+        38.1,
+        0,
+        17.33
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        38.099998,
+        0.95,
+        17.939999
+      ],
+      "material": "wood_1.017",
+      "reach_m": 0.609999
+    },
+    {
+      "name": "pickup table",
+      "feature": "right pickup edge",
+      "room": "serving",
+      "mesh": "Academy pickup table",
+      "stance": [
+        38.65,
+        0,
+        17.33
+      ],
+      "facing_xz": [
+        0,
+        -1
+      ],
+      "hit": [
+        38.650002,
+        0.95,
+        17.939999
+      ],
+      "material": "wood_1.017",
+      "reach_m": 0.609999
+    }
+  ]
+}

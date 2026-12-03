@@ -1,0 +1,5 @@
+source_node	component	coordinate_min_xyz_m	coordinate_max_xyz_m
+131	level_blockout_rail_trackside_toolbox.001 / blockout_wood	54.275 0.0 16.19	55.515 0.65 16.78
+131	level_blockout_rail_trackside_toolbox.001 / blockout_metal.001	54.23 0.0 16.16	55.56 0.74 16.845
+131	level_blockout_rail_trackside_toolbox.001 / blockout_industrial.001	54.52 0.8075 16.54	55.27 0.8425 16.73
+526	WLD-12 clean store N end	52.0 0.0 16.0	64.0 3.0 16.24

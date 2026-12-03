@@ -1,0 +1,26 @@
+{
+  "scope": "Windows ordinary game archive, Gallows Pass default and named track-stores review",
+  "archive_sha256": "6a18638c08ee8337255a1aa4661f766d911377e2ef99c6f796070122ccfb8e68",
+  "verification_entrypoint": "org.beckenburg.GallowsTrackStoresReview --packaged",
+  "ordinary_revision": "a23b9550e9da1f9d9e60e9d97178e509849848fe1c185c8fbc2a20d5a779b832-38616998adde8fae",
+  "named_revision": "a79733566b131b71553e9ad93c96c31910ad26e9a892cbf8cc490367152e20e7-38616998adde8fae",
+  "entries_byte_identical_to_source": {
+    "railway.glb": "2dfd13e282cad531908f8efaea9e456c7eec0b780f23dc8321955074b8863c78",
+    "railway.hcs2": "7985938b07ea8512b6b80c6503c395bfb228f06e92a97ae48e7ce75c9f6307ea",
+    "runtime-input.tsv": "14d88d154675f93d73fe599b6310d7089528b883f3f10ba328fec65eefb2cbee",
+    "door-schedule.tsv": "30a07bda149d1ad338cc43e82b03cbf0c3472e3f392ba3ad0ea49040a510445c",
+    "track-stores/railway-stores.glb": "f2131f19ceb0fc18b393d12f5a23ade6a2ee25d00cab069798460a113270f9f1",
+    "track-stores/railway-stores.hcs2": "fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79",
+    "track-stores/runtime-input.tsv": "d7388cfb66dfa42dcf2e428f48572ca825f14b6a54cee7a1dbd863c73c4cd0cb",
+    "track-stores/door-schedule.tsv": "30a07bda149d1ad338cc43e82b03cbf0c3472e3f392ba3ad0ea49040a510445c",
+    "track-stores/source-hashes.tsv": "1d87aca48a91ad33455a2f021f0174bc4514ea94cffa7c2ca079349bc2ec5d9e"
+  },
+  "named_and_default_dispatch": "PASS",
+  "south_working_faces_card_and_approaches": "PASS",
+  "focused_posture_controls": 2492,
+  "inherited_routes": 18,
+  "inherited_route_supported_posture_controls": 6112,
+  "inherited_route_accepted_posture_controls": 6026,
+  "closed_and_open_door_posture_controls": 396,
+  "matched_capture_sha256_count": 8
+}

@@ -1,0 +1,1430 @@
+{
+  "room": "lecture",
+  "owner": 2,
+  "pupil_stations": 16,
+  "baseline": {
+    "development/levels/rebuild/flush-porch-and-threshold-pass/academy/surveyed-thresholds.blend": "5b158d1461ef6be4c0bd115fd43a219ced3b1e72b24f5117a0d120a0ead92cff",
+    "development/levels/rebuild/flush-porch-and-threshold-pass/academy/surveyed-thresholds.glb": "f819ce31cf09bf04e3d3302b0003af1a55ab2827ebde9ab63483a8557d387ad6",
+    "development/levels/rebuild/flush-porch-and-threshold-pass/academy/surveyed-thresholds.hcs2": "954a3d3d5f74394f4c3fb8077371ac3537e73e0d5f5118370943c157daca99ea",
+    "development/levels/rebuild/flush-porch-and-threshold-pass/academy/authored-layout.json": "a0aac3f558e46449f2744ecabde6407120edb3b3115c0b5e4e1dbb5b234f6669"
+  },
+  "retained_collision_records": 694,
+  "appended_collision_records": 32,
+  "zero_area_source_triangles_omitted_from_hcs2": 256,
+  "output_sha256": {
+    "surveyed-thresholds.glb": "5c74773fd28a9aeec7acf4078dcb1f059b6f9d4dc90f96e6fa61524d90afd204",
+    "surveyed-thresholds.hcs2": "ae5c775f0bd673126b0d7ef7363313d0a4487fd606b5addde40a3ceb8e4681c8",
+    "runtime-input.tsv": "f2c53ff7ee5e3e293d669b159a70ff0e346a6daaeb0a7deda90e16097459a443",
+    "door-schedule.tsv": "2c2c85c2599fcde98e5b3f4b4065df89ce2a874862c43ee10e2f9fb409be31c8",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "surveyed-thresholds.blend": "adaf88fe79756ba1b3d7e480429e473c93f3edc08278dc291785a46ac93746ea"
+  },
+  "routes": {
+    "measured entrance L35": [
+      [
+        43.5,
+        37.0
+      ],
+      [
+        45,
+        38
+      ],
+      [
+        51.0,
+        38.5
+      ]
+    ],
+    "middle transverse aisle": [
+      [
+        45.8,
+        38.5
+      ],
+      [
+        56.1,
+        38.5
+      ]
+    ],
+    "front transverse aisle": [
+      [
+        45.8,
+        33.75
+      ],
+      [
+        56.1,
+        33.75
+      ]
+    ],
+    "rear transverse aisle": [
+      [
+        45.8,
+        44.0
+      ],
+      [
+        56.1,
+        44.0
+      ]
+    ],
+    "central aisle": [
+      [
+        51.0,
+        33.75
+      ],
+      [
+        51.0,
+        44.0
+      ]
+    ],
+    "west aisle": [
+      [
+        45.8,
+        33.75
+      ],
+      [
+        45.8,
+        44.0
+      ]
+    ],
+    "east aisle": [
+      [
+        56.1,
+        33.75
+      ],
+      [
+        56.1,
+        44.0
+      ]
+    ],
+    "seat 1-1 approach": [
+      [
+        48.150000000000006,
+        38.5
+      ],
+      [
+        48.150000000000006,
+        35.39
+      ]
+    ],
+    "seat 1-2 approach": [
+      [
+        50.300000000000004,
+        38.5
+      ],
+      [
+        50.300000000000004,
+        35.39
+      ]
+    ],
+    "seat 1-3 approach": [
+      [
+        53.6,
+        38.5
+      ],
+      [
+        53.6,
+        35.39
+      ]
+    ],
+    "seat 1-4 approach": [
+      [
+        55.75,
+        38.5
+      ],
+      [
+        55.75,
+        35.39
+      ]
+    ],
+    "seat 2-1 approach": [
+      [
+        48.150000000000006,
+        38.5
+      ],
+      [
+        48.150000000000006,
+        37.49
+      ]
+    ],
+    "seat 2-2 approach": [
+      [
+        50.300000000000004,
+        38.5
+      ],
+      [
+        50.300000000000004,
+        37.49
+      ]
+    ],
+    "seat 2-3 approach": [
+      [
+        53.6,
+        38.5
+      ],
+      [
+        53.6,
+        37.49
+      ]
+    ],
+    "seat 2-4 approach": [
+      [
+        55.75,
+        38.5
+      ],
+      [
+        55.75,
+        37.49
+      ]
+    ],
+    "seat 3-1 approach": [
+      [
+        48.150000000000006,
+        38.5
+      ],
+      [
+        48.150000000000006,
+        40.64
+      ]
+    ],
+    "seat 3-2 approach": [
+      [
+        50.300000000000004,
+        38.5
+      ],
+      [
+        50.300000000000004,
+        40.64
+      ]
+    ],
+    "seat 3-3 approach": [
+      [
+        53.6,
+        38.5
+      ],
+      [
+        53.6,
+        40.64
+      ]
+    ],
+    "seat 3-4 approach": [
+      [
+        55.75,
+        38.5
+      ],
+      [
+        55.75,
+        40.64
+      ]
+    ],
+    "seat 4-1 approach": [
+      [
+        48.150000000000006,
+        38.5
+      ],
+      [
+        48.150000000000006,
+        42.84
+      ]
+    ],
+    "seat 4-2 approach": [
+      [
+        50.300000000000004,
+        38.5
+      ],
+      [
+        50.300000000000004,
+        42.84
+      ]
+    ],
+    "seat 4-3 approach": [
+      [
+        53.6,
+        38.5
+      ],
+      [
+        53.6,
+        42.84
+      ]
+    ],
+    "seat 4-4 approach": [
+      [
+        55.75,
+        38.5
+      ],
+      [
+        55.75,
+        42.84
+      ]
+    ]
+  },
+  "placements": [
+    {
+      "node": "Academy lecture row 1 station 1 desk",
+      "id": "ACADEMY:lecture:r1c1:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "front transverse aisle",
+      "clearance_m": 0.575001,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          46.650002,
+          0.0,
+          34.325001
+        ],
+        [
+          47.75,
+          0.74,
+          34.975002
+        ]
+      ],
+      "pivot": [
+        47.20000076293945,
+        0.0,
+        34.650001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 1 station 1 chair",
+      "id": "ACADEMY:lecture:r1c1:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-1 approach",
+      "clearance_m": 0.692728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          46.942726,
+          0.0,
+          35.127296
+        ],
+        [
+          47.457272,
+          1.008264,
+          35.652702
+        ]
+      ],
+      "pivot": [
+        47.199893951416016,
+        -7.823108383320232e-09,
+        35.372352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 1 station 2 desk",
+      "id": "ACADEMY:lecture:r1c2:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "front transverse aisle",
+      "clearance_m": 0.575001,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          48.799999,
+          0.0,
+          34.325001
+        ],
+        [
+          49.899998,
+          0.74,
+          34.975002
+        ]
+      ],
+      "pivot": [
+        49.349998474121094,
+        0.0,
+        34.650001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 1 station 2 chair",
+      "id": "ACADEMY:lecture:r1c2:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-2 approach",
+      "clearance_m": 0.692731,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          49.092724,
+          0.0,
+          35.127296
+        ],
+        [
+          49.607269,
+          1.008264,
+          35.652702
+        ]
+      ],
+      "pivot": [
+        49.349891662597656,
+        -7.823108383320232e-09,
+        35.372352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 1 station 3 desk",
+      "id": "ACADEMY:lecture:r1c3:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "front transverse aisle",
+      "clearance_m": 0.575001,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          52.100002,
+          0.0,
+          34.325001
+        ],
+        [
+          53.200001,
+          0.74,
+          34.975002
+        ]
+      ],
+      "pivot": [
+        52.650001525878906,
+        0.0,
+        34.650001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 1 station 3 chair",
+      "id": "ACADEMY:lecture:r1c3:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-3 approach",
+      "clearance_m": 0.692728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          52.392727,
+          0.0,
+          35.127296
+        ],
+        [
+          52.907272,
+          1.008264,
+          35.652702
+        ]
+      ],
+      "pivot": [
+        52.64989471435547,
+        -7.823108383320232e-09,
+        35.372352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 1 station 4 desk",
+      "id": "ACADEMY:lecture:r1c4:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "front transverse aisle",
+      "clearance_m": 0.575001,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          54.25,
+          0.0,
+          34.325001
+        ],
+        [
+          55.349998,
+          0.74,
+          34.975002
+        ]
+      ],
+      "pivot": [
+        54.79999923706055,
+        0.0,
+        34.650001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 1 station 4 chair",
+      "id": "ACADEMY:lecture:r1c4:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-4 approach",
+      "clearance_m": 0.69273,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          54.542725,
+          0.0,
+          35.127296
+        ],
+        [
+          55.05727,
+          1.008264,
+          35.652702
+        ]
+      ],
+      "pivot": [
+        54.79989242553711,
+        -7.823108383320232e-09,
+        35.372352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 1 desk",
+      "id": "ACADEMY:lecture:r2c1:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-1 approach",
+      "clearance_m": 0.4,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          46.650002,
+          0.0,
+          36.424999
+        ],
+        [
+          47.75,
+          0.74,
+          37.075001
+        ]
+      ],
+      "pivot": [
+        47.20000076293945,
+        0.0,
+        36.75
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 1 chair",
+      "id": "ACADEMY:lecture:r2c1:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "measured entrance L35",
+      "clearance_m": 0.40852,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          46.942726,
+          0.0,
+          37.227299
+        ],
+        [
+          47.457272,
+          1.008264,
+          37.752705
+        ]
+      ],
+      "pivot": [
+        47.199893951416016,
+        -7.823108383320232e-09,
+        37.472354888916016
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 2 desk",
+      "id": "ACADEMY:lecture:r2c2:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-2 approach",
+      "clearance_m": 0.400002,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          48.799999,
+          0.0,
+          36.424999
+        ],
+        [
+          49.899998,
+          0.74,
+          37.075001
+        ]
+      ],
+      "pivot": [
+        49.349998474121094,
+        0.0,
+        36.75
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 2 chair",
+      "id": "ACADEMY:lecture:r2c2:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "measured entrance L35",
+      "clearance_m": 0.586742,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          49.092724,
+          0.0,
+          37.227299
+        ],
+        [
+          49.607269,
+          1.008264,
+          37.752705
+        ]
+      ],
+      "pivot": [
+        49.349891662597656,
+        -7.823108383320232e-09,
+        37.472354888916016
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 3 desk",
+      "id": "ACADEMY:lecture:r2c3:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-3 approach",
+      "clearance_m": 0.399999,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          52.100002,
+          0.0,
+          36.424999
+        ],
+        [
+          53.200001,
+          0.74,
+          37.075001
+        ]
+      ],
+      "pivot": [
+        52.650001525878906,
+        0.0,
+        36.75
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 3 chair",
+      "id": "ACADEMY:lecture:r2c3:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-3 approach",
+      "clearance_m": 0.692728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          52.392727,
+          0.0,
+          37.227299
+        ],
+        [
+          52.907272,
+          1.008264,
+          37.752705
+        ]
+      ],
+      "pivot": [
+        52.64989471435547,
+        -7.823108383320232e-09,
+        37.472354888916016
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 4 desk",
+      "id": "ACADEMY:lecture:r2c4:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-4 approach",
+      "clearance_m": 0.400002,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          54.25,
+          0.0,
+          36.424999
+        ],
+        [
+          55.349998,
+          0.74,
+          37.075001
+        ]
+      ],
+      "pivot": [
+        54.79999923706055,
+        0.0,
+        36.75
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 2 station 4 chair",
+      "id": "ACADEMY:lecture:r2c4:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 1-4 approach",
+      "clearance_m": 0.69273,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          54.542725,
+          0.0,
+          37.227299
+        ],
+        [
+          55.05727,
+          1.008264,
+          37.752705
+        ]
+      ],
+      "pivot": [
+        54.79989242553711,
+        -7.823108383320232e-09,
+        37.472354888916016
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 1 desk",
+      "id": "ACADEMY:lecture:r3c1:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-1 approach",
+      "clearance_m": 0.4,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          46.650002,
+          0.0,
+          39.575001
+        ],
+        [
+          47.75,
+          0.74,
+          40.225002
+        ]
+      ],
+      "pivot": [
+        47.20000076293945,
+        0.0,
+        39.900001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 1 chair",
+      "id": "ACADEMY:lecture:r3c1:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-1 approach",
+      "clearance_m": 0.692728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          46.942726,
+          0.0,
+          40.377296
+        ],
+        [
+          47.457272,
+          1.008264,
+          40.902702
+        ]
+      ],
+      "pivot": [
+        47.199893951416016,
+        -7.823108383320232e-09,
+        40.622352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 2 desk",
+      "id": "ACADEMY:lecture:r3c2:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-2 approach",
+      "clearance_m": 0.400002,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          48.799999,
+          0.0,
+          39.575001
+        ],
+        [
+          49.899998,
+          0.74,
+          40.225002
+        ]
+      ],
+      "pivot": [
+        49.349998474121094,
+        0.0,
+        39.900001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 2 chair",
+      "id": "ACADEMY:lecture:r3c2:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-2 approach",
+      "clearance_m": 0.692731,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          49.092724,
+          0.0,
+          40.377296
+        ],
+        [
+          49.607269,
+          1.008264,
+          40.902702
+        ]
+      ],
+      "pivot": [
+        49.349891662597656,
+        -7.823108383320232e-09,
+        40.622352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 3 desk",
+      "id": "ACADEMY:lecture:r3c3:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-3 approach",
+      "clearance_m": 0.399999,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          52.100002,
+          0.0,
+          39.575001
+        ],
+        [
+          53.200001,
+          0.74,
+          40.225002
+        ]
+      ],
+      "pivot": [
+        52.650001525878906,
+        0.0,
+        39.900001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 3 chair",
+      "id": "ACADEMY:lecture:r3c3:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-3 approach",
+      "clearance_m": 0.692728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          52.392727,
+          0.0,
+          40.377296
+        ],
+        [
+          52.907272,
+          1.008264,
+          40.902702
+        ]
+      ],
+      "pivot": [
+        52.64989471435547,
+        -7.823108383320232e-09,
+        40.622352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 4 desk",
+      "id": "ACADEMY:lecture:r3c4:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-4 approach",
+      "clearance_m": 0.400002,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          54.25,
+          0.0,
+          39.575001
+        ],
+        [
+          55.349998,
+          0.74,
+          40.225002
+        ]
+      ],
+      "pivot": [
+        54.79999923706055,
+        0.0,
+        39.900001525878906
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 3 station 4 chair",
+      "id": "ACADEMY:lecture:r3c4:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 3-4 approach",
+      "clearance_m": 0.69273,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          54.542725,
+          0.0,
+          40.377296
+        ],
+        [
+          55.05727,
+          1.008264,
+          40.902702
+        ]
+      ],
+      "pivot": [
+        54.79989242553711,
+        -7.823108383320232e-09,
+        40.622352600097656
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 1 desk",
+      "id": "ACADEMY:lecture:r4c1:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-1 approach",
+      "clearance_m": 0.4,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          46.650002,
+          0.0,
+          41.774998
+        ],
+        [
+          47.75,
+          0.74,
+          42.424999
+        ]
+      ],
+      "pivot": [
+        47.20000076293945,
+        0.0,
+        42.099998474121094
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 1 chair",
+      "id": "ACADEMY:lecture:r4c1:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-1 approach",
+      "clearance_m": 0.692728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          46.942726,
+          0.0,
+          42.577297
+        ],
+        [
+          47.457272,
+          1.008264,
+          43.102703
+        ]
+      ],
+      "pivot": [
+        47.199893951416016,
+        -7.823108383320232e-09,
+        42.82235336303711
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 2 desk",
+      "id": "ACADEMY:lecture:r4c2:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-2 approach",
+      "clearance_m": 0.400002,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          48.799999,
+          0.0,
+          41.774998
+        ],
+        [
+          49.899998,
+          0.74,
+          42.424999
+        ]
+      ],
+      "pivot": [
+        49.349998474121094,
+        0.0,
+        42.099998474121094
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 2 chair",
+      "id": "ACADEMY:lecture:r4c2:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-2 approach",
+      "clearance_m": 0.692731,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          49.092724,
+          0.0,
+          42.577297
+        ],
+        [
+          49.607269,
+          1.008264,
+          43.102703
+        ]
+      ],
+      "pivot": [
+        49.349891662597656,
+        -7.823108383320232e-09,
+        42.82235336303711
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 3 desk",
+      "id": "ACADEMY:lecture:r4c3:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-3 approach",
+      "clearance_m": 0.399999,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          52.100002,
+          0.0,
+          41.774998
+        ],
+        [
+          53.200001,
+          0.74,
+          42.424999
+        ]
+      ],
+      "pivot": [
+        52.650001525878906,
+        0.0,
+        42.099998474121094
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 3 chair",
+      "id": "ACADEMY:lecture:r4c3:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-3 approach",
+      "clearance_m": 0.692728,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          52.392727,
+          0.0,
+          42.577297
+        ],
+        [
+          52.907272,
+          1.008264,
+          43.102703
+        ]
+      ],
+      "pivot": [
+        52.64989471435547,
+        -7.823108383320232e-09,
+        42.82235336303711
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 4 desk",
+      "id": "ACADEMY:lecture:r4c4:desk",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-4 approach",
+      "clearance_m": 0.400002,
+      "asset": "level_student_desk",
+      "sha256": "5bfe0085ab7c72f3f1a8d1c277454853e3beb0bd6ec7517225c9758817ff60e1",
+      "bounds": [
+        [
+          54.25,
+          0.0,
+          41.774998
+        ],
+        [
+          55.349998,
+          0.74,
+          42.424999
+        ]
+      ],
+      "pivot": [
+        54.79999923706055,
+        0.0,
+        42.099998474121094
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "node": "Academy lecture row 4 station 4 chair",
+      "id": "ACADEMY:lecture:r4c4:chair",
+      "room": "lecture",
+      "owner": 2,
+      "nearest_route": "seat 4-4 approach",
+      "clearance_m": 0.69273,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          54.542725,
+          0.0,
+          42.577297
+        ],
+        [
+          55.05727,
+          1.008264,
+          43.102703
+        ]
+      ],
+      "pivot": [
+        54.79989242553711,
+        -7.823108383320232e-09,
+        42.82235336303711
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    }
+  ],
+  "station_orientations": [
+    {
+      "station": "ACADEMY:lecture:r1c1",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 35.61315,
+      "chair_seat_z": 35.358393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r1c2",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 35.61315,
+      "chair_seat_z": 35.358393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r1c3",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 35.61315,
+      "chair_seat_z": 35.358393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r1c4",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 35.61315,
+      "chair_seat_z": 35.358393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r2c1",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 37.713152,
+      "chair_seat_z": 37.458395,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r2c2",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 37.713152,
+      "chair_seat_z": 37.458395,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r2c3",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 37.713152,
+      "chair_seat_z": 37.458395,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r2c4",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 37.713152,
+      "chair_seat_z": 37.458395,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r3c1",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 40.86315,
+      "chair_seat_z": 40.608393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r3c2",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 40.86315,
+      "chair_seat_z": 40.608393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r3c3",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 40.86315,
+      "chair_seat_z": 40.608393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r3c4",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 40.86315,
+      "chair_seat_z": 40.608393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r4c1",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 43.06315,
+      "chair_seat_z": 42.808393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r4c2",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 43.06315,
+      "chair_seat_z": 42.808393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r4c3",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 43.06315,
+      "chair_seat_z": 42.808393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    },
+    {
+      "station": "ACADEMY:lecture:r4c4",
+      "chair_facing": [
+        -0.000412,
+        0,
+        -1.0
+      ],
+      "chair_backrest_z": 43.06315,
+      "chair_seat_z": 42.808393,
+      "working_face": "+Z",
+      "working_knee_depth_m": 0.567502,
+      "opposite_knee_depth_m": 0.0575
+    }
+  ]
+}

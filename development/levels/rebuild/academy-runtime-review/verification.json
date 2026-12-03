@@ -1,0 +1,63 @@
+{
+  "state": "passed_named_native_source_and_packaged_windows_review",
+  "source": "development/levels/rebuild/flush-porch-and-threshold-pass/academy",
+  "authored_layout_sha256": "a0aac3f558e46449f2744ecabde6407120edb3b3115c0b5e4e1dbb5b234f6669",
+  "review_property": "beckenburg.review.academyNative",
+  "runtime_revision": "4328711fd648d85c0a741dd53ec2a9670786d1dac390117ad9aad4334dc82049-548e66a79656afaa",
+  "collision_sha256": "954a3d3d5f74394f4c3fb8077371ac3537e73e0d5f5118370943c157daca99ea",
+  "package_sha256": {
+    "surveyed-thresholds.glb": "f819ce31cf09bf04e3d3302b0003af1a55ab2827ebde9ab63483a8557d387ad6",
+    "surveyed-thresholds.hcs2": "954a3d3d5f74394f4c3fb8077371ac3537e73e0d5f5118370943c157daca99ea",
+    "runtime-input.tsv": "f2c53ff7ee5e3e293d669b159a70ff0e346a6daaeb0a7deda90e16097459a443",
+    "door-schedule.tsv": "2c2c85c2599fcde98e5b3f4b4065df89ce2a874862c43ee10e2f9fb409be31c8",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "measured_layout": {
+    "search_spaces": 38,
+    "sealed_context_spaces": 23,
+    "designated_context_barriers": 19,
+    "accessible_standing_anchors": 322,
+    "standing_anchor_samples": 335,
+    "barrier_door_sweep_samples": 247,
+    "shared_boundary_sweep_samples": 2397,
+    "optical_probe_heights_m": [
+      0.3,
+      1,
+      1.65
+    ],
+    "body_or_optical_boundary_crossings": 0,
+    "passed_raw_ordinary_links": 39,
+    "passed_raw_vertical_links": 3
+  },
+  "checks": {
+    "legacy_dispatch": "PASS Default and saved Academy retain the legacy source",
+    "measured_scope": "PASS 38 searchable volumes, 23 sealed owners excluded, 15 supported spawns and three rites",
+    "fitted_doors": "PASS Four fitted assemblies pass native body, sight, item, acoustics and handle checks",
+    "continuous_routes": "PASS Rotated van, lower archive and upper study pass in both directions and postures",
+    "solo_dispatch": "PASS Normal Solo starts on the named Academy revision",
+    "lan_archive_and_study": "PASS Three TCP peers shared the revision, crossed fitted leaves and observed lower and upper evidence"
+  },
+  "captures": [
+    {
+      "path": "development/levels/rebuild/captures/academy-runtime-review/academy-lower-archive.png",
+      "sha256": "e88a949ad039baf14adb8ff66a2f1a0bda27930677a1b2ca9f0c0e77eac3fdf9"
+    },
+    {
+      "path": "development/levels/rebuild/captures/academy-runtime-review/academy-upper-study.png",
+      "sha256": "205e8eb7989258a85b01c84cc615138a2909d6660bfbae8a21989d7d9a96e597"
+    }
+  ],
+  "next_gates": [
+    "native editor save and reopen",
+    "full installed services and spatial fit-out",
+    "complete investigation cases and installed Windows hardware acceptance"
+  ],
+  "combined_windows_package": {
+    "jar_sha256": "53c8ec843b1455ca1136fb2c167b7f67e997a66682b91c3170da71604ad074b3",
+    "checks_passed": 6,
+    "verified_entries": 6,
+    "source_hashes_sha256": "2d097645736cf1564a51828b0693b7479d0fde6393a5485055f28a75d7e1fcd0",
+    "archives_only": true,
+    "named_capture_hashes_reproduced": true
+  }
+}

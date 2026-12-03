@@ -1,0 +1,73 @@
+{
+  "source": {
+    "parish-vault.glb": "d725a7fc00a4fec6b21532edf0e39227977b14248d12d6e3519cb3af54ff96e9",
+    "parish-vault.hcs2": "773271478c59e8f6b28ef79fa5538f214c9def880d5ed601b3647f7744e2bdbc",
+    "runtime-input.tsv": "2e719ae24418f50b992089cd25565ad8318eda750723a2e4ee497c1855548d3d",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fitted": {
+    "parish-architecture.glb": "89b83b96f1bb8837b7f5277f48e6970dc310e87d2ad3288e5631191724db6000",
+    "parish-architecture.hcs2": "6caf8fe037817322bfd86050a0061409fb7327d8b747d93b8f0abd1947d905f2",
+    "runtime-input.tsv": "2e719ae24418f50b992089cd25565ad8318eda750723a2e4ee497c1855548d3d",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "c7d7e5acd36772b8e778d734b96acd1ae23bbfc220bc0b24ef208f83566a2834",
+  "arch": [
+    20.4,
+    23.6,
+    1.95,
+    2.64,
+    4.58,
+    5.92,
+    6.08
+  ],
+  "removed_wall": "Wall chancel N",
+  "support_boxes": [
+    [
+      18,
+      18.76,
+      5.09,
+      5.98
+    ],
+    [
+      25.24,
+      26,
+      5.09,
+      5.98
+    ]
+  ],
+  "foundation_y": [
+    -0.16,
+    0
+  ],
+  "retained_physics": 490,
+  "new_parts": [
+    "Entrance rebuild North chancel extended sill wall",
+    "Entrance rebuild North chancel west jamb",
+    "Entrance rebuild North chancel east jamb",
+    "North chancel pointed head masonry",
+    "North chancel west founded buttress",
+    "North chancel east founded buttress",
+    "North chancel stone aperture reveal",
+    "North chancel raised lead lattice",
+    "North chancel stained blue panes",
+    "North chancel stained teal panes",
+    "North chancel stained amber panes",
+    "North chancel stained ruby panes",
+    "North chancel stained cream panes"
+  ],
+  "original_glb": {
+    "original_binary_bytes_preserved": 2020708,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      82
+    ]
+  },
+  "pane_cells": 64,
+  "leading_bars": 171,
+  "pane_probe_count": 58,
+  "pane_probes_sha256": "4d4e0d35e69fe72ae617251b3c9c4d51041080e06054d859ed7b3d433620d2fe",
+  "archival_reference_sha256": "3f41b7295e81ee4122618e52d2ba5f84568ac2176fbb33e672b78605c0ea7648"
+}

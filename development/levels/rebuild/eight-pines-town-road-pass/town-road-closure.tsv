@@ -1,0 +1,163 @@
+probe	x	posture_or_mode	end_z	contact
+bar-and-slit	23.2423529412	0.75/-1	73.08	OpticalHit[component=Eight Pines town gate west bar 04, fraction=0.43375358581543566]/null
+bar-and-slit	23.2423529412	0.75/1	73.88000000000001	OpticalHit[component=Eight Pines town gate west bar 04, fraction=0.43375244140624597]/null
+bar-and-slit	23.2423529412	1.54/-1	73.08	OpticalHit[component=Eight Pines town gate west bar 04, fraction=0.43375358581543566]/null
+bar-and-slit	23.2423529412	1.54/1	73.88000000000001	OpticalHit[component=Eight Pines town gate west bar 04, fraction=0.43375244140624597]/null
+slit-body	23.3421176471	crouched	73.48	Eight Pines town gate west bar 04|Eight Pines town gate west bar 05
+bar-and-slit	27.9595294118	0.75/-1	73.08	OpticalHit[component=Eight Pines town gate east bar 10, fraction=0.43375358581543566]/null
+bar-and-slit	27.9595294118	0.75/1	73.88000000000001	OpticalHit[component=Eight Pines town gate east bar 10, fraction=0.43375244140624597]/null
+bar-and-slit	27.9595294118	1.54/-1	73.08	OpticalHit[component=Eight Pines town gate east bar 10, fraction=0.43375358581543566]/null
+bar-and-slit	27.9595294118	1.54/1	73.88000000000001	OpticalHit[component=Eight Pines town gate east bar 10, fraction=0.43375244140624597]/null
+slit-body	28.0592941176	crouched	73.48	Eight Pines town gate east bar 10|Eight Pines town gate east bar 11
+gate-span-body	21.75	crouched	73.48	terrain-site:surface|Eight Pines town gate west masonry joints|Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|inside-solid
+gate-span-body	21.85	crouched	73.48	terrain-site:surface|Eight Pines town gate west masonry joints|Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|inside-solid
+gate-span-body	21.95	crouched	73.48	Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|inside-solid
+gate-span-body	22.05	crouched	73.48	Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|inside-solid
+gate-span-body	22.15	crouched	73.48	Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|inside-solid
+gate-span-body	22.25	crouched	73.48	Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|Eight Pines town gate west jamb|inside-solid
+gate-span-body	22.35	crouched	73.48	Eight Pines town gate west masonry joints|Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|Eight Pines town gate west jamb|inside-solid
+gate-span-body	22.45	crouched	73.48	Eight Pines town gate west masonry joints|Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|Eight Pines town gate west jamb|Eight Pines town gate west bar 01|inside-solid
+gate-span-body	22.55	crouched	73.48	Eight Pines town gate west masonry joints|Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|Eight Pines town gate west jamb|Eight Pines town gate west bar 01
+gate-span-body	22.65	crouched	73.48	Eight Pines town gate west masonry joints|Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|Eight Pines town gate west jamb|Eight Pines town gate west bar 01|Eight Pines town gate west bar 02|inside-solid
+gate-span-body	22.75	crouched	73.48	Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4|Eight Pines town gate west jamb|Eight Pines town gate west bar 01|Eight Pines town gate west bar 02
+gate-span-body	22.85	crouched	73.48	Eight Pines town gate west bar 01|Eight Pines town gate west bar 02|Eight Pines town gate west bar 03|inside-solid
+gate-span-body	22.95	crouched	73.48	Eight Pines town gate west bar 02|Eight Pines town gate west bar 03
+gate-span-body	23.05	crouched	73.48	Eight Pines town gate west bar 02|Eight Pines town gate west bar 03|Eight Pines town gate west bar 04|inside-solid
+gate-span-body	23.15	crouched	73.48	Eight Pines town gate west bar 03|Eight Pines town gate west bar 04
+gate-span-body	23.25	crouched	73.48	Eight Pines town gate west bar 03|Eight Pines town gate west bar 04|Eight Pines town gate west bar 05|inside-solid
+gate-span-body	23.35	crouched	73.48	Eight Pines town gate west bar 04|Eight Pines town gate west bar 05
+gate-span-body	23.45	crouched	73.48	Eight Pines town gate west bar 04|Eight Pines town gate west bar 05|Eight Pines town gate west bar 06|inside-solid
+gate-span-body	23.55	crouched	73.48	Eight Pines town gate west bar 05|Eight Pines town gate west bar 06
+gate-span-body	23.65	crouched	73.48	Eight Pines town gate west bar 05|Eight Pines town gate west bar 06|Eight Pines town gate west bar 07|inside-solid
+gate-span-body	23.75	crouched	73.48	Eight Pines town gate west bar 06|Eight Pines town gate west bar 07
+gate-span-body	23.85	crouched	73.48	Eight Pines town gate west bar 06|Eight Pines town gate west bar 07|Eight Pines town gate west bar 08|inside-solid
+gate-span-body	23.95	crouched	73.48	Eight Pines town gate west bar 07|Eight Pines town gate west bar 08
+gate-span-body	24.05	crouched	73.48	Eight Pines town gate west bar 07|Eight Pines town gate west bar 08|Eight Pines town gate west bar 09|inside-solid
+gate-span-body	24.15	crouched	73.48	Eight Pines town gate west bar 08|Eight Pines town gate west bar 09
+gate-span-body	24.25	crouched	73.48	Eight Pines town gate west bar 08|Eight Pines town gate west bar 09|Eight Pines town gate west bar 10|inside-solid
+gate-span-body	24.35	crouched	73.48	Eight Pines town gate west bar 09|Eight Pines town gate west bar 10
+gate-span-body	24.45	crouched	73.48	Eight Pines town gate west bar 09|Eight Pines town gate west bar 10|Eight Pines town gate west bar 11|inside-solid
+gate-span-body	24.55	crouched	73.48	Eight Pines town gate west bar 10|Eight Pines town gate west bar 11
+gate-span-body	24.65	crouched	73.48	Eight Pines town gate west bar 10|Eight Pines town gate west bar 11|Eight Pines town gate west bar 12|inside-solid
+gate-span-body	24.75	crouched	73.48	Eight Pines town gate west bar 11|Eight Pines town gate west bar 12
+gate-span-body	24.85	crouched	73.48	Eight Pines town gate west bar 11|Eight Pines town gate west bar 12|Eight Pines town gate west bar 13|inside-solid
+gate-span-body	24.95	crouched	73.48	Eight Pines town gate west bar 12|Eight Pines town gate west bar 13
+gate-span-body	25.05	crouched	73.48	Eight Pines town gate west bar 12|Eight Pines town gate west bar 13|Eight Pines town gate west bar 14|inside-solid
+gate-span-body	25.15	crouched	73.48	Eight Pines town gate west bar 13|Eight Pines town gate west bar 14
+gate-span-body	25.25	crouched	73.48	Eight Pines town gate west bar 13|Eight Pines town gate west bar 14|Eight Pines town gate west bar 15|inside-solid
+gate-span-body	25.35	crouched	73.48	Eight Pines town gate west bar 14|Eight Pines town gate west bar 15
+gate-span-body	25.45	crouched	73.48	Eight Pines town gate west bar 14|Eight Pines town gate west bar 15|Eight Pines town gate west bar 16|inside-solid
+gate-span-body	25.55	crouched	73.48	Eight Pines town gate west bar 15|Eight Pines town gate west bar 16
+gate-span-body	25.65	crouched	73.48	Eight Pines town gate west bar 15|Eight Pines town gate west bar 16|Eight Pines town gate west bar 17|inside-solid
+gate-span-body	25.75	crouched	73.48	Eight Pines town gate center seam|Eight Pines town gate lock keeper|Eight Pines town gate west bar 16|Eight Pines town gate west bar 17
+gate-span-body	25.85	crouched	73.48	Eight Pines town gate center seam|Eight Pines town gate lock keeper|Eight Pines town gate west bar 16|Eight Pines town gate west bar 17|inside-solid
+gate-span-body	25.95	crouched	73.48	Eight Pines town gate center seam|Eight Pines town gate lock keeper|Eight Pines town gate west bar 17|Eight Pines town gate east bar 01|inside-solid
+gate-span-body	26.05	crouched	73.48	Eight Pines town gate center seam|Eight Pines town gate lock keeper|Eight Pines town gate west bar 17|Eight Pines town gate east bar 01|inside-solid
+gate-span-body	26.15	crouched	73.48	Eight Pines town gate center seam|Eight Pines town gate lock keeper|Eight Pines town gate east bar 01|Eight Pines town gate east bar 02|inside-solid
+gate-span-body	26.25	crouched	73.48	Eight Pines town gate center seam|Eight Pines town gate lock keeper|Eight Pines town gate east bar 01|Eight Pines town gate east bar 02
+gate-span-body	26.35	crouched	73.48	Eight Pines town gate east bar 01|Eight Pines town gate east bar 02|Eight Pines town gate east bar 03|inside-solid
+gate-span-body	26.45	crouched	73.48	Eight Pines town gate east bar 02|Eight Pines town gate east bar 03
+gate-span-body	26.55	crouched	73.48	Eight Pines town gate east bar 02|Eight Pines town gate east bar 03|Eight Pines town gate east bar 04|inside-solid
+gate-span-body	26.65	crouched	73.48	Eight Pines town gate east bar 03|Eight Pines town gate east bar 04
+gate-span-body	26.75	crouched	73.48	Eight Pines town gate east bar 03|Eight Pines town gate east bar 04|Eight Pines town gate east bar 05|inside-solid
+gate-span-body	26.85	crouched	73.48	Eight Pines town gate east bar 04|Eight Pines town gate east bar 05
+gate-span-body	26.95	crouched	73.48	Eight Pines town gate east bar 04|Eight Pines town gate east bar 05|Eight Pines town gate east bar 06|inside-solid
+gate-span-body	27.05	crouched	73.48	Eight Pines town gate east bar 05|Eight Pines town gate east bar 06
+gate-span-body	27.15	crouched	73.48	Eight Pines town gate east bar 05|Eight Pines town gate east bar 06|Eight Pines town gate east bar 07|inside-solid
+gate-span-body	27.25	crouched	73.48	Eight Pines town gate east bar 06|Eight Pines town gate east bar 07
+gate-span-body	27.35	crouched	73.48	Eight Pines town gate east bar 06|Eight Pines town gate east bar 07|Eight Pines town gate east bar 08|inside-solid
+gate-span-body	27.45	crouched	73.48	Eight Pines town gate east bar 07|Eight Pines town gate east bar 08
+gate-span-body	27.55	crouched	73.48	Eight Pines town gate east bar 07|Eight Pines town gate east bar 08|Eight Pines town gate east bar 09|inside-solid
+gate-span-body	27.65	crouched	73.48	Eight Pines town gate east bar 08|Eight Pines town gate east bar 09
+gate-span-body	27.75	crouched	73.48	Eight Pines town gate east bar 08|Eight Pines town gate east bar 09|Eight Pines town gate east bar 10|inside-solid
+gate-span-body	27.85	crouched	73.48	Eight Pines town gate east bar 09|Eight Pines town gate east bar 10
+gate-span-body	27.95	crouched	73.48	Eight Pines town gate east bar 09|Eight Pines town gate east bar 10|Eight Pines town gate east bar 11|inside-solid
+gate-span-body	28.05	crouched	73.48	Eight Pines town gate east bar 10|Eight Pines town gate east bar 11
+gate-span-body	28.15	crouched	73.48	Eight Pines town gate east bar 10|Eight Pines town gate east bar 11|Eight Pines town gate east bar 12|inside-solid
+gate-span-body	28.25	crouched	73.48	Eight Pines town gate east bar 11|Eight Pines town gate east bar 12
+gate-span-body	28.35	crouched	73.48	Eight Pines town gate east bar 11|Eight Pines town gate east bar 12|Eight Pines town gate east bar 13|inside-solid
+gate-span-body	28.45	crouched	73.48	Eight Pines town gate east bar 12|Eight Pines town gate east bar 13
+gate-span-body	28.55	crouched	73.48	Eight Pines town gate east bar 12|Eight Pines town gate east bar 13|Eight Pines town gate east bar 14|inside-solid
+gate-span-body	28.65	crouched	73.48	Eight Pines town gate east bar 13|Eight Pines town gate east bar 14
+gate-span-body	28.75	crouched	73.48	Eight Pines town gate east bar 13|Eight Pines town gate east bar 14|Eight Pines town gate east bar 15|inside-solid
+gate-span-body	28.85	crouched	73.48	Eight Pines town gate east bar 14|Eight Pines town gate east bar 15
+gate-span-body	28.95	crouched	73.48	Eight Pines town gate east bar 14|Eight Pines town gate east bar 15|Eight Pines town gate east bar 16|inside-solid
+gate-span-body	29.05	crouched	73.48	Eight Pines town gate east bar 15|Eight Pines town gate east bar 16
+gate-span-body	29.15	crouched	73.48	Eight Pines town gate east bar 15|Eight Pines town gate east bar 16|Eight Pines town gate east bar 17|inside-solid
+gate-span-body	29.25	crouched	73.48	Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east jamb|Eight Pines town gate east bar 16|Eight Pines town gate east bar 17
+gate-span-body	29.35	crouched	73.48	Eight Pines town gate east masonry joints|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east jamb|Eight Pines town gate east bar 16|Eight Pines town gate east bar 17|inside-solid
+gate-span-body	29.45	crouched	73.48	Eight Pines town gate east masonry joints|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east jamb|Eight Pines town gate east bar 17
+gate-span-body	29.55	crouched	73.48	Eight Pines town gate east masonry joints|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east jamb|Eight Pines town gate east bar 17|inside-solid
+gate-span-body	29.65	crouched	73.48	terrain-site:surface|Eight Pines town gate east masonry joints|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east jamb|inside-solid
+gate-span-body	29.75	crouched	73.48	terrain-site:surface|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east jamb|inside-solid
+gate-span-body	29.85	crouched	73.48	terrain-site:surface|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|inside-solid
+gate-span-body	29.950000000000003	crouched	73.48	terrain-site:surface|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|inside-solid
+gate-span-body	30.05	crouched	73.48	terrain-site:surface|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|inside-solid
+gate-span-body	30.15	crouched	73.48	terrain-site:surface|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east masonry joints|inside-solid
+gate-span-body	30.25	crouched	73.48	terrain-site:surface|Eight Pines town gate east masonry joints|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|inside-solid
+walk	22.85	false	73.17500000000007	Eight Pines town gate west bar 02
+walk	22.85	true	73.17500000000007	Eight Pines town gate west bar 02
+walk	23.5	false	73.17500000000007	Eight Pines town gate west bar 05
+walk	23.5	true	73.17500000000007	Eight Pines town gate west bar 05
+walk	24.5	false	73.17500000000007	Eight Pines town gate west bar 10
+walk	24.5	true	73.17500000000007	Eight Pines town gate west bar 10
+walk	25.5	false	73.17500000000007	Eight Pines town gate west bar 15
+walk	25.5	true	73.17500000000007	Eight Pines town gate west bar 15
+walk	26.5	false	73.17500000000007	Eight Pines town gate east bar 03
+walk	26.5	true	73.17500000000007	Eight Pines town gate east bar 03
+walk	27.5	false	73.17500000000007	Eight Pines town gate east bar 08
+walk	27.5	true	73.17500000000007	Eight Pines town gate east bar 08
+walk	28.5	false	73.17500000000007	Eight Pines town gate east bar 13
+walk	28.5	true	73.17500000000007	Eight Pines town gate east bar 13
+walk	29.15	false	73.17500000000007	Eight Pines town gate east bar 16
+walk	29.15	true	73.17500000000007	Eight Pines town gate east bar 16
+jump	23.5	3.1/-0.18/false	73.18789863865364	true
+jump	23.5	3.1/-0.18/true	73.18789863865364	true
+jump	23.5	4.65/-0.18/false	73.20314547111148	true
+jump	23.5	4.65/-0.18/true	73.20314547111148	true
+jump	23.5	3.1/0.0/false	73.1960000000001	true
+jump	23.5	3.1/0.0/true	73.1960000000001	true
+jump	23.5	4.65/0.0/false	73.21149999999994	true
+jump	23.5	4.65/0.0/true	73.21149999999994	true
+jump	23.5	3.1/0.18/false	73.18789863865364	true
+jump	23.5	3.1/0.18/true	73.18789863865364	true
+jump	23.5	4.65/0.18/false	73.20314547111148	true
+jump	23.5	4.65/0.18/true	73.20314547111148	true
+jump	25.5	3.1/-0.18/false	73.18789863865364	true
+jump	25.5	3.1/-0.18/true	73.18789863865364	true
+jump	25.5	4.65/-0.18/false	73.20314547111148	true
+jump	25.5	4.65/-0.18/true	73.20314547111148	true
+jump	25.5	3.1/0.0/false	73.1960000000001	true
+jump	25.5	3.1/0.0/true	73.1960000000001	true
+jump	25.5	4.65/0.0/false	73.21149999999994	true
+jump	25.5	4.65/0.0/true	73.21149999999994	true
+jump	25.5	3.1/0.18/false	73.18789863865364	true
+jump	25.5	3.1/0.18/true	73.18789863865364	true
+jump	25.5	4.65/0.18/false	73.20314547111148	true
+jump	25.5	4.65/0.18/true	73.20314547111148	true
+jump	27.5	3.1/-0.18/false	73.18789863865364	true
+jump	27.5	3.1/-0.18/true	73.18789863865364	true
+jump	27.5	4.65/-0.18/false	73.20314547111148	true
+jump	27.5	4.65/-0.18/true	73.20314547111148	true
+jump	27.5	3.1/0.0/false	73.1960000000001	true
+jump	27.5	3.1/0.0/true	73.1960000000001	true
+jump	27.5	4.65/0.0/false	73.21149999999994	true
+jump	27.5	4.65/0.0/true	73.21149999999994	true
+jump	27.5	3.1/0.18/false	73.18789863865364	true
+jump	27.5	3.1/0.18/true	73.18789863865364	true
+jump	27.5	4.65/0.18/false	73.20314547111148	true
+jump	27.5	4.65/0.18/true	73.20314547111148	true
+jump	28.8	3.1/-0.18/false	73.18789863865364	true
+jump	28.8	3.1/-0.18/true	73.18789863865364	true
+jump	28.8	4.65/-0.18/false	73.20314547111148	true
+jump	28.8	4.65/-0.18/true	73.20314547111148	true
+jump	28.8	3.1/0.0/false	73.1960000000001	true
+jump	28.8	3.1/0.0/true	73.1960000000001	true
+jump	28.8	4.65/0.0/false	73.21149999999994	true
+jump	28.8	4.65/0.0/true	73.21149999999994	true
+jump	28.8	3.1/0.18/false	73.18789863865364	true
+jump	28.8	3.1/0.18/true	73.18789863865364	true
+jump	28.8	4.65/0.18/false	73.20314547111148	true
+jump	28.8	4.65/0.18/true	73.20314547111148	true
+ghost	22.1	standing	72.5879976204967	Eight Pines town gate west buried footing|Eight Pines town gate west masonry joints|Eight Pines town gate west stone course 1|Eight Pines town gate west stone course 2|Eight Pines town gate west stone course 3|Eight Pines town gate west stone course 4
+ghost	29.8	standing	72.6798952267424	Eight Pines town gate east buried footing|Eight Pines town gate east masonry joints|Eight Pines town gate east stone course 1|Eight Pines town gate east stone course 2|Eight Pines town gate east stone course 3|Eight Pines town gate east stone course 4|Eight Pines town gate east stone course 5

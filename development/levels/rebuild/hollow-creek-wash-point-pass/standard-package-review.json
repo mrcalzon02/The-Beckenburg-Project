@@ -1,0 +1,46 @@
+{
+  "standard_windows_archive_sha256": "6a18638c08ee8337255a1aa4661f766d911377e2ef99c6f796070122ccfb8e68",
+  "selection": "beckenburg.review.hollowCreekWashPoint=true",
+  "selectors": {
+    "legacy": "native-site-v1-91bcce0d098df35d",
+    "furnishings": "native-site-v1-e982a6e5e9ec43ae",
+    "picnic": "native-site-v1-c4abb588a6feb1ea",
+    "wash": "native-site-v1-e90734effc3c8df5"
+  },
+  "signed_mounted_payloads": {
+    "org/beckenburg/sites/hollow-creek/wash-point/hollow-creek-scene.tsv": "d2aae5f3ed97262d4a52b63a87de8841beba875fb7f757fc7bc890ef76952cee",
+    "org/beckenburg/sites/hollow-creek/wash-point/hollow-creek-physics.bin": "19832e8374a61bfa6d3fdb4754283a6f5d41b31e033a50a04a078d5b5775871a",
+    "org/beckenburg/sites/hollow-creek/wash-point/source-hashes.tsv": "6dae64639beaf399110a56b025818793671b3a8cedfe5aeb54c97a398f0f6ed9",
+    "org/beckenburg/models/level_hc_native_390_0.glb": "e80cf9a222cd30213b0ebc6743846b694de2b734031266d2d1dcb95f644f9986"
+  },
+  "matches_network_replica_scene_and_collision_and_rejects_incompatible_revisions": true,
+  "retained_washhouse_approaches": {
+    "body_points": 2222,
+    "two_way_sweeps": 2200
+  },
+  "working_positions_in_both_postures": {
+    "pail_face": [
+      49.71,
+      0.33818977952003476,
+      53.49
+    ],
+    "pump_handle": [
+      50.01,
+      0.4136881330013275,
+      52.72
+    ]
+  },
+  "paired_software_gameplay_capture_hashes": {
+    "before": {
+      "pail-bearing.png": "492008e3e36fa47d71a0ab6abf1ff53e99ce2cecc89a7022a424f8b3a76b4da3",
+      "wash-approach.png": "fc3034a19bf60a8122a748f1a27c22b364829aa817206dcb9056117ed74db81f",
+      "wash-spout.png": "742785f946bec2c5e89e151fb7314440ce6ed8a56cc5e3ff992cab7e78062f06"
+    },
+    "fitted": {
+      "pail-bearing.png": "e6deac71004bc508b88f0a24b959989215fa953290c6e77abc2b9f3dba12a00a",
+      "wash-approach.png": "5d5d425a31e26ba15305ba442a5cde3afcdbf719f2b9a22e61d8f6da5b29d3b3",
+      "wash-spout.png": "0e6b443db9269ee38991f23826a0b21e3c586aa9264bd3613642d65e5b1731a6"
+    }
+  },
+  "capture_pngs_match_published_packet_bytes": 6
+}

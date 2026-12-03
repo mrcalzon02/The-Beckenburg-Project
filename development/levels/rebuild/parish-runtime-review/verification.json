@@ -1,0 +1,40 @@
+{
+  "state": "passed_named_native_review",
+  "base": "fe3553d1bed655e948b032048d7637bc8ec4a55a",
+  "review_property": "beckenburg.review.parishNative",
+  "mode": "Java 17 isolated source and packaged resources",
+  "runtime_revision": "8ac198eb4050347f5b1730a006fa7bab83f4ee888b4731510337c8a936f88bf9-63acc20aba028e35",
+  "collision_sha256": "f9514ce4f84ff3df798b870ac61161e6cc7d2d663d5fe4f2ba5d1e38ad900f82",
+  "capture": {
+    "path": "development/levels/rebuild/captures/parish-runtime-review/parish-native-arrival.png",
+    "sha256": "31ddd89cc8afe3275a6f53ee330842281f24818d3630a038fc9963e24e0cb6bb"
+  },
+  "checks": {
+    "legacy_dispatch": "PASS Default and saved Parish retain the legacy source",
+    "rite_installations": "PASS Banishment, cleansing and absolution have supported, distinct room anchors",
+    "fitted_thresholds": "PASS All ten door assemblies and 15 spawns passed physical, optical and acoustic tests",
+    "vaults": "PASS Four retained burial vaults are physically sealed and excluded from investigation ownership",
+    "native_routes": "PASS Rotated van approach, choir, tower and crypt routes passed both directions and postures",
+    "arrival_capture": "PASS Software viewport rendered the measured arrival with inspection lighting",
+    "solo_dispatch": "PASS Normal Solo starts on the measured Parish revision",
+    "lan_arrival": "PASS Three TCP peers shared the revision, operated the vestibule door and observed nave EMF"
+  },
+  "combined_windows_package": {
+    "mode": "Java 17 with the normal build.cmd archive, isolated preferences and three local TCP peers",
+    "jar_sha256": "f230950baea65d5677974d5dc505de4f0ba3c0b582293df14199091b4d1edab1",
+    "checks_passed": 8,
+    "package_entries_sha256": {
+      "fitted-approaches.glb": "e8dcdfdba4b791fd99d870eb4293d68e5efb917efa166916290618152dead98f",
+      "fitted-approaches.hcs2": "f9514ce4f84ff3df798b870ac61161e6cc7d2d663d5fe4f2ba5d1e38ad900f82",
+      "runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+      "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+      "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-hashes.tsv": "b14c688689b068bcd3e900e2180dcd0e27d97551dc93867b4d1c22ff0b947eec"
+    }
+  },
+  "next_gates": [
+    "native editor save and reopen",
+    "installed room services and lighting",
+    "complete cases and installed Windows hardware acceptance"
+  ]
+}

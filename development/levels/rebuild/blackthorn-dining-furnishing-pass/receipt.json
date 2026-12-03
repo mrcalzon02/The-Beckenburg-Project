@@ -1,0 +1,24 @@
+{
+  "game_archive_sha256": "5fe117ee19222f803d3765e7ec8fd65dac8e1c932accf5b3a8cb3a92e80e79dc",
+  "resources": {
+    "blackthorn-servants-and-dining.glb": "a010d17cb436f3f55b8b108a54b55d8c39f8d788b4560f37627ada2ff7a66f31",
+    "blackthorn-servants-and-dining.hcs2": "6f8a45bc7ff7cc3cb0869af3a19876e2e872f5b11035a4b4e99975df59e7a436",
+    "runtime-input.tsv": "64e0af737417ffcca2bcedf8aedc887fa3dca8c1bd0ec6583feef079469e5998",
+    "door-schedule.tsv": "b9d7d57b72a18acce09a9c7b786bcf4473034acdd4a36f4f71d5c05a9c2138a2",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "placement_receipt_sha256": "bb9433586a105ce8e6a1bba8b63bd342101c3eaf590254d4ea196f421bd34b9b",
+  "evidence": {
+    "dining-checks.tsv": "b701b30ac2c0ca7a4c5acf55973d019b308a10ff89da4fc3afc20c641371743e",
+    "blackthorn-dining-original.png": "7cc45e2bd24dffa09397b421666c46ee8761a8117ea70d3926d87a75a732753d",
+    "blackthorn-dining-furnished.png": "054ae08cd19273f2b63e107454732f27e8fb27bba41733be1921a3a0afd49a1f",
+    "blackthorn-dining-work-aisle-original.png": "156a4320cf25538c412efd1adb55c90d99653ce172236de1807bf2faf4a100e0",
+    "blackthorn-dining-work-aisle-furnished.png": "685992a702ae0247c6c0e7accb1c7f4aa29b3675d96f3120778ebbd916a1fd96"
+  },
+  "standard_windows_package": {
+    "game_archive_sha256": "2cb9929e3ba9c659323479288da4ef069bcf8306cebfe60165411fd69eb9ebec",
+    "verifier_receipt_sha256": "1cdd0bd6b7ce271e98728e3bb1fd8b40eb506278ebe446e6d3833335efb6ecb9",
+    "native_resources_match_isolated_archive": true,
+    "dining_checks_and_all_four_captures_match_isolated_archive": true
+  }
+}

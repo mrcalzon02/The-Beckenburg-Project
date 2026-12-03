@@ -1,0 +1,21 @@
+{
+  "base_commit": "0b5e5ef2e",
+  "base_archive_sha256": "e1e529a9cca9b5b0091e5601d6794e8903f2ca5ba9b69f4b3c086ba5ab8bd41f",
+  "ordinary_revision": "a23b9550e9da1f9d9e60e9d97178e509849848fe1c185c8fbc2a20d5a779b832-38616998adde8fae",
+  "mounted_revision": "a79733566b131b71553e9ad93c96c31910ad26e9a892cbf8cc490367152e20e7-38616998adde8fae",
+  "unchanged_native_components": 320,
+  "floor_bearings": 16,
+  "worktop_bearings": 12,
+  "stance_controls": 2492,
+  "reimported_uv_hcs_faces": 1456,
+  "capture_sha256": {
+    "rail-tool-chest-fitted.png": "b46b0427eb2a4bd9dd725094b8a4d7822a2cb2c257727e4c1a57678365dfab2c",
+    "rail-tool-chest-source.png": "114465396b31dba4cd6634c4b7052ca176407b5ca8e0a1c74b793a62c1977307",
+    "repair-card-fitted.png": "a376397ac226e606085446ce96926b663a5626c80954873f5dde22461f47e349",
+    "repair-card-source.png": "0a25325c36f39da3bd414f174d95ffc104176b8493ad29197318d80399636721",
+    "spare-points-relay-fitted.png": "e72ffbb9e568b8b0b6fc094c65af7f41d4fce7578fd22c1975c8711c1d839312",
+    "spare-points-relay-source.png": "4df6eee829f84914c32e4e0df0cd82e65e39e88a8042cb896b2e34c5db548560",
+    "stores-work-bay-fitted.png": "9d18b743238ccd6d8d3f808727a42aaee09490612d014a2539374207b5f00036",
+    "stores-work-bay-source.png": "437e8dacca70f1e0e8cc423b5db7b44d46fdf3aa8f646d708af2d35cb84f9664"
+  }
+}

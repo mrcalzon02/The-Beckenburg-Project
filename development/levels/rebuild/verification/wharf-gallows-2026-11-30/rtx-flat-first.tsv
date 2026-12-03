@@ -1,0 +1,3 @@
+view	lit_changed_pixels	lit_brighter_pixels	lit_darker_pixels	depth_sha	lit_normal_mips	lit_normal_upload_bytes	flat_p50_ns	mapped_p50_ns	flat_p95_ns	mapped_p95_ns
+gallows-stores	34749	17190	17559	4b1f93b3b77c8c1491d6aa3105b43d39fb7d4aec16234edae8af9e55b704b7af	3	3173120	2809300	2000700	5983000	2467300
+gallows-signal	36088	8161	27927	01375f25d67b69cd6bf77fb444c542a5f05ae4f722cd350dda27a416044da021	2	2697984	3468600	2352600	7753000	2833600

@@ -1,0 +1,412 @@
+{
+  "state": "passed_mounted_parish_nave_review",
+  "previous_packet": "development/levels/rebuild/parish-chapel-fit-pass",
+  "original_glb": {
+    "original_binary_bytes_preserved": 1734472,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": [
+      2,
+      3,
+      4,
+      83,
+      84,
+      85,
+      359,
+      723
+    ]
+  },
+  "predecessor_hashes": {
+    "parish-chapel-fit.glb": "8c86e9c9e63ccb8d76dba8c6aa4a2666f288ea5b62941abd3f43cbcf89c742df",
+    "parish-chapel-fit.hcs2": "d852075f5344192887ee5acdf2967bb2a1c3333ebb86b1e862203ecbcfe1a822",
+    "runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "authored_layout_sha256": "5fc8bd682d042ca70b84d449a4dcc2b997cdbd14ec1d07306cb4543df64577b9",
+  "fitted_identities": {
+    "parish-nave-fit.glb": "5a73a62056487e60688e6ec25389123aa4fa98fb1f9224ec962c31adfdc360f8",
+    "parish-nave-fit.hcs2": "13196b69b3d291ee0cbc71dace155c1dd4f2ca80635841321c36ebe3660fcdce",
+    "runtime-input.tsv": "ac5ad7953c07f71a3d38fff0003e5f3f2aafade440c72d5f0445b5fdaf40b55e",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "editable_sha256": "fd8f5e8dbe8fbc29bb57dd734bb544cabda0f686e73bf5c504eadf4d2f5df62b",
+  "wall_opening": {
+    "x": [
+      20,
+      24
+    ],
+    "y": [
+      0,
+      2.45
+    ],
+    "z": [
+      11.92,
+      12.08
+    ]
+  },
+  "portal_id": 1632,
+  "removed_components": [
+    "Header chancel S",
+    "Header nave N",
+    "Parish chapel fit nave chancel pew 01",
+    "Wall chancel S",
+    "Wall chancel S.001",
+    "Wall nave N",
+    "Wall nave N.001",
+    "level_blockout_stone_altar.001"
+  ],
+  "retained_native_records": 448,
+  "added_native_components": [
+    "Parish nave fit west jamb",
+    "Parish nave fit east jamb",
+    "Parish nave fit lintel",
+    "Parish nave fit centered altar 01",
+    "Parish nave fit west pew 01 01",
+    "Parish nave fit west pew 02 01",
+    "Parish nave fit west pew 03 01",
+    "Parish nave fit west pew 04 01",
+    "Parish nave fit west pew 05 01",
+    "Parish nave fit west pew 06 01",
+    "Parish nave fit west pew 07 01",
+    "Parish nave fit east pew 01 01",
+    "Parish nave fit east pew 02 01",
+    "Parish nave fit east pew 03 01",
+    "Parish nave fit east pew 04 01",
+    "Parish nave fit east pew 05 01",
+    "Parish nave fit east pew 06 01",
+    "Parish nave fit east pew 07 01"
+  ],
+  "altar": {
+    "component": "Parish nave fit centered altar 01",
+    "source_asset": "level_blockout_stone_altar",
+    "source_sha256": "95aeb6f2597b8f13cbcc9f6219b9256e3ef24253e386075172cf19597694a603",
+    "location": [
+      22,
+      0,
+      7.25
+    ],
+    "sight_target": [
+      22,
+      1.52,
+      7.25
+    ]
+  },
+  "seating": [
+    {
+      "component": "Parish nave fit west pew 01 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        20,
+        0,
+        13.1
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 2,
+      "width_scale": 0.75,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit west pew 02 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        20,
+        0,
+        14.3
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit west pew 03 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        20,
+        0,
+        15.5
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit west pew 04 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        20,
+        0,
+        16.7
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit west pew 05 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        20,
+        0,
+        17.9
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit west pew 06 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        20,
+        0,
+        23.5
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit west pew 07 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        20,
+        0,
+        24.72
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit east pew 01 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        24,
+        0,
+        13.1
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 2,
+      "width_scale": 0.75,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit east pew 02 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        24,
+        0,
+        14.3
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit east pew 03 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        24,
+        0,
+        15.5
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit east pew 04 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        24,
+        0,
+        16.7
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit east pew 05 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        24,
+        0,
+        17.9
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit east pew 06 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        24,
+        0,
+        22.27
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    },
+    {
+      "component": "Parish nave fit east pew 07 01",
+      "source_asset": "level_blockout_pew",
+      "source_sha256": "3626a9597743d7ea10670ec405a40e61a3d164d361b7cbf570fe3df37e050b25",
+      "location": [
+        24,
+        0,
+        23.49
+      ],
+      "front_axis": "-Z",
+      "seat_positions": 3,
+      "width_scale": 1,
+      "original_seat_top_metres": 0.565,
+      "back_top_metres": 1.18
+    }
+  ],
+  "review_guides_sha256": {
+    "seats.tsv": "faa8cda0ed61c6262b804478d8254b8197654c7d3edb2287768d771d16e9d29c",
+    "routes.tsv": "732920d2160fe641bb3e0cd12f4ca778ff6e6a8d9dd6937511dd8d08663922ea",
+    "altar-target.tsv": "4825b1321a3372ddc05a114c745c59f01788d381dc944ee893784e9fd5c56b24"
+  },
+  "baseline_revision": "1df7a98b92131f936e581e10402009ab71be1f61bea5c0c47ef64e8121549798-b7b569e0473e2ade",
+  "mounted_level_revision": "547e25eac97533113598317aed120ce394f5542c9f93e214fbcc5f1b5babce0b-f7438af6662ff9c4",
+  "mounted_scene_revision": "547e25eac97533113598317aed120ce394f5542c9f93e214fbcc5f1b5babce0b",
+  "checks": {
+    "portal_profile": "PASS 684 wall rays isolate two intended 1 m jamb trims and all 228 floor bearings match",
+    "doors": "PASS Four unchanged garden, crypt, vestibule and vestry leaves pass both end states and full sweeps",
+    "continuity": "PASS 13 original interior approaches and 20 measured nave access lanes pass both directions and postures",
+    "exterior": "PASS Three original exterior routes and the continuous van-to-vestibule trip retained",
+    "forty_seats": "PASS 14 pew meshes face the altar; 40 separated seats retain support and clear rays at two seated heights and standing height",
+    "captures": "PASS Matched nave and altar interior views and identical exterior gate views"
+  },
+  "runtime_review_jar_sha256": "2cb9929e3ba9c659323479288da4ef069bcf8306cebfe60165411fd69eb9ebec",
+  "source_hashes_manifest_sha256": "ae2c2d24f7291915d93c27d1fa707b2b33f6cd25c89445116754ed347514cfc1",
+  "capacity_verification": {
+    "seats": 40,
+    "pews": 14,
+    "bearing_points": 360,
+    "altar_rays": 1080,
+    "minimum_seat_spacing_metres": 0.44,
+    "seated_eye_heights_metres": [
+      1.21,
+      1.25
+    ],
+    "standing_eye_height_metres": 1.62,
+    "horizontal_head_margin_metres": [
+      0.08,
+      0.05
+    ],
+    "interpretation": "Physically supported seating capacity and measured first-hit sightlines to the relocated chancel altar."
+  },
+  "aperture_verification": {
+    "wall_rays": 684,
+    "intended_changed_rays": 80,
+    "identical_floor_bearings": 228,
+    "unaffected_outerwall_record_preservation": true,
+    "single_changed_portal": 1632
+  },
+  "minimum_tested_design": {
+    "width_metres": 4.0,
+    "short_first_rows": true,
+    "archived_high_back_top_metres": 1.305,
+    "new_back_top_metres": 1.18,
+    "narrowing_control": "3.90 m yields all nominal rays but fails head-motion checks at two occupied positions",
+    "archived_height_control": "4.40 m with original tall backs yields 12 of 40 seated views even with centered altar and wider aperture"
+  },
+  "captures": [
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/nave-original.png",
+      "sha256": "7111cc9feee185302a8e85d906ccafbefd5a539b14bd50c99d192da2848a1d1d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/nave-fitted.png",
+      "sha256": "c3cd5a1d105633289ce98dae11b170a8551761bdd8a2e2390676b21bc4c87aad"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/portal-original.png",
+      "sha256": "06501d90f8ef661b53645c0a5b9aa77621fcc0466ffe1eb1b85a91b0e3bb74e8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/portal-fitted.png",
+      "sha256": "4abc7bf0f6da3634f41cd95211e37f4a3b258e32b103f801c0e1ec144f39e3f7"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-original.png",
+      "sha256": "db00a74646b43ac540f9a43071a72e092452e1f6a9583f7f72ea4560fc0bd100"
+    },
+    {
+      "path": "development/levels/rebuild/captures/parish-nave-fit-pass/exterior-fitted.png",
+      "sha256": "db00a74646b43ac540f9a43071a72e092452e1f6a9583f7f72ea4560fc0bd100"
+    }
+  ],
+  "standard_windows_package": {
+    "jar_sha256": "90c791c8a2d7f3a73676c75d5de30c58572c2fbe17b448a1037a72d759568f93",
+    "selection_property": "beckenburg.review.parishNaveFurnishings",
+    "standard_fitted_revision": "d8c23f47aa18c4cbbe4a61924c699f2e5f51b5c1c2c791efbc7541ac0d866245-4e862ca4e13d5ac6",
+    "standard_scene_revision": "d8c23f47aa18c4cbbe4a61924c699f2e5f51b5c1c2c791efbc7541ac0d866245",
+    "selection_check": "PASS The named nave revision loads from the archive and respects legacy dispatch and the previous chapel revision",
+    "package_entries_sha256": {
+      "org/beckenburg/sites/church/fitted-approaches.glb": "e8dcdfdba4b791fd99d870eb4293d68e5efb917efa166916290618152dead98f",
+      "org/beckenburg/sites/church/fitted-approaches.hcs2": "f9514ce4f84ff3df798b870ac61161e6cc7d2d663d5fe4f2ba5d1e38ad900f82",
+      "org/beckenburg/sites/church/runtime-input.tsv": "56e1e202a21bf0e7a14ab14bbeca0c9229d5b6e8a1a434202d9cdb37160f0439",
+      "org/beckenburg/sites/church/door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+      "org/beckenburg/sites/church/electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "org/beckenburg/sites/church/source-hashes.tsv": "b14c688689b068bcd3e900e2180dcd0e27d97551dc93867b4d1c22ff0b947eec",
+      "org/beckenburg/sites/church/vestry/parish-vestry-fit.glb": "c8b3f937d0848f0a6505356912b6f7c64b0f128685bec55f4cd22d04297ca596",
+      "org/beckenburg/sites/church/vestry/parish-vestry-fit.hcs2": "c7e41d7b3c0ad5d34dad8815087938849aaf9223e262d56a38a0df6f151eee8d",
+      "org/beckenburg/sites/church/vestry/source-hashes.tsv": "682b4f509a5d52fd79c0ead7c606f1236198f8657bb2f52dbba0c9bbe48e5fcb",
+      "org/beckenburg/sites/church/chapel/parish-chapel-fit.glb": "8c86e9c9e63ccb8d76dba8c6aa4a2666f288ea5b62941abd3f43cbcf89c742df",
+      "org/beckenburg/sites/church/chapel/parish-chapel-fit.hcs2": "d852075f5344192887ee5acdf2967bb2a1c3333ebb86b1e862203ecbcfe1a822",
+      "org/beckenburg/sites/church/chapel/source-hashes.tsv": "96b78dfedd94f6d8176acd00529e783aecf7b137b317f2a7df4de9aa1c8a85ea",
+      "org/beckenburg/sites/church/nave/parish-nave-fit.glb": "5a73a62056487e60688e6ec25389123aa4fa98fb1f9224ec962c31adfdc360f8",
+      "org/beckenburg/sites/church/nave/parish-nave-fit.hcs2": "13196b69b3d291ee0cbc71dace155c1dd4f2ca80635841321c36ebe3660fcdce",
+      "org/beckenburg/sites/church/nave/runtime-input.tsv": "ac5ad7953c07f71a3d38fff0003e5f3f2aafade440c72d5f0445b5fdaf40b55e",
+      "org/beckenburg/sites/church/nave/source-hashes.tsv": "ae2c2d24f7291915d93c27d1fa707b2b33f6cd25c89445116754ed347514cfc1"
+    },
+    "checks_passed": 7,
+    "matched_capture_count": 6,
+    "archive_only": true,
+    "verified_scene_revision_from_signed_geometry_and_retained_vaults": true
+  }
+}

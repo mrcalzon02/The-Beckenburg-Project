@@ -110,8 +110,13 @@ public final class CampaignStoryProgressionTest {
                 "Story seed, victories, replay income and archives remain intact on disk");
             List<SiteCatalog.Location> laterBuilt=List.of(SiteCatalog.Location.MANSION,
                 SiteCatalog.Location.PRISON,SiteCatalog.Location.ASYLUM,SiteCatalog.Location.ACADEMY,
-                SiteCatalog.Location.COLLEGE,SiteCatalog.Location.CHURCH);
-            Set<String> dispatchedSources=new HashSet<>();
+                SiteCatalog.Location.COLLEGE,SiteCatalog.Location.CHURCH,SiteCatalog.Location.BLACKPINE,
+                SiteCatalog.Location.HOLLOW_CREEK,SiteCatalog.Location.RED_MESA,SiteCatalog.Location.LOOKOUT,
+                SiteCatalog.Location.MINE,SiteCatalog.Location.WHARF,SiteCatalog.Location.CEMETERY,
+                SiteCatalog.Location.NORTHWATCH,SiteCatalog.Location.BLACKWATER,SiteCatalog.Location.MONASTERY,
+                SiteCatalog.Location.MOURNING_MARSH,SiteCatalog.Location.GALLOWS,SiteCatalog.Location.GREYWATER);
+            Set<String> dispatchedSources=new HashSet<>(List.of(successful.map().level().id(),
+                schoolRound.map().level().id(),farmRound.map().level().id()));
             for(int offset=0;offset<laterBuilt.size();offset++){
                 int ordinal=offset+3;
                 blocked=false;
@@ -136,14 +141,10 @@ public final class CampaignStoryProgressionTest {
                     "Later victory, archive and seed survive restart: "+ordinal);
                 persisted=reloaded;
             }
-            check(persisted.storyCheckpoint()==9,"All nine current built-ins have real victory gates");
-            for(int ordinal=9;ordinal<CampaignStory.LENGTH;ordinal++){
-                check(!CampaignStory.chapter(pinned,ordinal).built(),
-                    "Unintegrated destination remains unavailable: "+ordinal);
-                blocked=false;
-                try{persisted.dispatchStory(ordinal);}catch(IllegalArgumentException unavailable){blocked=true;}
-                check(blocked,"An unfinished destination cannot silently use another map: "+ordinal);
-            }
+            check(persisted.storyCheckpoint()==CampaignStory.LENGTH
+                &&dispatchedSources.size()==CampaignStory.LENGTH
+                &&!persisted.chapterUnlocked(CampaignStory.LENGTH),
+                "Every saved chapter has its own source and victory gate, with no extra campaign stage");
             ProfileStore multiplayer=new ProfileStore(network);
             multiplayer.addNetworkPayout(UUID.randomUUID(),4000,50);
             check(multiplayer.currency()==4000&&persisted.currency()!=4000,
@@ -153,7 +154,7 @@ public final class CampaignStoryProgressionTest {
             check(ProfileStore.multiplayerPath().equals(ProfileStore.defaultPath()
                 .resolveSibling("multiplayer.properties")),
                 "Production LAN payouts use a different profile filename");
-            System.out.println("PASS 22-chapter seeded campaign, nine actual map victory gates, unfinished destination locks, persisted replay rewards and separate LAN wallet");
+            System.out.println("PASS 22-chapter seeded campaign, 22 actual map victory gates, persisted replay rewards and separate LAN wallet");
         }finally{
             Files.deleteIfExists(file);Files.deleteIfExists(network);
             Files.deleteIfExists(directory);

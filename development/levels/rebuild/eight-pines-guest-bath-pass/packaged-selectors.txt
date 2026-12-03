@@ -1,0 +1,21 @@
+PASS ordinary
+PASS only this override beckenburg.review.eightPinesBaseline
+PASS only this override beckenburg.review.eightPinesLaundry
+PASS only this override beckenburg.review.eightPinesRoadhead
+PASS only this override beckenburg.review.eightPinesEastVerge
+PASS only this override beckenburg.review.eightPinesNorthRidge
+PASS only this override beckenburg.review.eightPinesCornerReturns
+PASS only this override beckenburg.review.eightPinesWestArrival
+PASS only this override beckenburg.review.eightPinesTownRoad
+PASS including preceding overrides beckenburg.review.eightPinesBaseline
+PASS including preceding overrides beckenburg.review.eightPinesLaundry
+PASS including preceding overrides beckenburg.review.eightPinesRoadhead
+PASS including preceding overrides beckenburg.review.eightPinesEastVerge
+PASS including preceding overrides beckenburg.review.eightPinesNorthRidge
+PASS including preceding overrides beckenburg.review.eightPinesCornerReturns
+PASS including preceding overrides beckenburg.review.eightPinesWestArrival
+PASS including preceding overrides beckenburg.review.eightPinesTownRoad
+PASS ordinary after clearing overrides
+PASS Guest Bath review
+PASS Guest Bath and Town Road review
+PASS Ordinary after Guest Bath review

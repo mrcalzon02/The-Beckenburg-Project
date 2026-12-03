@@ -1,0 +1,24 @@
+{
+  "parent_runtime_archive_sha256": "bb874eb7cb02dd6570ffeb7216d9e82a30b9ce648ec876222b7c74acd455112f",
+  "windows_archive_sha256": "aea23f084662af6b85f79ed35734766f2b4598ee52cc426f05f7a5b6d52b84a8",
+  "windows_archive_bytes": 594019778,
+  "unchanged_site_resources": 295,
+  "ordinary_revision": "449c31ca20f8cc641ef808b356144deeb2c21976607edf6b95187310fa837711-38616998adde8fae",
+  "active_gallows_resources": {
+    "org/beckenburg/sites/wld-12/roadhead/door-schedule.tsv": "30a07bda149d1ad338cc43e82b03cbf0c3472e3f392ba3ad0ea49040a510445c",
+    "org/beckenburg/sites/wld-12/roadhead/railway-arrival-closure.glb": "b413b66272d57bbfce3515ed10fc234e6b0486d25ef4a2d9cc124cec94a38d60",
+    "org/beckenburg/sites/wld-12/roadhead/railway-arrival-closure.hcs2": "1e4b55c88bab48bb0fa07f1f6c57d4025ca44f1f58667325aa4fb18acc59b250",
+    "org/beckenburg/sites/wld-12/roadhead/runtime-input.tsv": "68ea66709b6e2ab70c633d6eb4025fe56e7923991ed4b9d91d0894b273abdfd3",
+    "org/beckenburg/sites/wld-12/roadhead/source-hashes.tsv": "ebcf5c4c959df28cb8cab8f36aeb2804eda18d74621e7e5a85fb64ba6ccc7d75"
+  },
+  "unchanged_software_captures": {
+    "before-grille-continuation.png": "423b1668195d13cc5aee30af63ca981a69e6f9ecc736b5ddbaec882b953f4788",
+    "before-road-gate.png": "816e07e4a917bd6b9ace59a652ee3441e6189ea81d739b8c2ce79a31c567a142",
+    "before-van-road.png": "038c6292ce4cf40d2e1984a5c084ef5b92ce5bec0eeabe5ddc06db6149acd031",
+    "before-west-return.png": "1859dde1d6f96c8fe5599dd2503fe652b13aebfcd7dd6f23f1ad72ace260f8b2",
+    "fitted-grille-continuation.png": "47eaa7958eb6969ac6cfc85a214a725d4962d28c07e903942676aa8df273382d",
+    "fitted-road-gate.png": "b0b54bdcb4da9e06bc724dbe1a7e9bbc5ec8969b1a601273c8bf0c5cf90aaa9e",
+    "fitted-van-road.png": "2a0386161fb6c481bf495d76e5039c89994a3ee33cdbb8efea9c830de1c98aaf",
+    "fitted-west-return.png": "a329522210a892ab07c57f561816d515c749fccd4747c1cd78f8d9b16a69f78d"
+  }
+}

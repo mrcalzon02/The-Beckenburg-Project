@@ -7,7 +7,8 @@ public final class MissionSites {
         public SiteCatalog.Location location(){try{return SiteCatalog.Location.valueOf(switch(id){case "WLD-01" -> "BLACKPINE"; case "WLD-02" -> "HOLLOW_CREEK"; case "WLD-03" -> "RED_MESA"; case "WLD-04" -> "LOOKOUT"; case "WLD-05" -> "MINE"; case "WLD-06" -> "WHARF"; case "WLD-07" -> "CEMETERY"; case "WLD-07-MORTUARY" -> "MORTUARY"; case "WLD-08" -> "NORTHWATCH"; case "WLD-09" -> "BLACKWATER"; case "WLD-10" -> "MONASTERY"; case "WLD-11" -> "MOURNING_MARSH"; case "WLD-12" -> "GALLOWS"; case "WLD-13" -> "GREYWATER"; case "WLD-14" -> "MORROW"; case "WLD-15" -> "ELARA"; case "WLD-16" -> "PINES"; case "WLD-17" -> "SEACLIFF"; case "WLD-18" -> "CINDER"; default -> id;});}catch(IllegalArgumentException planned){return null;}}
         public boolean headquarters(){return id.equals("CASTLE");}
         public boolean playable(){var site=location();return site!=null&&site.playable();}
-        public String status(){return headquarters()?"HEADQUARTERS / NO INVESTIGATION":playable()?"AVAILABLE":"IN DEVELOPMENT / NOT DISPATCHABLE";}
+        boolean listed(){var site=location();return site!=null&&site.listed();}
+        public String status(){return headquarters()?"HEADQUARTERS / NO INVESTIGATION":listed()?"AVAILABLE":"IN DEVELOPMENT / NOT DISPATCHABLE";}
         @Override public String toString(){return title;}
     }
     private static final List<Entry> ALL=List.of(

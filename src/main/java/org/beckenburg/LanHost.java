@@ -119,6 +119,7 @@ public final class LanHost implements AutoCloseable {
     private final long[] hunterSequences=new long[HUNTERS];
     private final HouseMap map;
     private final HouseEncounter houseEncounter;
+    private final PinesRegisterEncounter pinesRegister;
     private final RoomLighting lights=new RoomLighting();
     private final AmbientSanity ambientSanity=new AmbientSanity();
     private final LanWorld world;
@@ -309,6 +310,7 @@ public final class LanHost implements AutoCloseable {
         if(map.site()!=site)throw new IllegalArgumentException("Authored site mismatch");
         world=new LanWorld(map);
         houseEncounter=new HouseEncounter(map);
+        pinesRegister=new PinesRegisterEncounter(map);
         ghostPose=new LanGhostSpatial(map,anchor);
         if(!map.valid()||!RitualSites.valid(map))
             throw new IllegalArgumentException("unplayable authored investigation site");
@@ -661,6 +663,7 @@ public final class LanHost implements AutoCloseable {
             if(peer!=null)peer.outbound.stop();
             if(peer!=null) synchronized(mutex){
                 if(seats[peer.slot]==peer){
+                    pinesRegister.readerDisconnected(peer.slot);
                     seats[peer.slot]=null;
                     if(voice!=null)voice.unregister(peer.slot);
                     if(peer.slot==GHOST_SEAT&&(peer.intentionalLeave||!running))ghostLobbyLook=null;
@@ -1050,7 +1053,10 @@ public final class LanHost implements AutoCloseable {
                                 useMedicine(peer,kind,medicine);reply(peer,supplies[peer.slot].frame());broadcastProgress();
                             }else throw new IllegalArgumentException("deploy salt from K field actions or the held salt pouch");
                         }
-                        case INTERFACE -> reply(peer,"INTERACTED|INTERFACE|"+target.id());
+                        case INTERFACE -> {
+                            reply(peer,"INTERACTED|INTERFACE|"+target.id());
+                            pinesRegister.acceptedStory(tick,target,observer);
+                        }
                         case SWITCH -> {lights.toggle(Integer.parseInt(target.id()));notifyAllPeers("LIGHTS|"+lights.snapshot()+"|"+(lights.breaker()?1:0));}
                         case GENERATOR -> {if(!map.hasGenerator())throw new IllegalArgumentException("No remote generator");lights.setSourceRunning(!lights.sourceRunning());map.fixtures().power(lights.supplied());notifyAllPeers("SOURCE|"+(lights.sourceRunning()?1:0));}
                         case BREAKER -> {lights.setBreaker(!lights.breaker());map.fixtures().power(lights.supplied());notifyAllPeers("LIGHTS|"+lights.snapshot()+"|"+(lights.breaker()?1:0));}
@@ -2984,12 +2990,24 @@ public final class LanHost implements AutoCloseable {
         broadcastProgress();
     }
     private static String safeReason(String s){return s==null?"invalid command":s.replaceAll("[^A-Za-z0-9 ._-]","").substring(0,Math.min(85,s.replaceAll("[^A-Za-z0-9 ._-]","").length()));}
+    private void publishLocationSoundToHunters(int room,double x,double y,double z,LanSound.Cue source){
+        for(int seat=0;seat<HUNTERS;seat++){
+            Peer listener=seats[seat];
+            if(listener==null||!listener.worldMode||!mission.alive(seat))continue;
+            var cue=LanSound.project(map,world.body(seat),room,x,y,z,source,tick);
+            if(cue!=null)reply(listener,cue.frame());
+        }
+    }
+
     private void tickSafely(){if(closed)return;
         long queuedAt=hostLockTelemetry.enabled()?System.nanoTime():0;
         synchronized(mutex){
             long enteredAt=queuedAt==0?0:System.nanoTime();
             try{
-        if(!running){if(everStarted)houseEncounter.cancel();return;}
+        if(!running){
+            if(everStarted){houseEncounter.cancel();pinesRegister.cancel();}
+            return;
+        }
         long tickTime=aiDiagnostics.begin();
         try{tick++;
             mission.advanceClassClock(tick);
@@ -3029,15 +3047,15 @@ public final class LanHost implements AutoCloseable {
             var encounterObservers=clutterObservers().stream().filter(o->seats[o.seat()]!=null&&seats[o.seat()].worldMode).toList();
             var locationSound=houseEncounter.advance(tick,encounterObservers);
             if(locationSound!=null){
-                for(int seat=0;seat<HUNTERS;seat++)if(seats[seat]!=null&&seats[seat].worldMode&&mission.alive(seat)){
-                    var cue=LanSound.project(map,world.body(seat),locationSound.room(),locationSound.x(),locationSound.y(),locationSound.z(),locationSound.cue(),tick);
-                    if(cue!=null)reply(seats[seat],cue.frame());
-                }
+                publishLocationSoundToHunters(locationSound.room(),locationSound.x(),locationSound.y(),locationSound.z(),locationSound.cue());
                 Peer spirit=seats[GHOST_SEAT];if(spirit!=null&&spirit.ghostWorldMode){var p=ghostPose.pose();
                     var cue=LanSound.project(map,new LanWorld.Body(p.x(),p.y(),p.z(),0,p.room()),locationSound.room(),locationSound.x(),locationSound.y(),locationSound.z(),locationSound.cue(),tick);
                     if(cue!=null)reply(spirit,cue.frame());
                 }
             }
+            var registerSound=pinesRegister.advance(tick,encounterObservers);
+            if(registerSound!=null)
+                publishLocationSoundToHunters(registerSound.room(),registerSound.x(),registerSound.y(),registerSound.z(),registerSound.cue());
             broadcastClutter();
             ghostPose.advanceStamina(tick);
             if(frenzy.advance(tick)){
@@ -3596,7 +3614,7 @@ public final class LanHost implements AutoCloseable {
                 aiDiagnosticsCsv());
         for(var bot:campaignBots)bot.close();campaignBots.clear();closed=true;if(voice!=null)voice.close();try{listener.close();}catch(IOException ignored){}
         for(Socket s:transports)try{s.close();}catch(IOException ignored){}
-        synchronized(mutex){houseEncounter.cancel();for(Peer peer:seats)if(peer!=null){try{peer.socket.close();}catch(IOException ignored){}}}
+        synchronized(mutex){houseEncounter.cancel();pinesRegister.cancel();for(Peer peer:seats)if(peer!=null){try{peer.socket.close();}catch(IOException ignored){}}}
         clock.shutdownNow();workers.shutdownNow();
     }
     private static final class Reservation {

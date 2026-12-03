@@ -1,0 +1,98 @@
+ROUTE	L04	27.0	0	49.0
+ROUTE	L04	32	0	47
+ROUTE	L04	34.0	0	47.0
+ROUTE	L47	20.5	3.6	31.0
+ROUTE	L47	20.5	3.6	16.5
+ROUTE	L47	19	3.6	16.5
+ROUTE	L47	13.0	3.6	16.5
+ROUTE	L48	13	3.6	16.5
+ROUTE	L48	10	3.6	15.12
+ROUTE	L48	10	3.6	14
+ROUTE	L48	10	3.6	11.5
+ROUTE	L49	13.0	3.6	16.5
+ROUTE	L49	16	3.6	14
+ROUTE	L49	16.0	3.6	11.5
+ROUTE	L58	43.5	3.6	37.0
+ROUTE	L58	45	3.6	38
+ROUTE	L58	51.0	3.6	38.5
+ROUTE	L64	33.5	3.6	17.5
+ROUTE	L64	35	3.6	17.15
+ROUTE	L64	35	3.6	16
+ROUTE	L64	35	3.6	14.8
+ROUTE	L64	37	3.6	10
+ROUTE	visitor toilet: bowl rim	34	0	47
+ROUTE	visitor toilet: bowl rim	34.5	0	46.8
+ROUTE	visitor basin: faucet	34	0	47
+ROUTE	visitor basin: faucet	35.13	0	47.59
+ROUTE	student west toilet: bowl rim	10	3.6	11.5
+ROUTE	student west toilet: bowl rim	8.44	3.6	11.5
+ROUTE	student west toilet: bowl rim	8.44	3.6	10.86
+ROUTE	student east toilet: bowl rim	10	3.6	11.5
+ROUTE	student east toilet: bowl rim	11.56	3.6	11.5
+ROUTE	student east toilet: bowl rim	11.56	3.6	10.86
+ROUTE	student double wash trough: north tap	10	3.6	11.5
+ROUTE	student double wash trough: north tap	8.7	3.6	11.5
+ROUTE	student double wash trough: north tap	8.7	3.6	12.04
+ROUTE	student double wash trough: south tap	10	3.6	11.5
+ROUTE	student double wash trough: south tap	8.7	3.6	11.5
+ROUTE	student double wash trough: south tap	8.7	3.6	12.92
+ROUTE	student west lockers: door pull	13	3.6	16.5
+ROUTE	student west lockers: door pull	8.62	3.6	17.38
+ROUTE	student east lockers: door pull	13	3.6	16.5
+ROUTE	student east lockers: door pull	14.72	3.6	17.38
+ROUTE	student west shower: mixer handle	16	3.6	11.5
+ROUTE	student west shower: mixer handle	14.67	3.6	10.62
+ROUTE	student east shower: mixer handle	16	3.6	11.5
+ROUTE	student east shower: mixer handle	17.63	3.6	10.62
+ROUTE	study north reference shelves: book spines	51	3.6	38.5
+ROUTE	study north reference shelves: book spines	55.46	3.6	38.5
+ROUTE	study north reference shelves: book spines	55.46	3.6	35.25
+ROUTE	study south reference shelves: book spines	51	3.6	38.5
+ROUTE	study south reference shelves: book spines	55.46	3.6	38.5
+ROUTE	study south reference shelves: book spines	55.46	3.6	42.75
+ROUTE	dormitory west bunk: third ladder rung	37	3.6	10
+ROUTE	dormitory west bunk: third ladder rung	37	3.6	7.23
+ROUTE	dormitory east bunk: third ladder rung	37	3.6	10
+ROUTE	dormitory east bunk: third ladder rung	37	3.6	7.47
+ROUTE	study station 1 desk: writing edge	51	3.6	38.5
+ROUTE	study station 1 desk: writing edge	48.89	3.6	38.5
+ROUTE	study station 1 desk: writing edge	48.89	3.6	34.8
+ROUTE	study station 2 desk: writing edge	51	3.6	38.5
+ROUTE	study station 2 desk: writing edge	54.190000000000005	3.6	38.5
+ROUTE	study station 2 desk: writing edge	54.190000000000005	3.6	34.8
+ROUTE	study station 3 desk: writing edge	51	3.6	38.5
+ROUTE	study station 3 desk: writing edge	48.89	3.6	38.5
+ROUTE	study station 3 desk: writing edge	48.89	3.6	42.3
+ROUTE	study station 4 desk: writing edge	51	3.6	38.5
+ROUTE	study station 4 desk: writing edge	54.190000000000005	3.6	38.5
+ROUTE	study station 4 desk: writing edge	54.190000000000005	3.6	42.3
+ROUTE	study station 1 approach	51	3.6	38.5
+ROUTE	study station 1 approach	48.89	3.6	38.5
+ROUTE	study station 1 approach	48.89	3.6	35.29
+ROUTE	study station 2 approach	51	3.6	38.5
+ROUTE	study station 2 approach	54.190000000000005	3.6	38.5
+ROUTE	study station 2 approach	54.190000000000005	3.6	35.29
+ROUTE	study station 3 approach	51	3.6	38.5
+ROUTE	study station 3 approach	48.89	3.6	38.5
+ROUTE	study station 3 approach	48.89	3.6	42.79
+ROUTE	study station 4 approach	51	3.6	38.5
+ROUTE	study station 4 approach	54.190000000000005	3.6	38.5
+ROUTE	study station 4 approach	54.190000000000005	3.6	42.79
+FACE	visitor toilet	bowl rim	visitor-wc	34.5	0	46.8	0	1	34.5	0.455	46.081524
+FACE	visitor basin	faucet	visitor-wc	35.13	0	47.59	0	-1	35.130001	1.12	48.560768
+FACE	student west toilet	bowl rim	student-wc	8.44	3.6	10.86	0	1	8.44	4.055	10.081522
+FACE	student east toilet	bowl rim	student-wc	11.56	3.6	10.86	0	1	11.56	4.055	10.081522
+FACE	student double wash trough	north tap	student-wc	8.7	3.6	12.04	1	0	7.48	4.74	12.04
+FACE	student double wash trough	south tap	student-wc	8.7	3.6	12.92	1	0	7.48	4.74	12.92
+FACE	student west lockers	door pull	student-change	8.62	3.6	17.38	0	-1	8.62	4.73	18.21875
+FACE	student east lockers	door pull	student-change	14.72	3.6	17.38	0	-1	14.72	4.73	18.21875
+FACE	student west shower	mixer handle	student-shower	14.67	3.6	10.62	0	1	14.67	4.26	9.368282
+FACE	student east shower	mixer handle	student-shower	17.63	3.6	10.62	0	1	17.629999	4.26	9.368283
+FACE	study north reference shelves	book spines	study	55.46	3.6	35.25	-1	0	56.297501	4.55	35.25
+FACE	study south reference shelves	book spines	study	55.46	3.6	42.75	-1	0	56.297501	4.55	42.75
+FACE	dormitory west bunk	third ladder rung	dorm-3	37	3.6	7.23	1	0	36.445	4.625	7.23
+FACE	dormitory east bunk	third ladder rung	dorm-3	37	3.6	7.47	-1	0	37.555	4.625	7.47
+FACE	study station 1 desk	writing edge	study	48.89	3.6	34.8	1	0	48.448002	4.32	34.799999
+FACE	study station 2 desk	writing edge	study	54.190000000000005	3.6	34.8	1	0	53.748001	4.32	34.799999
+FACE	study station 3 desk	writing edge	study	48.89	3.6	42.3	1	0	48.448002	4.32	42.299999
+FACE	study station 4 desk	writing edge	study	54.190000000000005	3.6	42.3	1	0	53.748001	4.32	42.299999

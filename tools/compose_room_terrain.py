@@ -14,16 +14,8 @@ from build_roster_foundations import prism,material,route_void
 from check_roster_foundations import tree
 from build_roster_decks import difference,area
 from append_static_glb import append
+from native_collision_packet import split_native
 BASE=ROOT/'development/levels/rebuild';OUT=BASE/'terrain-occupancy-pass';CAP=BASE/'captures/room-terrain-batch'
-
-
-def split_native(path):
-    raw=path.read_bytes();magic,count,total=struct.unpack_from('>III',raw);assert magic==0x48435332;cursor=12;parts=[]
-    for i in range(count):
-        start=cursor;n=struct.unpack_from('>H',raw,cursor)[0];cursor+=2;name=raw[cursor:cursor+n].decode();cursor+=n;closed,size=struct.unpack_from('>BI',raw,cursor);cursor+=5+37*size
-        parts.append((name,size,raw[start:cursor]))
-    assert cursor==len(raw) and sum(p[1] for p in parts)==total
-    return parts
 
 
 def main():

@@ -1,0 +1,624 @@
+{
+  "signed_living": {
+    "motor-lodge-manager-living.glb": "f3e00f91b692ca2235cf01f0bb9c52f2cc36b3232039d8274a85f16881a537ad",
+    "motor-lodge-manager-living.hcs2": "9e1695a700e64414eddb930509b29790e2c14586144adfe68b974d2462d70a8e",
+    "runtime-input.tsv": "23fa30728a98f15c1d549642f791cf3ab1affd13bd292869238b514e09b8134b",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "ceiling_glb_and_hcs_cut": [
+    [
+      39.57,
+      39.910000000000004,
+      48.73,
+      49.07
+    ],
+    [
+      2.84,
+      3.0
+    ]
+  ],
+  "retained_original_collision_records": 475,
+  "replacement_cap_flags": {
+    "6": 28,
+    "7": 12
+  },
+  "stock_boiler_triangles": {
+    "render": 1452,
+    "body_optical": 1420
+  },
+  "additional_hcs_triangles": {
+    "Eight Pines plant worn modern boiler 01": 1420,
+    "Eight Pines plant red riser and drop": 164,
+    "Eight Pines plant red wall anchors and floor flange": 84,
+    "Eight Pines plant blue riser and drop": 164,
+    "Eight Pines plant blue wall anchors and floor flange": 84,
+    "Eight Pines plant steel flue duct": 128,
+    "Eight Pines plant sealed roof flashing": 384,
+    "Eight Pines plant rain hood and stays": 144
+  },
+  "roof_optical_probes": [
+    {
+      "x_z": [
+        39.25,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.25,
+        48.732
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.25,
+        48.77
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.25,
+        48.9
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.25,
+        49.03
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.25,
+        49.068
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.25,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.544,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.544,
+        48.732
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.544,
+        48.77
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.544,
+        48.9
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.544,
+        49.03
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.544,
+        49.068
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.544,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.572,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.572,
+        48.732
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.572,
+        48.77
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.572,
+        48.9
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.572,
+        49.03
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.572,
+        49.068
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.572,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.6,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.6,
+        48.732
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.6,
+        48.77
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.6,
+        48.9
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.6,
+        49.03
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.6,
+        49.068
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.6,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.74,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.74,
+        48.732
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.74,
+        48.77
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant steel flue duct"
+    },
+    {
+      "x_z": [
+        39.74,
+        48.9
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant rain hood and stays"
+    },
+    {
+      "x_z": [
+        39.74,
+        49.03
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant steel flue duct"
+    },
+    {
+      "x_z": [
+        39.74,
+        49.068
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.74,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.88,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.88,
+        48.732
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.88,
+        48.77
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.88,
+        48.9
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.88,
+        49.03
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.88,
+        49.068
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.88,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.908,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.908,
+        48.732
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.908,
+        48.77
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.908,
+        48.9
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.908,
+        49.03
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.908,
+        49.068
+      ],
+      "inside_opening": true,
+      "ceiling_blocks": false,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.908,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.935,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        39.935,
+        48.732
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.935,
+        48.77
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.935,
+        48.9
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.935,
+        49.03
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.935,
+        49.068
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "Eight Pines plant sealed roof flashing"
+    },
+    {
+      "x_z": [
+        39.935,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        42.5,
+        48.64
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        42.5,
+        48.732
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        42.5,
+        48.77
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        42.5,
+        48.9
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        42.5,
+        49.03
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        42.5,
+        49.068
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    },
+    {
+      "x_z": [
+        42.5,
+        49.166
+      ],
+      "inside_opening": false,
+      "ceiling_blocks": true,
+      "fitted_closure": "roof"
+    }
+  ],
+  "flashing_coverage": {
+    "outside_bore_inside_cut_filled_section_samples": 1236,
+    "sections_y": [
+      2.861,
+      2.919,
+      2.981
+    ],
+    "inside_bore_clear_samples": 9,
+    "only_flashing_and_duct_in_short_rays": true,
+    "direct_bore_covered_by_hollow_rain_gap_hood": true
+  },
+  "signed_wall_inner_x": 39.2400016784668,
+  "image_count": 64,
+  "glb_bytes": 14919856,
+  "glb_sha256": "02b192c8975c19f736ca17880635a74cbd01bc5e34af2163f538bef1052563de",
+  "hcs_sha256": "12e0452c521aa4f9b7341c8d0cd01596c81bddd2a971f4e753e0a09817f863bb"
+}

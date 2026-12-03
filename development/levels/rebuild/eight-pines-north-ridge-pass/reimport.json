@@ -1,0 +1,123 @@
+{
+  "native_terrain_triangle_agreement": 8780,
+  "north_ridge_textured_triangles": 2793,
+  "terrain_material": "Beckenburg site finish / Eight Pines / north ridge turf and pale scree",
+  "north_ridge_albedo_dimensions": [
+    2048,
+    640
+  ],
+  "rooted_plant_count": 15,
+  "plant_contacts": [
+    {
+      "node": "Eight Pines north ridge pine_refined_a 01",
+      "asset": "level_camp_pine_refined_a",
+      "ground_y": 2.542534,
+      "bottom_y": 2.442535,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_a 02",
+      "asset": "level_camp_pine_refined_a",
+      "ground_y": 2.620346,
+      "bottom_y": 2.520347,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_a 03",
+      "asset": "level_camp_pine_refined_a",
+      "ground_y": 2.613884,
+      "bottom_y": 2.513877,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_a 04",
+      "asset": "level_camp_pine_refined_a",
+      "ground_y": 3.120758,
+      "bottom_y": 3.020759,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 01",
+      "asset": "level_camp_pine_refined_b",
+      "ground_y": 2.098938,
+      "bottom_y": 1.998927,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 02",
+      "asset": "level_camp_pine_refined_b",
+      "ground_y": 2.883713,
+      "bottom_y": 2.783715,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 03",
+      "asset": "level_camp_pine_refined_b",
+      "ground_y": 2.040886,
+      "bottom_y": 1.940903,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge pine_refined_b 04",
+      "asset": "level_camp_pine_refined_b",
+      "ground_y": 2.738564,
+      "bottom_y": 2.638563,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 01",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 2.315643,
+      "bottom_y": 2.270642,
+      "low_contact_vertices": 221
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 02",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 2.243752,
+      "bottom_y": 2.198755,
+      "low_contact_vertices": 213
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 03",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 2.509346,
+      "bottom_y": 2.464357,
+      "low_contact_vertices": 221
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 04",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 2.388138,
+      "bottom_y": 2.343134,
+      "low_contact_vertices": 211
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 05",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 2.313629,
+      "bottom_y": 2.268631,
+      "low_contact_vertices": 227
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 06",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 2.585022,
+      "bottom_y": 2.540024,
+      "low_contact_vertices": 205
+    },
+    {
+      "node": "Eight Pines north ridge fern_refined 07",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 2.846893,
+      "bottom_y": 2.801896,
+      "low_contact_vertices": 197
+    }
+  ],
+  "signed": {
+    "motor-lodge-north-ridge.glb": "db43b1b6f87746dd7dd208e772decd7461dbe4e99e4e9c489be1f62a252bc2e4",
+    "motor-lodge-north-ridge.hcs2": "b3fecbfdc3d312ae9d8878e379edabe8913929502b8edfdbeb5202b98023d6f3",
+    "runtime-input.tsv": "d7909ef85099a396308e6d10d5522393602eb89fce0657b6440db0b8e1de3842",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  }
+}

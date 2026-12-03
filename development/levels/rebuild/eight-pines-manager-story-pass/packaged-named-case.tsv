@@ -1,0 +1,31 @@
+check	result
+named_revision	e7a24ac90d4c57cbd60e93369801ebc22ba081b8e58e103b1e94efb6d1955f42-e6224c03b31e96e7
+collision_sha256	41c438f82c533ac85a9c8a32bab954af998409532bad69a017efc4edf7a28071
+review_selector	beckenburg.review.eightPinesManagerStory
+town_road_gate	PASS Walked the east van flank to the gate. The host blocked a step toward the road, the witness received the hunter on owned ground, and the hunter returned to the apron.
+west_arrival_approach	PASS Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.
+reception_closed_jump_50.35	PASS Sprint-jumped to the closed south reception jamb from Vec[x=18.65, y=0.0, z=50.349]. The host and witness received the same supported outdoor landing Vec[x=17.763, y=0.0, z=50.153].
+reception_closed_jump_50.4	PASS Sprint-jumped to the closed south reception jamb from Vec[x=18.65, y=0.0, z=50.4]. The host and witness received the same supported outdoor landing Vec[x=17.624, y=0.0, z=50.186].
+room1-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+room2-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+room3-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+room4-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+room5-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+room6-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+room7-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+room8-bath	PASS Operated and crossed both real doors while standing, replicated the hunter inside the bathroom with its guest room ownership, and crouch-walked back to the court.
+served_laundry_route	PASS Named map replicated to all three peers. Van, court, east walk and fitted laundry door passed.
+heating_plant_boiler_approach	PASS Walked from the plant aisle to the boiler operating position and returned in both postures, with the supported plant position replicated to the witness.
+west_arrival_plant_power	PASS Entered the plant through its live door (initially source running, breaker tripped), operated the authored generator and breaker, and saw the replicated supply states before returning to the washer.
+washer_standing_and_crouched	PASS Aimed at the new visible working face. Powered start and stop accepted in both postures and replicated to the witness.
+folding_approach	PASS Traversed from washer to open side of the supported folding table.
+housekeeping_shelf_approach	PASS Walked from folding to the mounted linen shelf and returned in both postures. The witness received both supported laundry positions.
+reception_arrival	PASS Returned through the fitted laundry doorway and operated the south reception leaf from the drive.
+manager_kitchen_sink	PASS Aimed at the fitted tap, filled, shut off and drained. The witness received running water 12, shutoff at 36 and a final level of 0 at Vec[x=12.435, y=0.92, z=42.45].
+manager_bath_door_snapshot	PASS Host and witness retained all 21 open door IDs in the same 104-character snapshot payload.
+manager_bath_basin	PASS Aimed at the fitted tap, filled, shut off and drained. The witness received running water 12, shutoff at 36 and a final level of 0 at Vec[x=10.53, y=0.86, z=40.491].
+manager_traveller_register	PASS Both postures could focus the authored mesh. Standing pickup resolved the signed examine cue and the supported tabletop setdown replicated to actor and witness at Vec[x=10.592, y=0.663, z=49.363].
+manager_shift_mug	PASS Both postures could focus the authored mesh. Standing pickup resolved the signed examine cue and the supported tabletop setdown replicated to actor and witness at Vec[x=10.823, y=0.697, z=49.421].
+manager_bath_routes	PASS Opened the fitted manager and bath doors. Entered the bathroom and returned in both postures, with the witness receiving the child space under owner 9. Rejoined reception.
+reception_anchor	PASS The supported Spirit produced observed EMF that replicated to the witness. The host accepted the hypothesis and anchor ward.
+reception_rite	PASS All three peers received ABSOLVED after 1050 configured host ticks. Investigator received 534 credits and 154 XP. Witness received 534 credits and 154 XP.

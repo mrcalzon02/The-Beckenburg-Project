@@ -1,0 +1,76 @@
+{
+  "standard_archive_sha256": "b05c8093fca99572ba698a6baea84869d31adfaecce070bd447e7456a1a01738",
+  "named_selector": "beckenburg.review.parishDetail",
+  "package_resource_variants": {
+    "architecture": [
+      "parish-architecture.glb",
+      "parish-architecture.hcs2",
+      "runtime-input.tsv",
+      "source-hashes.tsv"
+    ],
+    "chapel": [
+      "parish-chapel-fit.glb",
+      "parish-chapel-fit.hcs2",
+      "source-hashes.tsv"
+    ],
+    "detail": [
+      "parish-detail.glb",
+      "parish-detail.hcs2",
+      "runtime-input.tsv",
+      "source-hashes.tsv"
+    ],
+    "native": [
+      "door-schedule.tsv",
+      "electrical-schedule.tsv",
+      "fitted-approaches.glb",
+      "fitted-approaches.hcs2",
+      "runtime-input.tsv",
+      "source-hashes.tsv"
+    ],
+    "nave": [
+      "parish-nave-fit.glb",
+      "parish-nave-fit.hcs2",
+      "runtime-input.tsv",
+      "source-hashes.tsv"
+    ],
+    "vestry": [
+      "parish-vestry-fit.glb",
+      "parish-vestry-fit.hcs2",
+      "source-hashes.tsv"
+    ]
+  },
+  "signed_payload_hashes": {
+    "parish-detail.glb": "6d3349754c0f9ce5f1cfdb0730d39cb57b523c81b20a7c918a0d63588b10d301",
+    "parish-detail.hcs2": "215555e2b80e4c5e95d8f60f28a38f4d18ffea5a991a2395fefc2fb8ff035bf4",
+    "runtime-input.tsv": "3c028a54df16343ee10fd708a223c022d9c2fd5b73cd1791ad9ee96af9eb7cfe",
+    "door-schedule.tsv": "5a35a91b389984ed53a61eb1170ec1a1db1aeba9d382db523614cbc1d4d716f4",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mounted_scene_revision": "cb1b979c8aac3c26e4ab6520820265a2b65c8db704d51246cae71d1b80d0fdae-d6b5a82347fdf957",
+  "captures": {
+    "chapel-interior-fitted.png": {
+      "sha256": "ea3d78cdf769d8f253f393e2b0e0c5c26433b52f3091b0abad6d54782a9889e3",
+      "byte_matches_combined_before_candles": true
+    },
+    "chapel-interior-original.png": {
+      "sha256": "0cdeac8316d608239971f067db7ca6cdf945531785621c9a21268c4508164d78",
+      "byte_matches_combined_before_candles": true
+    },
+    "east-north-fitted.png": {
+      "sha256": "c091bf8f5844d29b00511603887d454e0a26c0f66c81721bf54d43e24289fa82",
+      "byte_matches_combined_before_candles": true
+    },
+    "east-north-original.png": {
+      "sha256": "a8ad4a438db6f7d10cf490428c04afdee2a7d3a0036a651e0f9be5e9652bd914",
+      "byte_matches_combined_before_candles": true
+    },
+    "east-south-fitted.png": {
+      "sha256": "9d72f77532e7de9a88f688d99310ca7e2f4280edcec64cf3f4eb60e4edf28df8",
+      "byte_matches_combined_before_candles": true
+    },
+    "east-south-original.png": {
+      "sha256": "ab9e542f9ebebc19ab97c46809fc53341eebe0de4f6f2012154a9261d52e449e",
+      "byte_matches_combined_before_candles": true
+    }
+  }
+}

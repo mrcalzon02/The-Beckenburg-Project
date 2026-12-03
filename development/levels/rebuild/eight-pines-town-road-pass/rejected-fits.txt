@@ -1,0 +1,19 @@
+Rejected initial grille: continued road hidden from the crouched right van flank. Native rays meet the kickplate.
+No sustained change from near terrain to actual road at View[name=right-flank, x=31.0, z=65.5] crouch=true z=80.0 RoadSight[parentNearTerrain=141, groundedRoad=0, interactiveRoad=0
+
+Rejected intermediate lowered skirt: leaf jump is contained but descending feet catch on the threshold and plate.
+Gate jump failed supported owned landing x=23.5 dx=-0.18 speed=3.1 raw=false Jump[end=Vec[x=23.137300000000106, y=0.05799999999999984, z=73.15740497373778], furthestZ=73.15740497373778, landed=false, leftStaging=false, gateContact=true]
+Gate jump failed supported owned landing x=23.5 dx=-0.18 speed=3.1 raw=true Jump[end=Vec[x=23.137300000000106, y=0.05799999999999984, z=73.15740497373778], furthestZ=73.15740497373778, landed=false, leftStaging=false, gateContact=true]
+
+Rejected west pier approaches: a recessed sill resolves the grille leaves, but an unsupported shoulder still stalls inherited jumps.
+Changed south jump Aim[name=retained-south, x=22.7, z=70.8, dx=6.123233995736766E-17, dz=1.0, terminal=false] Jump[end=Vec[x=22.7, y=-0.013775880307189646, z=72.4120000000003], room=13, leftRoom=false, landed=true, leftmost=22.7] -> Jump[end=Vec[x=22.7, y=0.05800000699999998, z=72.81500000000038], room=13, leftRoom=false, landed=false, leftmost=22.7]
+Changed south jump Aim[name=retained-south, x=22.7, z=70.8, dx=6.123233995736766E-17, dz=1.0, terminal=false] Jump[end=Vec[x=22.7, y=-0.013775880307189646, z=72.4120000000003], room=13, leftRoom=false, landed=true, leftmost=22.7] -> Jump[end=Vec[x=22.7, y=0.05800000699999998, z=72.81500000000038], room=13, leftRoom=false, landed=false, leftmost=22.7]
+
+Rejected first shelf: the last inherited diagonal stops with ground under the centre and a side sample outside the shelf.
+Changed south jump Aim[name=retained-south, x=21.6, z=71.5, dx=0.19866933079506124, dz=0.9800665778412416, terminal=false] Jump[end=Vec[x=22.006477450806813, y=-0.013836997198767105, z=72.38107985347933], room=13, leftRoom=false, landed=true, leftmost=21.6] -> Jump[end=Vec[x=22.000318701552164, y=0.05800000699999998, z=72.83681081217554], room=13, leftRoom=false, landed=false, leftmost=21.6] ground support=Support[y=0.0, grade=0.0, triangle=11537] blockers=[]
+Changed south jump Aim[name=retained-south, x=21.6, z=71.5, dx=0.19866933079506124, dz=0.9800665778412416, terminal=false] Jump[end=Vec[x=22.006477450806813, y=-0.013836997198767105, z=72.38107985347933], room=13, leftRoom=false, landed=true, leftmost=21.6] -> Jump[end=Vec[x=22.000318701552164, y=0.05800000699999998, z=72.83681081217554], room=13, leftRoom=false, landed=false, leftmost=21.6] ground support=Support[y=0.0, grade=0.0, triangle=11537] blockers=[]
+
+Final widened and tapered landing shelf:
+PINES 7c0128ed6c26c270cd368d7162ee179f2193014d0f7b89a4300e7c5761939829-9397893568f4d284 -> c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284
+COLLISION 4d22b87dd2d65f0dd226bf84a075c9a468d8ffe4f179a5f70ad0de768247f1ca -> 9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a
+TOWN ROAD InheritedControls[routeSamples=4518, cornerControls=42, westControls=272, southJumps=444] optical controls=8 closure controls=162 failures=0

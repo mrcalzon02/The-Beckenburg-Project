@@ -1,0 +1,20 @@
+{
+  "scope": "The current ordinary game archive plus the Gallows selector and signed resources in an isolated jar",
+  "source_checkpoint": "6286ca526",
+  "base_archive_sha256": "e1e529a9cca9b5b0091e5601d6794e8903f2ca5ba9b69f4b3c086ba5ab8bd41f",
+  "review_archive_sha256": "2766ce0f15486916abce2d56ff17cc2f9662e747242437ea232ff716e8d99f22",
+  "ordinary_revision": "a23b9550e9da1f9d9e60e9d97178e509849848fe1c185c8fbc2a20d5a779b832-38616998adde8fae",
+  "named_revision": "a79733566b131b71553e9ad93c96c31910ad26e9a892cbf8cc490367152e20e7-38616998adde8fae",
+  "named_collision_sha256": "fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79",
+  "original_entries_byte_identical": 4,
+  "named_entries_byte_identical": 5,
+  "cross_revision_mismatches_rejected": 2,
+  "focused_posture_controls": 2492,
+  "inherited_routes": 18,
+  "inherited_route_supported_posture_controls": 6112,
+  "inherited_route_accepted_posture_controls": 6026,
+  "native_doors": 11,
+  "closed_and_open_door_posture_controls": 396,
+  "matched_capture_sha256_count": 8,
+  "named_tcp_in_sandbox": "Harness compiled. The Windows sandbox denied the client loopback connection before the case started."
+}

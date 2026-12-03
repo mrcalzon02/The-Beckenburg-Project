@@ -1,6 +1,10 @@
 
 water-module/reference/ocean_surface.gdshader -text
 
+# The packaged Farmhouse adapter verifies native schedules byte for byte.
+development/levels/rebuild/farmhouse-runtime-review/*.tsv -text
+development/levels/rebuild/parish-runtime-review/*.tsv text eol=lf
+
 # Preserve exact multiplayer evidence bytes across operating systems.
 docs/network/receipts/* -text -whitespace
 
@@ -477,3 +481,41 @@ tools/java/DamReservoirReview.java text eol=lf
 tools/build_dam_power.py -text whitespace=cr-at-eol
 tools/java/DamPowerReview.java -text whitespace=cr-at-eol
 tools/java/DamDoorReview.java text eol=lf
+development/levels/rebuild/eight-pines-roadhead-pass/*.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-east-verge-pass/*.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-north-ridge-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-north-ridge-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-north-ridge-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-corner-returns-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-corner-returns-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-corner-returns-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-west-arrival-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-west-arrival-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-west-arrival-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-town-road-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-town-road-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-town-road-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-roster-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-roster-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-guest-bath-roster-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-housekeeping-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-housekeeping-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-housekeeping-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-bath-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-bath-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-bath-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-living-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-living-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-living-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-heating-plant-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-heating-plant-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-heating-plant-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-story-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-story-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-story-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-toilet-fit/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-toilet-fit/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-manager-toilet-fit/source-hashes.tsv -text whitespace=cr-at-eol

@@ -1,0 +1,15 @@
+check	old	fitted
+collision	fb6b83fe7f1ca73f192f4926fe308243fdaa46224e6c43c159bfe98d42eaeb79	1e4b55c88bab48bb0fa07f1f6c57d4025ca44f1f58667325aa4fb18acc59b250
+components	323	383
+map_bounds	67/103	67/103
+true_native_revision	ec9db9368e0433ff5702ea68c026c76a5f1d0c51c2379dde6a3915f4adefd53a	449c31ca20f8cc641ef808b356144deeb2c21976607edf6b95187310fa837711
+packaged_dispatch_and_network	PASS explicit track stores, baseline, site finishes and revision rejection	PASS ordinary and named signed roadhead with precedence
+paired_two_way_supported_gate_sweeps	324 cross	324 blocked
+paired_crouched_eye_rays	81 open	81 blocked
+paired_standing_grille_rays	81 open	50 visible gaps and 31 bars
+paired_low_and_jump_height_capsule_contacts	648 clear	648 blocked
+supported_grid_standing	[4970, 1513]	[1113, 0]
+supported_grid_crouched	[4970, 1513]	[1113, 0]
+running_jump_final_z	101.81249999999966	99.25499999999995
+acceptable_spectral_final_z	99.99000000000008	98.13000000000007
+canonical_van_spawn	Position[x=35.75, z=92.9]	Position[x=35.75, z=92.9]

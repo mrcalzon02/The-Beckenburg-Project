@@ -23,6 +23,7 @@ import org.beckenburg.LevelDefinition.Vec;
 final class WharfNativeLevel {
     static final String TITLE = "Drowned Fisherman's Wharf";
     static final String REVIEW_PROPERTY = "beckenburg.review.wharfNative";
+    static final String SORTER_FIT_PROPERTY = "beckenburg.review.wharfSorterFit";
 
     record Source(LevelDefinition level, NativeInvestigationScene scene,
                   List<NativeInvestigationDoor.Spec> doors, List<Portal> openings,
@@ -34,41 +35,56 @@ final class WharfNativeLevel {
 
     private WharfNativeLevel() {}
 
+    private static boolean fittedSelected() {
+        return Boolean.getBoolean(SORTER_FIT_PROPERTY) || !Boolean.getBoolean(REVIEW_PROPERTY);
+    }
+
     static LevelDefinition definition() {
-        return Packaged.SOURCE.level();
+        return source(fittedSelected()).level();
     }
 
     static NativeInvestigationScene sceneFor(LevelDefinition level) {
-        var source = Packaged.SOURCE;
-        if (!source.level().equals(level)) throw new IllegalArgumentException("Wharf requires its exact authored case");
-        return source.scene();
+        boolean fitted = fittedSelected();
+        var selected = source(fitted);
+        if (selected.level().equals(level)) return selected.scene();
+        var other = source(!fitted);
+        if (other.level().equals(level)) return other.scene();
+        throw new IllegalArgumentException("Wharf requires its exact authored case");
+    }
+
+    private static Source source(boolean fitted) {
+        return fitted ? SorterFit.SOURCE : Packaged.SOURCE;
     }
 
     private static final class Packaged {
-        private static final Source SOURCE = load();
+        private static final Source SOURCE = load("/org/beckenburg/sites/wharf-", "case");
+    }
 
-        private static Source load() {
-            try (var layout = resource("room-layout.tsv"); var doors = resource("door-schedule.tsv");
-                 var model = resource("case.glb"); var physics = resource("case.hcs2");
-                 var water = resource("tide.water")) {
-                var rows = rows(layout);
-                var header = rows.get(0);
-                require(header.length == 3 && header[0].equals("SOURCE"), "Missing exact Wharf source hashes");
-                var source = read(rows, rows(doors), model, header[1], physics, header[2], WaterDocument.read(water));
-                var level = source.level();
-                require(source.stories().size() == 2 && source.doors().size() == 8 && source.openings().size() == 10
-                    && source.switchFeet().size() == 6 && HidingBudget.candidates(level).size() == 3
-                    && level.socket("breaker", 12) != null && level.socket("generator", 12) != null
-                    && !level.water().placements().isEmpty(), "Incomplete authored Wharf case");
-                return source;
-            } catch (IOException problem) {
-                throw new IllegalStateException("Cannot load " + TITLE, problem);
-            }
+    private static final class SorterFit {
+        private static final Source SOURCE = load("/org/beckenburg/sites/wharf/sorter-fit/", "wharf-sorter-fit");
+    }
+
+    private static Source load(String prefix, String stem) {
+        try (var layout = resource(prefix + "room-layout.tsv"); var doors = resource(prefix + "door-schedule.tsv");
+             var model = resource(prefix + stem + ".glb"); var physics = resource(prefix + stem + ".hcs2");
+             var water = resource(prefix + "tide.water")) {
+            var rows = rows(layout);
+            var header = rows.get(0);
+            require(header.length == 3 && header[0].equals("SOURCE"), "Missing exact Wharf source hashes");
+            var source = read(rows, rows(doors), model, header[1], physics, header[2], WaterDocument.read(water));
+            var level = source.level();
+            require(source.stories().size() == 2 && source.doors().size() == 8 && source.openings().size() == 10
+                && source.switchFeet().size() == 6 && HidingBudget.candidates(level).size() == 3
+                && level.socket("breaker", 12) != null && level.socket("generator", 12) != null
+                && !level.water().placements().isEmpty(), "Incomplete authored Wharf case");
+            return source;
+        } catch (IOException problem) {
+            throw new IllegalStateException("Cannot load " + TITLE + " from " + prefix, problem);
         }
     }
 
     private static InputStream resource(String name) throws IOException {
-        var stream = WharfNativeLevel.class.getResourceAsStream("/org/beckenburg/sites/wharf-" + name);
+        var stream = WharfNativeLevel.class.getResourceAsStream(name);
         if (stream == null) throw new IOException("Missing Wharf resource " + name);
         return stream;
     }

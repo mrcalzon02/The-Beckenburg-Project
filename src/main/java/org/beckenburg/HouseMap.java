@@ -2,6 +2,7 @@ package org.beckenburg;
 
 import java.util.*;
 import org.beckenburg.LevelDefinition.*;
+import org.beckenburg.editor.DefaultPlayerMotion;
 
 /** Authored metre-based mission geometry and authoritative physical queries. */
 public final class HouseMap {
@@ -17,7 +18,9 @@ public final class HouseMap {
     private final SiteTerrain terrain;
     private final AuthoredSitePhysics nativeSite;
     private final NativeInvestigationScene nativeInvestigation;
+    private final NativePropCollision nativePropCollision;
     NativeInvestigationScene nativeInvestigation(){return nativeInvestigation;}
+    boolean hasNativePropOverlay(){return nativePropCollision!=null;}
     // Immutable authored plan; door snapshots and sensor readings stay live.
     private volatile SitePlanLayout sitePlan;
     SitePlanLayout sitePlan(){
@@ -44,6 +47,15 @@ public final class HouseMap {
     /** Electrical source capability follows authored controls, independent of terrain format. */
     public boolean hasGenerator(){return level.sockets().stream().anyMatch(s->s.type().equals("generator"));}
     public SiteTerrain terrain(){return terrain;}
+    double minimumSupportY(){
+        double lowest=van.floorY();
+        for(var room:level.rooms())lowest=Math.min(lowest,room.y());
+        if(nativeSite!=null)lowest=Math.min(lowest,nativeSite.minimumSupportY());
+        if(editorTerrainWalking)lowest=Math.min(lowest,worldSurface.minimumSupportY());
+        if(envelope!=null)lowest=Math.min(lowest,envelope.physics().minimumSupportY());
+        if(terrain!=null)lowest=Math.min(lowest,terrain.minimumHeight());
+        return lowest;
+    }
     private LooseClutter clutter;
     private HauntedFixtures fixtures;
     public synchronized HauntedFixtures fixtures(){if(fixtures==null)fixtures=new HauntedFixtures(this);return fixtures;}
@@ -103,6 +115,10 @@ public final class HouseMap {
     HouseMap(Site site,LevelDefinition definition,AuthoredSitePhysics worldSurface){
         this(site,definition,worldSurface,switch(site){
             case ASYLUM -> AsylumNativeLevel.sceneFor(definition);
+            case FARMHOUSE -> FarmhouseNativeLevel.sceneFor(definition);
+            case MANSION -> MansionNativeLevel.sceneFor(definition);
+            case CHURCH -> ParishNativeLevel.sceneFor(definition);
+            case ACADEMY -> AcademyNativeLevel.sceneFor(definition);
             case PRISON -> PrisonNativeLevel.sceneFor(definition);
             case SCHOOL -> SchoolNativeLevel.sceneFor(definition);
             case SEACLIFF -> SeacliffNativeLevel.sceneFor(definition);
@@ -154,16 +170,19 @@ public final class HouseMap {
             if(!level.portals().contains(door.spec().portal()))
                 throw new IllegalArgumentException("Native leaf is missing its shared portal: "+door.spec().frameId());
         this.nativeInvestigation=nativeInvestigation;
-        nativeSite=nativeInvestigation!=null?nativeInvestigation.physics():HollowCreekLevel.is(level)?HollowCreekLevel.physics():null;
+        nativeSite=nativeInvestigation!=null?nativeInvestigation.physics():HollowCreekLevel.is(level)?HollowCreekLevel.physics(level):null;
+        // Morrow's checked source binding admits additive props over its fixed native scene.
+        nativePropCollision=site==Site.MORROW&&nativeInvestigation!=null&&!level.props().isEmpty()
+            ?new NativePropCollision(level.colliders()):null;
         Dock d=level.dock();van=new VanStaging(new VanStaging.Placement(d.x(),d.y(),d.z(),d.yaw()));
         horizontalBounds=horizontalBounds(level,nativeInvestigation);
         // Fixture anchors must be fixed before door state or difficulty can change.
         // Author access against every potential cupboard, then restore the default.
         configureHiding(100);fixtures=new HauntedFixtures(this);configureHiding(70);
     }
-    private boolean nativeDoorBodyBlocked(Vec feet,double height,double radius){
+    private boolean nativeDoorBodyBlocked(Vec feet,double height,double radius,NativeInvestigationDoor excluded){
         if(nativeInvestigation!=null)for(var door:nativeInvestigation.doors())
-            if(door.pose(doorOpen(door.spec().portal().id())).physics().bodyBlocked(feet,height,radius))return true;
+            if(door!=excluded&&door.pose(doorOpen(door.spec().portal().id())).physics().bodyBlocked(feet,height,radius))return true;
         return false;
     }
 
@@ -462,6 +481,9 @@ public final class HouseMap {
         return capsuleClear(x,y,z,bodyHeight,false);
     }
     private boolean capsuleClear(double x,double y,double z,double bodyHeight,boolean grounded){
+        return capsuleClear(x,y,z,bodyHeight,grounded,null);
+    }
+    private boolean capsuleClear(double x,double y,double z,double bodyHeight,boolean grounded,NativeInvestigationDoor excluded){
         // A fitted physical perimeter can extend beyond the nominal gameplay rooms.
         boolean physicalPerimeter=nativeInvestigation!=null &&
             (site==Site.MONASTERY || level.socket("native_perimeter",13)!=null);
@@ -475,7 +497,8 @@ public final class HouseMap {
         if(services!=null&&services.physics().bodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
         if(parcelBoundary!=null&&parcelBoundary.bodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
         if(nativeSite!=null){
-            if(nativeDoorBodyBlocked(new Vec(x,y,z),bodyHeight,radius))return false;
+            if(nativePropCollision!=null&&nativePropCollision.blocksBody(x,y,z,bodyHeight,radius))return false;
+            if(nativeDoorBodyBlocked(new Vec(x,y,z),bodyHeight,radius,excluded))return false;
             Double sy=van.supportHeight(x,z);boolean blocked=van.collides(x,z,radius)&&y+bodyHeight>van.placement().y()&&y<van.placement().y()+VanStaging.ROOF_Y;
             if(sy!=null)return (!grounded||Math.abs(y-sy)<.08)&&!blocked&&!nativeSite.bodyBlocked(new Vec(x,y,z),bodyHeight,radius);
             if(WorldWater.module(level.water()).bodies().stream().anyMatch(w->y<w.y()-.01&&w.wet(x,z)))return false;
@@ -561,6 +584,27 @@ public final class HouseMap {
         return floor!=null&&floor<=fromY+.0001&&floor>=toY-.0001
             &&traversable(x,floor,z,HunterPosture.CROUCH_HEIGHT)?floor:Double.NaN;
     }
+    DefaultPlayerMotion.Collision playerJumpCollision(){
+        return new DefaultPlayerMotion.Collision(){
+            public boolean clear(double x,double y,double z,double height){return airborneClear(x,y,z,height);}
+            public double landing(double x,double z,double from,double to){return jumpLanding(x,z,from,to);}
+            public boolean allowLateralDescent(double x,double y,double z,double height){
+                return receptionHandleBlocksDescent(x,y,z,height);
+            }
+        };
+    }
+    private boolean receptionHandleBlocksDescent(double x,double y,double z,double height){
+        if(site!=Site.PINES||nativeInvestigation==null||height!=HunterPosture.CROUCH_HEIGHT
+            ||roomAt(x,y,z)!=13||doorOpen(1401))return false;
+        var feet=new Vec(x,y,z);
+        for(var door:nativeInvestigation.doors()){
+            if(door.spec().portal().id()==1401&&door.closedHandleOnlyBlocks(feet,height,.22)){
+                // Excluding the leaf here identifies the obstruction. Motion still sweeps the full leaf.
+                return PinesNativeLevel.isTownRoad(nativeInvestigation)&&capsuleClear(x,y,z,height,false,door);
+            }
+        }
+        return false;
+    }
     /** Swept horizontal input; elevation comes solely from contiguous authored support. */
     public Vec resolveMove(Vec from,double x,double z){return resolveMove(from,x,z,HunterPosture.STANDING_HEIGHT);}
     public Vec resolveMove(Vec from,double x,double z,double bodyHeight){
@@ -587,10 +631,11 @@ public final class HouseMap {
             }
         }
         if(nativeSite!=null){
+            if(nativePropCollision!=null&&nativePropCollision.blocksPath(ax,ay,az,bx,by,bz,radius,half))return false;
             for(double[] d:new double[][]{{0,0,0},{radius,0,0},{-radius,0,0},{0,half,0},{0,-half,0},{0,0,radius},{0,0,-radius}}){
                 var from=new Vec(ax+d[0],ay+d[1],az+d[2]);
                 var to=new Vec(bx+d[0],by+d[1],bz+d[2]);
-                if(!nativeSite.clearSight(from,to)||!nativeDoorSightClear(from,to,-1))return false;
+                if(!nativeSite.clearEquipmentSegment(from,to)||!nativeDoorSightClear(from,to,-1))return false;
             }
             return true;
         }
@@ -621,6 +666,7 @@ public final class HouseMap {
         if(services!=null&&!services.physics().clearSight(new Vec(ax,ay,az),new Vec(bx,by,bz)))return false;
         if(parcelBoundary!=null&&!parcelBoundary.clearSight(new Vec(ax,ay,az),new Vec(bx,by,bz)))return false;
         if(nativeSite!=null){
+            if(nativePropCollision!=null&&nativePropCollision.blocksPath(ax,ay,az,bx,by,bz,0,0))return false;
             var from=new Vec(ax,ay,az);
             var to=new Vec(bx,by,bz);
             return nativeSite.clearSight(from,to)&&nativeDoorSightClear(from,to,selectedPortal)

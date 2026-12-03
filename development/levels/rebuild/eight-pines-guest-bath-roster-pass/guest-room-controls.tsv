@@ -1,0 +1,217 @@
+map	control	name	setting	crouch	result
+ordinary	cupboard	pines-room2-cupboard	0	false	Vec[x=7.45, y=0.0, z=28.8]
+ordinary	cupboard	pines-room2-cupboard	0	true	Vec[x=7.45, y=0.0, z=28.8]
+ordinary	cupboard	pines-room2-cupboard	100	false	Vec[x=7.45, y=0.0, z=28.8]
+ordinary	cupboard	pines-room2-cupboard	100	true	Vec[x=7.45, y=0.0, z=28.8]
+ordinary	cupboard	pines-room6-cupboard	0	false	Vec[x=44.55, y=0.0, z=28.8]
+ordinary	cupboard	pines-room6-cupboard	0	true	Vec[x=44.55, y=0.0, z=28.8]
+ordinary	cupboard	pines-room6-cupboard	100	false	Vec[x=44.55, y=0.0, z=28.8]
+ordinary	cupboard	pines-room6-cupboard	100	true	Vec[x=44.55, y=0.0, z=28.8]
+ordinary	cupboard	pines-manager-cupboard	0	false	Vec[x=7.55, y=0.0, z=48.0]
+ordinary	cupboard	pines-manager-cupboard	0	true	Vec[x=7.55, y=0.0, z=48.0]
+ordinary	cupboard	pines-manager-cupboard	100	false	Vec[x=7.55, y=0.0, z=48.0]
+ordinary	cupboard	pines-manager-cupboard	100	true	Vec[x=7.55, y=0.0, z=48.0]
+ordinary	guest switch aim	pines-room1-switch	EP-00	false	Vec[x=6.721, y=0.0, z=21.5]
+ordinary	guest switch aim	pines-room1-switch	EP-00	true	Vec[x=6.721, y=0.0, z=21.5]
+ordinary	guest lamp energy	pines-room1-light	EP-00	-	2.733046 -> 0.187000
+ordinary	guest switch aim	pines-room2-switch	EP-01	false	Vec[x=6.721, y=0.0, z=26.5]
+ordinary	guest switch aim	pines-room2-switch	EP-01	true	Vec[x=6.721, y=0.0, z=26.5]
+ordinary	guest lamp energy	pines-room2-light	EP-01	-	2.733046 -> 0.187000
+ordinary	guest switch aim	pines-room3-switch	EP-02	false	Vec[x=6.721, y=0.0, z=31.5]
+ordinary	guest switch aim	pines-room3-switch	EP-02	true	Vec[x=6.721, y=0.0, z=31.5]
+ordinary	guest lamp energy	pines-room3-light	EP-02	-	2.733046 -> 0.187000
+ordinary	guest switch aim	pines-room4-switch	EP-03	false	Vec[x=6.721, y=0.0, z=36.5]
+ordinary	guest switch aim	pines-room4-switch	EP-03	true	Vec[x=6.721, y=0.0, z=36.5]
+ordinary	guest lamp energy	pines-room4-light	EP-03	-	2.733046 -> 0.187000
+ordinary	guest switch aim	pines-room5-switch	EP-05	false	Vec[x=45.278999000000006, y=0.0, z=21.5]
+ordinary	guest switch aim	pines-room5-switch	EP-05	true	Vec[x=45.278999000000006, y=0.0, z=21.5]
+ordinary	guest lamp energy	pines-room5-light	EP-05	-	2.733046 -> 0.187000
+ordinary	guest switch aim	pines-room6-switch	EP-06	false	Vec[x=45.278999000000006, y=0.0, z=26.5]
+ordinary	guest switch aim	pines-room6-switch	EP-06	true	Vec[x=45.278999000000006, y=0.0, z=26.5]
+ordinary	guest lamp energy	pines-room6-light	EP-06	-	2.733046 -> 0.187000
+ordinary	guest switch aim	pines-room7-switch	EP-07	false	Vec[x=45.278999000000006, y=0.0, z=31.5]
+ordinary	guest switch aim	pines-room7-switch	EP-07	true	Vec[x=45.278999000000006, y=0.0, z=31.5]
+ordinary	guest lamp energy	pines-room7-light	EP-07	-	2.733046 -> 0.187000
+ordinary	guest switch aim	pines-room8-switch	EP-08	false	Vec[x=45.278999000000006, y=0.0, z=36.5]
+ordinary	guest switch aim	pines-room8-switch	EP-08	true	Vec[x=45.278999000000006, y=0.0, z=36.5]
+ordinary	guest lamp energy	pines-room8-light	EP-08	-	2.733046 -> 0.187000
+fitted	toilet orientation	room1	C7 placement	-	750 unchanged faces, Z shift -5.000
+fitted	toilet orientation	room2	C7 placement	-	750 unchanged faces, Z shift 0.000
+fitted	toilet orientation	room3	C7 placement	-	750 unchanged faces, Z shift 5.000
+fitted	toilet orientation	room4	C7 placement	-	750 unchanged faces, Z shift 10.000
+fitted	toilet orientation	room5	C7 placement	-	750 unchanged faces, Z shift -5.000
+fitted	toilet orientation	room6	C7 placement	-	750 unchanged faces, Z shift 0.000
+fitted	toilet orientation	room7	C7 placement	-	750 unchanged faces, Z shift 5.000
+fitted	toilet orientation	room8	C7 placement	-	750 unchanged faces, Z shift 10.000
+fitted	cupboard	pines-room2-cupboard	0	false	Vec[x=7.45, y=0.0, z=28.8]
+fitted	cupboard	pines-room2-cupboard	0	true	Vec[x=7.45, y=0.0, z=28.8]
+fitted	cupboard	pines-room2-cupboard	100	false	Vec[x=7.45, y=0.0, z=28.8]
+fitted	cupboard	pines-room2-cupboard	100	true	Vec[x=7.45, y=0.0, z=28.8]
+fitted	cupboard	pines-room6-cupboard	0	false	Vec[x=44.55, y=0.0, z=28.8]
+fitted	cupboard	pines-room6-cupboard	0	true	Vec[x=44.55, y=0.0, z=28.8]
+fitted	cupboard	pines-room6-cupboard	100	false	Vec[x=44.55, y=0.0, z=28.8]
+fitted	cupboard	pines-room6-cupboard	100	true	Vec[x=44.55, y=0.0, z=28.8]
+fitted	cupboard	pines-manager-cupboard	0	false	Vec[x=7.55, y=0.0, z=48.0]
+fitted	cupboard	pines-manager-cupboard	0	true	Vec[x=7.55, y=0.0, z=48.0]
+fitted	cupboard	pines-manager-cupboard	100	false	Vec[x=7.55, y=0.0, z=48.0]
+fitted	cupboard	pines-manager-cupboard	100	true	Vec[x=7.55, y=0.0, z=48.0]
+fitted	guest switch aim	pines-room1-switch	EP-00	false	Vec[x=6.721, y=0.0, z=21.5]
+fitted	guest switch aim	pines-room1-switch	EP-00	true	Vec[x=6.721, y=0.0, z=21.5]
+fitted	guest lamp energy	pines-room1-light	EP-00	-	2.733046 -> 0.187000
+fitted	guest switch aim	pines-room2-switch	EP-01	false	Vec[x=6.721, y=0.0, z=26.5]
+fitted	guest switch aim	pines-room2-switch	EP-01	true	Vec[x=6.721, y=0.0, z=26.5]
+fitted	guest lamp energy	pines-room2-light	EP-01	-	2.733046 -> 0.187000
+fitted	guest switch aim	pines-room3-switch	EP-02	false	Vec[x=6.721, y=0.0, z=31.5]
+fitted	guest switch aim	pines-room3-switch	EP-02	true	Vec[x=6.721, y=0.0, z=31.5]
+fitted	guest lamp energy	pines-room3-light	EP-02	-	2.733046 -> 0.187000
+fitted	guest switch aim	pines-room4-switch	EP-03	false	Vec[x=6.721, y=0.0, z=36.5]
+fitted	guest switch aim	pines-room4-switch	EP-03	true	Vec[x=6.721, y=0.0, z=36.5]
+fitted	guest lamp energy	pines-room4-light	EP-03	-	2.733046 -> 0.187000
+fitted	guest switch aim	pines-room5-switch	EP-05	false	Vec[x=45.278999000000006, y=0.0, z=21.5]
+fitted	guest switch aim	pines-room5-switch	EP-05	true	Vec[x=45.278999000000006, y=0.0, z=21.5]
+fitted	guest lamp energy	pines-room5-light	EP-05	-	2.733046 -> 0.187000
+fitted	guest switch aim	pines-room6-switch	EP-06	false	Vec[x=45.278999000000006, y=0.0, z=26.5]
+fitted	guest switch aim	pines-room6-switch	EP-06	true	Vec[x=45.278999000000006, y=0.0, z=26.5]
+fitted	guest lamp energy	pines-room6-light	EP-06	-	2.733046 -> 0.187000
+fitted	guest switch aim	pines-room7-switch	EP-07	false	Vec[x=45.278999000000006, y=0.0, z=31.5]
+fitted	guest switch aim	pines-room7-switch	EP-07	true	Vec[x=45.278999000000006, y=0.0, z=31.5]
+fitted	guest lamp energy	pines-room7-light	EP-07	-	2.733046 -> 0.187000
+fitted	guest switch aim	pines-room8-switch	EP-08	false	Vec[x=45.278999000000006, y=0.0, z=36.5]
+fitted	guest switch aim	pines-room8-switch	EP-08	true	Vec[x=45.278999000000006, y=0.0, z=36.5]
+fitted	guest lamp energy	pines-room8-light	EP-08	-	2.733046 -> 0.187000
+fitted	bath threshold	room1-bath	false/true	false	Vec[x=9.72, y=0.0, z=23.93] [room1]
+fitted	bath threshold	room1-bath	false/false	false	Vec[x=10.260000000000002, y=0.004000000189989805, z=23.93] [room1-bath]
+fitted	bath threshold	room1-bath	false/true	true	Vec[x=9.72, y=0.0, z=23.93] [room1]
+fitted	bath threshold	room1-bath	false/false	true	Vec[x=10.260000000000002, y=0.004000000189989805, z=23.93] [room1-bath]
+fitted	bath threshold	room1-bath	true/true	false	Vec[x=10.530000000000001, y=0.004000000189989805, z=23.93] [room1, room1-bath]
+fitted	bath threshold	room1-bath	true/false	false	Vec[x=9.360000000000001, y=0.0, z=23.93] [room1-bath, room1]
+fitted	bath threshold	room1-bath	true/true	true	Vec[x=10.530000000000001, y=0.004000000189989805, z=23.93] [room1, room1-bath]
+fitted	bath threshold	room1-bath	true/false	true	Vec[x=9.360000000000001, y=0.0, z=23.93] [room1-bath, room1]
+fitted	physical privacy	room1-bath	open	false	Eight Pines room1 bath side return north pier
+fitted	physical privacy	room1-bath	open	true	Eight Pines room1 bath side return north pier
+fitted	bath light energy	pines-room1-bath-light	0	-	2.905222 -> 0.187000
+fitted	fixture approach	Eight Pines room1 bath basin	return	false	Vec[x=10.54, y=0.004000000189989805, z=23.91]
+fitted	fixture approach	Eight Pines room1 bath basin	return	true	Vec[x=10.54, y=0.004000000189989805, z=23.91]
+fitted	fixture approach	Eight Pines room1 bath toilet	return	false	Vec[x=11.24, y=0.004000000189989805, z=23.58]
+fitted	fixture approach	Eight Pines room1 bath toilet	return	true	Vec[x=11.24, y=0.004000000189989805, z=23.58]
+fitted	fixture approach	Eight Pines room1 bath shower	return	false	Vec[x=12.26, y=0.006187499966472387, z=23.82]
+fitted	fixture approach	Eight Pines room1 bath shower	return	true	Vec[x=12.26, y=0.006187499966472387, z=23.82]
+fitted	bath threshold	room2-bath	false/true	false	Vec[x=9.72, y=0.0, z=28.93] [room2]
+fitted	bath threshold	room2-bath	false/false	false	Vec[x=10.260000000000002, y=0.004000000189989805, z=28.93] [room2-bath]
+fitted	bath threshold	room2-bath	false/true	true	Vec[x=9.72, y=0.0, z=28.93] [room2]
+fitted	bath threshold	room2-bath	false/false	true	Vec[x=10.260000000000002, y=0.004000000189989805, z=28.93] [room2-bath]
+fitted	bath threshold	room2-bath	true/true	false	Vec[x=10.530000000000001, y=0.004000000189989805, z=28.93] [room2, room2-bath]
+fitted	bath threshold	room2-bath	true/false	false	Vec[x=9.360000000000001, y=0.0, z=28.93] [room2-bath, room2]
+fitted	bath threshold	room2-bath	true/true	true	Vec[x=10.530000000000001, y=0.004000000189989805, z=28.93] [room2, room2-bath]
+fitted	bath threshold	room2-bath	true/false	true	Vec[x=9.360000000000001, y=0.0, z=28.93] [room2-bath, room2]
+fitted	physical privacy	room2-bath	open	false	Eight Pines room2 bath side return north pier
+fitted	physical privacy	room2-bath	open	true	Eight Pines room2 bath side return north pier
+fitted	bath light energy	pines-room2-bath-light	1	-	2.886313 -> 0.187000
+fitted	fixture approach	Eight Pines room2 bath basin	return	false	Vec[x=10.54, y=0.004000000189989805, z=28.91]
+fitted	fixture approach	Eight Pines room2 bath basin	return	true	Vec[x=10.54, y=0.004000000189989805, z=28.91]
+fitted	fixture approach	Eight Pines room2 bath toilet	return	false	Vec[x=11.24, y=0.004000000189989805, z=28.58]
+fitted	fixture approach	Eight Pines room2 bath toilet	return	true	Vec[x=11.24, y=0.004000000189989805, z=28.58]
+fitted	fixture approach	Eight Pines room2 bath shower	return	false	Vec[x=12.26, y=0.006187499966472387, z=28.82]
+fitted	fixture approach	Eight Pines room2 bath shower	return	true	Vec[x=12.26, y=0.006187499966472387, z=28.82]
+fitted	bath threshold	room3-bath	false/true	false	Vec[x=9.72, y=0.0, z=33.93] [room3]
+fitted	bath threshold	room3-bath	false/false	false	Vec[x=10.260000000000002, y=0.004000000189989805, z=33.93] [room3-bath]
+fitted	bath threshold	room3-bath	false/true	true	Vec[x=9.72, y=0.0, z=33.93] [room3]
+fitted	bath threshold	room3-bath	false/false	true	Vec[x=10.260000000000002, y=0.004000000189989805, z=33.93] [room3-bath]
+fitted	bath threshold	room3-bath	true/true	false	Vec[x=10.530000000000001, y=0.004000000189989805, z=33.93] [room3, room3-bath]
+fitted	bath threshold	room3-bath	true/false	false	Vec[x=9.360000000000001, y=0.0, z=33.93] [room3-bath, room3]
+fitted	bath threshold	room3-bath	true/true	true	Vec[x=10.530000000000001, y=0.004000000189989805, z=33.93] [room3, room3-bath]
+fitted	bath threshold	room3-bath	true/false	true	Vec[x=9.360000000000001, y=0.0, z=33.93] [room3-bath, room3]
+fitted	physical privacy	room3-bath	open	false	Eight Pines room3 bath side return north pier
+fitted	physical privacy	room3-bath	open	true	Eight Pines room3 bath side return north pier
+fitted	bath light energy	pines-room3-bath-light	2	-	2.905222 -> 0.187000
+fitted	fixture approach	Eight Pines room3 bath basin	return	false	Vec[x=10.54, y=0.004000000189989805, z=33.91]
+fitted	fixture approach	Eight Pines room3 bath basin	return	true	Vec[x=10.54, y=0.004000000189989805, z=33.91]
+fitted	fixture approach	Eight Pines room3 bath toilet	return	false	Vec[x=11.24, y=0.004000000189989805, z=33.58]
+fitted	fixture approach	Eight Pines room3 bath toilet	return	true	Vec[x=11.24, y=0.004000000189989805, z=33.58]
+fitted	fixture approach	Eight Pines room3 bath shower	return	false	Vec[x=12.26, y=0.006187499966472387, z=33.82]
+fitted	fixture approach	Eight Pines room3 bath shower	return	true	Vec[x=12.26, y=0.006187499966472387, z=33.82]
+fitted	bath threshold	room4-bath	false/true	false	Vec[x=9.72, y=0.0, z=38.93] [room4]
+fitted	bath threshold	room4-bath	false/false	false	Vec[x=10.260000000000002, y=0.004000000189989805, z=38.93] [room4-bath]
+fitted	bath threshold	room4-bath	false/true	true	Vec[x=9.72, y=0.0, z=38.93] [room4]
+fitted	bath threshold	room4-bath	false/false	true	Vec[x=10.260000000000002, y=0.004000000189989805, z=38.93] [room4-bath]
+fitted	bath threshold	room4-bath	true/true	false	Vec[x=10.530000000000001, y=0.004000000189989805, z=38.93] [room4, room4-bath]
+fitted	bath threshold	room4-bath	true/false	false	Vec[x=9.360000000000001, y=0.0, z=38.93] [room4-bath, room4]
+fitted	bath threshold	room4-bath	true/true	true	Vec[x=10.530000000000001, y=0.004000000189989805, z=38.93] [room4, room4-bath]
+fitted	bath threshold	room4-bath	true/false	true	Vec[x=9.360000000000001, y=0.0, z=38.93] [room4-bath, room4]
+fitted	physical privacy	room4-bath	open	false	Eight Pines room4 bath side return north pier
+fitted	physical privacy	room4-bath	open	true	Eight Pines room4 bath side return north pier
+fitted	bath light energy	pines-room4-bath-light	3	-	2.905222 -> 0.187000
+fitted	fixture approach	Eight Pines room4 bath basin	return	false	Vec[x=10.54, y=0.004000000189989805, z=38.91]
+fitted	fixture approach	Eight Pines room4 bath basin	return	true	Vec[x=10.54, y=0.004000000189989805, z=38.91]
+fitted	fixture approach	Eight Pines room4 bath toilet	return	false	Vec[x=11.24, y=0.004000000189989805, z=38.58]
+fitted	fixture approach	Eight Pines room4 bath toilet	return	true	Vec[x=11.24, y=0.004000000189989805, z=38.58]
+fitted	fixture approach	Eight Pines room4 bath shower	return	false	Vec[x=12.26, y=0.006187499966472387, z=38.82]
+fitted	fixture approach	Eight Pines room4 bath shower	return	true	Vec[x=12.26, y=0.006187499966472387, z=38.82]
+fitted	bath threshold	room5-bath	false/true	false	Vec[x=42.28, y=0.0, z=23.93] [room5]
+fitted	bath threshold	room5-bath	false/false	false	Vec[x=41.74, y=0.004000000189989805, z=23.93] [room5-bath]
+fitted	bath threshold	room5-bath	false/true	true	Vec[x=42.28, y=0.0, z=23.93] [room5]
+fitted	bath threshold	room5-bath	false/false	true	Vec[x=41.74, y=0.004000000189989805, z=23.93] [room5-bath]
+fitted	bath threshold	room5-bath	true/true	false	Vec[x=41.470000000000006, y=0.004000000189989805, z=23.93] [room5, room5-bath]
+fitted	bath threshold	room5-bath	true/false	false	Vec[x=42.64, y=0.0, z=23.93] [room5-bath, room5]
+fitted	bath threshold	room5-bath	true/true	true	Vec[x=41.470000000000006, y=0.004000000189989805, z=23.93] [room5, room5-bath]
+fitted	bath threshold	room5-bath	true/false	true	Vec[x=42.64, y=0.0, z=23.93] [room5-bath, room5]
+fitted	physical privacy	room5-bath	open	false	Eight Pines room5 bath side return south pier
+fitted	physical privacy	room5-bath	open	true	Eight Pines room5 bath side return south pier
+fitted	bath light energy	pines-room5-bath-light	5	-	2.905222 -> 0.187000
+fitted	fixture approach	Eight Pines room5 bath basin	return	false	Vec[x=41.46, y=0.004000000189989805, z=23.91]
+fitted	fixture approach	Eight Pines room5 bath basin	return	true	Vec[x=41.46, y=0.004000000189989805, z=23.91]
+fitted	fixture approach	Eight Pines room5 bath toilet	return	false	Vec[x=40.76, y=0.004000000189989805, z=23.58]
+fitted	fixture approach	Eight Pines room5 bath toilet	return	true	Vec[x=40.76, y=0.004000000189989805, z=23.58]
+fitted	fixture approach	Eight Pines room5 bath shower	return	false	Vec[x=39.74, y=0.006187499966472387, z=23.82]
+fitted	fixture approach	Eight Pines room5 bath shower	return	true	Vec[x=39.74, y=0.006187499966472387, z=23.82]
+fitted	bath threshold	room6-bath	false/true	false	Vec[x=42.28, y=0.0, z=28.93] [room6]
+fitted	bath threshold	room6-bath	false/false	false	Vec[x=41.74, y=0.004000000189989805, z=28.93] [room6-bath]
+fitted	bath threshold	room6-bath	false/true	true	Vec[x=42.28, y=0.0, z=28.93] [room6]
+fitted	bath threshold	room6-bath	false/false	true	Vec[x=41.74, y=0.004000000189989805, z=28.93] [room6-bath]
+fitted	bath threshold	room6-bath	true/true	false	Vec[x=41.470000000000006, y=0.004000000189989805, z=28.93] [room6, room6-bath]
+fitted	bath threshold	room6-bath	true/false	false	Vec[x=42.64, y=0.0, z=28.93] [room6-bath, room6]
+fitted	bath threshold	room6-bath	true/true	true	Vec[x=41.470000000000006, y=0.004000000189989805, z=28.93] [room6, room6-bath]
+fitted	bath threshold	room6-bath	true/false	true	Vec[x=42.64, y=0.0, z=28.93] [room6-bath, room6]
+fitted	physical privacy	room6-bath	open	false	Eight Pines room6 bath side return south pier
+fitted	physical privacy	room6-bath	open	true	Eight Pines room6 bath side return south pier
+fitted	bath light energy	pines-room6-bath-light	6	-	2.886313 -> 0.187000
+fitted	fixture approach	Eight Pines room6 bath basin	return	false	Vec[x=41.46, y=0.004000000189989805, z=28.91]
+fitted	fixture approach	Eight Pines room6 bath basin	return	true	Vec[x=41.46, y=0.004000000189989805, z=28.91]
+fitted	fixture approach	Eight Pines room6 bath toilet	return	false	Vec[x=40.76, y=0.004000000189989805, z=28.58]
+fitted	fixture approach	Eight Pines room6 bath toilet	return	true	Vec[x=40.76, y=0.004000000189989805, z=28.58]
+fitted	fixture approach	Eight Pines room6 bath shower	return	false	Vec[x=39.74, y=0.006187499966472387, z=28.82]
+fitted	fixture approach	Eight Pines room6 bath shower	return	true	Vec[x=39.74, y=0.006187499966472387, z=28.82]
+fitted	bath threshold	room7-bath	false/true	false	Vec[x=42.28, y=0.0, z=33.93] [room7]
+fitted	bath threshold	room7-bath	false/false	false	Vec[x=41.74, y=0.004000000189989805, z=33.93] [room7-bath]
+fitted	bath threshold	room7-bath	false/true	true	Vec[x=42.28, y=0.0, z=33.93] [room7]
+fitted	bath threshold	room7-bath	false/false	true	Vec[x=41.74, y=0.004000000189989805, z=33.93] [room7-bath]
+fitted	bath threshold	room7-bath	true/true	false	Vec[x=41.470000000000006, y=0.004000000189989805, z=33.93] [room7, room7-bath]
+fitted	bath threshold	room7-bath	true/false	false	Vec[x=42.64, y=0.0, z=33.93] [room7-bath, room7]
+fitted	bath threshold	room7-bath	true/true	true	Vec[x=41.470000000000006, y=0.004000000189989805, z=33.93] [room7, room7-bath]
+fitted	bath threshold	room7-bath	true/false	true	Vec[x=42.64, y=0.0, z=33.93] [room7-bath, room7]
+fitted	physical privacy	room7-bath	open	false	Eight Pines room7 bath side return south pier
+fitted	physical privacy	room7-bath	open	true	Eight Pines room7 bath side return south pier
+fitted	bath light energy	pines-room7-bath-light	7	-	2.905222 -> 0.187000
+fitted	fixture approach	Eight Pines room7 bath basin	return	false	Vec[x=41.46, y=0.004000000189989805, z=33.91]
+fitted	fixture approach	Eight Pines room7 bath basin	return	true	Vec[x=41.46, y=0.004000000189989805, z=33.91]
+fitted	fixture approach	Eight Pines room7 bath toilet	return	false	Vec[x=40.76, y=0.004000000189989805, z=33.58]
+fitted	fixture approach	Eight Pines room7 bath toilet	return	true	Vec[x=40.76, y=0.004000000189989805, z=33.58]
+fitted	fixture approach	Eight Pines room7 bath shower	return	false	Vec[x=39.74, y=0.006187499966472387, z=33.82]
+fitted	fixture approach	Eight Pines room7 bath shower	return	true	Vec[x=39.74, y=0.006187499966472387, z=33.82]
+fitted	bath threshold	room8-bath	false/true	false	Vec[x=42.28, y=0.0, z=38.93] [room8]
+fitted	bath threshold	room8-bath	false/false	false	Vec[x=41.74, y=0.004000000189989805, z=38.93] [room8-bath]
+fitted	bath threshold	room8-bath	false/true	true	Vec[x=42.28, y=0.0, z=38.93] [room8]
+fitted	bath threshold	room8-bath	false/false	true	Vec[x=41.74, y=0.004000000189989805, z=38.93] [room8-bath]
+fitted	bath threshold	room8-bath	true/true	false	Vec[x=41.470000000000006, y=0.004000000189989805, z=38.93] [room8, room8-bath]
+fitted	bath threshold	room8-bath	true/false	false	Vec[x=42.64, y=0.0, z=38.93] [room8-bath, room8]
+fitted	bath threshold	room8-bath	true/true	true	Vec[x=41.470000000000006, y=0.004000000189989805, z=38.93] [room8, room8-bath]
+fitted	bath threshold	room8-bath	true/false	true	Vec[x=42.64, y=0.0, z=38.93] [room8-bath, room8]
+fitted	physical privacy	room8-bath	open	false	Eight Pines room8 bath side return south pier
+fitted	physical privacy	room8-bath	open	true	Eight Pines room8 bath side return south pier
+fitted	bath light energy	pines-room8-bath-light	8	-	2.905222 -> 0.187000
+fitted	fixture approach	Eight Pines room8 bath basin	return	false	Vec[x=41.46, y=0.004000000189989805, z=38.91]
+fitted	fixture approach	Eight Pines room8 bath basin	return	true	Vec[x=41.46, y=0.004000000189989805, z=38.91]
+fitted	fixture approach	Eight Pines room8 bath toilet	return	false	Vec[x=40.76, y=0.004000000189989805, z=38.58]
+fitted	fixture approach	Eight Pines room8 bath toilet	return	true	Vec[x=40.76, y=0.004000000189989805, z=38.58]
+fitted	fixture approach	Eight Pines room8 bath shower	return	false	Vec[x=39.74, y=0.006187499966472387, z=38.82]
+fitted	fixture approach	Eight Pines room8 bath shower	return	true	Vec[x=39.74, y=0.006187499966472387, z=38.82]

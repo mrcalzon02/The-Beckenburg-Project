@@ -7,6 +7,8 @@ import org.beckenburg.LevelDefinition.*;
 public final class HouseRebuildLandscape {
     private HouseRebuildLandscape(){}
     static final String TERRAIN_SHA="30e12a7d833441b738fbe239e1da58218b1a6fddbafdd9ee21e722ec58974d58";
+    // Leave a clear gap between the full fence mesh and the west residences at z=39.45.
+    static final double SOUTH_FENCE_Z=39.15;
     // Parcel returns follow the garden beds and narrow side passage, then the real street apron.
     static final double[][] EDGE={{0,26},{6,26},{6,20.5},{6,11},{8,8},{8,4.2},{12,2.7},
         {18.6,2.7},{24,5},{26.6,10},{25,16},{27,20.5},{27,39.4},{0,39.4}};
@@ -14,7 +16,14 @@ public final class HouseRebuildLandscape {
         {16.5,10,16.5,7},{16.5,7,11,6},{11,6,8.5,12},{8.5,12,8.5,18},
         {16.5,7,23.5,7},{23.5,7,24,20.5},{24,20.5,19.8,24}};
     public static HouseMap map(){return new HouseMap(HouseMap.Site.HOUSE,source());}
-    public static LevelDefinition source(){
+    public static LevelDefinition source(){return source(EDGE);}
+    static double[][] currentParcelEdges(){
+        var edges=EDGE.clone();
+        edges[edges.length-2]=new double[]{27,SOUTH_FENCE_Z};
+        edges[edges.length-1]=new double[]{0,SOUTH_FENCE_Z};
+        return edges;
+    }
+    static LevelDefinition source(double[][] edges){
         var base=HouseRebuildFittings.source();var terrain=load();
         var sockets=new ArrayList<>(base.sockets());sockets.removeIf(s->s.type().equals("world-terrain"));
         sockets.add(new Socket("landscape-world","world-terrain",12,0,0,0,0,"briar-landscape-world.hcs2#"+TERRAIN_SHA));
@@ -26,8 +35,8 @@ public final class HouseRebuildLandscape {
         LevelEnclosure.populate(arrival);
         for(var s:arrival.sockets)if(s.type().equals("parcel_fence"))sockets.add(s);
         for(var c:arrival.colliders)if(arrival.sockets.stream().noneMatch(s->s.type().equals("enclosure")&&Math.hypot(s.x()-c.x(),s.z()-c.z())<.001))solids.add(c);
-        for(int i=0;i<EDGE.length;i++){
-            var a=EDGE[i];var b=EDGE[(i+1)%EDGE.length];double dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),yaw=Math.atan2(dz,dx);
+        for(int i=0;i<edges.length;i++){
+            var a=edges[i];var b=edges[(i+1)%edges.length];double dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),yaw=Math.atan2(dz,dx);
             int count=(int)Math.ceil(length/2);double width=length/count;
             for(int j=0;j<count;j++){
                 double t=(j+.5)/count,x=a[0]+dx*t,z=a[1]+dz*t;
@@ -62,10 +71,10 @@ public final class HouseRebuildLandscape {
             best=Math.min(best,Math.hypot(x-p[0]-t*dx,z-p[1]-t*dz));}
         return best;
     }
-    static boolean inside(double x,double z){
+    static boolean inside(double[][] edges,double x,double z){
         boolean result=false;
-        for(int i=0,j=EDGE.length-1;i<EDGE.length;j=i++){
-            var a=EDGE[i];var b=EDGE[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])result=!result;
+        for(int i=0,j=edges.length-1;i<edges.length;j=i++){
+            var a=edges[i];var b=edges[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])result=!result;
         }return result;
     }
     private static int groundMaterial=-1;

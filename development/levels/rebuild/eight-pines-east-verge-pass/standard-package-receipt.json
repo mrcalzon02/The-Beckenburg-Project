@@ -1,0 +1,37 @@
+{
+  "parent_runtime_archive_sha256": "aea23f084662af6b85f79ed35734766f2b4598ee52cc426f05f7a5b6d52b84a8",
+  "windows_archive_sha256": "34359125b8b86690aef8d9856e77ae0c1da0dd588fcff1e2db55817e6932d8f5",
+  "windows_archive_bytes": 600872240,
+  "unchanged_site_resources": 295,
+  "total_site_resources": 300,
+  "selected_review": "beckenburg.review.eightPinesEastVerge",
+  "named_revision": "2d8dcfc726ae90a52febf8ac79c7f5b7b190d7f84b98c3555ffe07404a836e17-9397893568f4d284",
+  "exact_new_package_members": {
+    "org/beckenburg/sites/wld-16/east-verge/door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6",
+    "org/beckenburg/sites/wld-16/east-verge/motor-lodge-east-verge.glb": "28b2d7231d343db51df2843ce27ed8df4ca79544cee4b3418e86b85056282ee7",
+    "org/beckenburg/sites/wld-16/east-verge/motor-lodge-east-verge.hcs2": "133272714c9449d343298f56dc4abd43b9a32db81750585e2c9b15c385bd0e1b",
+    "org/beckenburg/sites/wld-16/east-verge/runtime-input.tsv": "7df6991a24d0e4fcd97f4fe991f96cab24d452b301bbb0154bdf6d7d89847208",
+    "org/beckenburg/sites/wld-16/east-verge/source-hashes.tsv": "a70d629546b9a5b5fc2340f13a67a44b161386e84486e1de3ec03d722ecf4a0a"
+  },
+  "reproduced_capture_sha256": {
+    "center-lamp-before.png": "2305e5c94a7057a192e6cdd2f04bfce4f1816ab0d22f031cc1f162555b777516",
+    "service-center-crouched-before.png": "160618d5ec90f9fd8992d4932f84f0364a70e98a26bbef560bb4609c09ce71d2",
+    "service-center-before.png": "05f1b4042730676c6c9e4d01aaac6cce1c1b8e9a20e6e27fbd6af4a5a4a0038c",
+    "service-loop-before.png": "a2c9750cefda2d89dc16de73bce5b5a3c7e24247fa64f89e91f8ce881e681a2c",
+    "service-north-before.png": "72f3b4f975d09a9b3f763a673572e135a3a4c66f0c15a1448f216875cedd1ae2",
+    "service-south-crouched-before.png": "685208ce8da4c1305d784dcb9b2121a87eb737e6d4524c3da6d453f14a43f0e6",
+    "service-south-before.png": "37aaba44bf2a924a227c127247a12f925385e33b04a1c970866a9cf04b9cd784",
+    "center-lamp-fitted.png": "cebadeebd899b745fb9b4fe042a0ef7657b2f3b7d16eb0d99724a1e67382aa7d",
+    "service-center-crouched-fitted.png": "bc97c2967d1e83cc2e4a8f72df84051109fd73549ef50f4c2bcc88a803525cd1",
+    "service-center-fitted.png": "1125fb1be1ab6208af2c9b3779e06425197ac3f8986a99062aa504b7d67a9d70",
+    "service-loop-fitted.png": "c34e031f18d8709088fd262a2a173fd7f2689af9aa920f19de0c82dd0e1ec850",
+    "service-north-fitted.png": "bf2cc25565e0c1832e8379be9f49a20fea9b9baec0fb33b5eaa4bb993e52e859",
+    "service-south-crouched-fitted.png": "e7b8e728933fb6fa81470f13293b1994b4495f597379e267db04fc915bc9a011",
+    "service-south-fitted.png": "05fe0d700a4627d7d2a336c3ac06c795b87d356360e8babebc2827b6581d164d"
+  },
+  "dispatch_readback": "standard-choosers.tsv",
+  "native_movement_readback": "standard-native-review.txt",
+  "named_case": "standard-named-tcp.tsv",
+  "independent_packaged_round": "standard-full-round.txt",
+  "truck_rescue_recheck": "standard-truck-rescue.txt"
+}

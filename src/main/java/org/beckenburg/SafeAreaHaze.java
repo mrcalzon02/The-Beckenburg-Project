@@ -77,12 +77,13 @@ public final class SafeAreaHaze {
             double x,double eye,double z,double yaw,double pitch,double clock,HouseMap map){
         var shells=new java.util.ArrayList<Shell>();
         for(var socket:HidingBudget.candidates(map.level()))if(HidingBudget.available(map.level(),socket,map.hidingDensity())){
-            if(socket.type().equals("hide")&&LevelClosets.available(map.level(),socket.room(),map.hidingDensity())){
-                double halfZ=(LevelClosets.ENTRY_Z-LevelClosets.BACK_Z)*.5;
-                var center=LevelClosets.world(socket,0,0,(LevelClosets.ENTRY_Z+LevelClosets.BACK_Z)*.5);
+            var limits=LevelClosets.bounds(socket);
+            if(limits!=null&&LevelClosets.available(map.level(),socket.room(),map.hidingDensity())){
+                double halfZ=(limits.entryZ()-limits.backZ())*.5;
+                var center=LevelClosets.world(socket,0,0,(limits.entryZ()+limits.backZ())*.5);
                 var veil=new SafeAreaBarrier.Volume(center.x(),center.y(),center.z(),
-                    Math.hypot(LevelClosets.HALF_X,halfZ),1.65,LevelClosets.HEAD);
-                shells.add(new Pocket(veil,socket.yaw(),LevelClosets.HALF_X,halfZ));
+                    Math.hypot(limits.halfX(),halfZ),1.65,limits.head());
+                shells.add(new Pocket(veil,socket.yaw(),limits.halfX(),halfZ));
             }else if(socket.type().equals("outdoor-hide")&&OutdoorHiding.available(map.level(),socket,map.hidingDensity())){
                 shells.add(new Dome(OutdoorHiding.footprint(map.level(),socket)));
             }

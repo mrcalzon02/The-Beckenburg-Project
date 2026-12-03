@@ -1,0 +1,29 @@
+{
+  "before_machine_faces": {
+    "Greywater conveyor 01": 248,
+    "Greywater can seamer 01": 192
+  },
+  "candidate_machine_faces": {
+    "Greywater conveyor refined 01": 1534,
+    "Greywater can seamer refined 01": 2786
+  },
+  "before_glb_bytes": 11676324,
+  "candidate_glb_bytes": 12202932,
+  "pilot_machine_faces": {
+    "Greywater conveyor refined 01": 5094,
+    "Greywater can seamer refined 01": 5418
+  },
+  "pilot_glb_bytes": 12507212,
+  "before_embedded_images": 57,
+  "candidate_embedded_images": 63,
+  "pilot_embedded_images": 64,
+  "detail_atlas_shared_materials": {
+    "painted bearing web": 59,
+    "line plate": 59,
+    "left louvred hatch": 59,
+    "right louvred hatch": 59,
+    "name plate": 59
+  },
+  "candidate_equipment_decoded_rgb_bytes_if_rgba": 1900544,
+  "pilot_equipment_decoded_rgb_bytes_if_rgba": 1925120
+}

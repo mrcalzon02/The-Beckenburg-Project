@@ -1,0 +1,98 @@
+{
+  "parent_archive_sha256": "40efcae524683cf18aba91dbe1f9c3ade8fb8fecede68022a43a24c1dea478b1",
+  "terrain": {
+    "seam_z": 72.0,
+    "clipped_x": [
+      21.5,
+      30.6
+    ],
+    "road_end_z": 101.6,
+    "gate_z": 73.48,
+    "planned_portal": [
+      26,
+      83.9593
+    ],
+    "left_retained_samples": 39,
+    "right_retained_samples": 37,
+    "sections": 141,
+    "triangle_counts": {
+      "inherited_nonterrain_exact": 287,
+      "inherited_terrain_faces_exact": 8564,
+      "intersected_parent_terrain": 216,
+      "terrain_faces_after": 16515,
+      "new_road_faces": 7840
+    },
+    "texture_size": [
+      1536,
+      1280
+    ],
+    "sign": {
+      "node": "Eight Pines townward roadside lodge sign",
+      "asset": "level_blockout_motel_sign",
+      "sha256": "3eb6702ea9073a8a1775660314fdccfda043c1b5172e71cf78a60f8cc97e8f8d",
+      "foot_ground_y": [
+        2.381945968824501,
+        2.473070208646061
+      ],
+      "translation": [
+        20.55,
+        2.296945968824501,
+        82.3
+      ]
+    }
+  },
+  "gate": {
+    "gate_z": 73.48,
+    "road_grade": 0.0,
+    "front_z": 73.427,
+    "pier_x_bounds": [
+      [
+        21.610000000000003,
+        22.59
+      ],
+      [
+        29.41,
+        30.389999999999997
+      ]
+    ],
+    "pier_z_bounds": [
+      73.02000000000001,
+      73.94
+    ],
+    "pier_min_y": -0.52,
+    "pier_max_y": 2.277,
+    "kickplate_top": 0.12,
+    "bar_width": 0.046,
+    "max_clear_bar_gap": 0.15352941176470586,
+    "leaves": {
+      "west": {
+        "opening_x": [
+          22.544,
+          25.936
+        ],
+        "bar_count": 17,
+        "first_bar_x": 22.643764705882354,
+        "bar_spacing": 0.19952941176470584,
+        "clear_gap": 0.15352941176470586
+      },
+      "east": {
+        "opening_x": [
+          26.064,
+          29.456
+        ],
+        "bar_count": 17,
+        "first_bar_x": 26.163764705882354,
+        "bar_spacing": 0.19952941176470584,
+        "clear_gap": 0.15352941176470586
+      }
+    },
+    "components": 67,
+    "triangles": 804
+  },
+  "signed": {
+    "motor-lodge-town-road.glb": "2ccef00b4612974d4c268beae9cb38940671e2f3ad803fb38cd7c19298ee33f8",
+    "motor-lodge-town-road.hcs2": "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a",
+    "runtime-input.tsv": "dfcd76cdb729b0f1e755594c44012c9063413378e92aa8f4c4df6b6202e6c5a8",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  }
+}

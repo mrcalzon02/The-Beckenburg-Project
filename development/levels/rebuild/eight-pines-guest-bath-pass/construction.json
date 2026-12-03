@@ -1,0 +1,232 @@
+{
+  "base": {
+    "motor-lodge-town-road.glb": "2ccef00b4612974d4c268beae9cb38940671e2f3ad803fb38cd7c19298ee33f8",
+    "motor-lodge-town-road.hcs2": "9c4d25697726ff83993f03371caa10c37fa3fc712ab86c03d3a572b455c3893a",
+    "runtime-input.tsv": "dfcd76cdb729b0f1e755594c44012c9063413378e92aa8f4c4df6b6202e6c5a8",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  },
+  "predecessor_archive_sha256": "95e6f302bea610dac11c7807d8389767c36f6e0aad32e6cbf6acc007944f65ab",
+  "original_collision_components": 355,
+  "fitted_collision_components": 26,
+  "fitted_collision_triangles": 6744,
+  "bath_spaces": [
+    "room2-bath",
+    "room6-bath"
+  ],
+  "operable_doors": [
+    1414,
+    1415
+  ],
+  "interior": [
+    10.04,
+    28.28,
+    12.754,
+    29.754,
+    2.84
+  ],
+  "threshold": [
+    28.93,
+    0.88,
+    0.007,
+    2.1,
+    0.004
+  ],
+  "latch_relief": 0.003,
+  "hinge_relief": 0.033,
+  "fixtures": [
+    {
+      "component": "Eight Pines room2 bath basin",
+      "asset": "level_bath_basin",
+      "source_sha256": "d73a6dbc5349adb329f8019ee153199b3dfc7c65e89423d9390068f865388aaf",
+      "fitted_source_sha256": "d73a6dbc5349adb329f8019ee153199b3dfc7c65e89423d9390068f865388aaf",
+      "translation": [
+        10.53,
+        0.0,
+        29.509
+      ],
+      "yaw": 180,
+      "bounds": [
+        [
+          10.199999809265137,
+          0.0,
+          29.259000778198242
+        ],
+        [
+          10.859999656677246,
+          1.1360000371932983,
+          29.759000778198242
+        ]
+      ],
+      "collision_faces": 618,
+      "supported_faces": 0
+    },
+    {
+      "component": "Eight Pines room6 bath basin",
+      "asset": "level_bath_basin",
+      "source_sha256": "d73a6dbc5349adb329f8019ee153199b3dfc7c65e89423d9390068f865388aaf",
+      "fitted_source_sha256": "d73a6dbc5349adb329f8019ee153199b3dfc7c65e89423d9390068f865388aaf",
+      "translation": [
+        41.47,
+        0.0,
+        29.509
+      ],
+      "yaw": 180,
+      "bounds": [
+        [
+          41.13999938964844,
+          0.0,
+          29.259000778198242
+        ],
+        [
+          41.79999923706055,
+          1.1360000371932983,
+          29.759000778198242
+        ]
+      ],
+      "collision_faces": 618,
+      "supported_faces": 0
+    },
+    {
+      "component": "Eight Pines room2 bath toilet",
+      "asset": "toilet_mp_1",
+      "source_sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+      "fitted_source_sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+      "translation": [
+        11.3,
+        0.23454,
+        29.15675
+      ],
+      "yaw": 180,
+      "bounds": [
+        [
+          11.018797874450684,
+          -4.694423751061549e-06,
+          28.86223030090332
+        ],
+        [
+          11.581201553344727,
+          1.0063519477844238,
+          29.758991241455078
+        ]
+      ],
+      "collision_faces": 750,
+      "supported_faces": 0
+    },
+    {
+      "component": "Eight Pines room6 bath toilet",
+      "asset": "toilet_mp_1",
+      "source_sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+      "fitted_source_sha256": "4fe48e46a8a10acf35167ddc6cc62aaaba645c9996b5325bb505d164d9512f3e",
+      "translation": [
+        40.7,
+        0.23454,
+        29.15675
+      ],
+      "yaw": 180,
+      "bounds": [
+        [
+          40.41879653930664,
+          -4.694423751061549e-06,
+          28.86223030090332
+        ],
+        [
+          40.981201171875,
+          1.0063519477844238,
+          29.758991241455078
+        ]
+      ],
+      "collision_faces": 750,
+      "supported_faces": 0
+    },
+    {
+      "component": "Eight Pines room2 bath shower",
+      "asset": "level_bath_shower",
+      "source_sha256": "3863c18f7f10ef371e98d274b27f4bf2c06359157ce900861811632a8f141727",
+      "fitted_source_sha256": "5ca40968057176e5e6c281278af3f273321ee9f126c501656799757728f1a1e5",
+      "translation": [
+        12.299,
+        0.0,
+        28.84
+      ],
+      "yaw": -90,
+      "bounds": [
+        [
+          11.851499557495117,
+          -0.014999999664723873,
+          28.360000610351562
+        ],
+        [
+          12.758500099182129,
+          2.200000047683716,
+          29.321500778198242
+        ]
+      ],
+      "collision_faces": 1720,
+      "supported_faces": 58
+    },
+    {
+      "component": "Eight Pines room6 bath shower",
+      "asset": "level_bath_shower",
+      "source_sha256": "3863c18f7f10ef371e98d274b27f4bf2c06359157ce900861811632a8f141727",
+      "fitted_source_sha256": "5ca40968057176e5e6c281278af3f273321ee9f126c501656799757728f1a1e5",
+      "translation": [
+        39.701,
+        0.0,
+        28.84
+      ],
+      "yaw": 90,
+      "bounds": [
+        [
+          39.24150085449219,
+          -0.014999999664723873,
+          28.35849952697754
+        ],
+        [
+          40.14849853515625,
+          2.200000047683716,
+          29.31999969482422
+        ]
+      ],
+      "collision_faces": 1720,
+      "supported_faces": 58
+    }
+  ],
+  "lamps": [
+    {
+      "room": 2,
+      "socket": "pines-room2-bath-light",
+      "circuit": "EP-01",
+      "position": [
+        11.48,
+        2.35,
+        29.576
+      ],
+      "mount": [
+        11.48,
+        2.35,
+        29.76
+      ]
+    },
+    {
+      "room": 6,
+      "socket": "pines-room6-bath-light",
+      "circuit": "EP-06",
+      "position": [
+        40.519999999999996,
+        2.35,
+        29.576
+      ],
+      "mount": [
+        40.519999999999996,
+        2.35,
+        29.76
+      ]
+    }
+  ],
+  "signed": {
+    "motor-lodge-guest-bath.glb": "c5f1d0a74fea67a2f862c929af4d43a750d925e798f6d46c1dde9f7cc69e2771",
+    "motor-lodge-guest-bath.hcs2": "688df1d546c640b673008d8f2181eaee4c92cf8fcfc184ebe78456cceef004e7",
+    "runtime-input.tsv": "a08872cc5029e865acc7401184d1f576cc45b59241ed9f5535fdc9b2c3a0b49b",
+    "door-schedule.tsv": "d4a0ea57637f540238aac2c166db8d3ead2c226e262777251bd35cb14e45612b"
+  }
+}

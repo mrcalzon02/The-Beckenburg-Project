@@ -1,0 +1,17 @@
+DynamicGeometryRetentionTest
+PASS all-map dynamic source parity, camera reuse, moved/held/hidden clutter, animated fixtures, water/power, bounded overflow and map disposal
+
+LanMovementGateTest
+PASS common hunter/ghost movement gate: focus, visibility, host pose, life, round and UI
+
+LanVanExtractionIntegrationTest
+PASS: physical/room solo, outside, departed, two-outsider and abrupt-loss host retreat, per-seat roster and once-only result
+
+PlayerJumpNetworkTest
+PASS real TCP jump, remote landing, ghost rejection and replicated below-map truck rescue
+
+PlayerJumpTest
+PASS player jump, ordinary landings and genuine fall-through-floor truck rescue
+
+WorldViewHandednessTest
+PASS original model handedness, readable front faces, mouse direction and matching spatial audio

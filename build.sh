@@ -88,6 +88,21 @@ while IFS= read -r site || [ -n "$site" ]; do
     cp "assets/runtime/sites/$site" "build/classes/org/beckenburg/sites/$site"
 done < assets/runtime/site-geometry.txt
 # Package the verified native review sources with the normal game resources.
+hollow_creek_furnishings=development/levels/rebuild/hollow-creek-furnishing-pass
+mkdir -p build/classes/org/beckenburg/sites/hollow-creek/furnishings
+for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
+    cp "$hollow_creek_furnishings/$payload" "build/classes/org/beckenburg/sites/hollow-creek/furnishings/$payload"
+done
+hollow_creek_picnic=development/levels/rebuild/hollow-creek-picnic-seating-pass
+mkdir -p build/classes/org/beckenburg/sites/hollow-creek/picnic-seating
+for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
+    cp "$hollow_creek_picnic/$payload" "build/classes/org/beckenburg/sites/hollow-creek/picnic-seating/$payload"
+done
+hollow_creek_wash=development/levels/rebuild/hollow-creek-wash-point-pass
+mkdir -p build/classes/org/beckenburg/sites/hollow-creek/wash-point
+for payload in hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv; do
+    cp "$hollow_creek_wash/$payload" "build/classes/org/beckenburg/sites/hollow-creek/wash-point/$payload"
+done
 seacliff_packet=development/levels/rebuild/seacliff-room-services
 for extension in glb hcs2; do
     cp "$seacliff_packet/battery.$extension" "build/classes/org/beckenburg/sites/seacliff-native.$extension"
@@ -98,6 +113,131 @@ for extension in glb hcs2; do
     cp "$college_packet/college/college-residence.$extension" "build/classes/org/beckenburg/sites/college-native.$extension"
 done
 cp "$college_packet/verification/runtime.tsv" build/classes/org/beckenburg/sites/college-runtime.tsv
+farmhouse_source=development/levels/rebuild/measured-arrival-and-approach-pass/farmhouse
+farmhouse_runtime=development/levels/rebuild/farmhouse-runtime-review
+farmhouse_resource=build/classes/org/beckenburg/sites/farmhouse
+mkdir -p "$farmhouse_resource"
+for extension in glb hcs2; do
+    cp "$farmhouse_source/measured-architecture.$extension" "$farmhouse_resource/"
+done
+for table in runtime-input door-schedule electrical-schedule source-hashes; do
+    cp "$farmhouse_runtime/$table.tsv" "$farmhouse_resource/"
+done
+mkdir -p "$farmhouse_resource/domestic"
+for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/farmhouse-domestic-furnishing-pass/$member" "$farmhouse_resource/domestic/"
+done
+mkdir -p "$farmhouse_resource/service-furnishings"
+for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/farmhouse-service-furnishing-pass/$member" "$farmhouse_resource/service-furnishings/"
+done
+mkdir -p "$farmhouse_resource/site-finishes"
+for member in measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/farmhouse-site-finish-pass/$member" "$farmhouse_resource/site-finishes/"
+done
+mansion_source=development/levels/rebuild/interior-stair-landing-pass/mansion
+mansion_runtime=development/levels/rebuild/mansion-runtime-review
+mansion_resource=build/classes/org/beckenburg/sites/mansion
+mkdir -p "$mansion_resource"
+for extension in glb hcs2; do
+    cp "$mansion_source/interior-stair-landings.$extension" "$mansion_resource/"
+done
+cp development/levels/rebuild/blackthorn-fitted-door-pass/door-schedule.tsv "$mansion_resource/"
+for table in runtime-input electrical-schedule source-hashes; do
+    cp "$mansion_runtime/$table.tsv" "$mansion_resource/"
+done
+mkdir -p "$mansion_resource/servants"
+for member in blackthorn-servants-furnishings.glb blackthorn-servants-furnishings.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-servants-furnishing-pass/$member" "$mansion_resource/servants/"
+done
+mkdir -p "$mansion_resource/dining"
+for member in blackthorn-servants-and-dining.glb blackthorn-servants-and-dining.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-dining-furnishing-pass/$member" "$mansion_resource/dining/"
+done
+mkdir -p "$mansion_resource/drawing"
+for member in blackthorn-servants-dining-and-drawing.glb blackthorn-servants-dining-and-drawing.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-drawing-furnishing-pass/$member" "$mansion_resource/drawing/"
+done
+mkdir -p "$mansion_resource/domestic"
+for member in blackthorn-domestic-furnishings.glb blackthorn-domestic-furnishings.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-domestic-furnishing-pass/$member" "$mansion_resource/domestic/"
+done
+mkdir -p "$mansion_resource/site-finishes"
+for member in blackthorn-domestic-furnishings.glb blackthorn-domestic-furnishings.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackthorn-site-finish-pass/$member" "$mansion_resource/site-finishes/"
+done
+parish_source=development/levels/rebuild/native-foyer-door-pass/church
+parish_runtime=development/levels/rebuild/parish-runtime-review
+parish_resource=build/classes/org/beckenburg/sites/church
+mkdir -p "$parish_resource"
+for extension in glb hcs2; do
+    cp "$parish_source/fitted-approaches.$extension" "$parish_resource/"
+done
+for table in runtime-input door-schedule electrical-schedule source-hashes; do
+    cp "$parish_runtime/$table.tsv" "$parish_resource/"
+done
+mkdir -p "$parish_resource/vestry"
+for member in parish-vestry-fit.glb parish-vestry-fit.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-vestry-fit-pass/$member" "$parish_resource/vestry/"
+done
+mkdir -p "$parish_resource/chapel"
+for member in parish-chapel-fit.glb parish-chapel-fit.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-chapel-fit-pass/$member" "$parish_resource/chapel/"
+done
+mkdir -p "$parish_resource/nave"
+for member in parish-nave-fit.glb parish-nave-fit.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-nave-fit-pass/$member" "$parish_resource/nave/"
+done
+mkdir -p "$parish_resource/architecture"
+for member in parish-architecture.glb parish-architecture.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-architecture-pass/$member" "$parish_resource/architecture/"
+done
+mkdir -p "$parish_resource/detail"
+for member in parish-detail.glb parish-detail.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-detail-pass/$member" "$parish_resource/detail/"
+done
+mkdir -p "$parish_resource/service-furnishings"
+for member in parish-service-furnishings.glb parish-service-furnishings.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-service-furnishing-pass/$member" "$parish_resource/service-furnishings/"
+done
+mkdir -p "$parish_resource/site-finishes"
+for member in parish-site-finishes.glb parish-site-finishes.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-site-finish-pass/$member" "$parish_resource/site-finishes/"
+done
+mkdir -p "$parish_resource/devotional-furnishings"
+for member in parish-devotional-furnishings.glb parish-devotional-furnishings.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-devotional-pass/$member" "$parish_resource/devotional-furnishings/"
+done
+mkdir -p "$parish_resource/music-archive"
+for member in parish-music-archive.glb parish-music-archive.hcs2 runtime-input.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/parish-music-archive-pass/$member" "$parish_resource/music-archive/"
+done
+academy_source=development/levels/rebuild/flush-porch-and-threshold-pass/academy
+academy_runtime=development/levels/rebuild/academy-runtime-review
+academy_resource=build/classes/org/beckenburg/sites/academy
+mkdir -p "$academy_resource"
+for extension in glb hcs2; do
+    cp "$academy_source/surveyed-thresholds.$extension" "$academy_resource/"
+done
+for table in runtime-input door-schedule electrical-schedule source-hashes; do
+    cp "$academy_runtime/$table.tsv" "$academy_resource/"
+done
+mkdir -p "$academy_resource/lecture"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-lecture-furnishing-pass/$member" "$academy_resource/lecture/"
+done
+mkdir -p "$academy_resource/dining"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-dining-furnishing-pass/$member" "$academy_resource/dining/"
+done
+mkdir -p "$academy_resource/residential"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-residential-furnishing-pass/$member" "$academy_resource/residential/"
+done
+mkdir -p "$academy_resource/site-finishes"
+for member in surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/academy-site-finish-pass/$member" "$academy_resource/site-finishes/"
+done
 school_packet=development/levels/rebuild/school-electrical-pass
 for extension in glb hcs2; do
     cp "$school_packet/school-electrical.$extension" "build/classes/org/beckenburg/sites/school-electrical.$extension"
@@ -141,6 +281,12 @@ for table in room-layout door-schedule; do
     cp "$wharf_packet/$table.tsv" "build/classes/org/beckenburg/sites/wharf-$table.tsv"
 done
 cp development/levels/rebuild/wharf-landward-pass/wharf-tide.water build/classes/org/beckenburg/sites/wharf-tide.water
+wharf_sorter_packet=development/levels/rebuild/wharf-sorter-fit-pass
+wharf_sorter_resource=build/classes/org/beckenburg/sites/wharf/sorter-fit
+mkdir -p "$wharf_sorter_resource"
+for payload in wharf-sorter-fit.glb wharf-sorter-fit.hcs2 room-layout.tsv door-schedule.tsv tide.water; do
+    cp "$wharf_sorter_packet/$payload" "$wharf_sorter_resource/$payload"
+done
 for site in wld-07 wld-07-mortuary; do
     cemetery_packet="development/levels/rebuild/cemetery-furnishings-pass/$site"
     cemetery_resource="build/classes/org/beckenburg/sites/$site"
@@ -162,12 +308,28 @@ mkdir -p "$mourning_marsh_resource"
 for payload in marsh-review.glb marsh-review.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$mourning_marsh_packet/$payload" "$mourning_marsh_resource/$payload"
 done
+mkdir -p "$mourning_marsh_resource/rooms"
+for payload in marsh-review.glb marsh-review.hcs2 runtime-input.tsv door-schedule.tsv; do
+    cp "development/levels/rebuild/mourning-marsh-room-furnishing-pass/$payload" "$mourning_marsh_resource/rooms/$payload"
+done
 
 gallows_packet=development/levels/rebuild/gallows-pass
 gallows_resource=build/classes/org/beckenburg/sites/wld-12
 mkdir -p "$gallows_resource"
 for member in railway.glb railway.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$gallows_packet/$member" "$gallows_resource/$member"
+done
+mkdir -p "$gallows_resource/track-stores"
+for member in railway-stores.glb railway-stores.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/gallows-track-stores-pass/$member" "$gallows_resource/track-stores/$member"
+done
+mkdir -p "$gallows_resource/site-finishes"
+for member in railway-site-finishes.glb railway-site-finishes.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/gallows-site-finish-pass/$member" "$gallows_resource/site-finishes/$member"
+done
+mkdir -p "$gallows_resource/roadhead"
+for member in railway-arrival-closure.glb railway-arrival-closure.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/gallows-roadhead-pass/$member" "$gallows_resource/roadhead/$member"
 done
 
 cinder_packet=development/levels/rebuild/cinder-6
@@ -183,6 +345,66 @@ mkdir -p "$pines_resource"
 for member in motor-lodge.glb motor-lodge.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$pines_packet/$member" "$pines_resource/$member"
 done
+mkdir -p "$pines_resource/laundry"
+for member in motor-lodge-laundry.glb motor-lodge-laundry.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-laundry-pass/$member" "$pines_resource/laundry/$member"
+done
+mkdir -p "$pines_resource/roadhead"
+for member in motor-lodge-south-bank.glb motor-lodge-south-bank.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-roadhead-pass/$member" "$pines_resource/roadhead/$member"
+done
+mkdir -p "$pines_resource/east-verge"
+for member in motor-lodge-east-verge.glb motor-lodge-east-verge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-east-verge-pass/$member" "$pines_resource/east-verge/$member"
+done
+mkdir -p "$pines_resource/north-ridge"
+for member in motor-lodge-north-ridge.glb motor-lodge-north-ridge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-north-ridge-pass/$member" "$pines_resource/north-ridge/$member"
+done
+mkdir -p "$pines_resource/corner-returns"
+for member in motor-lodge-corner-returns.glb motor-lodge-corner-returns.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-corner-returns-pass/$member" "$pines_resource/corner-returns/$member"
+done
+mkdir -p "$pines_resource/west-arrival"
+for member in motor-lodge-west-arrival.glb motor-lodge-west-arrival.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-west-arrival-pass/$member" "$pines_resource/west-arrival/$member"
+done
+mkdir -p "$pines_resource/town-road"
+for member in motor-lodge-town-road.glb motor-lodge-town-road.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-town-road-pass/$member" "$pines_resource/town-road/$member"
+done
+mkdir -p "$pines_resource/guest-bath"
+for member in motor-lodge-guest-bath.glb motor-lodge-guest-bath.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-guest-bath-pass/$member" "$pines_resource/guest-bath/$member"
+done
+mkdir -p "$pines_resource/guest-bath-roster"
+for member in motor-lodge-guest-bath-roster.glb motor-lodge-guest-bath-roster.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-guest-bath-roster-pass/$member" "$pines_resource/guest-bath-roster/$member"
+done
+mkdir -p "$pines_resource/housekeeping"
+for member in motor-lodge-housekeeping.glb motor-lodge-housekeeping.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-housekeeping-pass/$member" "$pines_resource/housekeeping/$member"
+done
+mkdir -p "$pines_resource/manager-bath"
+for member in motor-lodge-manager-bath.glb motor-lodge-manager-bath.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-manager-bath-pass/$member" "$pines_resource/manager-bath/$member"
+done
+mkdir -p "$pines_resource/manager-living"
+for member in motor-lodge-manager-living.glb motor-lodge-manager-living.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-manager-living-pass/$member" "$pines_resource/manager-living/$member"
+done
+mkdir -p "$pines_resource/heating-plant"
+for member in motor-lodge-heating-plant.glb motor-lodge-heating-plant.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-heating-plant-pass/$member" "$pines_resource/heating-plant/$member"
+done
+mkdir -p "$pines_resource/manager-story"
+for member in motor-lodge-manager-story.glb motor-lodge-manager-story.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-manager-story-pass/$member" "$pines_resource/manager-story/$member"
+done
+mkdir -p "$pines_resource/manager-toilet-fit"
+for member in motor-lodge-manager-toilet-fit.glb motor-lodge-manager-toilet-fit.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-manager-toilet-fit/$member" "$pines_resource/manager-toilet-fit/$member"
+done
 
 elara_packet=development/levels/rebuild/saint-elara
 elara_resource=build/classes/org/beckenburg/sites/wld-15
@@ -197,12 +419,36 @@ mkdir -p "$morrow_resource"
 for member in lightstation.glb lightstation.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$morrow_packet/$member" "$morrow_resource/$member"
 done
+mkdir -p "$morrow_resource/furnished"
+for member in lightstation-furnished-entry.glb lightstation-furnished-entry.hcs2 runtime-input.tsv door-schedule.tsv; do
+  cp "development/levels/rebuild/morrow-entry-furnishing-pass/$member" "$morrow_resource/furnished/$member"
+done
+mkdir -p "$morrow_resource/kitchen"
+for member in lightstation-furnished-kitchen.glb lightstation-furnished-kitchen.hcs2 runtime-input.tsv door-schedule.tsv; do
+  cp "development/levels/rebuild/morrow-kitchen-furnishing-pass/$member" "$morrow_resource/kitchen/$member"
+done
 
 greywater_packet=development/levels/rebuild/greywater-native-pass
 greywater_resource=build/classes/org/beckenburg/sites/wld-13
 mkdir -p "$greywater_resource"
 for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv; do
     cp "$greywater_packet/$payload" "$greywater_resource/$payload"
+done
+mkdir -p "$greywater_resource/processing"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv; do
+    cp "development/levels/rebuild/greywater-processing-furnishing-pass/$payload" "$greywater_resource/processing/$payload"
+done
+mkdir -p "$greywater_resource/site-finishes"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/greywater-site-finish-pass/$payload" "$greywater_resource/site-finishes/$payload"
+done
+mkdir -p "$greywater_resource/production-equipment"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/greywater-production-equipment-pass/$payload" "$greywater_resource/production-equipment/$payload"
+done
+mkdir -p "$greywater_resource/refuse"
+for payload in greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/greywater-refuse-pass/$payload" "$greywater_resource/refuse/$payload"
 done
 
 northwatch_packet=development/levels/rebuild/northwatch-furnishing-pass/wld-08
@@ -219,6 +465,22 @@ for payload in dam-with-ventilation.glb dam-with-ventilation.hcs2 runtime-input.
     cp "$blackwater_packet/$payload" "$blackwater_resource/$payload"
 done
 cp development/levels/rebuild/dam-named-pass/source-hashes.tsv "$blackwater_resource/source-hashes.tsv"
+mkdir -p "$blackwater_resource/functional-furnishings"
+for payload in blackwater-functional-furnishings.glb blackwater-functional-furnishings.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackwater-functional-furnishing-pass/$payload" "$blackwater_resource/functional-furnishings/"
+done
+mkdir -p "$blackwater_resource/site-finishes"
+for payload in blackwater-site-finishes.glb blackwater-site-finishes.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackwater-site-finish-pass/$payload" "$blackwater_resource/site-finishes/"
+done
+mkdir -p "$blackwater_resource/prop-polish"
+for payload in blackwater-prop-polish.glb blackwater-prop-polish.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackwater-prop-polish-pass/$payload" "$blackwater_resource/prop-polish/"
+done
+mkdir -p "$blackwater_resource/shift-register"
+for payload in blackwater-shift-register.glb blackwater-shift-register.hcs2 source-hashes.tsv; do
+    cp "development/levels/rebuild/blackwater-shift-register-pass/$payload" "$blackwater_resource/shift-register/"
+done
 monastery_packet=development/levels/rebuild/monastery-perimeter-pass/wld-10
 monastery_resource=build/classes/org/beckenburg/sites/wld-10
 mkdir -p "$monastery_resource"
@@ -254,6 +516,19 @@ for model in assets/runtime/models/level_*.glb; do
     test -s "$model"
     cp "$model" "build/classes/org/beckenburg/models/$(basename "$model")"
 done
+for model in level_hc_native_384_0 level_hc_native_385_0 level_hc_native_386_0; do
+    cp "$hollow_creek_furnishings/models/$model.glb" "build/classes/org/beckenburg/models/$model.glb"
+done
+for model in level_hc_native_387_0 level_hc_native_388_0 level_hc_native_389_0; do
+    cp "$hollow_creek_picnic/models/$model.glb" "build/classes/org/beckenburg/models/$model.glb"
+done
+cp "$hollow_creek_wash/models/level_hc_native_390_0.glb" build/classes/org/beckenburg/models/
+cp development/levels/rebuild/blackpine-functional-furnishing-pass/level_work_timber_offcuts.glb build/classes/org/beckenburg/models/
+blackpine_finishes=build/classes/org/beckenburg/sites/wld-01/site-finishes
+mkdir -p "$blackpine_finishes"
+for payload in blackpine-room-finishes.glb source-hashes.tsv; do
+    cp "development/levels/rebuild/blackpine-site-finish-pass/$payload" "$blackpine_finishes/"
+done
 mkdir -p build/classes/org/beckenburg/level-textures
 while IFS= read -r name || [ -n "$name" ]; do
     name="${name%$'\r'}"
@@ -261,6 +536,8 @@ while IFS= read -r name || [ -n "$name" ]; do
     cp "assets/runtime/models/${name}.glb" "build/classes/org/beckenburg/models/${name}.glb"
 done < assets/runtime/level-clutter-models.txt
 cp assets/runtime/level-textures/*.png build/classes/org/beckenburg/level-textures/
+cp development/levels/rebuild/blackthorn-kitchen-floor-pass/kitchen-floor-albedo.png build/classes/org/beckenburg/level-textures/blackthorn_kitchen_albedo.png
+cp development/levels/rebuild/blackthorn-kitchen-floor-pass/kitchen-floor-normal.png build/classes/org/beckenburg/level-textures/blackthorn_kitchen_normal.png
 # Manufacture missing tier housings and PSX texture atlases as actual GLBs.
 # Deterministic Java 17 authoring; no Python/Blender dependency on Windows.
 java -Djava.awt.headless=true -cp build/classes org.beckenburg.TierModelForge build/classes/org/beckenburg/models

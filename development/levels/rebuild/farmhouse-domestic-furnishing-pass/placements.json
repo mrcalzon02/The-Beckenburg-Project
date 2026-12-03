@@ -1,0 +1,600 @@
+{
+  "site": "FARMHOUSE",
+  "source": "4cd23ffb690349b9f6c24915b52f5fec8cd79894a3e371ab14c8e6ee18ddf041",
+  "exports": {
+    "measured-architecture.blend": "c77c8b1c899e2fa9c34cc599756dfc0efb00fa2c0162c019d2ad901bc58face0",
+    "measured-architecture.glb": "d39fb7a9b8c7af8e2739c529b652ebc72ab71976634c362c5e964e92bada8c96",
+    "measured-architecture.hcs2": "921d87cdd59da198ef6e579c844be192789d8d6a812e35c3ece31225db260710",
+    "runtime-input.tsv": "046f08253612494ad54da8ba3b68d8ccd2a87bc4c10a9d89ef597cc8e602e37d",
+    "door-schedule.tsv": "5341c63f640c5ac2362c687bcd071524f7480122df68692c2a6eeaa5d4d93ace",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "retained_components": 478,
+  "fitted_components": 12,
+  "placements": [
+    {
+      "room": "parlour",
+      "name": "coffee table",
+      "centre": [
+        14.53,
+        0,
+        24.18
+      ],
+      "objects": [
+        "Hollowmere domestic coffee table 01"
+      ],
+      "nearest_route": "L04",
+      "route_clearance_m": 1.16,
+      "asset": "coffee_table_1",
+      "sha256": "45ca5f3d1a2ff6e621d514b34ec1f2f476bedaa5c125482eae0f3f60886d675c",
+      "bounds": [
+        [
+          14.219999,
+          0.0,
+          23.369999
+        ],
+        [
+          14.84,
+          0.66,
+          24.99
+        ]
+      ],
+      "pivot": [
+        14.529999732971191,
+        -1.8531864043325186e-08,
+        24.180002212524414
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "parlour",
+      "name": "family sofa",
+      "centre": [
+        12.9,
+        0,
+        24.18
+      ],
+      "objects": [
+        "Hollowmere domestic family sofa 01"
+      ],
+      "nearest_route": "L04",
+      "route_clearance_m": 2.5976,
+      "asset": "sofa_1",
+      "sha256": "153b629a26d0d104424781ff4d260932bb70b5821cc9dd6d6a4806d2594c11d3",
+      "bounds": [
+        [
+          12.397578,
+          0.0,
+          22.880001
+        ],
+        [
+          13.402422,
+          1.159567,
+          25.48
+        ]
+      ],
+      "pivot": [
+        12.402420997619629,
+        3.4436307139174005e-09,
+        24.18000030517578
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          12.543922,
+          24.18
+        ],
+        "front": [
+          1.0,
+          0.0
+        ],
+        "toward": [
+          14.53,
+          24.18
+        ],
+        "directional_agreement": 1.0
+      }
+    },
+    {
+      "room": "parlour",
+      "name": "north armchair",
+      "centre": [
+        14.77,
+        0,
+        22.28
+      ],
+      "objects": [
+        "Hollowmere domestic north armchair 01"
+      ],
+      "nearest_route": "L06",
+      "route_clearance_m": 0.4708,
+      "asset": "armchair_1",
+      "sha256": "a9c0fcc00ddaca7089c3b547ede695a665f98c16c193674af9fe95b66c659597",
+      "bounds": [
+        [
+          14.010755,
+          0.0,
+          21.705021
+        ],
+        [
+          15.529246,
+          1.066523,
+          22.85498
+        ]
+      ],
+      "pivot": [
+        14.869507789611816,
+        -3.801252645985187e-09,
+        21.78563117980957
+      ],
+      "yaw": -0.1256503306098464,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          14.845325,
+          21.921463
+        ],
+        "front": [
+          -0.20560149039592873,
+          0.9786357990319856
+        ],
+        "toward": [
+          14.53,
+          24.18
+        ],
+        "directional_agreement": 0.9967
+      }
+    },
+    {
+      "room": "parlour",
+      "name": "south armchair",
+      "centre": [
+        14.77,
+        0,
+        26.28
+      ],
+      "objects": [
+        "Hollowmere domestic south armchair 01"
+      ],
+      "nearest_route": "L04",
+      "route_clearance_m": 1.7769,
+      "asset": "armchair_1",
+      "sha256": "a9c0fcc00ddaca7089c3b547ede695a665f98c16c193674af9fe95b66c659597",
+      "bounds": [
+        [
+          14.015128,
+          0.0,
+          25.7122
+        ],
+        [
+          15.524873,
+          1.066523,
+          26.847801
+        ]
+      ],
+      "pivot": [
+        14.863929748535156,
+        -3.801252645985187e-09,
+        26.774765014648438
+      ],
+      "yaw": -3.027800646446085,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          14.85148,
+          26.632881
+        ],
+        "front": [
+          -0.2249798949702667,
+          -0.9743634059524032
+        ],
+        "toward": [
+          14.53,
+          24.18
+        ],
+        "directional_agreement": 0.9936
+      }
+    },
+    {
+      "room": "parlour",
+      "name": "household sideboard",
+      "centre": [
+        19.48,
+        0,
+        22.5
+      ],
+      "objects": [
+        "Hollowmere domestic household sideboard 01"
+      ],
+      "nearest_route": "L04",
+      "route_clearance_m": 1.4895,
+      "asset": "level_lived_sideboard",
+      "sha256": "484d210a286489cfdae40212f32414159e4a55ebd52d9b82775217ca78b187f7",
+      "bounds": [
+        [
+          19.2015,
+          0.0,
+          21.735001
+        ],
+        [
+          19.758499,
+          1.14,
+          23.264999
+        ]
+      ],
+      "pivot": [
+        19.493499755859375,
+        0.0,
+        22.5
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "drawer_pulls_visible_from_west": [
+        [
+          19.2015,
+          0.59,
+          22.030001
+        ],
+        [
+          19.2015,
+          0.59,
+          22.5
+        ],
+        [
+          19.2015,
+          0.59,
+          22.969999
+        ]
+      ]
+    },
+    {
+      "room": "dining",
+      "name": "family dining table",
+      "centre": [
+        13.98,
+        0,
+        17.95
+      ],
+      "objects": [
+        "Hollowmere domestic family dining table 01"
+      ],
+      "nearest_route": "L06",
+      "route_clearance_m": 1.17,
+      "asset": "dinner_table_1",
+      "sha256": "482303ac80e40371c9ffe2462a9fad6e946f66c7aebc8417b6b2c2c73400086a",
+      "bounds": [
+        [
+          13.129999,
+          0.0,
+          17.400002
+        ],
+        [
+          14.83,
+          0.86,
+          18.500002
+        ]
+      ],
+      "pivot": [
+        13.979997634887695,
+        -1.8531864043325186e-08,
+        17.950000762939453
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    {
+      "room": "dining",
+      "name": "north west place",
+      "centre": [
+        13.54,
+        0,
+        16.95
+      ],
+      "objects": [
+        "Hollowmere domestic north west place 01"
+      ],
+      "nearest_route": "L07",
+      "route_clearance_m": 2.2027,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          13.282727,
+          0.0,
+          16.687298
+        ],
+        [
+          13.797273,
+          1.008264,
+          17.212706
+        ]
+      ],
+      "pivot": [
+        13.540105819702148,
+        -7.823108383320232e-09,
+        16.967649459838867
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          13.54,
+          16.7284575
+        ],
+        "front": [
+          0.0,
+          1.0
+        ],
+        "toward": [
+          13.54,
+          17.95
+        ],
+        "directional_agreement": 1.0
+      }
+    },
+    {
+      "room": "dining",
+      "name": "north east place",
+      "centre": [
+        14.42,
+        0,
+        16.95
+      ],
+      "objects": [
+        "Hollowmere domestic north east place 01"
+      ],
+      "nearest_route": "L07",
+      "route_clearance_m": 1.3227,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          14.162727,
+          0.0,
+          16.687298
+        ],
+        [
+          14.677273,
+          1.008264,
+          17.212706
+        ]
+      ],
+      "pivot": [
+        14.420105934143066,
+        -7.823108383320232e-09,
+        16.967649459838867
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          14.42,
+          16.7284575
+        ],
+        "front": [
+          0.0,
+          1.0
+        ],
+        "toward": [
+          14.42,
+          17.95
+        ],
+        "directional_agreement": 1.0
+      }
+    },
+    {
+      "room": "dining",
+      "name": "south west place",
+      "centre": [
+        13.54,
+        0,
+        18.95
+      ],
+      "objects": [
+        "Hollowmere domestic south west place 01"
+      ],
+      "nearest_route": "L06",
+      "route_clearance_m": 2.2027,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          13.282727,
+          0.0,
+          18.687296
+        ],
+        [
+          13.797273,
+          1.008264,
+          19.212704
+        ]
+      ],
+      "pivot": [
+        13.539894104003906,
+        -7.823108383320232e-09,
+        18.93235206604004
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          13.54,
+          19.171543999999997
+        ],
+        "front": [
+          0.0,
+          -1.0
+        ],
+        "toward": [
+          13.54,
+          17.95
+        ],
+        "directional_agreement": 1.0
+      }
+    },
+    {
+      "room": "dining",
+      "name": "south east place",
+      "centre": [
+        14.42,
+        0,
+        18.95
+      ],
+      "objects": [
+        "Hollowmere domestic south east place 01"
+      ],
+      "nearest_route": "L06",
+      "route_clearance_m": 1.3227,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          14.162727,
+          0.0,
+          18.687296
+        ],
+        [
+          14.677273,
+          1.008264,
+          19.212704
+        ]
+      ],
+      "pivot": [
+        14.419894218444824,
+        -7.823108383320232e-09,
+        18.93235206604004
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          14.42,
+          19.171543999999997
+        ],
+        "front": [
+          0.0,
+          -1.0
+        ],
+        "toward": [
+          14.42,
+          17.95
+        ],
+        "directional_agreement": 1.0
+      }
+    },
+    {
+      "room": "dining",
+      "name": "west head place",
+      "centre": [
+        12.75,
+        0,
+        17.95
+      ],
+      "objects": [
+        "Hollowmere domestic west head place 01"
+      ],
+      "nearest_route": "L06",
+      "route_clearance_m": 2.9873,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          12.487296,
+          0.0,
+          17.692728
+        ],
+        [
+          13.012703,
+          1.008264,
+          18.207275
+        ]
+      ],
+      "pivot": [
+        12.767647743225098,
+        -7.823108383320232e-09,
+        17.94989585876465
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          12.5284555,
+          17.950001
+        ],
+        "front": [
+          0.9999999999898129,
+          -4.513765862017645e-06
+        ],
+        "toward": [
+          13.98,
+          17.95
+        ],
+        "directional_agreement": 1.0
+      }
+    },
+    {
+      "room": "dining",
+      "name": "east head place",
+      "centre": [
+        15.21,
+        0,
+        17.95
+      ],
+      "objects": [
+        "Hollowmere domestic east head place 01"
+      ],
+      "nearest_route": "L06",
+      "route_clearance_m": 0.5273,
+      "asset": "chair_mp_5",
+      "sha256": "21e96aeb9e78f2bebce82944595e5bd5f5e19c055232ae2f8c23c9c0480398c6",
+      "bounds": [
+        [
+          14.947297,
+          0.0,
+          17.692728
+        ],
+        [
+          15.472704,
+          1.008264,
+          18.207275
+        ]
+      ],
+      "pivot": [
+        15.192352294921875,
+        -7.823108383320232e-09,
+        17.95010757446289
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab",
+      "facing": {
+        "backrest": [
+          15.4315445,
+          17.950001999999998
+        ],
+        "front": [
+          -0.9999999999592518,
+          -9.027531707723354e-06
+        ],
+        "toward": [
+          13.98,
+          17.95
+        ],
+        "directional_agreement": 1.0
+      }
+    }
+  ]
+}

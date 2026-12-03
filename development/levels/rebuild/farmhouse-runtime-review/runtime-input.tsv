@@ -1,0 +1,98 @@
+ROOM	mudroom	0	20	22	26	28	0	3	false	Boot removal coats and muddy entrance	23	0	25
+ROOM	parlour	1	12	20	20	28	0	3	false	Family sitting and visitor reception	16	0	24
+ROOM	dining	3	12	16	20	20	0	3	false	Six-place family dining	16	0	18
+ROOM	kitchen	2	12	13	20	16	0	3	false	Cooking and sink cleanup	16	0	14.5
+SPACE	pantry	2	12	10	15	13	0	3	false
+SPACE	prep	2	15	10	20	13	0	3	false
+ROOM	stairs	4	20	12	26	22	0	3	false	Domestic stair bay with side circulation	21.2	0	19.5
+SPACE	cleaner	4	20	10	26	12	0	3	false
+ROOM	barn-aisle	10	35	9	39	24	0	3	false	Through barn aisle and loading approach	37	0	17
+SPACE	stall-a	10	31	9	35	15	0	3	false
+SPACE	stall-b	10	31	15	35	21	0	3	false
+SPACE	feed	10	31	21	35	24	0	3	false
+SPACE	equipment	10	39	9	43	16	0	3	false
+SPACE	loft-stair	10	39	16	43	24	0	3	false
+ROOM	repair	11	31	26	36	33	0	3	false	Tool repair bench and clear work aisle	33.5	0	30
+SPACE	parts	11	36	26	39	30	0	3	false
+SPACE	work-store	11	36	30	39	33	0	3	false
+SPACE	laundry	11	27	26	31	33	0	3	false
+ROOM	upper-hall	5	20	10	23	28	3	3	false	Upper bedroom circulation	21.5	3	20
+SPACE	upper-stair	5	23	12	26	22	3	3	false
+SPACE	wc	5	23	22	26	25	3	3	false
+SPACE	wash	5	23	25	26	28	3	3	false
+ROOM	parents	6	12	20	20	28	3	3	false	Parents bedroom and personal storage	16	3	24
+ROOM	children	7	12	14	20	20	3	3	false	Two child beds and play/storage	16	3	17
+SPACE	linen	5	12	10	20	14	3	3	false
+ROOM	hayloft	8	31	16	39	24	3	3	false	Supported hay deck with clear retrieval aisle	35	3	20
+SPACE	loft-landing	8	39	16	43	24	3	3	false
+SPACE	cellar-stair	9	20	12	26	22	-3	3	false
+SPACE	cellar-landing	9	20	22	26	28	-3	3	false
+ROOM	root-store	9	12	14	20	28	-3	3	false	Root crop storage and retrieval aisle	16	-3	21
+SPACE	preserves	9	12	10	20	14	-3	3	false
+ROOM	grounds	12	3	0	48	34	0	12	true	Orchard and workyard envelope only	24.1	0	32.1
+ROOM	entry	13	3	34	50	50	0	12	true	Lane arrival and equipment approach	22.4	0	41
+SPACE	stage	13	18	38	34	50	0	3	true
+STEP	FARMHOUSE bay L34 tread 1
+STEP	FARMHOUSE bay L34 tread 2
+STEP	FARMHOUSE bay L34 tread 3
+STEP	FARMHOUSE bay L34 tread 4
+STEP	FARMHOUSE bay L34 tread 5
+STEP	FARMHOUSE bay L34 tread 6
+STEP	FARMHOUSE bay L34 tread 7
+STEP	FARMHOUSE bay L34 tread 8
+STEP	FARMHOUSE bay L34 tread 9
+STEP	FARMHOUSE bay L34 tread 10
+STEP	FARMHOUSE bay L34 tread 11
+STEP	FARMHOUSE bay L34 tread 12
+STEP	FARMHOUSE bay L34 tread 13
+STEP	FARMHOUSE bay L34 tread 14
+STEP	FARMHOUSE bay L34 tread 15
+STEP	FARMHOUSE bay L34 tread 16
+STEP	FARMHOUSE bay L34 tread 17
+STEP	FARMHOUSE bay L35 tread 1
+STEP	FARMHOUSE bay L35 tread 2
+STEP	FARMHOUSE bay L35 tread 3
+STEP	FARMHOUSE bay L35 tread 4
+STEP	FARMHOUSE bay L35 tread 5
+STEP	FARMHOUSE bay L35 tread 6
+STEP	FARMHOUSE bay L35 tread 7
+STEP	FARMHOUSE bay L35 tread 8
+STEP	FARMHOUSE bay L35 tread 9
+STEP	FARMHOUSE bay L35 tread 10
+STEP	FARMHOUSE bay L35 tread 11
+STEP	FARMHOUSE bay L35 tread 12
+STEP	FARMHOUSE bay L35 tread 13
+STEP	FARMHOUSE bay L35 tread 14
+STEP	FARMHOUSE bay L35 tread 15
+STEP	FARMHOUSE bay L35 tread 16
+STEP	FARMHOUSE bay L35 tread 17
+STEP	FARMHOUSE bay L36 tread 1
+STEP	FARMHOUSE bay L36 tread 2
+STEP	FARMHOUSE bay L36 tread 3
+STEP	FARMHOUSE bay L36 tread 4
+STEP	FARMHOUSE bay L36 tread 5
+STEP	FARMHOUSE bay L36 tread 6
+STEP	FARMHOUSE bay L36 tread 7
+STEP	FARMHOUSE bay L36 tread 8
+STEP	FARMHOUSE bay L36 tread 9
+STEP	FARMHOUSE bay L36 tread 10
+STEP	FARMHOUSE bay L36 tread 11
+STEP	FARMHOUSE bay L36 tread 12
+STEP	FARMHOUSE bay L36 tread 13
+STEP	FARMHOUSE bay L36 tread 14
+STEP	FARMHOUSE bay L36 tread 15
+STEP	FARMHOUSE bay L36 tread 16
+STEP	FARMHOUSE bay L36 tread 17
+RITUAL	banishment	8	35	3	20
+RITUAL	cleansing	9	16	-3	21
+RITUAL	absolution	12	25	0	32.1
+OPEN	1302	13	12	24.1	0	32.1	1.2	z	trail
+OPEN	1304	0	1	20	0	25	1.2	x	trail
+OPEN	1306	1	3	16	0	20	1.2	z	trail
+OPEN	1307	3	2	16	0	16	1.2	z	trail
+OPEN	1316	5	6	20	3	24	1.2	x	trail
+OPEN	1317	5	7	20	3	17	1.2	x	trail
+OPEN	1334	4	5	24.5	0	13.6	1.1	z	stair
+OPEN	1335	9	4	21.5	0	18.4	1.1	z	stair
+OPEN	1336	10	8	41	0	16.8	1.05	z	stair
+OPEN	1399	13	14	23.872	0.5	44	1.32	x	trail

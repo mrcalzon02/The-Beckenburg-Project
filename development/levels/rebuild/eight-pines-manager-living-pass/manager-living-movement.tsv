@@ -1,0 +1,247 @@
+route	open_leaves	crouched	reverse	complete	last_supported	blocked	prior_equal
+office to manager		false	false	false	Vec[x=13.261194029850746, y=0.0, z=45.0]	Vec[x=13.216417910447761, y=0.0, z=45.0]	true
+office to manager	1402	false	false	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+office to manager	1422	false	false	false	Vec[x=13.261194029850746, y=0.0, z=45.0]	Vec[x=13.216417910447761, y=0.0, z=45.0]	true
+office to manager	1402,1422	false	false	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+office to manager		false	true	false	Vec[x=12.723880597014926, y=0.0, z=45.0]	Vec[x=12.768656716417912, y=0.0, z=45.0]	true
+office to manager	1402	false	true	true	Vec[x=15.5, y=0.0, z=45.0]	null	true
+office to manager	1422	false	true	false	Vec[x=12.723880597014926, y=0.0, z=45.0]	Vec[x=12.768656716417912, y=0.0, z=45.0]	true
+office to manager	1402,1422	false	true	true	Vec[x=15.5, y=0.0, z=45.0]	null	true
+office to manager		true	false	false	Vec[x=13.261194029850746, y=0.0, z=45.0]	Vec[x=13.216417910447761, y=0.0, z=45.0]	true
+office to manager	1402	true	false	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+office to manager	1422	true	false	false	Vec[x=13.261194029850746, y=0.0, z=45.0]	Vec[x=13.216417910447761, y=0.0, z=45.0]	true
+office to manager	1402,1422	true	false	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+office to manager		true	true	false	Vec[x=12.723880597014926, y=0.0, z=45.0]	Vec[x=12.768656716417912, y=0.0, z=45.0]	true
+office to manager	1402	true	true	true	Vec[x=15.5, y=0.0, z=45.0]	null	true
+office to manager	1422	true	true	false	Vec[x=12.723880597014926, y=0.0, z=45.0]	Vec[x=12.768656716417912, y=0.0, z=45.0]	true
+office to manager	1402,1422	true	true	true	Vec[x=15.5, y=0.0, z=45.0]	null	true
+bed working side		false	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side	1402	false	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side	1422	false	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side	1402,1422	false	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side		false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bed working side	1402	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bed working side	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bed working side	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bed working side		true	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side	1402	true	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side	1422	true	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side	1402,1422	true	false	true	Vec[x=9.3, y=0.0, z=42.86]	null	true
+bed working side		true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bed working side	1402	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bed working side	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bed working side	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach		false	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach	1402	false	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach	1422	false	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach	1402,1422	false	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach		false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach	1402	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach		true	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach	1402	true	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach	1422	true	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach	1402,1422	true	false	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard approach		true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach	1402	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard approach	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cupboard interior		false	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior	1402	false	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior	1422	false	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior	1402,1422	false	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior		false	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard interior	1402	false	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard interior	1422	false	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard interior	1402,1422	false	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard interior		true	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior	1402	true	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior	1422	true	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior	1402,1422	true	false	true	Vec[x=7.55, y=0.0, z=48.0]	null	true
+cupboard interior		true	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard interior	1402	true	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard interior	1422	true	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+cupboard interior	1402,1422	true	true	true	Vec[x=8.65, y=0.0, z=48.0]	null	true
+linen press		false	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press	1402	false	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press	1422	false	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press	1402,1422	false	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press		false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+linen press	1402	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+linen press	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+linen press	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+linen press		true	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press	1402	true	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press	1422	true	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press	1402,1422	true	false	true	Vec[x=11.65, y=0.0, z=47.95]	null	true
+linen press		true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+linen press	1402	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+linen press	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+linen press	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch		false	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch	1402	false	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch	1422	false	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch	1402,1422	false	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch		false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch	1402	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch		true	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch	1402	true	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch	1422	true	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch	1402,1422	true	false	true	Vec[x=6.64, y=0.0, z=43.04]	null	true
+manager switch		true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch	1402	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+manager switch	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath entry		false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath entry	1402	false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath entry	1422	false	false	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	true
+bath entry	1402,1422	false	false	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	true
+bath entry		false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath entry	1402	false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath entry	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath entry	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath entry		true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath entry	1402	true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath entry	1422	true	false	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	true
+bath entry	1402,1422	true	false	true	Vec[x=10.53, y=0.004000000189989805, z=41.07]	null	true
+bath entry		true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath entry	1402	true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath entry	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath entry	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath basin		false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath basin	1402	false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath basin	1422	false	false	true	Vec[x=10.54, y=0.004000000189989805, z=41.09]	null	true
+bath basin	1402,1422	false	false	true	Vec[x=10.54, y=0.004000000189989805, z=41.09]	null	true
+bath basin		false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath basin	1402	false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath basin	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath basin	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath basin		true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath basin	1402	true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath basin	1422	true	false	true	Vec[x=10.54, y=0.004000000189989805, z=41.09]	null	true
+bath basin	1402,1422	true	false	true	Vec[x=10.54, y=0.004000000189989805, z=41.09]	null	true
+bath basin		true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath basin	1402	true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath basin	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath basin	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath toilet		false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath toilet	1402	false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath toilet	1422	false	false	true	Vec[x=11.24, y=0.004000000189989805, z=41.42]	null	true
+bath toilet	1402,1422	false	false	true	Vec[x=11.24, y=0.004000000189989805, z=41.42]	null	true
+bath toilet		false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath toilet	1402	false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath toilet	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath toilet	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath toilet		true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath toilet	1402	true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath toilet	1422	true	false	true	Vec[x=11.24, y=0.004000000189989805, z=41.42]	null	true
+bath toilet	1402,1422	true	false	true	Vec[x=11.24, y=0.004000000189989805, z=41.42]	null	true
+bath toilet		true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath toilet	1402	true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath toilet	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath toilet	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath shower		false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath shower	1402	false	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath shower	1422	false	false	true	Vec[x=12.26, y=0.006187499966472387, z=41.18]	null	true
+bath shower	1402,1422	false	false	true	Vec[x=12.26, y=0.006187499966472387, z=41.18]	null	true
+bath shower		false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath shower	1402	false	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath shower	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath shower	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath shower		true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath shower	1402	true	false	false	Vec[x=9.72391304347826, y=0.0, z=41.07]	Vec[x=9.768695652173912, y=0.0, z=41.07]	true
+bath shower	1422	true	false	true	Vec[x=12.26, y=0.006187499966472387, z=41.18]	null	true
+bath shower	1402,1422	true	false	true	Vec[x=12.26, y=0.006187499966472387, z=41.18]	null	true
+bath shower		true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath shower	1402	true	true	false	Vec[x=10.261304347826087, y=0.004000000189989805, z=41.07]	Vec[x=10.216521739130433, y=0.004000000189989805, z=41.07]	true
+bath shower	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+bath shower	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action		false	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action	1402	false	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action	1422	false	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action	1402,1422	false	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action		false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action	1402	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action		true	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action	1402	true	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action	1422	true	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action	1402,1422	true	false	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop action		true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action	1402	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop action	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+cooktop to sink		false	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink	1402	false	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink	1422	false	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink	1402,1422	false	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink		false	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop to sink	1402	false	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop to sink	1422	false	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop to sink	1402,1422	false	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop to sink		true	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink	1402	true	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink	1422	true	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink	1402,1422	true	false	true	Vec[x=11.42, y=0.0, z=42.45]	null	true
+cooktop to sink		true	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop to sink	1402	true	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop to sink	1422	true	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+cooktop to sink	1402,1422	true	true	true	Vec[x=11.42, y=0.0, z=43.65]	null	true
+chair approach		false	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach	1402	false	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach	1422	false	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach	1402,1422	false	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach		false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair approach	1402	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair approach	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair approach	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair approach		true	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach	1402	true	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach	1422	true	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach	1402,1422	true	false	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair approach		true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair approach	1402	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair approach	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair approach	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach		false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach	1402	false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach	1422	false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach	1402,1422	false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach		false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach	1402	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach	1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach	1402,1422	false	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach		true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach	1402	true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach	1422	true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach	1402,1422	true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+table approach		true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach	1402	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach	1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+table approach	1402,1422	true	true	true	Vec[x=9.5, y=0.0, z=45.0]	null	true
+chair to table		false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table	1402	false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table	1422	false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table	1402,1422	false	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table		false	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair to table	1402	false	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair to table	1422	false	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair to table	1402,1422	false	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair to table		true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table	1402	true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table	1422	true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table	1402,1422	true	false	true	Vec[x=10.75, y=0.0, z=48.88]	null	true
+chair to table		true	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair to table	1402	true	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair to table	1422	true	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+chair to table	1402,1422	true	true	true	Vec[x=9.6, y=0.0, z=48.38]	null	true
+solid kitchen		false	false	false	Vec[x=11.856, y=0.0, z=43.65]	Vec[x=11.8996, y=0.0, z=43.65]	false
+solid kitchen		true	false	false	Vec[x=11.856, y=0.0, z=43.65]	Vec[x=11.8996, y=0.0, z=43.65]	false
+solid chair		false	false	false	Vec[x=9.6, y=0.0, z=48.511428571428574]	Vec[x=9.6, y=0.0, z=48.555238095238096]	false
+solid chair		true	false	false	Vec[x=9.6, y=0.0, z=48.511428571428574]	Vec[x=9.6, y=0.0, z=48.555238095238096]	false
+solid table		false	false	false	Vec[x=10.75, y=0.0, z=48.965714285714284]	Vec[x=10.75, y=0.0, z=49.00857142857143]	false
+solid table		true	false	false	Vec[x=10.75, y=0.0, z=48.965714285714284]	Vec[x=10.75, y=0.0, z=49.00857142857143]	false

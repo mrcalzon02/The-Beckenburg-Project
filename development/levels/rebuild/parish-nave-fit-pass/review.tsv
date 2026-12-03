@@ -1,0 +1,11 @@
+check	result
+original_revision	1df7a98b92131f936e581e10402009ab71be1f61bea5c0c47ef64e8121549798-b7b569e0473e2ade
+trial_level_revision	547e25eac97533113598317aed120ce394f5542c9f93e214fbcc5f1b5babce0b-f7438af6662ff9c4
+trial_scene_revision	547e25eac97533113598317aed120ce394f5542c9f93e214fbcc5f1b5babce0b
+collision_sha256	13196b69b3d291ee0cbc71dace155c1dd4f2ca80635841321c36ebe3660fcdce
+portal_profile	PASS 684 wall rays isolate two intended 1 m jamb trims and all 228 floor bearings match
+doors	PASS Four unchanged garden, crypt, vestibule and vestry leaves pass both end states and full sweeps
+continuity	PASS 13 original interior approaches and 20 measured nave access lanes pass both directions and postures
+exterior	PASS Three original exterior routes and the continuous van-to-vestibule trip retained
+forty_seats	PASS 14 pew meshes face the altar; 40 separated seats retain support and clear rays at two seated heights and standing height
+captures	PASS Matched nave and altar interior views and identical exterior gate views

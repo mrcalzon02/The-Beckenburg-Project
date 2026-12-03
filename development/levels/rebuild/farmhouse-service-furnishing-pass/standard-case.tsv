@@ -1,0 +1,10 @@
+check	result
+legacy_dispatch	PASS Default and saved editor dispatch use supported legacy geometry
+named_revision	1ee86964c4a1056435d4b436e121777abd99e9e14c96ec41731c8e7241eb35f0-8ffc996e7124b8dc
+collision_sha256	e40251ef006a4ed3dfbd64e3e5c1951ecf73793e931cc082fba29b0b4a57d142
+fitted_thresholds	PASS 14 fitted leaves and 15 supported spawns. Both postures, directions, sight, acoustic state and object sweep
+arrival_capture	PASS Headless software render from the exact supported lane approach
+solo_dispatch	PASS Normal Solo investigation starts on the packaged measured revision
+lan_arrival	PASS Live cargo exit follows negative X, then the surveyed lane and two operating farmhouse doors
+evidence_and_ward	PASS Witness saw measured EMF, host accepted the ward and rejected remote absolution
+absolution	PASS ABSOLVED reported to all three peers after 1050 configured ticks. 479 credits and 146 XP

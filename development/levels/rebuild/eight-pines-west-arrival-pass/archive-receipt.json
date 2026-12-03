@@ -1,0 +1,28 @@
+{
+  "parent_archive_sha256": "86cc9a24a09a3d452132215e0c94e4b883fe93cab0a74f89184717939326275c",
+  "windows_archive_sha256": "40efcae524683cf18aba91dbe1f9c3ade8fb8fecede68022a43a24c1dea478b1",
+  "windows_archive_bytes": 628051775,
+  "preserved_site_resources": 310,
+  "total_site_resources": 315,
+  "named_revision": "7c0128ed6c26c270cd368d7162ee179f2193014d0f7b89a4300e7c5761939829-9397893568f4d284",
+  "collision_sha256": "4d22b87dd2d65f0dd226bf84a075c9a468d8ffe4f179a5f70ad0de768247f1ca",
+  "signed_members": {
+    "motor-lodge-west-arrival.glb": "b8300b473ed27a8eb08be0430ab336189a42215551eac882375ad88113a838b4",
+    "motor-lodge-west-arrival.hcs2": "4d22b87dd2d65f0dd226bf84a075c9a468d8ffe4f179a5f70ad0de768247f1ca",
+    "runtime-input.tsv": "2b0f989fbbc658a6212cbf234c29a519373da681b992edc1c59b2dc7645f9a28",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6",
+    "source-hashes.tsv": "56f150ef70ee48710b1faab684a9dc1091a359b9b186bb6914573b79431d8e66"
+  },
+  "reproduced_capture_sha256": {
+    "west-crossover-before.png": "2c88b0fb09c027537d90e7f1c4b14f4b0ccf815f46599a002d9deb7ac229f38b",
+    "west-crossover-fitted.png": "25a6c85b51feec780a860fa524ca0a87927296726ec3806ab6260df614f8fa4b",
+    "west-crossover-lamp-before.png": "fabb5d97193d66414b26dafcdd4c4407d343632f1dff49d28bf94e914cd0b2d7",
+    "west-crossover-lamp-fitted.png": "4c6adc47fb1d149c2a87d087e328d4d1691c73bcaa8c71eec47fff9544221e17",
+    "west-office-joint-before.png": "d4c687cc544437705db347c749d6b1aef4531a5b8370c46cff1c5af830cdc74a",
+    "west-office-joint-fitted.png": "ca88ecbdd18a64656017649ea4e70f6d24fbe4247efc3bc0eca7c844c22ef056",
+    "west-south-join-before.png": "2cffc19179c48e6e6fed2c5d39eef460803b5705ba4affc805941d94c6976df1",
+    "west-south-join-fitted.png": "034c906a1858050f3f85511ad745622e80bd3f62f710ea67f188fdc96b9f673a",
+    "west-stage-and-van-before.png": "9a4870de59a4bd90d3ad1db990b816d8022c4b1322dec5e86dfb8907455ab40f",
+    "west-stage-and-van-fitted.png": "2bdd72955f0f8f3bdf15385c2f60866490b80d47cf45049b601f391aaa03f4ce"
+  }
+}

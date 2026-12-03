@@ -1,0 +1,38 @@
+{
+  "previous_commit": "b18aa3b414c537048c11782f270298a590c4861d",
+  "previous_windows_archive_sha256": "e6e86010f78831a7d920aa354d195a81485a4f344e88586abfb0ee593f76caf3",
+  "windows_archive_sha256": "0267b9d30618262b5b80fc7a460d92b18c41938294b8fed125669eb19df03eb6",
+  "windows_archive_bytes": 730710360,
+  "identical_site_resources": 355,
+  "identical_model_resources": 1115,
+  "total_site_resources": 360,
+  "signed_current_review_members": {
+    "motor-lodge-manager-toilet-fit.glb": "268694524a91ea89805126bb94a1a07e78015d38325ce5e93fa8e4a37223ed0e",
+    "motor-lodge-manager-toilet-fit.hcs2": "cdf69bde37d60545a1034075f0873dd404d2728533265221c6ce1c951925182a",
+    "runtime-input.tsv": "b867d91aeb184c6724d6a3a5e8ddeac96ca8ec6a9065c89856838c8ef59a5f83",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "reproduced_builder_output_sha256": {
+    "construction.json": "e51cfad8d04563c5250a2014168a896f81149d6aaec394fee40c58a16ed9b837",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c",
+    "motor-lodge-manager-toilet-fit.glb": "268694524a91ea89805126bb94a1a07e78015d38325ce5e93fa8e4a37223ed0e",
+    "motor-lodge-manager-toilet-fit.hcs2": "cdf69bde37d60545a1034075f0873dd404d2728533265221c6ce1c951925182a",
+    "runtime-input.tsv": "b867d91aeb184c6724d6a3a5e8ddeac96ca8ec6a9065c89856838c8ef59a5f83",
+    "source-hashes.tsv": "6f9f66abf1d9c664cf22398bebdc91e0ad822576eaf9f2653293118f74391879"
+  },
+  "reproduced_historical_review_sha256": {
+    "manager-register-examined.png": "5d1b516cb93ea0b37b5197b433eb4a50e356de5b874bc374f3778022407bb248",
+    "manager-shift-mug-examined.png": "6e8130d28df50f8a3151cf0fe7cef4461ced8aedf5c3b78c2e4890ef207d8277",
+    "manager-side-table-after.png": "8086d9d41768c33187b5f5491d8b32d7f3331d8c6ced3acdee0d35224058acc2",
+    "manager-side-table-before.png": "57178911d9735337b7ea0cdfb290744bfc72925dd1896cf8cd515459c16d3815",
+    "manager-story-items.tsv": "4653b6d2fb92d132a080e17623ca95264ac699aa39d6dea395e5ab04de89f4cb",
+    "manager-story-jumps.tsv": "d9b54f6e04da69b83e46a4d0341f40989d78fd3f465b0faa7a4c8eadfd424ce6",
+    "manager-story-routes.tsv": "aa209ee4c0f15e821249b510c897f51815fa184a195556f7b86fd74e2ad5f33c"
+  },
+  "reproduced_runtime_capture_sha256": {
+    "manager-bath-entry-after.png": "616d29539a57733ee7f593eb2e899d6c12d93d53e83f1443ffe25172806c98d1",
+    "manager-bath-entry-before.png": "999a20eca4d01cfbdc597049e100a5d962d458b36ed968e80a7c1fedc65769a1",
+    "manager-toilet-side-after.png": "83baa397858d223a9dae9b34bc7b0ea9c205a2f3f04e70ce375dfb9b10fbafaa",
+    "manager-toilet-side-before.png": "c3b585b08bc7047f327faadd383d6ef0b31b32f26d8526e26c27d3e1a9138169"
+  }
+}

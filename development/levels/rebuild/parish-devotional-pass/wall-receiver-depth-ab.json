@@ -1,0 +1,56 @@
+[
+  {
+    "pose": "chapel-north-prayer",
+    "raw_depth_identical": false,
+    "differing_finite_depth_pixels": 76993,
+    "changed_depth_mask_pixels": 0,
+    "max_depth_change_metres": 1.3322676295501878e-15,
+    "before_png_sha256": "76289d841c5cb30171c1a0fdcf525e53ae2d95d0802fa7ac5ef595f1eb10f9e7",
+    "after_png_sha256": "a02b673e46fc2bc02584924d07185317897e0ff20ad1231c949364332a23bc9e"
+  },
+  {
+    "pose": "chapel-south-prayer",
+    "raw_depth_identical": false,
+    "differing_finite_depth_pixels": 91383,
+    "changed_depth_mask_pixels": 0,
+    "max_depth_change_metres": 1.7763568394002505e-15,
+    "before_png_sha256": "7d1c805bdab13f81d792a0756aa4f337daa3c318825ccfd817d8599d2006df54",
+    "after_png_sha256": "10ef7ad75b016d22c26f2747dcb74825e7ca47411898333b9a74fbfeebd37e7d"
+  },
+  {
+    "pose": "chapel-wall-candle",
+    "raw_depth_identical": false,
+    "differing_finite_depth_pixels": 120240,
+    "changed_depth_mask_pixels": 0,
+    "max_depth_change_metres": 1.7763568394002505e-15,
+    "before_png_sha256": "88b4dab726efbb4f6d642a94c200012f39ac37963e2eecddad2c12459baab0e8",
+    "after_png_sha256": "6b08c01bea30fab994b4627df75006353c2ab112ee0ed8d157eca6daee2f18df"
+  },
+  {
+    "pose": "confessional-opening",
+    "raw_depth_identical": true,
+    "differing_finite_depth_pixels": 0,
+    "changed_depth_mask_pixels": 0,
+    "max_depth_change_metres": 0.0,
+    "before_png_sha256": "f869a3a2969405d6d9b2f9b0efb9df85c52d76e5d5068bc2bcd731f2cd09ef29",
+    "after_png_sha256": "f869a3a2969405d6d9b2f9b0efb9df85c52d76e5d5068bc2bcd731f2cd09ef29"
+  },
+  {
+    "pose": "confessional",
+    "raw_depth_identical": true,
+    "differing_finite_depth_pixels": 0,
+    "changed_depth_mask_pixels": 0,
+    "max_depth_change_metres": 0.0,
+    "before_png_sha256": "8c625a1f9d938dda14e048cb81f5bd40253d0f1a9cc0f33134ad669a9552f97f",
+    "after_png_sha256": "8c625a1f9d938dda14e048cb81f5bd40253d0f1a9cc0f33134ad669a9552f97f"
+  },
+  {
+    "pose": "nave-wall-candles",
+    "raw_depth_identical": false,
+    "differing_finite_depth_pixels": 25404,
+    "changed_depth_mask_pixels": 0,
+    "max_depth_change_metres": 5.329070518200751e-15,
+    "before_png_sha256": "0152e6ed34da9d6da1088410e05e8693eb5fc6507e5a444bcf616a7cab37a053",
+    "after_png_sha256": "ece8e9ac1182e40e125afa7f1a0dede85c1332f45b4b4a2ec7cf02c4d1a14a88"
+  }
+]

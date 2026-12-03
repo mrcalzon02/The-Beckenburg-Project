@@ -1,0 +1,242 @@
+{
+  "signed": {
+    "motor-lodge-manager-bath.glb": "8aecdc4d6374e579f1c0f1a7c7d8c8e1fc04f3a925d0191131886a3b0b7def13",
+    "motor-lodge-manager-bath.hcs2": "5b68221b8e063bc44fb37fe47d09cf036a3b038d5f1bff9fae5e65aa0d8ea485",
+    "runtime-input.tsv": "6d46d51b9a28ef17eefade65e9bcb6f86941cc1ee3cc2cb9398dd4825f599cbe",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "retained_native_records": 459,
+  "fitted_native_records": 13,
+  "baked_faces": 3372,
+  "components": {
+    "Eight Pines manager bath south partition": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          9.92,
+          -0.006,
+          41.720001
+        ],
+        [
+          12.78,
+          2.848,
+          41.82
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath side return south pier": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          9.92,
+          -0.006,
+          41.513
+        ],
+        [
+          10.04,
+          2.848,
+          41.720001
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath side return north pier": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          9.92,
+          -0.006,
+          40.220001
+        ],
+        [
+          10.015,
+          2.848,
+          40.597
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath wet side hinge seat": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          10.015,
+          -0.006,
+          40.220001
+        ],
+        [
+          10.04,
+          2.848,
+          40.629997
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath door lintel": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          9.92,
+          2.109,
+          40.597
+        ],
+        [
+          10.04,
+          2.848,
+          41.513
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath north tile facing": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          10.04,
+          -0.006,
+          40.237999
+        ],
+        [
+          12.76,
+          2.84,
+          40.246002
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath east wall tile facing": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          12.754,
+          -0.006,
+          40.246002
+        ],
+        [
+          12.762,
+          2.84,
+          41.720001
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath supported tile floor": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          10.04,
+          -0.01,
+          40.246002
+        ],
+        [
+          12.754,
+          0.004,
+          41.720001
+        ]
+      ],
+      "support_faces": 2,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath flush threshold": {
+      "triangles": 12,
+      "bounds_m": [
+        [
+          9.92,
+          -0.01,
+          40.629997
+        ],
+        [
+          10.04,
+          0.004,
+          41.510002
+        ]
+      ],
+      "support_faces": 2,
+      "optical_only_faces": 0
+    },
+    "Eight Pines manager bath basin": {
+      "triangles": 618,
+      "bounds_m": [
+        [
+          10.2,
+          0.0,
+          40.241001
+        ],
+        [
+          10.86,
+          1.136,
+          40.741001
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0,
+      "supported_sole_positions": 20
+    },
+    "Eight Pines manager bath toilet": {
+      "triangles": 750,
+      "bounds_m": [
+        [
+          11.018799,
+          -5e-06,
+          40.241009
+        ],
+        [
+          11.581202,
+          1.006352,
+          41.137772
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0,
+      "supported_sole_positions": 8
+    },
+    "Eight Pines manager bath shower": {
+      "triangles": 1720,
+      "bounds_m": [
+        [
+          11.8515,
+          -0.015,
+          40.68
+        ],
+        [
+          12.7585,
+          2.2,
+          41.641499
+        ]
+      ],
+      "support_faces": 58,
+      "optical_only_faces": 24,
+      "supported_sole_positions": 28
+    },
+    "Eight Pines manager bath light fitting": {
+      "triangles": 176,
+      "bounds_m": [
+        [
+          10.9,
+          2.225,
+          40.2407
+        ],
+        [
+          12.059999,
+          2.475,
+          40.396698
+        ]
+      ],
+      "support_faces": 0,
+      "optical_only_faces": 0
+    }
+  },
+  "exact_raw_glb_native_parity": true,
+  "independent_blender_native_parity": true,
+  "verified_door_poses": 182,
+  "privacy_rays_terminated_in_wall": 6,
+  "stock_toilet_northward_waste_end_z": 40.24100875854492
+}

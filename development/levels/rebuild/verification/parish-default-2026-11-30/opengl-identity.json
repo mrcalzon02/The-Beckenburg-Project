@@ -1,0 +1,22 @@
+{
+  "standard_archive_sha256": "bb874eb7cb02dd6570ffeb7216d9e82a30b9ce648ec876222b7c74acd455112f",
+  "opengl_backend_archive_sha256": "0b78b50ab926eeaedefd97f35c3c2e3855242312a06a6e9e53382db16f50173d",
+  "map_classes_from": "exact standard archive",
+  "renderer_classes_from": "archived shaded backend",
+  "renderer": "OpenGL NVIDIA GeForce RTX 5070/PCIe/SSE2 / 3.3.0 NVIDIA 616.64",
+  "resolution": "880x580",
+  "expected_revision": "b334b7383204d24e097ab9d12d33153aeecd81c8a197a7cf232463bf5fbc60ac-83e48f50d0b9c1e9",
+  "collision_sha256": "4131a2619b4b7ee0d3df1676f1aa3df7df587de4ab85a6475e7db6e42c3e684c",
+  "fixed_views": {
+    "score": {
+      "capture_sha256": "42d5f06ad03edcd630ef9180406c29b625b1a34cf1a6ce6127033bebade01386",
+      "matches_previous_named_capture": true,
+      "named_first_visit_counters_equal": true
+    },
+    "cabinet": {
+      "capture_sha256": "1b1526d677cc71f30ecdae37cd66c95be41b2354b91a992a32d201f3b3e8d153",
+      "matches_previous_named_capture": true,
+      "named_first_visit_counters_equal": true
+    }
+  }
+}

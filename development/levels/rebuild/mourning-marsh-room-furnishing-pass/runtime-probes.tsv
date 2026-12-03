@@ -1,0 +1,63 @@
+BODY	house bed	63.6	1.2	40.95
+BODY	bedside drawer	62.12	1.2	39.83
+BODY	house dining table	57.6	1.2	42.5
+BODY	north dining chair	57.6	1.2	41.42
+BODY	south dining chair	57.6	1.2	43.58
+BODY	house provisions	60.15	1.2	53.43
+BODY	fish sorting bench	59.65	1.2	20.25
+BODY	net drying frame	60.95	1.2	29.42
+BODY	shack tool shelf	63.55	1.2	23.2
+BODY	shack dry crate	55.2	1.2	30.35
+ROUTE	L08	50.0	1.2	38.0
+ROUTE	L08	50.0	1.2	46.0
+ROUTE	L08	52.0	1.2	46.0
+ROUTE	L08	59.0	1.2	46.0
+ROUTE	L12	50.0	1.2	38.0
+ROUTE	L12	50.0	1.2	25.0
+ROUTE	L12	52.0	1.2	25.0
+ROUTE	L12	58.0	1.2	25.0
+ROUTE	house refuge approach	59	1.2	46
+ROUTE	house refuge approach	61.5	1.2	49
+ROUTE	house refuge approach	63.26	1.2	49
+ROUTE	house refuge approach	64.5	1.2	49
+ROUTE	house switch approach	59	1.2	46
+ROUTE	house switch approach	54	1.2	46
+ROUTE	house switch approach	53.3	1.2	43.1
+ROUTE	bed access	59	1.2	46
+ROUTE	bed access	61.05	1.2	44.55
+ROUTE	bed access	61.05	1.2	40.95
+ROUTE	drawer approach	59	1.2	46
+ROUTE	drawer approach	61.05	1.2	44.55
+ROUTE	drawer approach	61.05	1.2	41.04
+ROUTE	drawer approach	62.12	1.2	41.04
+ROUTE	north seat access	59	1.2	46
+ROUTE	north seat access	55.92	1.2	45.6
+ROUTE	north seat access	55.92	1.2	41.42
+ROUTE	north seat access	56.61	1.2	41.42
+ROUTE	south seat access	59	1.2	46
+ROUTE	south seat access	55.92	1.2	45.6
+ROUTE	south seat access	55.92	1.2	43.58
+ROUTE	south seat access	56.61	1.2	43.58
+ROUTE	provisions approach	59	1.2	46
+ROUTE	provisions approach	59	1.2	50.5
+ROUTE	provisions approach	60.17	1.2	52.2
+ROUTE	shack switch approach	58	1.2	25
+ROUTE	shack switch approach	54	1.2	25
+ROUTE	shack switch approach	53.3	1.2	27.5
+ROUTE	sorting approach	58	1.2	25
+ROUTE	sorting approach	58.1	1.2	22.0
+ROUTE	sorting approach	59.65	1.2	21.6
+ROUTE	net approach	58	1.2	25
+ROUTE	net approach	60.95	1.2	26.5
+ROUTE	net approach	60.95	1.2	28.05
+ROUTE	shack shelf approach	58	1.2	25
+ROUTE	shack shelf approach	62.48	1.2	25
+ROUTE	shack shelf approach	62.48	1.2	23.2
+ROUTE	shack crate approach	58	1.2	25
+ROUTE	shack crate approach	56.6	1.2	28.7
+ROUTE	shack crate approach	55.2	1.2	29.35
+FACE	bedside drawer	drawer pull	house-b	62.12	1.2	41.04	0	1	62.119999	1.729	40.088989
+FACE	house provisions	provision label	house-b	60.17	1.2	52.2	0	-1	60.169998	2.36	53.325001
+FACE	fish sorting bench	sorting surface	shack	59.65	1.2	21.6	0	1	59.650002	2.23	20.647501
+FACE	net drying frame	woven surface	shack	60.95	1.2	28.05	0	-1	60.950001	2.62	29.39875
+FACE	shack tool shelf	upper shelf edge	shack	62.48	1.2	23.2	-1	0	63.450001	2.175	23.200001

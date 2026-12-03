@@ -1,0 +1,126 @@
+{
+  "parent_native_components_exact": 287,
+  "inherited_terrain_triangles": 8780,
+  "inherited_render_nodes_exact": 537,
+  "west_arrival_return": {
+    "name": "Eight Pines west arrival return",
+    "signed_triangles": 1160,
+    "paired_edges": 1740,
+    "enclosed_volume_m3": 77.832032,
+    "anchors": 106,
+    "max_ground_clearance_m": -0.042,
+    "deepest_existing_ground_overlap_m": -0.056008
+  },
+  "office_wall_and_door": {
+    "contact_height_range_m": [
+      0.0,
+      2.066155
+    ],
+    "signed_clear_opening_m": 1.301998,
+    "minimum_clearance_west_of_jamb_m": 0.235289,
+    "minimum_clearance_from_office_inside_face_m": 0.016857,
+    "measured_approach_depth_m": 1.0
+  },
+  "retained_south_bank_joint": {
+    "overlapping_triangle_pairs": 39,
+    "sampled_x_m": [
+      13,
+      20.8
+    ],
+    "sampled_z_m": [
+      72.2,
+      74.0
+    ],
+    "minimum_tested_elevation_m": 0.6
+  },
+  "room_13_turn_support": {
+    "room": 13,
+    "footing_samples": 16,
+    "terrain_elevation_range_m": [
+      0.0,
+      0.0
+    ],
+    "minimum_clear_width_in_declared_turn_m": 1.187901
+  },
+  "van_approach": {
+    "dock": [
+      26.0,
+      0.0,
+      68.0,
+      0.0
+    ],
+    "van_half_width_m": 1.0295,
+    "cargo_support_start_z_m": 64.122,
+    "measured_approach_start_z_m": 52.0,
+    "bank_clearance_to_van_west_plane_m": 6.644912
+  },
+  "plant_contacts": [
+    {
+      "node": "Eight Pines west arrival fern_refined 01",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 1.140739,
+      "bottom_y": 1.095739,
+      "low_contact_vertices": 241
+    },
+    {
+      "node": "Eight Pines west arrival fern_refined 02",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 0.689034,
+      "bottom_y": 0.644037,
+      "low_contact_vertices": 209
+    },
+    {
+      "node": "Eight Pines west arrival fern_refined 03",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 0.931961,
+      "bottom_y": 0.886963,
+      "low_contact_vertices": 229
+    },
+    {
+      "node": "Eight Pines west arrival fern_refined 04",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 0.456116,
+      "bottom_y": 0.411109,
+      "low_contact_vertices": 217
+    },
+    {
+      "node": "Eight Pines west arrival fern_refined 05",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 0.566971,
+      "bottom_y": 0.521968,
+      "low_contact_vertices": 247
+    },
+    {
+      "node": "Eight Pines west arrival fern_refined 06",
+      "asset": "level_camp_fern_refined",
+      "ground_y": 0.574493,
+      "bottom_y": 0.529503,
+      "low_contact_vertices": 203
+    },
+    {
+      "node": "Eight Pines west arrival pine_refined_b 01",
+      "asset": "level_camp_pine_refined_b",
+      "ground_y": 0.141022,
+      "bottom_y": 0.056019,
+      "low_contact_vertices": 36
+    },
+    {
+      "node": "Eight Pines west arrival pine_refined_b 02",
+      "asset": "level_camp_pine_refined_b",
+      "ground_y": 0.369553,
+      "bottom_y": 0.284554,
+      "low_contact_vertices": 36
+    }
+  ],
+  "shared_packed_albedo_size": [
+    2048,
+    640
+  ],
+  "shared_packed_albedo_sha256": "dbee9b0bba0db9b8a6038c4897d8403a27930be163cd99b6e1dabfdd2a92e65e",
+  "signed": {
+    "motor-lodge-west-arrival.glb": "b8300b473ed27a8eb08be0430ab336189a42215551eac882375ad88113a838b4",
+    "motor-lodge-west-arrival.hcs2": "4d22b87dd2d65f0dd226bf84a075c9a468d8ffe4f179a5f70ad0de768247f1ca",
+    "runtime-input.tsv": "2b0f989fbbc658a6212cbf234c29a519373da681b992edc1c59b2dc7645f9a28",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  }
+}

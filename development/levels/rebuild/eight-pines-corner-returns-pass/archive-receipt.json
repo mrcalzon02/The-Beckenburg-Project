@@ -1,0 +1,26 @@
+{
+  "parent_archive_sha256": "f6278417f62f64138781d0508bb361c9d9603c67c575152f2947889437545c6c",
+  "windows_archive_sha256": "86cc9a24a09a3d452132215e0c94e4b883fe93cab0a74f89184717939326275c",
+  "windows_archive_bytes": 618972862,
+  "preserved_site_resources": 305,
+  "total_site_resources": 310,
+  "named_revision": "c93f483712de4212b39be7df0ef0cadf243476508966fd8530d28c9e4157e296-9397893568f4d284",
+  "collision_sha256": "1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372",
+  "signed_members": {
+    "motor-lodge-corner-returns.glb": "2f1623846f835156bb1ed16671b471aa12e4ea135281bd540c492449bddfc642",
+    "motor-lodge-corner-returns.hcs2": "1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372",
+    "runtime-input.tsv": "2520c7494efb2a938933b3e9049a71c6b8c0f3b4c413df36a228fe1a1dd4f789",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6",
+    "source-hashes.tsv": "d05e836fa5b771d906958d8fd513667c6bac7d35f4ced7544c96b60b90478275"
+  },
+  "reproduced_capture_sha256": {
+    "northeast-join-before.png": "ef7650b34c78e6b00e19d16f2c6dcb9acc2ea160c3d057ebfcf3df6b14fe84d8",
+    "northeast-join-fitted.png": "43b3b4beab39495bef3205f3e3783edb00c15beb6cac3515a5edd67fdfe680ba",
+    "northeast-join-lamp-before.png": "bc8e4f73d321a8c23c97c4155e67e004e366f9c0af932ad8acf17ebc3e19f3ba",
+    "northeast-join-lamp-fitted.png": "71615901a70343b6c8ce8c314d5c0251dd54c8557b81a0bdc430059e8285e037",
+    "northwest-join-before.png": "a6999231a767444f8dacbd6c3c957a0e7dd921ee50e5b3a1317d097765575c7f",
+    "northwest-join-fitted.png": "aad1d0efea2dffcf5ff8bed3c4f29e08ba11fd45cd0b5ac507510e812f87fb8b",
+    "northwest-join-lamp-before.png": "19b603d773be516400bbeb08c503228e222691ff923f65ad64b061904a5767d7",
+    "northwest-join-lamp-fitted.png": "2144ade33f5d0ef4ea297cabf09e9952f839c3dc031f46e2454f8e3c172824bb"
+  }
+}

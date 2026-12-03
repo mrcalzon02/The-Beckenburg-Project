@@ -1,0 +1,21 @@
+DEV-899 exact initial Manager Bath live TCP failure
+Archive SHA-256 285c5208ff61d2b4bc31a40cf08ade9f260af6af4dab92eafeebbcdc4d06ecf8
+Required map revision e8d402dd6c1c258670b5b68cbf7217d1f980064f857b860f5ba3a9f49814cbcd-0912fc16dbd98392
+Signed collision SHA-256 5b68221b8e063bc44fb37fe47d09cf036a3b038d5f1bff9fae5e65aa0d8ea485
+Closed reception jump from Vec[x=18.65, y=0.0, z=50.349] did not land: Body[x=17.762790893404347, y=0.7030000059468119, z=50.15268874060889, heading=270, room=13]
+Missing live TCP frame grounded reception jump from Z50.35 after 2300ms; recent [DOORS|, DOORS|]
+The live failure showed two DOORS snapshots in the 2.3-second grounded-body wait. The exact failure had no live host stack capture. The separate cold check below records the actual Java class initializers and timing before and after the identity registration change, using the same frozen package and a class-only overlay for the corrected runtime.
+Cold path original
+Manager Bath recognized after clearing its property=true; first identity query=2244.626 ms
+[0.046s][info][class,init] 448 Initializing 'org/beckenburg/PinesNativeLevel'(no method) (0x000001b4bd001200)
+Cold path registered
+Manager Bath recognized after clearing its property=true; first identity query=0.015 ms
+[0.050s][info][class,init] 448 Initializing 'org/beckenburg/PinesNativeLevel' (0x000001d95a001200)
+Actual signed variant initializers original
+[0.046s][info][class,init] 449 Initializing 'org/beckenburg/PinesNativeLevel$ManagerBath' (0x000001b4bd001400)
+[1.676s][info][class,init] 1813 Initializing 'org/beckenburg/PinesNativeLevel$TownRoad' (0x000001b4bd0f5d70)
+[2.155s][info][class,init] 1814 Initializing 'org/beckenburg/PinesNativeLevel$GuestBath' (0x000001b4bd0f5f70)
+[2.652s][info][class,init] 1815 Initializing 'org/beckenburg/PinesNativeLevel$GuestBathRoster' (0x000001b4bd0f6378)
+[3.171s][info][class,init] 1816 Initializing 'org/beckenburg/PinesNativeLevel$Housekeeping' (0x000001b4bd0f6578)
+Actual signed variant initializers registered
+[0.051s][info][class,init] 451 Initializing 'org/beckenburg/PinesNativeLevel$ManagerBath' (0x000001d95a001400)

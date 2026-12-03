@@ -1,0 +1,101 @@
+{
+  "all_13_visible_components_match_exact_native_triangle_geometry": true,
+  "all_materials_ship_embedded_textures": true,
+  "only_sill_provides_new_walking_support": true,
+  "deterministic_manifest_collision_and_models": true,
+  "runtime_model_checks": [
+    {
+      "id": "level_hc_native_384_0",
+      "sha256": "d7a6c0230fe01f8e434ba3c12b32da28073f45025bcd7ccde725eb84f13aebde",
+      "geometry_matches": 6,
+      "material_count": 5,
+      "embedded_png_count": 5,
+      "local_bounds": [
+        [
+          -0.645,
+          0.0,
+          -0.33
+        ],
+        [
+          0.645,
+          1.06,
+          0.33
+        ]
+      ],
+      "runtime_bounds": [
+        [
+          36.119999,
+          0.0,
+          45.954998
+        ],
+        [
+          36.780003,
+          1.06,
+          47.244999
+        ]
+      ]
+    },
+    {
+      "id": "level_hc_native_385_0",
+      "sha256": "be5131b3d63c5e7e5103186898b5c935e7893aa12951fb7836ebb6fe8f64b3f7",
+      "geometry_matches": 6,
+      "material_count": 5,
+      "embedded_png_count": 5,
+      "local_bounds": [
+        [
+          -0.265,
+          -0.375,
+          -0.211
+        ],
+        [
+          0.265,
+          0.4731,
+          0.096
+        ]
+      ],
+      "runtime_bounds": [
+        [
+          27.254,
+          -0.745,
+          -7.385
+        ],
+        [
+          27.561001,
+          0.1031,
+          -6.855
+        ]
+      ]
+    },
+    {
+      "id": "level_hc_native_386_0",
+      "sha256": "39f47cf1d61c5fc9f077264b5f77f714c04a944b59c13a4ffb1d28e18022ed31",
+      "geometry_matches": 1,
+      "material_count": 1,
+      "embedded_png_count": 1,
+      "local_bounds": [
+        [
+          -0.61,
+          -0.05,
+          -0.0
+        ],
+        [
+          0.61,
+          0.09,
+          0.76
+        ]
+      ],
+      "runtime_bounds": [
+        [
+          26.23,
+          -1.35,
+          -6.5
+        ],
+        [
+          27.450001,
+          -1.21,
+          -5.74
+        ]
+      ]
+    }
+  ]
+}

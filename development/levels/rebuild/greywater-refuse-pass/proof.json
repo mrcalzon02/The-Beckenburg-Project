@@ -1,0 +1,148 @@
+{
+  "support_vertex_counts": {
+    "Contained rusty tin 0": 24,
+    "Contained rusty tin 1": 24,
+    "Contained rusty tin 2": 24,
+    "Load-bearing stack cleat 1-0": 4,
+    "Load-bearing stack cleat 1-1": 4,
+    "Load-bearing stack rear cleat 1-0": 4,
+    "Load-bearing stack rear cleat 1-1": 4,
+    "Load-bearing stack cleat 2-0": 4,
+    "Load-bearing stack cleat 2-1": 4,
+    "Load-bearing stack rear cleat 2-0": 4,
+    "Load-bearing stack rear cleat 2-1": 4,
+    "Old scaled scrap and salt crust 1": 15,
+    "Old scaled scrap and salt crust 2": 15,
+    "Reject bucket": 32,
+    "Sideways reject tin": 3,
+    "Bent-shoulder floor reject tin": 24,
+    "Rinsed return tub 1": 8,
+    "Contained fish scrap pan 1": 8,
+    "Contained fish scrap pan 2": 8
+  },
+  "fitted": {
+    "Greywater dry reject bucket and tins": {
+      "boundaries": [
+        [
+          41.369998931884766,
+          0.0,
+          47.01499938964844
+        ],
+        [
+          42.07500076293945,
+          0.36500000953674316,
+          47.7599983215332
+        ]
+      ],
+      "ground_supports": [
+        32,
+        3,
+        24
+      ],
+      "route": "pallet dolly",
+      "route_clearance_m": 0.6900016784667997,
+      "triangles": 1616
+    },
+    "Greywater stacked rinsed return tubs": {
+      "boundaries": [
+        [
+          21.844999313354492,
+          0.0,
+          45.095001220703125
+        ],
+        [
+          22.725000381469727,
+          0.8899999856948853,
+          45.76499938964844
+        ]
+      ],
+      "ground_supports": [
+        8
+      ],
+      "route": "washbasin approach",
+      "route_clearance_m": 1.3325347538010077,
+      "triangles": 516
+    },
+    "Greywater receiving residue pans": {
+      "boundaries": [
+        [
+          59.439998626708984,
+          0.0,
+          28.854999542236328
+        ],
+        [
+          61.494998931884766,
+          0.3499999940395355,
+          29.55500030517578
+        ]
+      ],
+      "ground_supports": [
+        8,
+        8
+      ],
+      "route": "cold intake",
+      "route_clearance_m": 1.971958373615552,
+      "triangles": 278
+    }
+  },
+  "loose": [
+    {
+      "socket": "GREYWATER_SEAMER_REJECT_TIN_A",
+      "owner": 4,
+      "support": "Greywater can seamer refined 01",
+      "pose": [
+        41.79,
+        0.894,
+        45.335,
+        0
+      ],
+      "west_player_feet": [
+        40.3,
+        0,
+        45.335
+      ],
+      "probe_count": 5
+    },
+    {
+      "socket": "GREYWATER_SEAMER_REJECT_TIN_B",
+      "owner": 4,
+      "support": "Greywater can seamer refined 01",
+      "pose": [
+        41.85,
+        0.894,
+        46.63,
+        1.14
+      ],
+      "west_player_feet": [
+        40.3,
+        0,
+        46.63
+      ],
+      "probe_count": 5
+    }
+  ],
+  "inherited_collision_components": 524,
+  "embedded_images": 64,
+  "loose_bounds": [
+    [
+      -0.05000000074505806,
+      0.0,
+      -0.05000000074505806
+    ],
+    [
+      0.05000000074505806,
+      0.09000000357627869,
+      0.05000000074505806
+    ]
+  ],
+  "parent_glb": "b93b1b150058b52a32d23b318e7e9a25d40dbd2b4f44b6389be86ba1b1b1ed6d",
+  "parent_hcs2": "05345fa5049f7447e460428f9b0ee5623e042bd4adc4996713526b2286527d1e",
+  "sha256": {
+    "door-schedule.tsv": "7cceb30e164fcd17aff107104576f6bbe904bff13410053f9606d8224cf58926",
+    "greywater-review.glb": "375bf936ebadc44a3c66631f7d52f2abf45295151f080a5df7638a1195819be8",
+    "greywater-review.hcs2": "481844bb4dddc8867c227a4f376ac4afa2d5474e104d7b5199b0abd1d4b801df",
+    "level_loose_fish_tin_worn.glb": "aecdd35a092b7623754ba0bbf5799e20f651222f957b801e5072cb6b6b7057a8",
+    "routes.tsv": "c8e661b46bd945a4df13d5ca00c74beadad62397dbc7ea30e80f059a2ef3bfba",
+    "runtime-input.tsv": "7fca4c7d4f8e1b2a0e86c8dbcb213ffa553177cb4b3882179cb1b64f255db3fa"
+  }
+}

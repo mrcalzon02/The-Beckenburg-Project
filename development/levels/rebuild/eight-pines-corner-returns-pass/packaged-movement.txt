@@ -1,0 +1,7 @@
+CONTROL northwest-west Jump[end=Vec[x=11.5775, y=-1.050000020263998E-9, z=18.85], room=-1, leftRoom=true, landed=true] -> Jump[end=Vec[x=13.4375, y=0.0, z=18.85], room=12, leftRoom=false, landed=true]
+CONTROL northwest-diagonal Jump[end=Vec[x=12.362769753863663, y=-0.007255410781981038, z=17.61222743622029], room=-1, leftRoom=true, landed=true] -> Jump[end=Vec[x=13.447825109594419, y=0.0, z=17.61222743622029], room=12, leftRoom=false, landed=true]
+CONTROL northeast-diagonal Jump[end=Vec[x=53.63723024613657, y=0.0018914893096643793, z=17.61222743622029], room=-1, leftRoom=true, landed=true] -> Jump[end=Vec[x=51.63152186130071, y=6.52608726063249E-9, z=18.335597673374128], room=12, leftRoom=false, landed=true]
+2026-12-03T15:08:23.912929700Z [main] RENDER SLOW stage=idle faces=108428 visible_faces=3884 culled_faces=104544 target=880x580 build_ms=54 lighting_raster_ms=179
+PINES dc8403bbf16ee3bbab3808cb69a1daafea450b45d410ca39c51f151202d60623-9397893568f4d284 -> c93f483712de4212b39be7df0ef0cadf243476508966fd8530d28c9e4157e296-9397893568f4d284
+COLLISION b3fecbfdc3d312ae9d8878e379edabe8913929502b8edfdbeb5202b98023d6f3 -> 1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372
+CORNERS walks=28 paired jumps=104 spectral approaches=4 inherited posture samples=4518 retained north-end jumps=12 failures=0

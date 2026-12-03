@@ -73,26 +73,7 @@ public final class LightingCacheRetentionTest {
                 ": identical-frame reuse, local invalidation and ambient retention");
         }
 
-        // The physical LOS is authoritative even when caches are warm.
-        // The House reference doorway has independently measured illumination;
-        // other authored sites differ in coordinates, so don't use House XYZ
-        // as an invented test location for Farmhouse or School.
-        var doorMap=new HouseMap(HouseMap.Site.HOUSE);
-        var doorCircuits=new RoomLighting();
-        var door=AuthoredTestSupport.door(doorMap,1,4);
-        var doorLighting=new FixtureLighting(doorMap);
-        doorCircuits.toggle(4);
-        doorLighting.frame(doorCircuits,4);
-        double closed=doorLighting.sample(1,17.5,1.3,20.5).energy();
-        doorLighting.sampleNormal(1,17.5,1.3,20.5,0,1,0);
-        doorMap.toggleDoor(door.id());
-        doorLighting.frame(doorCircuits,4);
-        double opened=doorLighting.sample(1,17.5,1.3,20.5).energy();
-        doorLighting.sampleNormal(1,17.5,1.3,20.5,0,1,0);
-        ok(doorLighting.frameStats().normalCacheHits()==0,
-            "Closing or opening a door must invalidate directional visibility probes");
-        ok(opened>closed+.02,
-            "Door opening must immediately reveal real fixture light without a stale shadow");
+        PhysicalLightingTest.checkHouseDoorLighting();
 
         // Deliberate ghost/light interference must still be visible on its
         // authoritative tick rather than being throttled as cosmetic noise.

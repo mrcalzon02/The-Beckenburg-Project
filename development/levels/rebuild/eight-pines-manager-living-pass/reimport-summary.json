@@ -1,0 +1,75 @@
+{
+  "signed": {
+    "motor-lodge-manager-living.glb": "f3e00f91b692ca2235cf01f0bb9c52f2cc36b3232039d8274a85f16881a537ad",
+    "motor-lodge-manager-living.hcs2": "9e1695a700e64414eddb930509b29790e2c14586144adfe68b974d2462d70a8e",
+    "runtime-input.tsv": "23fa30728a98f15c1d549642f791cf3ab1affd13bd292869238b514e09b8134b",
+    "door-schedule.tsv": "1dbc037e6eee77a5f1829d92a5e8a7c97eba288706daa56eb131cbe5cec2648c"
+  },
+  "all_inherited_native_records_equal": 472,
+  "exact_reviewed_render_and_new_collision": true,
+  "new_collision_components": {
+    "Eight Pines manager kitchenette 01": 1270,
+    "Eight Pines manager kitchen sink": 422,
+    "Eight Pines manager armchair 01": 592,
+    "Eight Pines manager side table 01": 470
+  },
+  "stock_reimport": {
+    "Eight Pines manager kitchenette 01": {
+      "original_attribute_material_payloads_exact": true,
+      "rendered_triangles": 1708,
+      "registered_native_triangles": 1692,
+      "sole_contact_points": 8,
+      "blender_bounds_m": [
+        [
+          12.063001,
+          0.0,
+          41.860001
+        ],
+        [
+          12.76,
+          1.196,
+          44.259998
+        ]
+      ]
+    },
+    "Eight Pines manager armchair 01": {
+      "original_attribute_material_payloads_exact": true,
+      "rendered_triangles": 592,
+      "registered_native_triangles": 592,
+      "sole_contact_points": 16,
+      "blender_bounds_m": [
+        [
+          8.852548,
+          0.0,
+          48.75996
+        ],
+        [
+          10.347453,
+          1.066523,
+          49.75
+        ]
+      ]
+    },
+    "Eight Pines manager side table 01": {
+      "original_attribute_material_payloads_exact": true,
+      "rendered_triangles": 478,
+      "registered_native_triangles": 470,
+      "sole_contact_points": 16,
+      "blender_bounds_m": [
+        [
+          10.400002,
+          0.0,
+          49.201706
+        ],
+        [
+          10.960003,
+          0.64,
+          49.720001
+        ]
+      ]
+    }
+  },
+  "kitchen_sink_center_blender_bowl_contact_y": 0.734000027179718,
+  "door_poses_clear": 182,
+  "foreground_absolute_glb_hash": "f3e00f91b692ca2235cf01f0bb9c52f2cc36b3232039d8274a85f16881a537ad"
+}

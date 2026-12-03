@@ -1,0 +1,15 @@
+Intermediate collision SHA-256 a42227cf0d03226c3cd49dd17a34d449691b1eda1e8b79dcc3aa9014043f7624
+reviewJumps reviewed 872 rows, 12 findings
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.40776045305957015, dz=-0.9130889403123083] parent=Jump[end=Vec[x=50.77836268708509, y=6.472947424190021E-9, z=17.160125785270722], northmost=17.160125785270722, room=12, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.40776045305957015, dz=-0.9130889403123083] parent=Jump[end=Vec[x=50.77836268708509, y=6.472947424190021E-9, z=17.160125785270722], northmost=17.160125785270722, room=12, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.40776045305957015, dz=-0.9130889403123083] parent=Jump[end=Vec[x=50.36754403062741, y=7.044834634139608E-9, z=16.240188677906083], northmost=16.240188677906083, room=-1, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.40776045305957015, dz=-0.9130889403123083] parent=Jump[end=Vec[x=50.36754403062741, y=7.044834634139608E-9, z=16.240188677906083], northmost=16.240188677906083, room=-1, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.19866933079506122, dz=-0.9800665778412416] parent=Jump[end=Vec[x=51.19968129844807, y=6.6911338857136E-9, z=17.025165845649997], northmost=17.025165845649997, room=12, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.19866933079506122, dz=-0.9800665778412416] parent=Jump[end=Vec[x=51.19968129844807, y=6.6911338857136E-9, z=17.025165845649997], northmost=17.025165845649997, room=12, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.19866933079506122, dz=-0.9800665778412416] parent=Jump[end=Vec[x=50.99952194767187, y=7.867009736057202E-10, z=16.03774876847488], northmost=16.03774876847488, room=-1, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=-0.19866933079506122, dz=-0.9800665778412416] parent=Jump[end=Vec[x=50.99952194767187, y=7.867009736057202E-10, z=16.03774876847488], northmost=16.03774876847488, room=-1, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=0.0, dz=-1.0] parent=Jump[end=Vec[x=51.6, y=3.3874998017774545E-9, z=16.985000000000078], northmost=16.985000000000078, room=-1, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=0.0, dz=-1.0] parent=Jump[end=Vec[x=51.6, y=3.3874998017774545E-9, z=16.985000000000078], northmost=16.985000000000078, room=-1, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=0.0, dz=-1.0] parent=Jump[end=Vec[x=51.6, y=0.001469988350720007, z=15.977499999999887], northmost=15.977499999999887, room=-1, landed=true] fitted=null
+Lost jump launch at Lane[x=51.6, z=19.0, dx=0.0, dz=-1.0] parent=Jump[end=Vec[x=51.6, y=0.001469988350720007, z=15.977499999999887], northmost=15.977499999999887, room=-1, landed=true] fitted=null
+verifyCorridor FAILED java.lang.AssertionError: North corridor pinched below 1.8 m of supported capsule-centre travel

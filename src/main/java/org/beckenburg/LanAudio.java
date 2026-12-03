@@ -285,7 +285,7 @@ public final class LanAudio implements AutoCloseable {
             case SIGNATURE->18000;
             case STEP,STEP_STONE,STEP_CARPET,STEP_WOOD->2100; case SWITCH,SELECT,UI_CLICK,UI_BACK->1250;
             case UI_REJECT->3200;case PURCHASE->5500;
-            case BREAKER,VAN_DOOR->6800; case PICKUP,BOOK->3900;
+            case BREAKER,VAN_DOOR->6800; case PICKUP,BOOK,PINES_REGISTER_RUSTLE->3900;
             case DEVICE_ON,DEVICE_OFF,SCANNER->4500;
             case CAMERA->2600; case WARD->9500; case POTION->5100;
             case RITUAL_START,RITUAL_END->12000;case IMPACT->7500;
@@ -345,7 +345,7 @@ public final class LanAudio implements AutoCloseable {
                 case DEVICE_OFF->.35*Math.sin(2*Math.PI*(510-320*t)*t)*Math.exp(-t*14);
                 case SCANNER->.35*Math.sin(2*Math.PI*(750+Math.sin(t*47)*145)*t)+.1*noise;
                 case CAMERA->.72*noise*Math.exp(-t*105)+.25*Math.sin(2*Math.PI*140*t)*Math.exp(-t*37);
-                case BOOK->.52*noise*Math.exp(-t*12)*Math.sin(2*Math.PI*35*t);
+                case BOOK,PINES_REGISTER_RUSTLE->.52*noise*Math.exp(-t*12)*Math.sin(2*Math.PI*35*t);
                 case WARD->.42*Math.sin(2*Math.PI*(170+580*t)*t)*Math.exp(-t*6)+.18*noise*Math.sin(2*Math.PI*29*t);
                 case POTION->.25*Math.sin(2*Math.PI*160*t)*Math.exp(-t*12)+.34*noise*Math.exp(-t*22);
                 case RITUAL_START->.36*Math.sin(2*Math.PI*(70+210*t)*t)+.19*Math.sin(2*Math.PI*111*t)+.15*noise;

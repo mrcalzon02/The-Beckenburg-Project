@@ -1,0 +1,6 @@
+PASS 117 overhead optical/equipment blocks, 35 expected ridge-volume rays, 150 wall/eave/gable rays
+PASS 116 clear panes still block equipment and bodies, 12 altar sightlines, four buttresses and 100 bearings
+PASS 12 bidirectional standing/crouched routes, 3 closed/open leaf sweeps
+PASS four supported matched player camera positions
+SCENE 07f62232bbd51eb3c03bedcc07aa4dab7b8e19b01826e4987555276c8c2e09ea-81927a3e92957bca a46897c7e71dda5331e8878d80a33e3cbd6fe166ca866ea085bfb81e09c98e44
+PASS 07f62232bbd51eb3c03bedcc07aa4dab7b8e19b01826e4987555276c8c2e09ea-81927a3e92957bca, two warm lights, fourteen emissive wicks, adjacent shadow, breaker independence, same depth, 230,936 changed pixels with flame sockets omitted

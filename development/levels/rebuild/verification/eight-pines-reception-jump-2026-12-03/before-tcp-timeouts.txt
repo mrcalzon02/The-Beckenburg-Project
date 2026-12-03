@@ -1,0 +1,23 @@
+Signed prior Windows archive 9dd61916d1d1692c877de387960b8e2807570aee45402536fd5c9c97cfe62262
+town_road_gate	PASS Walked the east van flank to the gate. The host blocked a step toward the road, the witness received the hunter on owned ground, and the hunter returned to the apron.
+west_arrival_approach	PASS Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.
+Exception in thread "main" java.lang.AssertionError: Closed reception jump from Vec[x=18.65, y=0.0, z=50.349] did not land: Body[x=17.735074507429008, y=0.9406000059468119, z=50.14120823763793, heading=270, room=13]
+	at org.beckenburg.EightPinesLaundryLanReview.reviewClosedReceptionJumps(EightPinesLaundryLanReview.java:226)
+	at org.beckenburg.EightPinesLaundryLanReview.main(EightPinesLaundryLanReview.java:93)
+Caused by: java.lang.AssertionError: Missing live TCP frame grounded reception jump from Z50.35 after 2300ms; recent [DOORS|, DOORS|, DOORS|, DOORS|, PROGRESS|100|0|2|0|0|0|ACTIVE, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, PROGRESS|100|0|2|0|0|0|ACTIVE, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, PROGRESS|100|0|2|0|0|0|ACTIVE, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|]
+	at org.beckenburg.NativeSchoolInteriorReview$Peer.awaitMatching(NativeSchoolInteriorReview.java:249)
+	at org.beckenburg.EightPinesLaundryLanReview.reviewClosedReceptionJumps(EightPinesLaundryLanReview.java:219)
+	... 1 more
+PASS expected prior-package timeout after the accepted sprint and jump
+
+Signed prior Windows archive 9dd61916d1d1692c877de387960b8e2807570aee45402536fd5c9c97cfe62262
+town_road_gate	PASS Walked the east van flank to the gate. The host blocked a step toward the road, the witness received the hunter on owned ground, and the hunter returned to the apron.
+west_arrival_approach	PASS Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.
+Exception in thread "main" java.lang.AssertionError: Closed reception jump from Vec[x=18.65, y=0.0, z=50.4] did not land: Body[x=17.61035585828444, y=0.922000006123494, z=50.170947295024305, heading=270, room=13]
+	at org.beckenburg.EightPinesLaundryLanReview.reviewClosedReceptionJumps(EightPinesLaundryLanReview.java:226)
+	at org.beckenburg.EightPinesLaundryLanReview.main(EightPinesLaundryLanReview.java:93)
+Caused by: java.lang.AssertionError: Missing live TCP frame grounded reception jump from Z50.4 after 2300ms; recent [PROGRESS|100|0|2|0|0|0|ACTIVE, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, PROGRESS|100|0|2|0|0|0|ACTIVE, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, PROGRESS|100|0|2|0|0|0|ACTIVE, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, DOORS|, PROGRESS|100|0|2|0|0|0|ACTIVE, DOORS|, DOORS|]
+	at org.beckenburg.NativeSchoolInteriorReview$Peer.awaitMatching(NativeSchoolInteriorReview.java:249)
+	at org.beckenburg.EightPinesLaundryLanReview.reviewClosedReceptionJumps(EightPinesLaundryLanReview.java:219)
+	... 1 more
+PASS expected prior-package timeout after the accepted sprint and jump

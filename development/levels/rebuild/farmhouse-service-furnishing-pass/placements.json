@@ -1,0 +1,513 @@
+{
+  "site": "FARMHOUSE",
+  "source": {
+    "measured-architecture.glb": "d39fb7a9b8c7af8e2739c529b652ebc72ab71976634c362c5e964e92bada8c96",
+    "measured-architecture.hcs2": "921d87cdd59da198ef6e579c844be192789d8d6a812e35c3ece31225db260710",
+    "runtime-input.tsv": "046f08253612494ad54da8ba3b68d8ccd2a87bc4c10a9d89ef597cc8e602e37d",
+    "door-schedule.tsv": "5341c63f640c5ac2362c687bcd071524f7480122df68692c2a6eeaa5d4d93ace",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_editable_sha256": "c77c8b1c899e2fa9c34cc599756dfc0efb00fa2c0162c019d2ad901bc58face0",
+  "exports": {
+    "measured-architecture.blend": "ba99b99459476472a92888ceb2378f3d034724313f42a5ad73417bfb2490bf79",
+    "measured-architecture.glb": "b36682e0165a6d75eff1ddade636f268ed896a6ac18043b478a12d1aaa20bab7",
+    "measured-architecture.hcs2": "e40251ef006a4ed3dfbd64e3e5c1951ecf73793e931cc082fba29b0b4a57d142",
+    "runtime-input.tsv": "046f08253612494ad54da8ba3b68d8ccd2a87bc4c10a9d89ef597cc8e602e37d",
+    "door-schedule.tsv": "5341c63f640c5ac2362c687bcd071524f7480122df68692c2a6eeaa5d4d93ace",
+    "electrical-schedule.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "visual": {
+    "original_binary_bytes_preserved": 3158352,
+    "original_static_resources_preserved": true,
+    "replaced_scene_nodes": []
+  },
+  "retained_components": 490,
+  "added_components": 15,
+  "omitted_zero_area_collision_faces": 104,
+  "placements": {
+    "west child bed": {
+      "room": "children",
+      "source_asset": "bed_5",
+      "objects": [
+        "Hollowmere west child bed 01"
+      ],
+      "asset": "bed_5",
+      "sha256": "402cd296a440fd6b6e0320acba190c1f6773f1fc3c4622c2a524725d1278652c",
+      "bounds": [
+        [
+          12.838637,
+          3.0,
+          14.231138
+        ],
+        [
+          14.001362,
+          3.750465,
+          16.368862
+        ]
+      ],
+      "pivot": [
+        13.42389965057373,
+        3.0,
+        15.30000114440918
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 0.78,
+      "support": "measured existing slab"
+    },
+    "east child bed": {
+      "room": "children",
+      "source_asset": "bed_5",
+      "objects": [
+        "Hollowmere east child bed 01"
+      ],
+      "asset": "bed_5",
+      "sha256": "402cd296a440fd6b6e0320acba190c1f6773f1fc3c4622c2a524725d1278652c",
+      "bounds": [
+        [
+          15.718637,
+          3.0,
+          14.231138
+        ],
+        [
+          16.881363,
+          3.750465,
+          16.368862
+        ]
+      ],
+      "pivot": [
+        16.30389976501465,
+        3.0,
+        15.30000114440918
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 0.78,
+      "support": "measured existing slab"
+    },
+    "shared bedside drawer": {
+      "room": "children",
+      "source_asset": "bedside_table_1",
+      "objects": [
+        "Hollowmere shared bedside drawer 01",
+        "Hollowmere shared bedside drawer 02"
+      ],
+      "asset": "bedside_table_1",
+      "sha256": "89f2a871791cd9388fd04035ea35ef6197978a96d840cf00eeb4ce254e55bc80",
+      "bounds": [
+        [
+          14.57,
+          3.0,
+          14.360855
+        ],
+        [
+          15.130001,
+          3.64,
+          14.879146
+        ]
+      ],
+      "pivot": [
+        14.85000228881836,
+        2.999999761581421,
+        14.61085319519043
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "toy basket": {
+      "room": "children",
+      "source_asset": "level_lived_toy_basket_worn",
+      "objects": [
+        "Hollowmere toy basket 01"
+      ],
+      "asset": "level_lived_toy_basket_worn",
+      "sha256": "5aa5a80809a31c5610686b34b628507a8237266b25c8a16474faafda01210e95",
+      "bounds": [
+        [
+          12.789847,
+          3.0,
+          18.418278
+        ],
+        [
+          13.510152,
+          3.52,
+          19.141724
+        ]
+      ],
+      "pivot": [
+        13.149999618530273,
+        3.0,
+        18.780000686645508
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "clothing trunk": {
+      "room": "children",
+      "source_asset": "level_lived_trunk_worn",
+      "objects": [
+        "Hollowmere clothing trunk 01"
+      ],
+      "asset": "level_lived_trunk_worn",
+      "sha256": "4b28dd2536f2a23f7ed65d691a4c506c145e2bf88bdce04fd1a29610fba61544",
+      "bounds": [
+        [
+          16.360001,
+          3.0,
+          19.20525
+        ],
+        [
+          17.34,
+          3.7165,
+          19.814751
+        ]
+      ],
+      "pivot": [
+        16.850000381469727,
+        2.9800000190734863,
+        19.519750595092773
+      ],
+      "yaw": 3.141592653589793,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "garden preparation table": {
+      "room": "prep",
+      "source_asset": "table_large_2",
+      "objects": [
+        "Hollowmere garden preparation table 01"
+      ],
+      "asset": "table_large_2",
+      "sha256": "4752307917e8b5e6532aff42c779ddb99c967527f9bb7ff111d5be60dd23b279",
+      "bounds": [
+        [
+          18.859999,
+          0.0,
+          10.77
+        ],
+        [
+          19.76,
+          0.96,
+          12.47
+        ]
+      ],
+      "pivot": [
+        19.30999755859375,
+        -1.8531864043325186e-08,
+        11.61999797821045
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "dry provisions shelf": {
+      "room": "pantry",
+      "source_asset": "level_lived_pantry_worn",
+      "objects": [
+        "Hollowmere dry provisions shelf 01"
+      ],
+      "asset": "level_lived_pantry_worn",
+      "sha256": "941273b6a4c428fac053bc9659d03bd15b1827239a32b1c36ae45a08439a672b",
+      "bounds": [
+        [
+          12.205,
+          0.0,
+          10.8825
+        ],
+        [
+          12.655001,
+          1.8625,
+          12.2175
+        ]
+      ],
+      "pivot": [
+        12.430000305175781,
+        0.0,
+        11.550000190734863
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "reserve produce crate": {
+      "room": "pantry",
+      "source_asset": "wooden_crate_1",
+      "objects": [
+        "Hollowmere reserve produce crate 01"
+      ],
+      "asset": "wooden_crate_1",
+      "sha256": "29532c345664c083f7db82e8410b9115111ac6a16a55b0b239381fac17bc9b9c",
+      "bounds": [
+        [
+          13.46,
+          0.0,
+          12.278
+        ],
+        [
+          14.179999,
+          0.36,
+          12.782
+        ]
+      ],
+      "pivot": [
+        13.819999694824219,
+        1.902546920007353e-08,
+        12.529999732971191
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "washer": {
+      "room": "laundry",
+      "source_asset": "level_laundry_washer_worn",
+      "objects": [
+        "Hollowmere washer 01"
+      ],
+      "asset": "level_laundry_washer_worn",
+      "sha256": "b1087bd02eda83e124b89672f8ea3e12473b3b7b6f0355fd0f7ebd1cab0e509a",
+      "bounds": [
+        [
+          30.068249,
+          0.0,
+          30.605
+        ],
+        [
+          30.87175,
+          0.8725,
+          31.235001
+        ]
+      ],
+      "pivot": [
+        30.438749313354492,
+        0.0,
+        30.920000076293945
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "wash hamper": {
+      "room": "laundry",
+      "source_asset": "level_laundry_hamper_worn",
+      "objects": [
+        "Hollowmere wash hamper 01"
+      ],
+      "asset": "level_laundry_hamper_worn",
+      "sha256": "72ebdcae7f040670391aef469d5ce779689b4560d2ed6970caac2d8813836d68",
+      "bounds": [
+        [
+          30.161497,
+          0.0,
+          28.746166
+        ],
+        [
+          30.638502,
+          0.591168,
+          29.133833
+        ]
+      ],
+      "pivot": [
+        30.399999618530273,
+        -0.004999999888241291,
+        28.940187454223633
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "support": "measured existing slab"
+    },
+    "west bed linen": {
+      "room": "children",
+      "source_asset": "level_bedding_single",
+      "objects": [
+        "Hollowmere west bed linen 01"
+      ],
+      "pivot": [
+        13.42389965057373,
+        2.975,
+        15.30000114440918
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 0.78,
+      "sha256": "67a4d28479636bc0bfc0e7b86fd410110a0389075f3928af2cb754c80beec0a0",
+      "support": "west child bed",
+      "measured_quilt_above_mattress_m": [
+        0.04203,
+        0.03329,
+        0.02159
+      ]
+    },
+    "east bed linen": {
+      "room": "children",
+      "source_asset": "level_bedding_single",
+      "objects": [
+        "Hollowmere east bed linen 01"
+      ],
+      "pivot": [
+        16.30389976501465,
+        2.975,
+        15.30000114440918
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 0.78,
+      "sha256": "67a4d28479636bc0bfc0e7b86fd410110a0389075f3928af2cb754c80beec0a0",
+      "support": "east child bed",
+      "measured_quilt_above_mattress_m": [
+        0.04203,
+        0.03329,
+        0.02159
+      ]
+    },
+    "preparation utensils": {
+      "room": "prep",
+      "source_asset": "level_lived_kitchenware_worn",
+      "objects": [
+        "Hollowmere preparation utensils 01"
+      ],
+      "asset": "level_lived_kitchenware_worn",
+      "sha256": "8f31cfcee5d4dad028013c8d3bef0d480dd2a0055ece30b3e8dc4771fde650a7",
+      "bounds": [
+        [
+          19.1075,
+          0.9607,
+          11.331865
+        ],
+        [
+          19.5725,
+          1.231768,
+          11.988135
+        ]
+      ],
+      "pivot": [
+        19.332500457763672,
+        0.9607000350952148,
+        11.656865119934082
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "support": [
+        "Hollowmere garden preparation table 01"
+      ]
+    },
+    "wall backed laundry shelf": {
+      "room": "laundry",
+      "source_asset": "level_laundry_shelf_worn",
+      "objects": [
+        "Hollowmere wall backed laundry shelf 01"
+      ],
+      "pivot": [
+        30.918,
+        0,
+        29.64
+      ],
+      "yaw": -1.5707963267948966,
+      "sha256": "0762ab6403e0027893a072a39bc5afdf9d25e9c7b20e478d76f8db479979c3b9",
+      "backing": "Wall repair W",
+      "bracket_contacts": [
+        [
+          30.917999,
+          1.23,
+          29.360001
+        ],
+        [
+          30.917999,
+          1.23,
+          29.92
+        ]
+      ]
+    }
+  },
+  "physical_fronts": {
+    "west child bed": {
+      "headboard_z_m": [
+        14.231138,
+        14.301863
+      ],
+      "foot_end_z_m": 16.368862
+    },
+    "east child bed": {
+      "headboard_z_m": [
+        14.231138,
+        14.301863
+      ],
+      "foot_end_z_m": 16.368862
+    },
+    "west bed linen": {
+      "pillow_facing_head_end_z_m": [
+        14.403001,
+        14.793001
+      ]
+    },
+    "east bed linen": {
+      "pillow_facing_head_end_z_m": [
+        14.403001,
+        14.793001
+      ]
+    },
+    "shared bedside drawer": {
+      "working_stance": [
+        14.85,
+        3.53,
+        15.32
+      ],
+      "visible_front": [
+        14.85,
+        3.53,
+        14.878654
+      ],
+      "actual_surface": "metal_6"
+    },
+    "clothing trunk": {
+      "working_stance": [
+        16.85,
+        3.49,
+        18.64
+      ],
+      "visible_front": [
+        16.85,
+        3.49,
+        19.20525
+      ],
+      "actual_surface": "rebuild original brass worn"
+    },
+    "garden preparation table": {
+      "working_stance": [
+        18.1,
+        0.93,
+        11.62
+      ],
+      "visible_front": [
+        18.869999,
+        0.93,
+        11.62
+      ],
+      "actual_surface": "wood_1.011"
+    },
+    "dry provisions shelf": {
+      "working_stance": [
+        13.52,
+        1.16,
+        11.57
+      ],
+      "visible_front": [
+        12.535,
+        1.16,
+        11.57
+      ],
+      "actual_surface": "rebuild original paper worn.001"
+    },
+    "washer": {
+      "working_stance": [
+        29.35,
+        0.405,
+        30.92
+      ],
+      "visible_front": [
+        30.112749,
+        0.405,
+        30.92
+      ],
+      "actual_surface": "rebuild original black worn"
+    }
+  }
+}

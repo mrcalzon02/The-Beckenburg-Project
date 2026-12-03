@@ -50,7 +50,7 @@ public final class HouseParcelBoundaryTest {
         var geometry = HouseParcelBoundary.geometry(map.level());
         check(geometry != null, "Rebuilt parcel is missing shared fence geometry");
         var panels = map.level().sockets().stream().filter(HouseParcelBoundary::primaryPanel).toList();
-        var edges = HouseRebuildLandscape.EDGE;
+        var edges = HouseRebuildLandscape.currentParcelEdges();
         int expected = 0;
         int moves = 0;
         int joins = 0;
@@ -121,13 +121,13 @@ public final class HouseParcelBoundaryTest {
                         }
                     }
                     if (k % 8 == 0 && k > 0 && k < 32) {
-                        double sign = HouseRebuildLandscape.inside(x + .70*dz, z - .70*dx) ? 1 : -1;
+                        double sign = HouseRebuildLandscape.inside(edges, x + .70*dz, z - .70*dx) ? 1 : -1;
                         for (double height : postures) {
                             Vec start = null;
                             for (double offsetIn : new double[] {.31, .38, .50, .70, .90, 1.15, 1.40}) {
                                 double sx = x + sign*offsetIn*dz, sz = z - sign*offsetIn*dx;
                                 var inner = map.worldSurface().support(sx, sz, 0, 1);
-                                if (inner == null || !HouseRebuildLandscape.inside(sx, sz)
+                                if (inner == null || !HouseRebuildLandscape.inside(edges, sx, sz)
                                     || !map.traversable(sx, inner.y(), sz, height)) continue;
                                 start = new Vec(sx, inner.y(), sz);
                                 break;
@@ -234,7 +234,7 @@ public final class HouseParcelBoundaryTest {
             Files.createDirectories(output);
             capture(map, output, "house-rear-service-return", 9.4, 5.8, 8.2, 4.7);
             capture(map, output, "house-west-bend", 8.5, 13.2, 6, 11);
-            capture(map, output, "house-carriageway-south-return", 17.7, 36.5, 20.0, 39.4);
+            capture(map, output, "house-carriageway-south-return", 17.7, 36.5, 20.0, HouseRebuildLandscape.SOUTH_FENCE_Z);
             capture(map, output, "house-van-and-south-boundary", 17.7, 35.8, 22.0, 34.3);
         }
     }

@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "14dfce9239e5b4bf957f99aa2cc54fe704d5dad49907ad74008aaa83350a3ef8",
+  "native_revision": "aeeeac5cc054d4237632bebc3a1462eb5b67218bdc25eca6f10dd36591bca12a-7181a6037fb6edf6",
+  "collision_sha256": "4af7b4be531ed864ff0d941600e2bc6735cac659fec28f50ec196b09f262f50c",
+  "resource_prefix": "org/beckenburg/sites/wld-09/prop-polish/",
+  "bundled_manifest_byte_identical": true,
+  "signed_bundled_entries_verified": 6,
+  "named_dispatch_and_network_revision": "pass",
+  "previous_palette_and_default_control": "pass",
+  "fitted_room_portal_door_water_and_socket_parity": "pass",
+  "flange_and_adjacent_wall_controls": "pass",
+  "rack_bearing_samples": 3,
+  "rack_aisle_reach_probe": "pass",
+  "standing_and_crouched_samples": 1008,
+  "paired_native_software_capture_count": 12,
+  "capture_hashes_match_native_review": true
+}

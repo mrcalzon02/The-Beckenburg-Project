@@ -1,5 +1,7 @@
 package org.beckenburg;
 
+import org.beckenburg.editor.DefaultPlayerMotion;
+
 /** Shared-world host movement model, isolated from the legacy room-only demonstration.
  * Peers submit direction impulses; only this class owns collision and transforms.
  */
@@ -8,20 +10,26 @@ public final class LanWorld {
         public Body(double x,double z,int heading,int room){this(x,0,z,heading,room);}
     }
     private static final double SPEED=.31;
+    private static final double TRUCK_RESCUE_DEPTH=8;
     private final LanRealtimeClock[] motionClocks={new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock(),new LanRealtimeClock()};
     private final HouseMap map;
-    private final org.beckenburg.editor.DefaultPlayerMotion[] jumps=new org.beckenburg.editor.DefaultPlayerMotion[6];
+    private final DefaultPlayerMotion.Collision mapJumpCollision;
+    private final double truckRescueY;
+    private final DefaultPlayerMotion[] jumps=new DefaultPlayerMotion[6];
     private final double[] momentumX=new double[6],momentumZ=new double[6];
     private final boolean[] requestedCrouch=new boolean[6];
     private int lastPhysicsTick=-1;
     private final int[] jumpStartedTick=new int[6];
-    private org.beckenburg.editor.DefaultPlayerMotion.Collision jumpCollision(int seat){
-        return new org.beckenburg.editor.DefaultPlayerMotion.Collision(){
+    private DefaultPlayerMotion.Collision jumpCollision(int seat){
+        return new DefaultPlayerMotion.Collision(){
             public boolean clear(double x,double y,double z,double height){
                 return (!exitSealed||body(seat).room()==HouseMap.EXTRACTION_ROOM
-                    ||map.roomAt(x,y,z)!=HouseMap.EXTRACTION_ROOM)&&map.airborneClear(x,y,z,height);
+                    ||map.roomAt(x,y,z)!=HouseMap.EXTRACTION_ROOM)&&mapJumpCollision.clear(x,y,z,height);
             }
-            public double landing(double x,double z,double from,double to){return map.jumpLanding(x,z,from,to);}
+            public double landing(double x,double z,double from,double to){return mapJumpCollision.landing(x,z,from,to);}
+            public boolean allowLateralDescent(double x,double y,double z,double height){
+                return mapJumpCollision.allowLateralDescent(x,y,z,height);
+            }
         };
     }
     public boolean airborne(int seat){seat(seat);return jumps[seat].airborne();}
@@ -40,11 +48,14 @@ public final class LanWorld {
     public boolean advanceMotion(int tick){
         if(tick<=lastPhysicsTick)return false;
         lastPhysicsTick=tick;boolean changed=false;
-        for(int i=0;i<6;i++)if(jumps[i].active()){
+        for(int i=0;i<6;i++){
+            if(rescueBelowMap(i)){changed=true;continue;}
+            if(!jumps[i].active())continue;
             // A malformed/custom scene must not trap a hunter in a void or contact forever.
             if(tick-jumpStartedTick[i]>30){setRoom(i,safeRooms[i]);changed=true;continue;}
             jumps[i].advance(.1,HunterPosture.CROUCH_HEIGHT,jumpCollision(i));
             xs[i]=jumps[i].x();ys[i]=jumps[i].y();zs[i]=jumps[i].z();changed=true;
+            if(rescueBelowMap(i))continue;
             if(!jumps[i].airborne())momentumX[i]=momentumZ[i]=0;
             if(!jumps[i].active())crouched[i]=requestedCrouch[i]||!HunterPosture.fits(map,new LevelDefinition.Vec(xs[i],ys[i],zs[i]),false);
         }
@@ -56,7 +67,7 @@ public final class LanWorld {
     private final int[] safeRooms={14,14,14,14,14,14};
     public void recoverBelowGround(){
         for(int i=0;i<6;i++){
-            if(jumps[i].active())continue;
+            if(rescueBelowMap(i)||jumps[i].active())continue;
             var old=new LevelDefinition.Vec(xs[i],ys[i],zs[i]);var at=GroundRecovery.recover(map,old,safeRooms[i],HunterPosture.height(crouched[i]));
             if(!at.equals(old)){xs[i]=at.x();ys[i]=at.y();zs[i]=at.z();hiding[i]=false;shrubHiding[i]=false;}
             int r=map.roomAt(xs[i],ys[i],zs[i]);if(r>=0&&map.traversable(xs[i],ys[i],zs[i],HunterPosture.height(crouched[i])))safeRooms[i]=r;
@@ -104,12 +115,25 @@ public final class LanWorld {
     }
     public LanWorld(HouseMap map){
         this.map=java.util.Objects.requireNonNull(map);
+        mapJumpCollision=map.playerJumpCollision();
+        truckRescueY=map.minimumSupportY()-TRUCK_RESCUE_DEPTH;
         for(int i=0;i<6;i++){
-            jumps[i]=new org.beckenburg.editor.DefaultPlayerMotion();
-            setRoom(i,HouseMap.EXTRACTION_ROOM);
-            var pad=map.van().spawn(i);xs[i]=pad.x();zs[i]=pad.z(); // Two columns, three rows, in the van's local frame.
+            jumps[i]=new DefaultPlayerMotion();
+            returnToTruck(i);
             if(!map.traversable(xs[i],ys[i],zs[i]))throw new IllegalStateException("invalid van spawn pad");
         }
+    }
+    private boolean rescueBelowMap(int seat){
+        if(ys[seat]<truckRescueY){
+            returnToTruck(seat);
+            return true;
+        }
+        return false;
+    }
+    private void returnToTruck(int seat){
+        setRoom(seat,HouseMap.EXTRACTION_ROOM);
+        var pad=map.van().spawn(seat);
+        xs[seat]=pad.x();ys[seat]=map.van().floorY();zs[seat]=pad.z();
     }
     private static void seat(int id){if(id<0||id>=6)throw new IllegalArgumentException("hunter seat required");}
     /** Room-only clients are synchronized to room centers; world-mode never uses this teleporter. */

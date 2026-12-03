@@ -111,10 +111,71 @@ for /f "usebackq delims=" %%S in ("assets\runtime\site-geometry.txt") do (
   copy /Y "assets\runtime\sites\%%S" "build\classes\org\beckenburg\sites\%%S" >nul || exit /b 1
 )
 rem Package the verified native review sources with the normal game resources.
+if not exist build\classes\org\beckenburg\sites\hollow-creek\furnishings mkdir build\classes\org\beckenburg\sites\hollow-creek\furnishings || exit /b 1
+for %%S in (hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv) do copy /Y development\levels\rebuild\hollow-creek-furnishing-pass\%%S build\classes\org\beckenburg\sites\hollow-creek\furnishings\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\hollow-creek\picnic-seating mkdir build\classes\org\beckenburg\sites\hollow-creek\picnic-seating || exit /b 1
+for %%S in (hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv) do copy /Y development\levels\rebuild\hollow-creek-picnic-seating-pass\%%S build\classes\org\beckenburg\sites\hollow-creek\picnic-seating\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\hollow-creek\wash-point mkdir build\classes\org\beckenburg\sites\hollow-creek\wash-point || exit /b 1
+for %%S in (hollow-creek-scene.tsv hollow-creek-physics.bin source-hashes.tsv) do copy /Y development\levels\rebuild\hollow-creek-wash-point-pass\%%S build\classes\org\beckenburg\sites\hollow-creek\wash-point\%%S >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\seacliff-room-services\battery.%%S build\classes\org\beckenburg\sites\seacliff-native.%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\seacliff-room-services\runtime.tsv build\classes\org\beckenburg\sites\seacliff-runtime.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\college-residence-pass\college\college-residence.%%S build\classes\org\beckenburg\sites\college-native.%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\college-residence-pass\verification\runtime.tsv build\classes\org\beckenburg\sites\college-runtime.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\farmhouse mkdir build\classes\org\beckenburg\sites\farmhouse || exit /b 1
+for %%S in (glb hcs2) do copy /Y development\levels\rebuild\measured-arrival-and-approach-pass\farmhouse\measured-architecture.%%S build\classes\org\beckenburg\sites\farmhouse\measured-architecture.%%S >nul || exit /b 1
+for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\farmhouse-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\farmhouse\%%S.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\farmhouse\domestic mkdir build\classes\org\beckenburg\sites\farmhouse\domestic || exit /b 1
+for %%S in (measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\farmhouse-domestic-furnishing-pass\%%S build\classes\org\beckenburg\sites\farmhouse\domestic\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\farmhouse\service-furnishings mkdir build\classes\org\beckenburg\sites\farmhouse\service-furnishings || exit /b 1
+for %%S in (measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\farmhouse-service-furnishing-pass\%%S build\classes\org\beckenburg\sites\farmhouse\service-furnishings\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\farmhouse\site-finishes mkdir build\classes\org\beckenburg\sites\farmhouse\site-finishes || exit /b 1
+for %%S in (measured-architecture.glb measured-architecture.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\farmhouse-site-finish-pass\%%S build\classes\org\beckenburg\sites\farmhouse\site-finishes\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\mansion mkdir build\classes\org\beckenburg\sites\mansion || exit /b 1
+for %%S in (glb hcs2) do copy /Y development\levels\rebuild\interior-stair-landing-pass\mansion\interior-stair-landings.%%S build\classes\org\beckenburg\sites\mansion\interior-stair-landings.%%S >nul || exit /b 1
+copy /Y development\levels\rebuild\blackthorn-fitted-door-pass\door-schedule.tsv build\classes\org\beckenburg\sites\mansion\door-schedule.tsv >nul || exit /b 1
+for %%S in (runtime-input electrical-schedule source-hashes) do copy /Y development\levels\rebuild\mansion-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\mansion\%%S.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\mansion\servants mkdir build\classes\org\beckenburg\sites\mansion\servants || exit /b 1
+for %%S in (blackthorn-servants-furnishings.glb blackthorn-servants-furnishings.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackthorn-servants-furnishing-pass\%%S build\classes\org\beckenburg\sites\mansion\servants\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\mansion\dining mkdir build\classes\org\beckenburg\sites\mansion\dining || exit /b 1
+for %%S in (blackthorn-servants-and-dining.glb blackthorn-servants-and-dining.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackthorn-dining-furnishing-pass\%%S build\classes\org\beckenburg\sites\mansion\dining\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\mansion\drawing mkdir build\classes\org\beckenburg\sites\mansion\drawing || exit /b 1
+for %%S in (blackthorn-servants-dining-and-drawing.glb blackthorn-servants-dining-and-drawing.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackthorn-drawing-furnishing-pass\%%S build\classes\org\beckenburg\sites\mansion\drawing\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\mansion\domestic mkdir build\classes\org\beckenburg\sites\mansion\domestic || exit /b 1
+for %%S in (blackthorn-domestic-furnishings.glb blackthorn-domestic-furnishings.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackthorn-domestic-furnishing-pass\%%S build\classes\org\beckenburg\sites\mansion\domestic\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\mansion\site-finishes mkdir build\classes\org\beckenburg\sites\mansion\site-finishes || exit /b 1
+for %%S in (blackthorn-domestic-furnishings.glb blackthorn-domestic-furnishings.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackthorn-site-finish-pass\%%S build\classes\org\beckenburg\sites\mansion\site-finishes\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church mkdir build\classes\org\beckenburg\sites\church || exit /b 1
+for %%S in (glb hcs2) do copy /Y development\levels\rebuild\native-foyer-door-pass\church\fitted-approaches.%%S build\classes\org\beckenburg\sites\church\fitted-approaches.%%S >nul || exit /b 1
+for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\parish-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\church\%%S.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\vestry mkdir build\classes\org\beckenburg\sites\church\vestry || exit /b 1
+for %%S in (parish-vestry-fit.glb parish-vestry-fit.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\parish-vestry-fit-pass\%%S build\classes\org\beckenburg\sites\church\vestry\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\chapel mkdir build\classes\org\beckenburg\sites\church\chapel || exit /b 1
+for %%S in (parish-chapel-fit.glb parish-chapel-fit.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\parish-chapel-fit-pass\%%S build\classes\org\beckenburg\sites\church\chapel\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\nave mkdir build\classes\org\beckenburg\sites\church\nave || exit /b 1
+for %%S in (parish-nave-fit.glb parish-nave-fit.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-nave-fit-pass\%%S build\classes\org\beckenburg\sites\church\nave\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\architecture mkdir build\classes\org\beckenburg\sites\church\architecture || exit /b 1
+for %%S in (parish-architecture.glb parish-architecture.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-architecture-pass\%%S build\classes\org\beckenburg\sites\church\architecture\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\detail mkdir build\classes\org\beckenburg\sites\church\detail || exit /b 1
+for %%S in (parish-detail.glb parish-detail.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-detail-pass\%%S build\classes\org\beckenburg\sites\church\detail\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\service-furnishings mkdir build\classes\org\beckenburg\sites\church\service-furnishings || exit /b 1
+for %%S in (parish-service-furnishings.glb parish-service-furnishings.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-service-furnishing-pass\%%S build\classes\org\beckenburg\sites\church\service-furnishings\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\site-finishes mkdir build\classes\org\beckenburg\sites\church\site-finishes || exit /b 1
+for %%S in (parish-site-finishes.glb parish-site-finishes.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-site-finish-pass\%%S build\classes\org\beckenburg\sites\church\site-finishes\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\devotional-furnishings mkdir build\classes\org\beckenburg\sites\church\devotional-furnishings || exit /b 1
+for %%S in (parish-devotional-furnishings.glb parish-devotional-furnishings.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-devotional-pass\%%S build\classes\org\beckenburg\sites\church\devotional-furnishings\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\church\music-archive mkdir build\classes\org\beckenburg\sites\church\music-archive || exit /b 1
+for %%S in (parish-music-archive.glb parish-music-archive.hcs2 runtime-input.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\parish-music-archive-pass\%%S build\classes\org\beckenburg\sites\church\music-archive\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\academy mkdir build\classes\org\beckenburg\sites\academy || exit /b 1
+for %%S in (glb hcs2) do copy /Y development\levels\rebuild\flush-porch-and-threshold-pass\academy\surveyed-thresholds.%%S build\classes\org\beckenburg\sites\academy\surveyed-thresholds.%%S >nul || exit /b 1
+for %%S in (runtime-input door-schedule electrical-schedule source-hashes) do copy /Y development\levels\rebuild\academy-runtime-review\%%S.tsv build\classes\org\beckenburg\sites\academy\%%S.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\academy\lecture mkdir build\classes\org\beckenburg\sites\academy\lecture || exit /b 1
+for %%S in (surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\academy-lecture-furnishing-pass\%%S build\classes\org\beckenburg\sites\academy\lecture\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\academy\dining mkdir build\classes\org\beckenburg\sites\academy\dining || exit /b 1
+for %%S in (surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\academy-dining-furnishing-pass\%%S build\classes\org\beckenburg\sites\academy\dining\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\academy\residential mkdir build\classes\org\beckenburg\sites\academy\residential || exit /b 1
+for %%S in (surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\academy-residential-furnishing-pass\%%S build\classes\org\beckenburg\sites\academy\residential\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\academy\site-finishes mkdir build\classes\org\beckenburg\sites\academy\site-finishes || exit /b 1
+for %%S in (surveyed-thresholds.glb surveyed-thresholds.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\academy-site-finish-pass\%%S build\classes\org\beckenburg\sites\academy\site-finishes\%%S >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\school-electrical-pass\school-electrical.%%S build\classes\org\beckenburg\sites\school-electrical.%%S >nul || exit /b 1
 for %%S in (circulation door-schedule mission) do copy /Y development\levels\rebuild\school-electrical-pass\%%S.tsv build\classes\org\beckenburg\sites\school-%%S.tsv >nul || exit /b 1
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\prison-vehicle-sally-pass\prison-vehicle-sally.%%S build\classes\org\beckenburg\sites\prison-vehicle-sally.%%S >nul || exit /b 1
@@ -131,6 +192,8 @@ copy /Y development\levels\rebuild\mine-case-pass\mine-sump.water build\classes\
 for %%S in (glb hcs2) do copy /Y development\levels\rebuild\wharf-case-pass\wharf-case.%%S build\classes\org\beckenburg\sites\wharf-case.%%S >nul || exit /b 1
 for %%S in (room-layout door-schedule) do copy /Y development\levels\rebuild\wharf-case-pass\%%S.tsv build\classes\org\beckenburg\sites\wharf-%%S.tsv >nul || exit /b 1
 copy /Y development\levels\rebuild\wharf-landward-pass\wharf-tide.water build\classes\org\beckenburg\sites\wharf-tide.water >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wharf\sorter-fit mkdir build\classes\org\beckenburg\sites\wharf\sorter-fit || exit /b 1
+for %%S in (wharf-sorter-fit.glb wharf-sorter-fit.hcs2 room-layout.tsv door-schedule.tsv tide.water) do copy /Y development\levels\rebuild\wharf-sorter-fit-pass\%%S build\classes\org\beckenburg\sites\wharf\sorter-fit\%%S >nul || exit /b 1
 for %%M in (wld-07 wld-07-mortuary) do (
   if not exist build\classes\org\beckenburg\sites\%%M mkdir build\classes\org\beckenburg\sites\%%M || exit /b 1
   for %%S in (furnished-grounds.glb furnished-grounds.hcs2 room-layout.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\cemetery-furnishings-pass\%%M\%%S build\classes\org\beckenburg\sites\%%M\%%S >nul || exit /b 1
@@ -139,24 +202,82 @@ if not exist build\classes\org\beckenburg\sites\wld-03 mkdir build\classes\org\b
 for %%S in (red-mesa-review.glb red-mesa-review.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\red-mesa-native-pass\%%S build\classes\org\beckenburg\sites\wld-03\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-11 mkdir build\classes\org\beckenburg\sites\wld-11 || exit /b 1
 for %%S in (marsh-review.glb marsh-review.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\mourning-marsh-native-pass\%%S build\classes\org\beckenburg\sites\wld-11\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-11\rooms mkdir build\classes\org\beckenburg\sites\wld-11\rooms || exit /b 1
+for %%S in (marsh-review.glb marsh-review.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\mourning-marsh-room-furnishing-pass\%%S build\classes\org\beckenburg\sites\wld-11\rooms\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-12 mkdir build\classes\org\beckenburg\sites\wld-12 || exit /b 1
 for %%S in (railway.glb railway.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\gallows-pass\%%S build\classes\org\beckenburg\sites\wld-12\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-12\track-stores mkdir build\classes\org\beckenburg\sites\wld-12\track-stores || exit /b 1
+for %%S in (railway-stores.glb railway-stores.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\gallows-track-stores-pass\%%S build\classes\org\beckenburg\sites\wld-12\track-stores\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-12\site-finishes mkdir build\classes\org\beckenburg\sites\wld-12\site-finishes || exit /b 1
+for %%S in (railway-site-finishes.glb railway-site-finishes.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\gallows-site-finish-pass\%%S build\classes\org\beckenburg\sites\wld-12\site-finishes\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-12\roadhead mkdir build\classes\org\beckenburg\sites\wld-12\roadhead || exit /b 1
+for %%S in (railway-arrival-closure.glb railway-arrival-closure.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\gallows-roadhead-pass\%%S build\classes\org\beckenburg\sites\wld-12\roadhead\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-18 mkdir build\classes\org\beckenburg\sites\wld-18 || exit /b 1
 for %%S in (facility.glb facility.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\cinder-6\%%S build\classes\org\beckenburg\sites\wld-18\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-16 mkdir build\classes\org\beckenburg\sites\wld-16 || exit /b 1
 for %%S in (motor-lodge.glb motor-lodge.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\eight-pines\%%S build\classes\org\beckenburg\sites\wld-16\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\laundry mkdir build\classes\org\beckenburg\sites\wld-16\laundry || exit /b 1
+for %%S in (motor-lodge-laundry.glb motor-lodge-laundry.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-laundry-pass\%%S build\classes\org\beckenburg\sites\wld-16\laundry\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\roadhead mkdir build\classes\org\beckenburg\sites\wld-16\roadhead || exit /b 1
+for %%S in (motor-lodge-south-bank.glb motor-lodge-south-bank.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-roadhead-pass\%%S build\classes\org\beckenburg\sites\wld-16\roadhead\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\east-verge mkdir build\classes\org\beckenburg\sites\wld-16\east-verge || exit /b 1
+for %%S in (motor-lodge-east-verge.glb motor-lodge-east-verge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-east-verge-pass\%%S build\classes\org\beckenburg\sites\wld-16\east-verge\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\north-ridge mkdir build\classes\org\beckenburg\sites\wld-16\north-ridge || exit /b 1
+for %%S in (motor-lodge-north-ridge.glb motor-lodge-north-ridge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-north-ridge-pass\%%S build\classes\org\beckenburg\sites\wld-16\north-ridge\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\corner-returns mkdir build\classes\org\beckenburg\sites\wld-16\corner-returns || exit /b 1
+for %%S in (motor-lodge-corner-returns.glb motor-lodge-corner-returns.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-corner-returns-pass\%%S build\classes\org\beckenburg\sites\wld-16\corner-returns\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\west-arrival mkdir build\classes\org\beckenburg\sites\wld-16\west-arrival || exit /b 1
+for %%S in (motor-lodge-west-arrival.glb motor-lodge-west-arrival.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-west-arrival-pass\%%S build\classes\org\beckenburg\sites\wld-16\west-arrival\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\town-road mkdir build\classes\org\beckenburg\sites\wld-16\town-road || exit /b 1
+for %%S in (motor-lodge-town-road.glb motor-lodge-town-road.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-town-road-pass\%%S build\classes\org\beckenburg\sites\wld-16\town-road\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\guest-bath mkdir build\classes\org\beckenburg\sites\wld-16\guest-bath || exit /b 1
+for %%S in (motor-lodge-guest-bath.glb motor-lodge-guest-bath.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-guest-bath-pass\%%S build\classes\org\beckenburg\sites\wld-16\guest-bath\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\guest-bath-roster mkdir build\classes\org\beckenburg\sites\wld-16\guest-bath-roster || exit /b 1
+for %%S in (motor-lodge-guest-bath-roster.glb motor-lodge-guest-bath-roster.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-guest-bath-roster-pass\%%S build\classes\org\beckenburg\sites\wld-16\guest-bath-roster\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\housekeeping mkdir build\classes\org\beckenburg\sites\wld-16\housekeeping || exit /b 1
+for %%S in (motor-lodge-housekeeping.glb motor-lodge-housekeeping.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-housekeeping-pass\%%S build\classes\org\beckenburg\sites\wld-16\housekeeping\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\manager-bath mkdir build\classes\org\beckenburg\sites\wld-16\manager-bath || exit /b 1
+for %%S in (motor-lodge-manager-bath.glb motor-lodge-manager-bath.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-manager-bath-pass\%%S build\classes\org\beckenburg\sites\wld-16\manager-bath\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\manager-living mkdir build\classes\org\beckenburg\sites\wld-16\manager-living || exit /b 1
+for %%S in (motor-lodge-manager-living.glb motor-lodge-manager-living.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-manager-living-pass\%%S build\classes\org\beckenburg\sites\wld-16\manager-living\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\heating-plant mkdir build\classes\org\beckenburg\sites\wld-16\heating-plant || exit /b 1
+for %%S in (motor-lodge-heating-plant.glb motor-lodge-heating-plant.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-heating-plant-pass\%%S build\classes\org\beckenburg\sites\wld-16\heating-plant\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\manager-story mkdir build\classes\org\beckenburg\sites\wld-16\manager-story || exit /b 1
+for %%S in (motor-lodge-manager-story.glb motor-lodge-manager-story.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-manager-story-pass\%%S build\classes\org\beckenburg\sites\wld-16\manager-story\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\manager-toilet-fit mkdir build\classes\org\beckenburg\sites\wld-16\manager-toilet-fit || exit /b 1
+for %%S in (motor-lodge-manager-toilet-fit.glb motor-lodge-manager-toilet-fit.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-manager-toilet-fit\%%S build\classes\org\beckenburg\sites\wld-16\manager-toilet-fit\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-15 mkdir build\classes\org\beckenburg\sites\wld-15 || exit /b 1
 for %%S in (vessel.glb vessel.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\saint-elara\%%S build\classes\org\beckenburg\sites\wld-15\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-14 mkdir build\classes\org\beckenburg\sites\wld-14 || exit /b 1
 for %%S in (lightstation.glb lightstation.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\morrow-point\%%S build\classes\org\beckenburg\sites\wld-14\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-14\furnished mkdir build\classes\org\beckenburg\sites\wld-14\furnished || exit /b 1
+for %%S in (lightstation-furnished-entry.glb lightstation-furnished-entry.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\morrow-entry-furnishing-pass\%%S build\classes\org\beckenburg\sites\wld-14\furnished\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-14\kitchen mkdir build\classes\org\beckenburg\sites\wld-14\kitchen || exit /b 1
+for %%S in (lightstation-furnished-kitchen.glb lightstation-furnished-kitchen.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\morrow-kitchen-furnishing-pass\%%S build\classes\org\beckenburg\sites\wld-14\kitchen\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-13 mkdir build\classes\org\beckenburg\sites\wld-13 || exit /b 1
 for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\greywater-native-pass\%%S build\classes\org\beckenburg\sites\wld-13\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-13\processing mkdir build\classes\org\beckenburg\sites\wld-13\processing || exit /b 1
+for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\greywater-processing-furnishing-pass\%%S build\classes\org\beckenburg\sites\wld-13\processing\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-13\site-finishes mkdir build\classes\org\beckenburg\sites\wld-13\site-finishes || exit /b 1
+for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-site-finish-pass\%%S build\classes\org\beckenburg\sites\wld-13\site-finishes\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-13\production-equipment mkdir build\classes\org\beckenburg\sites\wld-13\production-equipment || exit /b 1
+for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-production-equipment-pass\%%S build\classes\org\beckenburg\sites\wld-13\production-equipment\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-13\refuse mkdir build\classes\org\beckenburg\sites\wld-13\refuse || exit /b 1
+for %%S in (greywater-review.glb greywater-review.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\greywater-refuse-pass\%%S build\classes\org\beckenburg\sites\wld-13\refuse\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-08 mkdir build\classes\org\beckenburg\sites\wld-08 || exit /b 1
 for %%S in (station-with-furnishings.glb station-with-furnishings.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\northwatch-furnishing-pass\wld-08\%%S build\classes\org\beckenburg\sites\wld-08\%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\northwatch-named-pass\source-hashes.tsv build\classes\org\beckenburg\sites\wld-08\source-hashes.tsv >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-09 mkdir build\classes\org\beckenburg\sites\wld-09 || exit /b 1
 for %%S in (dam-with-ventilation.glb dam-with-ventilation.hcs2 runtime-input.tsv door-schedule.tsv electrical-schedule.tsv blackwater.water) do copy /Y development\levels\rebuild\dam-ventilation-pass\wld-09\%%S build\classes\org\beckenburg\sites\wld-09\%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\dam-named-pass\source-hashes.tsv build\classes\org\beckenburg\sites\wld-09\source-hashes.tsv >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-09\functional-furnishings mkdir build\classes\org\beckenburg\sites\wld-09\functional-furnishings || exit /b 1
+for %%S in (blackwater-functional-furnishings.glb blackwater-functional-furnishings.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackwater-functional-furnishing-pass\%%S build\classes\org\beckenburg\sites\wld-09\functional-furnishings\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-09\site-finishes mkdir build\classes\org\beckenburg\sites\wld-09\site-finishes || exit /b 1
+for %%S in (blackwater-site-finishes.glb blackwater-site-finishes.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackwater-site-finish-pass\%%S build\classes\org\beckenburg\sites\wld-09\site-finishes\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-09\prop-polish mkdir build\classes\org\beckenburg\sites\wld-09\prop-polish || exit /b 1
+for %%S in (blackwater-prop-polish.glb blackwater-prop-polish.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackwater-prop-polish-pass\%%S build\classes\org\beckenburg\sites\wld-09\prop-polish\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-09\shift-register mkdir build\classes\org\beckenburg\sites\wld-09\shift-register || exit /b 1
+for %%S in (blackwater-shift-register.glb blackwater-shift-register.hcs2 source-hashes.tsv) do copy /Y development\levels\rebuild\blackwater-shift-register-pass\%%S build\classes\org\beckenburg\sites\wld-09\shift-register\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-10 mkdir build\classes\org\beckenburg\sites\wld-10 || exit /b 1
 for %%S in (monastery-with-perimeter.glb monastery-with-perimeter.hcs2 runtime-input.tsv door-schedule.tsv electrical-schedule.tsv) do copy /Y development\levels\rebuild\monastery-perimeter-pass\wld-10\%%S build\classes\org\beckenburg\sites\wld-10\%%S >nul || exit /b 1
 copy /Y development\levels\rebuild\monastery-perimeter-pass\source-hashes.tsv build\classes\org\beckenburg\sites\wld-10\source-hashes.tsv >nul || exit /b 1
@@ -179,9 +300,17 @@ for %%M in (bed_4 bed_5 bed_1 bed_2 bedside_table_1 toilet_mp_1 carpet_mp_1 phot
   copy /Y assets\runtime\models\%%M.glb build\classes\org\beckenburg\models\%%M.glb >nul || exit /b 1
 )
 for %%M in (assets\runtime\models\level_*.glb) do copy /Y "%%M" "build\classes\org\beckenburg\models\%%~nxM" >nul || exit /b 1
+for %%M in (level_hc_native_384_0 level_hc_native_385_0 level_hc_native_386_0) do copy /Y development\levels\rebuild\hollow-creek-furnishing-pass\models\%%M.glb build\classes\org\beckenburg\models\%%M.glb >nul || exit /b 1
+for %%M in (level_hc_native_387_0 level_hc_native_388_0 level_hc_native_389_0) do copy /Y development\levels\rebuild\hollow-creek-picnic-seating-pass\models\%%M.glb build\classes\org\beckenburg\models\%%M.glb >nul || exit /b 1
+copy /Y development\levels\rebuild\hollow-creek-wash-point-pass\models\level_hc_native_390_0.glb build\classes\org\beckenburg\models\level_hc_native_390_0.glb >nul || exit /b 1
+copy /Y development\levels\rebuild\blackpine-functional-furnishing-pass\level_work_timber_offcuts.glb build\classes\org\beckenburg\models\level_work_timber_offcuts.glb >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-01\site-finishes mkdir build\classes\org\beckenburg\sites\wld-01\site-finishes || exit /b 1
+for %%M in (blackpine-room-finishes.glb source-hashes.tsv) do copy /Y development\levels\rebuild\blackpine-site-finish-pass\%%M build\classes\org\beckenburg\sites\wld-01\site-finishes\%%M >nul || exit /b 1
 for /f "usebackq delims=" %%M in ("assets\runtime\level-clutter-models.txt") do copy /Y "assets\runtime\models\%%M.glb" "build\classes\org\beckenburg\models\%%M.glb" >nul || exit /b 1
 if not exist build\classes\org\beckenburg\level-textures mkdir build\classes\org\beckenburg\level-textures
 copy /Y assets\runtime\level-textures\*.png build\classes\org\beckenburg\level-textures\ >nul || exit /b 1
+copy /Y development\levels\rebuild\blackthorn-kitchen-floor-pass\kitchen-floor-albedo.png build\classes\org\beckenburg\level-textures\blackthorn_kitchen_albedo.png >nul || exit /b 1
+copy /Y development\levels\rebuild\blackthorn-kitchen-floor-pass\kitchen-floor-normal.png build\classes\org\beckenburg\level-textures\blackthorn_kitchen_normal.png >nul || exit /b 1
 rem Author all 126 tiered PSX GLBs and embedded low-resolution texture atlases.
 java -Djava.awt.headless=true -cp build\classes org.beckenburg.TierModelForge build\classes\org\beckenburg\models || exit /b 1
 rem Extract only the curated CC0 castle GLBs with embedded original texture PNGs.

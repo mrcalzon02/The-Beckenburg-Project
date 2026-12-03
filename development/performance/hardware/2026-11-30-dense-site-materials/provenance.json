@@ -1,0 +1,119 @@
+{
+  "archive": {
+    "sha256": "50801f9ed5f9b49afa685854f0ae4c6262cc0a4754f2f1cea298fff587932329",
+    "package_name": "BeckenburgGPU.jar",
+    "stock_class_overlays": 0,
+    "native_assets": {
+      "org/beckenburg/sites/wld-13/processing/greywater-review.glb": {
+        "bytes": 7600380,
+        "sha256": "79b602039a48ea94f1550eca020ca678d1ca08d788343e6cc5381a45dd173773"
+      },
+      "org/beckenburg/sites/wld-13/processing/greywater-review.hcs2": {
+        "bytes": 1526244,
+        "sha256": "efae3593f5503f9da3306cec072725f339b5080776feb8af9ecb09344fbb3bba"
+      },
+      "org/beckenburg/sites/wld-13/processing/runtime-input.tsv": {
+        "bytes": 6244,
+        "sha256": "bb1bddf23ffe41dcc07d2a74bb48d2a4c96dad633bfa21ce6871f6893197ad9f"
+      }
+    }
+  },
+  "level_revision": "7f8594b002dd1c4c820f42047ca218ad792c1b238f169a307a41fef03b2dc90d-1105c6f4e0edc1c9",
+  "roles": {
+    "floor": 2,
+    "wall": 112,
+    "roof": 4
+  },
+  "texture_dimensions": [
+    1024,
+    1024
+  ],
+  "texture_roles": {
+    "floor-albedo.png": {
+      "sha256": "61f1029ca3729cf40032c1a29a81b6cee8b72f925b092734f2c7edf71aedbdeb",
+      "bytes": 1290897
+    },
+    "floor-normal.png": {
+      "sha256": "c822fe9ee5012fd8b67039daeb138cc2bbe11a8a3e854516daa7b4a2af166ce6",
+      "bytes": 1596391
+    },
+    "roof-albedo.png": {
+      "sha256": "4dfc3f29517c3f78d34f7a55f1cf6f813169f6f52da479ed1fd897a0511ba1db",
+      "bytes": 1193404
+    },
+    "roof-normal.png": {
+      "sha256": "10fc1666a5e3ce60c8f86306c7309c38a567fa9e1beb3b79892e73a504ad3876",
+      "bytes": 1457014
+    },
+    "wall-albedo.png": {
+      "sha256": "a52a3f67c11ded381d77125b4e9ab5da5887de9014e395d710f356b25a6c9409",
+      "bytes": 1186968
+    },
+    "wall-normal.png": {
+      "sha256": "5da2637f351851b5c2826ba943c26fc8c7ef39bead2d8b52578a5afc7b1d8ed1",
+      "bytes": 1411822
+    }
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "opengl": "3.3.0",
+    "driver": "616.64",
+    "os": "Windows 11",
+    "java": "17.0.12"
+  },
+  "cost_replay": {
+    "fresh_processes_per_mode_and_backend": 1,
+    "warm_frames": 30,
+    "resolution": [
+      768,
+      480
+    ],
+    "preset": "off",
+    "flashlight": "tier III",
+    "environment_light": 1.35
+  },
+  "directional_replay": {
+    "registered_world_points_per_role": 4225,
+    "environment_light": 1.0,
+    "light_states": [
+      "opposing left",
+      "opposing right",
+      "off"
+    ],
+    "flashlight": "tier I"
+  },
+  "far_roof": {
+    "sampled_screen_pixels": 7083,
+    "neighbour_pairs": 12667,
+    "mean_luma_difference_nearest": 0.070865,
+    "mean_luma_difference_mip": 0.021152
+  },
+  "controls": {
+    "gpu": {
+      "depth_views_matched": 10,
+      "matched_lamp_off_pngs": {
+        "floor-off": "9396c89e6da69e188f622c2ef8014f9011969f063a6d1200fb63870d6fe29686",
+        "wall-off": "232aaa2df85cfda27c792eb480ad71c7bc370e029b04aaaa58c2c78884cec2d4",
+        "roof-off": "5a10c60680fa6cbb11db60b8e7d401dd766327a2f5287c1798319819023385eb"
+      },
+      "near_normal_example_pngs": {
+        "floor-left": "a9849be9270dced3c0d7faaf6d3a1448fd46dcad7e2b3ddc45772b9ebab07db9",
+        "wall-left": "46face8df26e53c63b22be5064ea61c9895b8ace9bae14a558456693b2012bed",
+        "roof-left": "d5310d8e13a6a372a7a4710815b34c7f706c26279c00e015801ec7795a60b602"
+      }
+    },
+    "software": {
+      "depth_views_matched": 10,
+      "matched_lamp_off_pngs": {
+        "floor-off": "04ec9a41212215e1843acb92fea488fddc3c462831482b4e38c9eabd77e573de",
+        "wall-off": "8b0f4e15190868274abfafa3894f35992b47485b3306fba0c9a7935cd0cd7468",
+        "roof-off": "dac1f52cbca3485af58e64c83a7dd8db134b6367e81814f6411edeef18c1b18d"
+      },
+      "near_normal_example_pngs": {
+        "floor-left": "c8be0e0e0a39efc425e549acc5f39f150c1b5ffcb42d1b090f33827b4caaac97",
+        "wall-left": "150b639d82894de5f245471f9214a638d651eeeb5b67d2cc449475b451e03fef",
+        "roof-left": "ef4937db47500348a09fc3f7d6a67252ddd223bab8aef7fd04d426a349d9ed50"
+      }
+    }
+  }
+}
