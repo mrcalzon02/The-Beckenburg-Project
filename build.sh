@@ -381,6 +381,10 @@ mkdir -p "$pines_resource/guest-bath-roster"
 for member in motor-lodge-guest-bath-roster.glb motor-lodge-guest-bath-roster.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/eight-pines-guest-bath-roster-pass/$member" "$pines_resource/guest-bath-roster/$member"
 done
+mkdir -p "$pines_resource/housekeeping"
+for member in motor-lodge-housekeeping.glb motor-lodge-housekeeping.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-housekeeping-pass/$member" "$pines_resource/housekeeping/$member"
+done
 
 elara_packet=development/levels/rebuild/saint-elara
 elara_resource=build/classes/org/beckenburg/sites/wld-15

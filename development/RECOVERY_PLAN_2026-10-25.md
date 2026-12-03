@@ -1,5 +1,15 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines laundry linen shelf
+
+The signed Housekeeping review mounts the original linen shelf on the south masonry of the laundry. Both iron brackets seat in the wall. The bottles and linen clear it, and the folding station now connects to the shelf's working position in both postures. The shelf's 512 collision faces match its render pose. The other 458 collision components remain byte for byte. Independent Blender reimport cleared 364 double-door poses, and 32 inherited capsule sweeps retained their endpoints and collision decisions. [Housekeeping evidence](levels/rebuild/eight-pines-housekeeping-pass/README.md)
+
+Windows archive `bf7b1ceb76cd93bb0fe4d83c37c6b3255e9c03da4cb20e9f3e1bcd556da676e4` preserves all 330 previous site resources and 1,115 model resources. It reproduced seven housekeeping and 36 historical roster outputs. Castle Solo played signed Town Road. The independent packaged TCP match and the named three-peer case both reached absolution. The witness saw the shelf approach and return in both postures. The named selector is `beckenburg.review.eightPinesHousekeeping`. [Archive receipt](levels/rebuild/eight-pines-housekeeping-pass/archive-receipt.json) · [Named case](levels/rebuild/eight-pines-housekeeping-pass/packaged-named-case.tsv)
+
+The Guest Bath Roster predecessor `494746ed4cfa2c4b05dedb24bbab2be9579d42fc` passed required hosted Windows multiplayer, desktop startup and portable executable launch. Its gallery and Pages staging also passed. [Windows acceptance](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47160185902/job/144445288170) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47160185927/job/144445187658) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47160185835/job/144445192519)
+
+The manager's approved bed, cupboard and linen press define the available lodging fit. The northeast trial bay cleared 40 native movement sweeps with its own bathroom door, including the original office and furnishing approaches. Its baked render fit leaves 114,140 bytes under the existing GLB limit after removing unused texture storage. Separate cooking and sitting space, the remaining service-room fit, encounters and clean-machine installation still need site acceptance.
+
 ## 2026-12-03 — Private bathrooms across both Eight Pines guest wings
 
 The signed Guest Bath Roster fits Rooms 1, 3, 4, 5, 7 and 8 using the verified installation from the same wing. All eight original toilets face the aisle with their cisterns toward the south wall and pedestals supported on tile. Across the six new rooms Blender cleared 1,092 door poses and confirmed 36 blocked arcade sightlines. The packet adds 78 matched render and collision components, keeps the 381 previous collision records byte for byte and contains 32 accessible spaces within the site's 40-space budget. [Guest Bath Roster evidence](levels/rebuild/eight-pines-guest-bath-roster-pass/README.md)

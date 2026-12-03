@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16641,
+  "count": 16647,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148683,6 +148683,72 @@
       "bytes": 560649,
       "sha256": "d708bd97107d603cf3a06891b08d70053e518652527c1b6819e4d645dc35fba4",
       "git_blob_sha": "43f49cbe48cfc6684eee2e511de3fc4f47f6d0e8"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-brackets-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-brackets-before.png",
+      "title": "Linen shelf brackets before",
+      "kind": "Runtime Eight Pines laundry shelf placement and working approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 405367,
+      "sha256": "886b525bfa10ee4413ea3e3601d5c35df7d82b712c9be5feaa1eaf0bf33ce2c8",
+      "git_blob_sha": "1624e71fdb8154d0a1131f8ca74de9c223a0cb75"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-brackets-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-brackets-fitted.png",
+      "title": "Linen shelf brackets fitted",
+      "kind": "Runtime Eight Pines laundry shelf placement and working approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 408181,
+      "sha256": "cfaa60fddb83321226dd6010ee801d90dba8f48606f82bb52644b080bbb167c0",
+      "git_blob_sha": "71f3ef828446006cc01283c0e1f6340cce3907df"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-folding-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-folding-before.png",
+      "title": "Linen shelf from folding before",
+      "kind": "Runtime Eight Pines laundry shelf placement and working approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 437134,
+      "sha256": "79b4507ef356674d55919cc93c827087e714cb419741bfedd9140d3e897e9225",
+      "git_blob_sha": "9c8f95fe8a0b36f6037426dfa1e4c0a7edb7d85c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-folding-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-folding-fitted.png",
+      "title": "Linen shelf from folding fitted",
+      "kind": "Runtime Eight Pines laundry shelf placement and working approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 434940,
+      "sha256": "ebcfb6a269e8988d2c68f04b3c0ab9e7f0fd32ba5fa797db7d88331f514a698c",
+      "git_blob_sha": "8a68c07ead9ca3a5ad5b4d1375d819331e2d34ef"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-washer-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-washer-before.png",
+      "title": "Linen shelf from washer before",
+      "kind": "Runtime Eight Pines laundry shelf placement and working approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 493783,
+      "sha256": "3ed66539ca1d27dbecf5c1a9ea3b28907aae48437868bf5b8885ce57a146ec5a",
+      "git_blob_sha": "67a48195b5cb4659c326af159260f817a9d8d59a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-washer-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-housekeeping-pass/linen-shelf-from-washer-fitted.png",
+      "title": "Linen shelf from washer fitted",
+      "kind": "Runtime Eight Pines laundry shelf placement and working approaches",
+      "width": 880,
+      "height": 580,
+      "bytes": 494189,
+      "sha256": "1172257806f1b4475be671ea7eec30046f83b16956cd72b1b5b20b1108d1ccbe",
+      "git_blob_sha": "d3806083804f6fcd715a48a749de3b1a7b2447d9"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-laundry-pass/laundry-west-approach-before.png",

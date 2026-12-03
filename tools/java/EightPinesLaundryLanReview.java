@@ -26,6 +26,7 @@ final class EightPinesLaundryLanReview {
             case "--town-road" -> PinesNativeLevel.TOWN_ROAD_PROPERTY;
             case "--guest-bath" -> PinesNativeLevel.GUEST_BATH_PROPERTY;
             case "--guest-bath-roster" -> PinesNativeLevel.GUEST_BATH_ROSTER_PROPERTY;
+            case "--housekeeping" -> PinesNativeLevel.HOUSEKEEPING_PROPERTY;
             default -> null;
         };
         if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
@@ -33,9 +34,10 @@ final class EightPinesLaundryLanReview {
                     + "[--ordinary | <roadhead-revision> | --north-ridge <revision> <collision-sha256> "
                     + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256> "
                     + "| --town-road <revision> <collision-sha256> | --guest-bath <revision> <collision-sha256> "
-                    + "| --guest-bath-roster <revision> <collision-sha256>]");
+                    + "| --guest-bath-roster <revision> <collision-sha256> | --housekeeping <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
-        boolean guestBathRoster = mode.equals("--guest-bath-roster");
+        boolean housekeeping = mode.equals("--housekeeping");
+        boolean guestBathRoster = mode.equals("--guest-bath-roster") || housekeeping;
         boolean guestBath = mode.equals("--guest-bath") || guestBathRoster;
         boolean townRoad = ordinary || mode.equals("--town-road") || guestBath;
         boolean fittedWestApproach = mode.equals("--west-arrival") || townRoad;
@@ -127,6 +129,7 @@ final class EightPinesLaundryLanReview {
             at=walk(hunter,at,new Vec(43.7,0,43.6),new Vec(44.31,0,43.99));
             require(live.roomAt(at.x(),at.y(),at.z())==10,"Folding approach missed the laundry");
             add(report,"folding_approach","Traversed from washer to open side of the supported folding table.");
+            if (housekeeping) at = reviewHousekeepingShelf(live, hunter, witness, at, report);
             if (ordinary || signedSelector != null) completeCase(host,live,replica,hunter,witness,ghost,at,report);
         }
         Files.write(Path.of(args[0]),report);
@@ -392,6 +395,38 @@ final class EightPinesLaundryLanReview {
         require(map.roomAt(at.x(), at.y(), at.z()) == 10, "Powered return missed the laundry");
         add(report, "west_arrival_plant_power", "Entered the plant through its live door (initially " + initial
                 + "), operated the authored generator and breaker, and saw the replicated supply states before returning to the washer.");
+        return at;
+    }
+
+    private static Vec reviewHousekeepingShelf(HouseMap map, Peer hunter, Peer witness, Vec at,
+                                               List<String> report) throws Exception {
+        var folding = new Vec(44.31, 0, 43.99);
+        var approach = new Vec(44.30, 0, 44.88);
+        for (boolean crouched : new boolean[]{false, true}) {
+            if (crouched) {
+                hunter.client.crouch(true);
+                hunter.await("POSTURE|0|1|");
+                witness.await("POSTURE|0|1|");
+            }
+            at = walk(hunter, at, approach);
+            var reached = at;
+            require(map.roomAt(reached.x(), reached.y(), reached.z()) == 10
+                            && HunterPosture.fits(map, reached, crouched),
+                    "Housekeeping shelf approach missed the supported laundry floor " + reached);
+            witness.awaitMatching(frame -> {
+                if (!frame.startsWith("BODY|0|")) return false;
+                var seen = NativeSchoolInteriorReview.body(frame);
+                return Math.hypot(seen.x() - reached.x(), seen.z() - reached.z()) < .002
+                        && Math.abs(seen.y() - reached.y()) < .002;
+            }, "replicated hunter at the linen shelf", 5000);
+            at = walk(hunter, at, folding);
+            require(map.roomAt(at.x(), at.y(), at.z()) == 10 && HunterPosture.fits(map, at, crouched),
+                    "Housekeeping shelf return missed the folding approach " + at);
+        }
+        hunter.client.crouch(false);
+        hunter.await("POSTURE|0|0|");
+        add(report, "housekeeping_shelf_approach", "Walked from folding to the mounted linen shelf and returned "
+                + "in both postures. The witness received both supported laundry positions.");
         return at;
     }
 

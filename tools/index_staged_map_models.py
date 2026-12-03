@@ -9,6 +9,7 @@ PINES_NATIVE_DIRECTORIES = {
     'eight-pines-east-verge-pass', 'eight-pines-north-ridge-pass', 'eight-pines-corner-returns-pass',
     'eight-pines-west-arrival-pass', 'eight-pines-town-road-pass', 'eight-pines-guest-bath-pass',
     'eight-pines-guest-bath-roster-pass',
+    'eight-pines-housekeeping-pass',
 }
 
 def write_atomic(path,raw):

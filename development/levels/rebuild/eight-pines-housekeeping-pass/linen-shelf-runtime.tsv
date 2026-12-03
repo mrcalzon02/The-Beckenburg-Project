@@ -1,0 +1,74 @@
+map	control	state	crouch	return	complete	end	owners	rejected
+before	eastwalk to laundry	open	false	false	true	Vec[x=42.5, y=0.0, z=43.0]	[12, 10]	null
+before	eastwalk to laundry	closed	false	false	false	Vec[x=38.794642857142854, y=0.0, z=43.0]	[12]	Vec[x=38.839285714285715, y=0.0, z=43.0]
+before	eastwalk to laundry	open	false	true	true	Vec[x=37.5, y=0.0, z=43.0]	[10, 12]	null
+before	eastwalk to laundry	closed	false	true	false	Vec[x=39.464285714285715, y=0.0, z=43.0]	[10]	Vec[x=39.419642857142854, y=0.0, z=43.0]
+before	eastwalk to laundry	open	true	false	true	Vec[x=42.5, y=0.0, z=43.0]	[12, 10]	null
+before	eastwalk to laundry	closed	true	false	false	Vec[x=38.839285714285715, y=0.0, z=43.0]	[12]	Vec[x=38.88392857142857, y=0.0, z=43.0]
+before	eastwalk to laundry	open	true	true	true	Vec[x=37.5, y=0.0, z=43.0]	[10, 12]	null
+before	eastwalk to laundry	closed	true	true	false	Vec[x=39.375, y=0.0, z=43.0]	[10]	Vec[x=39.330357142857146, y=0.0, z=43.0]
+before	laundry to plant	open	false	false	true	Vec[x=42.5, y=0.0, z=49.0]	[10, 11]	null
+before	laundry to plant	closed	false	false	false	Vec[x=42.5, y=0.0, z=45.6865671641791]	[10]	Vec[x=42.5, y=0.0, z=45.73134328358209]
+before	laundry to plant	open	false	true	true	Vec[x=42.5, y=0.0, z=43.0]	[11, 10]	null
+before	laundry to plant	closed	false	true	false	Vec[x=42.5, y=0.0, z=46.3134328358209]	[11]	Vec[x=42.5, y=0.0, z=46.26865671641791]
+before	laundry to plant	open	true	false	true	Vec[x=42.5, y=0.0, z=49.0]	[10, 11]	null
+before	laundry to plant	closed	true	false	false	Vec[x=42.5, y=0.0, z=45.73134328358209]	[10]	Vec[x=42.5, y=0.0, z=45.776119402985074]
+before	laundry to plant	open	true	true	true	Vec[x=42.5, y=0.0, z=43.0]	[11, 10]	null
+before	laundry to plant	closed	true	true	false	Vec[x=42.5, y=0.0, z=46.26865671641791]	[11]	Vec[x=42.5, y=0.0, z=46.223880597014926]
+before	plant to service	open	false	false	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	[11, 12]	null
+before	plant to service	closed	false	false	false	Vec[x=45.55820105820106, y=0.0, z=49.0]	[11]	Vec[x=45.6031746031746, y=0.0, z=49.0]
+before	plant to service	open	false	true	true	Vec[x=42.5, y=0.0, z=49.0]	[12, 11]	null
+before	plant to service	closed	false	true	false	Vec[x=46.18783068783069, y=5.685185294903872E-9, z=49.0]	[12]	Vec[x=46.142857142857146, y=5.685185294903872E-9, z=49.0]
+before	plant to service	open	true	false	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	[11, 12]	null
+before	plant to service	closed	true	false	false	Vec[x=45.6031746031746, y=0.0, z=49.0]	[11]	Vec[x=45.648148148148145, y=0.0, z=49.0]
+before	plant to service	open	true	true	true	Vec[x=42.5, y=0.0, z=49.0]	[12, 11]	null
+before	plant to service	closed	true	true	false	Vec[x=46.142857142857146, y=6.000000115794311E-9, z=49.0]	[12]	Vec[x=46.097883597883595, y=6.000000115794311E-9, z=49.0]
+before	washer working position	open	false	false	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+before	washer working position	open	false	true	true	Vec[x=42.5, y=0.0, z=43.0]	[10]	null
+before	washer working position	open	true	false	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+before	washer working position	open	true	true	true	Vec[x=42.5, y=0.0, z=43.0]	[10]	null
+before	folding approach	open	false	false	true	Vec[x=44.31, y=0.0, z=43.99]	[10]	null
+before	folding approach	open	false	true	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+before	folding approach	open	true	false	true	Vec[x=44.31, y=0.0, z=43.99]	[10]	null
+before	folding approach	open	true	true	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+fitted	signed shelf geometry	512 rendered and collision faces	-	-	true	WLD-16 clean laundry S end	-	-
+fitted	eastwalk to laundry	open	false	false	true	Vec[x=42.5, y=0.0, z=43.0]	[12, 10]	null
+fitted	eastwalk to laundry	closed	false	false	false	Vec[x=38.794642857142854, y=0.0, z=43.0]	[12]	Vec[x=38.839285714285715, y=0.0, z=43.0]
+fitted	eastwalk to laundry	open	false	true	true	Vec[x=37.5, y=0.0, z=43.0]	[10, 12]	null
+fitted	eastwalk to laundry	closed	false	true	false	Vec[x=39.464285714285715, y=0.0, z=43.0]	[10]	Vec[x=39.419642857142854, y=0.0, z=43.0]
+fitted	eastwalk to laundry	open	true	false	true	Vec[x=42.5, y=0.0, z=43.0]	[12, 10]	null
+fitted	eastwalk to laundry	closed	true	false	false	Vec[x=38.839285714285715, y=0.0, z=43.0]	[12]	Vec[x=38.88392857142857, y=0.0, z=43.0]
+fitted	eastwalk to laundry	open	true	true	true	Vec[x=37.5, y=0.0, z=43.0]	[10, 12]	null
+fitted	eastwalk to laundry	closed	true	true	false	Vec[x=39.375, y=0.0, z=43.0]	[10]	Vec[x=39.330357142857146, y=0.0, z=43.0]
+fitted	laundry to plant	open	false	false	true	Vec[x=42.5, y=0.0, z=49.0]	[10, 11]	null
+fitted	laundry to plant	closed	false	false	false	Vec[x=42.5, y=0.0, z=45.6865671641791]	[10]	Vec[x=42.5, y=0.0, z=45.73134328358209]
+fitted	laundry to plant	open	false	true	true	Vec[x=42.5, y=0.0, z=43.0]	[11, 10]	null
+fitted	laundry to plant	closed	false	true	false	Vec[x=42.5, y=0.0, z=46.3134328358209]	[11]	Vec[x=42.5, y=0.0, z=46.26865671641791]
+fitted	laundry to plant	open	true	false	true	Vec[x=42.5, y=0.0, z=49.0]	[10, 11]	null
+fitted	laundry to plant	closed	true	false	false	Vec[x=42.5, y=0.0, z=45.73134328358209]	[10]	Vec[x=42.5, y=0.0, z=45.776119402985074]
+fitted	laundry to plant	open	true	true	true	Vec[x=42.5, y=0.0, z=43.0]	[11, 10]	null
+fitted	laundry to plant	closed	true	true	false	Vec[x=42.5, y=0.0, z=46.26865671641791]	[11]	Vec[x=42.5, y=0.0, z=46.223880597014926]
+fitted	plant to service	open	false	false	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	[11, 12]	null
+fitted	plant to service	closed	false	false	false	Vec[x=45.55820105820106, y=0.0, z=49.0]	[11]	Vec[x=45.6031746031746, y=0.0, z=49.0]
+fitted	plant to service	open	false	true	true	Vec[x=42.5, y=0.0, z=49.0]	[12, 11]	null
+fitted	plant to service	closed	false	true	false	Vec[x=46.18783068783069, y=5.685185294903872E-9, z=49.0]	[12]	Vec[x=46.142857142857146, y=5.685185294903872E-9, z=49.0]
+fitted	plant to service	open	true	false	true	Vec[x=51.0, y=-3.999999886872274E-9, z=37.0]	[11, 12]	null
+fitted	plant to service	closed	true	false	false	Vec[x=45.6031746031746, y=0.0, z=49.0]	[11]	Vec[x=45.648148148148145, y=0.0, z=49.0]
+fitted	plant to service	open	true	true	true	Vec[x=42.5, y=0.0, z=49.0]	[12, 11]	null
+fitted	plant to service	closed	true	true	false	Vec[x=46.142857142857146, y=6.000000115794311E-9, z=49.0]	[12]	Vec[x=46.097883597883595, y=6.000000115794311E-9, z=49.0]
+fitted	washer working position	open	false	false	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+fitted	washer working position	open	false	true	true	Vec[x=42.5, y=0.0, z=43.0]	[10]	null
+fitted	washer working position	open	true	false	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+fitted	washer working position	open	true	true	true	Vec[x=42.5, y=0.0, z=43.0]	[10]	null
+fitted	folding approach	open	false	false	true	Vec[x=44.31, y=0.0, z=43.99]	[10]	null
+fitted	folding approach	open	false	true	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+fitted	folding approach	open	true	false	true	Vec[x=44.31, y=0.0, z=43.99]	[10]	null
+fitted	folding approach	open	true	true	true	Vec[x=43.7, y=0.0, z=42.38]	[10]	null
+before	linen shelf working approach	shelf	false	false	false	Vec[x=44.300999999999995, y=0.0, z=44.791000000000004]	[10]	Vec[x=44.3005, y=0.0, z=44.8355]
+fitted	linen shelf working approach	shelf	false	false	true	Vec[x=44.3, y=0.0, z=44.88]	[10]	null
+fitted	linen shelf working approach	shelf	false	true	true	Vec[x=44.31, y=0.0, z=43.99]	[10]	null
+fitted	linen shelf overhang	shelf	false	false	false	Vec[x=44.3, y=0.0, z=45.22666666666667]	[10]	Vec[x=44.3, y=0.0, z=45.269999999999996]
+before	linen shelf working approach	shelf	true	false	false	Vec[x=44.300999999999995, y=0.0, z=44.791000000000004]	[10]	Vec[x=44.3005, y=0.0, z=44.8355]
+fitted	linen shelf working approach	shelf	true	false	true	Vec[x=44.3, y=0.0, z=44.88]	[10]	null
+fitted	linen shelf working approach	shelf	true	true	true	Vec[x=44.31, y=0.0, z=43.99]	[10]	null
+fitted	linen shelf overhang	shelf	true	false	true	Vec[x=44.3, y=0.0, z=45.4]	[10]	null

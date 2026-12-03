@@ -1,0 +1,73 @@
+{
+  "signed_parent": {
+    "motor-lodge-guest-bath-roster.glb": "bcddbc20bab1bca2c503142e90adb7f08211bec9f9a739c5f8a95ff32edd6339",
+    "motor-lodge-guest-bath-roster.hcs2": "7586bc65497aa84f6d8950f9ff87905d6d3ec9474e3cc8054b63d088dd34048d",
+    "runtime-input.tsv": "54f3bd9114edc794e6672bf2c9d180702f275b0341e7e7563064ffc37f6e6d71",
+    "door-schedule.tsv": "041c815a9f010478f2366bf2c419460d941c38a1dad48f1fec19b72cd6a3a1d0"
+  },
+  "signed_candidate": {
+    "motor-lodge-housekeeping.glb": "f9362dd7277dd9432afae0dc2b63b9394d11b4bcc908621d1973bf340d437d23",
+    "motor-lodge-housekeeping.hcs2": "8ec9284eea119a37be1f4e81de626c40daab596abaf6cac5be7c0a72618c6059",
+    "runtime-input.tsv": "49bf4f3f247a2c20cfc477b37af584cb48568692175dea90b024cdcb0542a2a5",
+    "door-schedule.tsv": "041c815a9f010478f2366bf2c419460d941c38a1dad48f1fec19b72cd6a3a1d0"
+  },
+  "blender": "5.0.0",
+  "unchanged_native_components": 458,
+  "changed_component": "Eight Pines laundry linen shelf 01",
+  "new_raw_GLb_HCS_face_identity": 512,
+  "per_face_collision_flags": {
+    "6": 464,
+    "7": 48
+  },
+  "maximum_inherited_face_registration_error_m": 5.960464477539063e-08,
+  "unchanged_binary_mesh_uv_material": true,
+  "stock_asset_sha256": "0762ab6403e0027893a072a39bc5afdf9d25e9c7b20e478d76f8db479979c3b9",
+  "actual_pose_m": {
+    "translation": [
+      44.29999924,
+      0.0,
+      45.75647868
+    ],
+    "yaw_degrees": 180,
+    "scale": 1.15
+  },
+  "actual_bounds_m": [
+    [
+      43.868748,
+      1.209711,
+      45.474728
+    ],
+    [
+      44.731251,
+      1.7595,
+      45.763996
+    ]
+  ],
+  "reimport_bracket_contacts": [
+    {
+      "side": "west",
+      "intersections": 8,
+      "embed_m": 0.003998
+    },
+    {
+      "side": "east",
+      "intersections": 8,
+      "embed_m": 0.003998
+    }
+  ],
+  "nearest_bottle_or_linen_clearance_from_wall_m": 0.020771,
+  "clear_native_door_arc_poses": 364,
+  "door_arcs": [
+    {
+      "portal": 1403,
+      "leaf_poses_clear": 182,
+      "conservative_lateral_clearance_m": 0.829747
+    },
+    {
+      "portal": 1404,
+      "leaf_poses_clear": 182,
+      "conservative_lateral_clearance_m": 3.848252
+    }
+  ],
+  "packed_reimport_images": 57
+}

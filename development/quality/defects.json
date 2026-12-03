@@ -707,6 +707,17 @@
   },
   "issues": [
     {
+      "id": "DEV-897",
+      "title": "Eight Pines laundry wall shelf rests on the floor",
+      "status": "FIXED_IN_HOUSEKEEPING_REVIEW",
+      "affected": "The linen shelf between the folding position and the south wall of the Eight Pines laundry",
+      "symptom": "The laundry shelf rests on its bracket tips at floor height, about 0.465 metres from its nearest wall, blocking the working approach from the folding table.",
+      "cause": "The original wall fixture was placed with the floor-fitting transform used for loose furniture.",
+      "action": "Rotate the original shelf to face the laundry and seat both brackets in the south masonry. Register its collision to the same transform, with support retained on the original faces. Check the two nearby double doors, both movement postures and the usable approach from the folding table.",
+      "older_maps": "Inspect original wall brackets and backing surfaces wherever this shelf is reused. Verify that shelf contents are clear of the wall and that the working approach remains traversable.",
+      "evidence": "[Original placement and fitted shelf](../levels/rebuild/eight-pines-housekeeping-pass/README.md) and [independent Blender reimport](../levels/rebuild/eight-pines-housekeeping-pass/reimport-summary.json)"
+    },
+    {
       "id": "DEV-896",
       "title": "The first fitted Eight Pines toilet faces the bathroom wall",
       "status": "FIXED_IN_GUEST_BATH_REVIEW",

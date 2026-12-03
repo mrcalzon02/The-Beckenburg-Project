@@ -1,0 +1,33 @@
+PASS ordinary
+PASS only this override beckenburg.review.eightPinesBaseline
+PASS only this override beckenburg.review.eightPinesLaundry
+PASS only this override beckenburg.review.eightPinesRoadhead
+PASS only this override beckenburg.review.eightPinesEastVerge
+PASS only this override beckenburg.review.eightPinesNorthRidge
+PASS only this override beckenburg.review.eightPinesCornerReturns
+PASS only this override beckenburg.review.eightPinesWestArrival
+PASS only this override beckenburg.review.eightPinesTownRoad
+PASS including preceding overrides beckenburg.review.eightPinesBaseline
+PASS including preceding overrides beckenburg.review.eightPinesLaundry
+PASS including preceding overrides beckenburg.review.eightPinesRoadhead
+PASS including preceding overrides beckenburg.review.eightPinesEastVerge
+PASS including preceding overrides beckenburg.review.eightPinesNorthRidge
+PASS including preceding overrides beckenburg.review.eightPinesCornerReturns
+PASS including preceding overrides beckenburg.review.eightPinesWestArrival
+PASS including preceding overrides beckenburg.review.eightPinesTownRoad
+PASS ordinary after clearing overrides
+PASS Earlier Guest Bath review
+PASS Earlier Guest Bath and Town Road reviews
+PASS Guest Bath Roster review
+PASS Guest Bath Roster with earlier review properties
+PASS Ordinary after Guest Bath Roster review
+PASS inherited reception recovery recognized 7034e18ed8e4c70d2a0e3e862cd69141f940a5cbc8c582da9eec97ab23f541b5-41cc8ec15a806d5b
+PASS inherited reception recovery recognized 832fee9b73ae5b828c7ed59fa92d1bf93da8e9810f80f8751490dcae3f5e70e9-4af0fa6190ab895b
+PASS Housekeeping review
+PASS Housekeeping with earlier review properties
+PASS network rejected inactive source 832fee9b73ae5b828c7ed59fa92d1bf93da8e9810f80f8751490dcae3f5e70e9-4af0fa6190ab895b
+PASS network rejected inactive source 7034e18ed8e4c70d2a0e3e862cd69141f940a5cbc8c582da9eec97ab23f541b5-41cc8ec15a806d5b
+PASS network rejected inactive source c313cf0ddfbe4e359d3396af7a7aaf9311b5df2af8daddc292bb7b70f3bf1c34-9397893568f4d284
+PASS Ordinary after Housekeeping review
+PASS network rejected inactive source ef9e9dc44766041612ffa3132ca8dd4b7764e993cda1fc970d4ed40c7ff7da15-4af0fa6190ab895b
+PASS inherited reception recovery recognized ef9e9dc44766041612ffa3132ca8dd4b7764e993cda1fc970d4ed40c7ff7da15-4af0fa6190ab895b

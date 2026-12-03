@@ -16,6 +16,20 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-897 — Eight Pines laundry wall shelf rests on the floor
+
+**Status:** FIXED_IN_HOUSEKEEPING_REVIEW · **Affected:** The linen shelf between the folding position and the south wall of the Eight Pines laundry
+
+The laundry shelf rests on its bracket tips at floor height, about 0.465 metres from its nearest wall, blocking the working approach from the folding table.
+
+Cause / uncertainty: The original wall fixture was placed with the floor-fitting transform used for loose furniture.
+
+Fix / next action: Rotate the original shelf to face the laundry and seat both brackets in the south masonry. Register its collision to the same transform, with support retained on the original faces. Check the two nearby double doors, both movement postures and the usable approach from the folding table.
+
+Evidence and verification: [Original placement and fitted shelf](../levels/rebuild/eight-pines-housekeeping-pass/README.md) and [independent Blender reimport](../levels/rebuild/eight-pines-housekeeping-pass/reimport-summary.json)
+
+Older-map obligation: Inspect original wall brackets and backing surfaces wherever this shelf is reused. Verify that shelf contents are clear of the wall and that the working approach remains traversable.
+
 ### DEV-896 — The first fitted Eight Pines toilet faces the bathroom wall
 
 **Status:** FIXED_IN_GUEST_BATH_REVIEW · **Affected:** The original toilets in the mirrored Rooms 2 and 6 bathroom fit
