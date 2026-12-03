@@ -1,0 +1,3 @@
+start_x	start_z	input_dx	input_dz	speed_mps	raw_collision	door_1401	advance_steps	seconds_per_step	corner_end_x	corner_end_y	corner_end_z	corner_room	corner_landed	west_end_x	west_end_y	west_end_z	west_room	west_landed
+18.650	50.350	-1	-0.500	4.65	false	closed	250	.01	17.73500098360706	0.9406000059500005	50.14204567809255	13	false	17.73500098360706	0.9406000059500005	50.14204567809255	13	false
+18.650	50.400	-1	-0.500	4.65	false	closed	250	.01	17.610228390462566	0.9220000061250003	50.1712502459018	13	false	17.610228390462566	0.9220000061250003	50.1712502459018	13	false

@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16604,
+  "count": 16614,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148815,6 +148815,116 @@
       "bytes": 144354,
       "sha256": "7f55508992251ab71bb85e75f8f5966125b1fe4610d4beb9ba727a19d01e7bf2",
       "git_blob_sha": "4c80b82bd3ac155acbea69f8fcfbd82271863b42"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-before.png",
+      "title": "West crossover before",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 102467,
+      "sha256": "2c88b0fb09c027537d90e7f1c4b14f4b0ccf815f46599a002d9deb7ac229f38b",
+      "git_blob_sha": "c36648198c2b1d09b487e96511bc6ae613b17a49"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-fitted.png",
+      "title": "West crossover fitted",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 171107,
+      "sha256": "25a6c85b51feec780a860fa524ca0a87927296726ec3806ab6260df614f8fa4b",
+      "git_blob_sha": "02311b8eac71a73e9379a466187bbd3bde7d338b"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-lamp-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-lamp-before.png",
+      "title": "West crossover lamp before",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 102498,
+      "sha256": "fabb5d97193d66414b26dafcdd4c4407d343632f1dff49d28bf94e914cd0b2d7",
+      "git_blob_sha": "626d292629381a90a1f02a5d580e8a9fc9b77a78"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-lamp-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-crossover-lamp-fitted.png",
+      "title": "West crossover lamp fitted",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 270247,
+      "sha256": "4c6adc47fb1d149c2a87d087e328d4d1691c73bcaa8c71eec47fff9544221e17",
+      "git_blob_sha": "ca7674eee287874f40ae330ccbbf33064da84d76"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-office-joint-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-office-joint-before.png",
+      "title": "West office joint before",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 149551,
+      "sha256": "d4c687cc544437705db347c749d6b1aef4531a5b8370c46cff1c5af830cdc74a",
+      "git_blob_sha": "563c86a9c5f3f53d19d6615da37c082d34a6e273"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-office-joint-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-office-joint-fitted.png",
+      "title": "West office joint fitted",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 170479,
+      "sha256": "ca88ecbdd18a64656017649ea4e70f6d24fbe4247efc3bc0eca7c844c22ef056",
+      "git_blob_sha": "265ef62e7b2b5405b3a25671285e278e7353909a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-south-join-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-south-join-before.png",
+      "title": "West south join before",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 157247,
+      "sha256": "2cffc19179c48e6e6fed2c5d39eef460803b5705ba4affc805941d94c6976df1",
+      "git_blob_sha": "bce8f66718770e8ebf407bbeaed36d1ea0434f4a"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-south-join-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-south-join-fitted.png",
+      "title": "West south join fitted",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 190755,
+      "sha256": "034c906a1858050f3f85511ad745622e80bd3f62f710ea67f188fdc96b9f673a",
+      "git_blob_sha": "5f6fe614738582b76d96e9d5ceac8cb752d9c38d"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-stage-and-van-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-stage-and-van-before.png",
+      "title": "West stage and van before",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 128677,
+      "sha256": "9a4870de59a4bd90d3ad1db990b816d8022c4b1322dec5e86dfb8907455ab40f",
+      "git_blob_sha": "8c9814bc19f2c17403de2dc29e4aa91375990796"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-stage-and-van-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-west-arrival-pass/west-stage-and-van-fitted.png",
+      "title": "West stage and van fitted",
+      "kind": "Runtime Eight Pines west arrival from office to south bank",
+      "width": 880,
+      "height": 580,
+      "bytes": 158088,
+      "sha256": "2bdd72955f0f8f3bdf15385c2f60866490b80d47cf45049b601f391aaa03f4ce",
+      "git_blob_sha": "82f2ec0096e3c887932540886f33c4bfa4ed8946"
     },
     {
       "path": "development/levels/rebuild/captures/entrance-construction-batch/wld-06.png",

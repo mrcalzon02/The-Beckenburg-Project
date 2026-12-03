@@ -707,6 +707,50 @@
   },
   "issues": [
     {
+      "id": "DEV-890",
+      "title": "The named West Arrival washer witness assumes mains supply",
+      "status": "NAMED_LIVE_POWER_CONTROLS_AND_WASHER_RECHECKED",
+      "affected": "West Arrival three-peer acceptance after the longer office-drive route",
+      "symptom": "The initial named case reached the fitted washer and the host rejected operation because mains power was unavailable.",
+      "cause": "The verifier assumed steady supply until reaching the laundry. The live host can open the breaker after an accepted electrical disturbance, including while resolving an idle ghost turn.",
+      "action": "Include the signed plant route in the West case and operate the real generator and breaker through hunter interactions. Require both replicated power states before returning to the washer.",
+      "older_maps": "Record or establish source and breaker states separately in longer remote-site fixtures before asserting a powered device response.",
+      "evidence": "[First named rejection](../levels/rebuild/eight-pines-west-arrival-pass/washer-power-first-attempt.txt) and [full West case](../levels/rebuild/eight-pines-west-arrival-pass/packaged-named-case.tsv)"
+    },
+    {
+      "id": "DEV-889",
+      "title": "A diagonal sprint jump can stall against the closed reception jamb",
+      "status": "INHERITED_CORNER_AND_WEST_ARRIVAL_REPRODUCED",
+      "affected": "Eight Pines reception door 1401 and normal hunter jump movement",
+      "symptom": "Two sprint launches from X18.65 near Z50.35 and Z50.40 still had feet above Y0.92 after 2.5 seconds against the closed jamb. The final positions match on the signed Corner Returns and West Arrival scenes.",
+      "cause": "The observed stop occurs where the airborne capsule meets the existing jamb beside a closed leaf. The precise movement failure still needs isolation.",
+      "action": "Isolate the jamb clip and downward recovery. Retest the exact closed-door launch points and keep the verified standing and crouched open-door crossings.",
+      "older_maps": "Test oblique sprint jumps at closed thresholds separately from ordinary supported doorway traversal.",
+      "evidence": "[Identical normal-motion samples before and after the west fit](../levels/rebuild/eight-pines-west-arrival-pass/inherited-jamb-two-sprints.tsv)"
+    },
+    {
+      "id": "DEV-888",
+      "title": "The first west return extends into the reception interior",
+      "status": "NAMED_OFFICE_JOINT_AND_DOOR_CLEARANCE_VERIFIED",
+      "affected": "Eight Pines west arrival return at the reception south wall",
+      "symptom": "Eleven added bank faces clipped behind the office inside face at Z49.76. The furthest first-pass brow reached Z49.662.",
+      "cause": "The projecting upper face followed the first section past the surveyed wall thickness.",
+      "action": "Fit the bank into the solid pier and confirm that it clears the office interior and door opening. Recheck the real two-way door passage and terrain approach in both postures.",
+      "older_maps": "Inspect bank terminations from both sides of building thresholds, including the upper face and buried grade.",
+      "evidence": "[West arrival wall and door readback](../levels/rebuild/eight-pines-west-arrival-pass/reimport.json)"
+    },
+    {
+      "id": "DEV-887",
+      "title": "An early Eight Pines west return blocks the inherited office-drive turn",
+      "status": "NAMED_EXACT_OFFICE_TURN_RESTORED_AND_VERIFIED",
+      "affected": "Eight Pines room 13 approach at X18 and Z57",
+      "symptom": "The first fit changed 18 inherited posture samples and stopped both postures on the route to the office door. The standing capsule stopped near X18.48 instead of reaching X18.",
+      "cause": "The bank converged too early at a turn where the inherited walkway centreline sat on the staging ownership edge.",
+      "action": "Fit the shoulder around the original turning point and give the actual supported recess the existing room 13 ownership. Keep all inherited placement and route rows and verify the exact X18 crossing in both directions.",
+      "older_maps": "Measure inherited turning points with full capsule clearance when relocating a physical boundary. Check the room record against the actual floor.",
+      "evidence": "[Rejected office route](../levels/rebuild/eight-pines-west-arrival-pass/rejected-office-turn.txt) and [retained office and cargo routes](../levels/rebuild/eight-pines-west-arrival-pass/west-protected-routes.tsv)"
+    },
+    {
       "id": "DEV-886",
       "title": "The first northwest return protrudes through the guest-wing corner",
       "status": "NAMED_WALL_JOIN_CLIPPED_AND_VERIFIED",
@@ -742,13 +786,13 @@
     {
       "id": "DEV-883",
       "title": "Eight Pines west arrival opens past the lodge's assigned ground",
-      "status": "BASELINE_WEST_ARRIVAL_SWEEPS_MEASURED",
+      "status": "NAMED_WEST_ARRIVAL_PHYSICAL_RETURNS_VERIFIED",
       "affected": "Eight Pines Motor Lodge office drive and west approaches beside the van",
       "symptom": "A standing sweep west from the staging area at Z69 reaches approximately X0.225 with no room owner or physical obstruction. Additional west transects leave the office drive and paved arrival.",
       "cause": "The west arrival still meets the exposed extent of the older terrain, outside the areas shaped by the south roadhead and north ridge.",
       "action": "Fit grounded westward returns against the office wing and approved arrival layout. Preserve the staging width, canonical van, cargo route and open road view.",
       "older_maps": "Check oblique van arrivals and service drives independently, even when a site's straight roadhead already passes.",
-      "evidence": "[Archive baseline movement survey](../levels/rebuild/eight-pines-north-ridge-pass/baseline-movement.tsv)"
+      "evidence": "[Archive baseline movement survey](../levels/rebuild/eight-pines-north-ridge-pass/baseline-movement.tsv) and [fitted west arrival](../levels/rebuild/eight-pines-west-arrival-pass/README.md)"
     },
     {
       "id": "DEV-882",

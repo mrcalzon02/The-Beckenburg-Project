@@ -1,5 +1,13 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines west arrival
+
+Windows archive `40efcae524683cf18aba91dbe1f9c3ade8fb8fecede68022a43a24c1dea478b1` contains the fitted west bank from the office pier to the south roadhead. The fit keeps the exact X18 and Z57 turn, the working reception door and the van cargo route. The named review passed 38 walk and sightline checks, 228 jump trials and six host spectral approaches. All 4,518 inherited route posture samples, 444 south jumps and 42 corner controls passed. The package retains all 310 earlier site resources and reproduces ten captures. Ordinary Castle Solo and the independent packaged multiplayer round passed. The named case verified both postures on the west turn, both replicated plant controls and the washer. It reached absolution with 534 credits and 154 XP per hunter. [West arrival evidence](levels/rebuild/eight-pines-west-arrival-pass/README.md)
+
+The exact prior Corner Returns review `8177a2e12ac8b703c53800f15e9e718a1214847a` passed the hosted required Windows job including the portable EXE, the gallery and Pages staging. [Windows job](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47136008038/job/144358310924) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47136008165) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47136008016)
+
+The West Arrival optical baseline still shows the opaque south bank. Check the townward view from the right van flank at X31 and Z65.5 toward the planned road continuation. Preserve the authored van, reception access and containment at the new road closure. Two inherited oblique jumps still catch at the closed reception jamb and have a separate defect record.
+
 ## 2026-12-03 — Eight Pines north corner returns
 
 Windows archive `86cc9a24a09a3d452132215e0c94e4b883fe93cab0a74f89184717939326275c` contains the signed northwest and northeast returns. Both banks passed physical walking, eye-ray, airborne and spectral checks. The final northeast turn retains the original North Ridge approach width and all 884 inherited jumps. The package preserves all 305 earlier site resources and reproduces eight comparison captures. Ordinary Castle Solo and the independent packaged multiplayer round passed. The three-peer named investigation reached absolution with 534 credits and 154 XP per hunter. [Corner evidence](levels/rebuild/eight-pines-corner-returns-pass/README.md)

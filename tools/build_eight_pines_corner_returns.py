@@ -27,12 +27,12 @@ NORTHWEST = 'Eight Pines northwest terrain return'
 NORTHEAST = 'Eight Pines northeast terrain return'
 
 
-def ground_triangles(components):
+def ground_triangles(components, min_z=14.0, max_z=21.0):
     _, count, payload = next(part for part in components if part[0] == 'terrain-site:surface')
     start = len(payload) - count * 37
     faces = np.array([struct.unpack_from('>9f', payload, start + 37 * face) for face in range(count)]).reshape(-1, 3, 3)
     # Ignore components outside the local X/Z bands before doing exact support probes.
-    return faces[(faces[:, :, 2].min(axis=1) < 21.0) & (faces[:, :, 2].max(axis=1) > 14.0)]
+    return faces[(faces[:, :, 2].min(axis=1) < max_z) & (faces[:, :, 2].max(axis=1) > min_z)]
 
 
 def ground_at(terrain, x, z):
@@ -136,10 +136,12 @@ def mesh(rows):
 
 def model(document, original, banks, target):
     binary = bytearray(original)
-    finish = deepcopy(next(mat for mat in document['materials'] if mat.get('name') == MATERIAL))
-    finish['name'] = FINISH
-    material = len(document['materials'])
-    document['materials'].append(finish)
+    material = next((i for i, mat in enumerate(document['materials']) if mat.get('name') == FINISH), None)
+    if material is None:
+        finish = deepcopy(next(mat for mat in document['materials'] if mat.get('name') == MATERIAL))
+        finish['name'] = FINISH
+        material = len(document['materials'])
+        document['materials'].append(finish)
     roots = document['scenes'][document.get('scene', 0)]['nodes']
 
     def accessor(array, kind, component, target_type):

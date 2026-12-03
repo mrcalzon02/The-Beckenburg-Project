@@ -1,0 +1,12 @@
+check	result
+named_revision	7c0128ed6c26c270cd368d7162ee179f2193014d0f7b89a4300e7c5761939829-9397893568f4d284
+collision_sha256	4d22b87dd2d65f0dd226bf84a075c9a468d8ffe4f179a5f70ad0de768247f1ca
+review_selector	beckenburg.review.eightPinesWestArrival
+west_arrival_approach	PASS Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.
+served_laundry_route	PASS Named map replicated to all three peers. Van, court, east walk and fitted laundry door passed.
+west_arrival_plant_power	PASS Entered the plant through its live door (initially source running, breaker closed), operated the authored generator and breaker, and saw the replicated supply states before returning to the washer.
+washer_standing_and_crouched	PASS Aimed at the new visible working face. Powered start and stop accepted in both postures and replicated to the witness.
+folding_approach	PASS Traversed from washer to open side of the supported folding table.
+reception_arrival	PASS Returned through the fitted laundry doorway and operated the south reception leaf from the drive.
+reception_anchor	PASS The supported Spirit produced observed EMF that replicated to the witness. The host accepted the hypothesis and anchor ward.
+reception_rite	PASS All three peers received ABSOLVED after 1050 configured host ticks. Investigator received 534 credits and 154 XP. Witness received 534 credits and 154 XP.

@@ -13,6 +13,8 @@ final class PinesNativeLevel {
     static final String NORTH_RIDGE_DIRECTORY = "/org/beckenburg/sites/wld-16/north-ridge/";
     static final String CORNER_RETURNS_PROPERTY = "beckenburg.review.eightPinesCornerReturns";
     static final String CORNER_RETURNS_DIRECTORY = "/org/beckenburg/sites/wld-16/corner-returns/";
+    static final String WEST_ARRIVAL_PROPERTY = "beckenburg.review.eightPinesWestArrival";
+    static final String WEST_ARRIVAL_DIRECTORY = "/org/beckenburg/sites/wld-16/west-arrival/";
 
     private PinesNativeLevel() {}
 
@@ -45,7 +47,13 @@ final class PinesNativeLevel {
                 "pines", "domestic", CORNER_RETURNS_DIRECTORY);
     }
 
+    private static final class WestArrival {
+        private static final SurveyedNativeLevel.Source SOURCE = SurveyedNativeLevel.load("wld-16", "motor-lodge-west-arrival",
+                "pines", "domestic", WEST_ARRIVAL_DIRECTORY);
+    }
+
     private static SurveyedNativeLevel.Source source() {
+        if (Boolean.getBoolean(WEST_ARRIVAL_PROPERTY)) return WestArrival.SOURCE;
         if (Boolean.getBoolean(CORNER_RETURNS_PROPERTY)) return CornerReturns.SOURCE;
         if (Boolean.getBoolean(NORTH_RIDGE_PROPERTY)) return NorthRidge.SOURCE;
         if (Boolean.getBoolean(EAST_VERGE_PROPERTY)) return EastVerge.SOURCE;

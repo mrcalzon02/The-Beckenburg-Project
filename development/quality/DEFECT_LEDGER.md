@@ -16,6 +16,62 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-890 — The named West Arrival washer witness assumes mains supply
+
+**Status:** NAMED_LIVE_POWER_CONTROLS_AND_WASHER_RECHECKED · **Affected:** West Arrival three-peer acceptance after the longer office-drive route
+
+The initial named case reached the fitted washer and the host rejected operation because mains power was unavailable.
+
+Cause / uncertainty: The verifier assumed steady supply until reaching the laundry. The live host can open the breaker after an accepted electrical disturbance, including while resolving an idle ghost turn.
+
+Fix / next action: Include the signed plant route in the West case and operate the real generator and breaker through hunter interactions. Require both replicated power states before returning to the washer.
+
+Evidence and verification: [First named rejection](../levels/rebuild/eight-pines-west-arrival-pass/washer-power-first-attempt.txt) and [full West case](../levels/rebuild/eight-pines-west-arrival-pass/packaged-named-case.tsv)
+
+Older-map obligation: Record or establish source and breaker states separately in longer remote-site fixtures before asserting a powered device response.
+
+### DEV-889 — A diagonal sprint jump can stall against the closed reception jamb
+
+**Status:** INHERITED_CORNER_AND_WEST_ARRIVAL_REPRODUCED · **Affected:** Eight Pines reception door 1401 and normal hunter jump movement
+
+Two sprint launches from X18.65 near Z50.35 and Z50.40 still had feet above Y0.92 after 2.5 seconds against the closed jamb. The final positions match on the signed Corner Returns and West Arrival scenes.
+
+Cause / uncertainty: The observed stop occurs where the airborne capsule meets the existing jamb beside a closed leaf. The precise movement failure still needs isolation.
+
+Fix / next action: Isolate the jamb clip and downward recovery. Retest the exact closed-door launch points and keep the verified standing and crouched open-door crossings.
+
+Evidence and verification: [Identical normal-motion samples before and after the west fit](../levels/rebuild/eight-pines-west-arrival-pass/inherited-jamb-two-sprints.tsv)
+
+Older-map obligation: Test oblique sprint jumps at closed thresholds separately from ordinary supported doorway traversal.
+
+### DEV-888 — The first west return extends into the reception interior
+
+**Status:** NAMED_OFFICE_JOINT_AND_DOOR_CLEARANCE_VERIFIED · **Affected:** Eight Pines west arrival return at the reception south wall
+
+Eleven added bank faces clipped behind the office inside face at Z49.76. The furthest first-pass brow reached Z49.662.
+
+Cause / uncertainty: The projecting upper face followed the first section past the surveyed wall thickness.
+
+Fix / next action: Fit the bank into the solid pier and confirm that it clears the office interior and door opening. Recheck the real two-way door passage and terrain approach in both postures.
+
+Evidence and verification: [West arrival wall and door readback](../levels/rebuild/eight-pines-west-arrival-pass/reimport.json)
+
+Older-map obligation: Inspect bank terminations from both sides of building thresholds, including the upper face and buried grade.
+
+### DEV-887 — An early Eight Pines west return blocks the inherited office-drive turn
+
+**Status:** NAMED_EXACT_OFFICE_TURN_RESTORED_AND_VERIFIED · **Affected:** Eight Pines room 13 approach at X18 and Z57
+
+The first fit changed 18 inherited posture samples and stopped both postures on the route to the office door. The standing capsule stopped near X18.48 instead of reaching X18.
+
+Cause / uncertainty: The bank converged too early at a turn where the inherited walkway centreline sat on the staging ownership edge.
+
+Fix / next action: Fit the shoulder around the original turning point and give the actual supported recess the existing room 13 ownership. Keep all inherited placement and route rows and verify the exact X18 crossing in both directions.
+
+Evidence and verification: [Rejected office route](../levels/rebuild/eight-pines-west-arrival-pass/rejected-office-turn.txt) and [retained office and cargo routes](../levels/rebuild/eight-pines-west-arrival-pass/west-protected-routes.tsv)
+
+Older-map obligation: Measure inherited turning points with full capsule clearance when relocating a physical boundary. Check the room record against the actual floor.
+
 ### DEV-886 — The first northwest return protrudes through the guest-wing corner
 
 **Status:** NAMED_WALL_JOIN_CLIPPED_AND_VERIFIED · **Affected:** Eight Pines northwest terrain return where it meets the guest wing
@@ -60,7 +116,7 @@ Older-map obligation: Include descent and grounded recovery when retesting any l
 
 ### DEV-883 — Eight Pines west arrival opens past the lodge's assigned ground
 
-**Status:** BASELINE_WEST_ARRIVAL_SWEEPS_MEASURED · **Affected:** Eight Pines Motor Lodge office drive and west approaches beside the van
+**Status:** NAMED_WEST_ARRIVAL_PHYSICAL_RETURNS_VERIFIED · **Affected:** Eight Pines Motor Lodge office drive and west approaches beside the van
 
 A standing sweep west from the staging area at Z69 reaches approximately X0.225 with no room owner or physical obstruction. Additional west transects leave the office drive and paved arrival.
 
@@ -68,7 +124,7 @@ Cause / uncertainty: The west arrival still meets the exposed extent of the olde
 
 Fix / next action: Fit grounded westward returns against the office wing and approved arrival layout. Preserve the staging width, canonical van, cargo route and open road view.
 
-Evidence and verification: [Archive baseline movement survey](../levels/rebuild/eight-pines-north-ridge-pass/baseline-movement.tsv)
+Evidence and verification: [Archive baseline movement survey](../levels/rebuild/eight-pines-north-ridge-pass/baseline-movement.tsv) and [fitted west arrival](../levels/rebuild/eight-pines-west-arrival-pass/README.md)
 
 Older-map obligation: Check oblique van arrivals and service drives independently, even when a site's straight roadhead already passes.
 

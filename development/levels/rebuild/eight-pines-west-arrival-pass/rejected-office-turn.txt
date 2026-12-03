@@ -1,0 +1,23 @@
+Rejected west return f5047e637e2e37d0919ef257cc1ac0bccbb298daa88e0b4a51e327906b68f094
+COLLISION 1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372 -> f5047e637e2e37d0919ef257cc1ac0bccbb298daa88e0b4a51e327906b68f094
+WEST ARRIVAL walks=38 jumps=228 spectral approaches=6 inherited posture samples=4518 retained south jumps=444 retained corner controls=42 failures=24
+Changed posture on route-02 at 18.375, 57.0 crouch=false
+Changed posture on route-02 at 18.25, 57.0 crouch=false
+Changed posture on route-02 at 18.25, 57.0 crouch=true
+Changed posture on route-02 at 18.125, 57.0 crouch=false
+Changed posture on route-02 at 18.125, 57.0 crouch=true
+Changed posture on route-02 at 18.0, 57.0 crouch=false
+Changed posture on route-02 at 18.0, 57.0 crouch=true
+Changed posture on route-02 at 18.0, 57.0 crouch=false
+Changed posture on route-02 at 18.0, 57.0 crouch=true
+Changed posture on route-02 at 18.0, 56.875 crouch=false
+Changed posture on route-02 at 18.0, 56.875 crouch=true
+Changed posture on route-02 at 18.0, 56.75 crouch=false
+Changed posture on route-02 at 18.0, 56.75 crouch=true
+Changed posture on route-02 at 18.0, 56.625 crouch=false
+Changed posture on route-02 at 18.0, 56.625 crouch=true
+Changed posture on route-02 at 18.0, 56.5 crouch=false
+Changed posture on route-02 at 18.0, 56.5 crouch=true
+Changed posture on route-02 at 18.0, 56.375 crouch=false
+Changed protected route office-door-open-return crouch=false Trace[end=Vec[x=26.0, y=0.0, z=57.0], rejected=null, owners=[4, 13], minimumY=-0.0, maximumY=7.000000135093387E-9] -> Trace[end=Vec[x=18.0, y=0.0, z=56.24], rejected=Point[x=18.0, z=56.28], owners=[4, 13], minimumY=0.0, maximumY=7.000000135093387E-9]
+Changed protected route office-door-open-return crouch=true Trace[end=Vec[x=26.0, y=0.0, z=57.0], rejected=null, owners=[4, 13], minimumY=-0.0, maximumY=7.000000135093387E-9] -> Trace[end=Vec[x=18.0, y=0.0, z=56.4], rejected=Point[x=18.0, z=56.44], owners=[4, 13], minimumY=0.0, maximumY=7.000000135093387E-9]

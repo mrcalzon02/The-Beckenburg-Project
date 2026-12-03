@@ -1,0 +1,7 @@
+CONTROL office-drive Jump[end=Vec[x=16.477499999999885, y=0.0, z=52.25], room=-1, leftRoom=true, landed=true, leftmost=16.477499999999885] -> Jump[end=Vec[x=17.314499999999917, y=0.0, z=52.25], room=13, leftRoom=false, landed=true, leftmost=17.314499999999917]
+CONTROL west-stage Jump[end=Vec[x=16.477499999999885, y=1.909999945981053E-9, z=65.0], room=-1, leftRoom=true, landed=true, leftmost=16.477499999999885] -> Jump[end=Vec[x=18.47699999999996, y=7.000000135093387E-9, z=65.0], room=13, leftRoom=false, landed=true, leftmost=18.47699999999996]
+CONTROL west-van-flank Jump[end=Vec[x=16.477499999999885, y=1.6712500322531454E-9, z=68.0], room=-1, leftRoom=true, landed=true, leftmost=16.477499999999885] -> Jump[end=Vec[x=18.47699999999996, y=7.000000135093387E-9, z=68.0], room=13, leftRoom=false, landed=true, leftmost=18.47699999999996]
+2026-12-03T15:24:40.999870300Z [main] RENDER SLOW stage=idle faces=111986 visible_faces=28531 culled_faces=83455 target=880x580 build_ms=59 lighting_raster_ms=308
+PINES c93f483712de4212b39be7df0ef0cadf243476508966fd8530d28c9e4157e296-9397893568f4d284 -> 7c0128ed6c26c270cd368d7162ee179f2193014d0f7b89a4300e7c5761939829-9397893568f4d284
+COLLISION 1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372 -> 4d22b87dd2d65f0dd226bf84a075c9a468d8ffe4f179a5f70ad0de768247f1ca
+WEST ARRIVAL walks=38 jumps=228 spectral approaches=6 inherited posture samples=4518 retained south jumps=444 retained corner controls=42 failures=0

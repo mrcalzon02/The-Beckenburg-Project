@@ -489,3 +489,6 @@ development/levels/rebuild/eight-pines-north-ridge-pass/source-hashes.tsv -text 
 development/levels/rebuild/eight-pines-corner-returns-pass/runtime-input.tsv -text whitespace=cr-at-eol
 development/levels/rebuild/eight-pines-corner-returns-pass/door-schedule.tsv -text whitespace=cr-at-eol
 development/levels/rebuild/eight-pines-corner-returns-pass/source-hashes.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-west-arrival-pass/runtime-input.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-west-arrival-pass/door-schedule.tsv -text whitespace=cr-at-eol
+development/levels/rebuild/eight-pines-west-arrival-pass/source-hashes.tsv -text whitespace=cr-at-eol

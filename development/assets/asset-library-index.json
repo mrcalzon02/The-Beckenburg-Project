@@ -1,8 +1,8 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2200,
-  "unique_local_file_hashes": 2019,
+  "local_files": 2201,
+  "unique_local_file_hashes": 2020,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
@@ -12,7 +12,7 @@
     "additional_custom_model_sources": 231,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
-    "native_map_exports": 295
+    "native_map_exports": 296
   },
   "archive_index": {
     "path": "development/assets/local-library-manifest.json",
@@ -27502,6 +27502,20 @@
       "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
       "sha256": "4a33772ca6e18d8f6823a32ed67bfe8fda5da7393bf2719baaa7e55e8513a1b0",
       "bytes": 7170580
+    },
+    {
+      "id": "motor-lodge-west-arrival",
+      "label": "motor-lodge-west-arrival",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-west-arrival-pass/motor-lodge-west-arrival.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "b8300b473ed27a8eb08be0430ab336189a42215551eac882375ad88113a838b4",
+      "bytes": 12850764
     },
     {
       "id": "motor-lodge",

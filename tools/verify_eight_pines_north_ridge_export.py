@@ -56,10 +56,11 @@ def verify_terrain(terrain, packet, construction):
     return components, count, north_triangles, material.name, list(image.size)
 
 
-def verify_roots(terrain, components, placements):
+def verify_roots(terrain, components, placements, *, plant_prefix=PLANT_PREFIX, excluded_nodes=()):
     scene = bpy.context.scene
     expected_names = {seat['node'] for seat in placements}
-    visible = {obj.name for obj in scene.objects if obj.type == 'MESH' and obj.name.startswith(PLANT_PREFIX)}
+    visible = {obj.name for obj in scene.objects
+               if obj.type == 'MESH' and obj.name.startswith(plant_prefix) and obj.name not in excluded_nodes}
     assert expected_names and len(expected_names) == len(placements) and expected_names == visible
     assert expected_names.isdisjoint(components), 'Visual plants must not add native obstructions'
 

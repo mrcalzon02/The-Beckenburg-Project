@@ -1,0 +1,39 @@
+probe	x	z	crouch	parent_end_x	parent_end_z	parent_room	parent_left_room	parent_contact	parent_optical	fitted_end_x	fitted_end_z	fitted_room	fitted_left_room	fitted_contact	fitted_optical
+office-joint	18.350	50.400	false	2.2500	50.4000	-1	true	terrain-site:surface	NONE	17.2500	50.4000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.3155
+office-joint	18.350	50.400	true	2.2500	50.4000	-1	true	terrain-site:surface	terrain-site:surface@18.2177	17.1500	50.4000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.4119
+office-sill-side	18.500	50.720	false	2.2500	50.7200	-1	true	terrain-site:surface	NONE	17.2500	50.7200	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.4668
+office-sill-side	18.500	50.720	true	2.2500	50.7200	-1	true	terrain-site:surface	terrain-site:surface@18.3410	17.1500	50.7200	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.5617
+office-drive	19.500	52.250	false	2.5000	52.2500	-1	true	terrain-site:surface	NONE	17.2500	52.2500	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.4650
+office-drive	19.500	52.250	true	2.5000	52.2500	-1	true	terrain-site:surface	terrain-site:surface@19.1032	17.1500	52.2500	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.5643
+office-drive-mid	19.500	54.000	false	4.2500	54.0000	-1	true	terrain-site:surface	NONE	17.2500	54.0000	13	false	Eight Pines west arrival return	Eight Pines west arrival return@2.5060
+office-drive-mid	19.500	54.000	true	4.2500	54.0000	-1	true	terrain-site:surface	terrain-site:surface@18.7518	17.1000	54.0000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.6046
+crossover-in	19.500	56.450	false	8.7000	56.4500	-1	true	terrain-site:surface	NONE	17.7500	56.4500	13	false	Eight Pines west arrival return	Eight Pines west arrival return@2.0477
+crossover-in	19.500	56.450	true	8.7000	56.4500	-1	true	terrain-site:surface	terrain-site:surface@15.9848	17.6000	56.4500	13	false	Eight Pines west arrival return	Eight Pines west arrival return@2.2006
+crossover-near	19.500	56.750	false	9.0000	56.7500	-1	true	terrain-site:surface	NONE	17.8500	56.7500	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.8747
+crossover-near	19.500	56.750	true	9.0000	56.7500	-1	true	terrain-site:surface	terrain-site:surface@15.6975	17.7500	56.7500	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.0056
+crossover-north	19.500	56.940	false	9.2000	56.9400	-1	true	terrain-site:surface	NONE	17.9000	56.9400	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.8383
+crossover-north	19.500	56.940	true	9.2000	56.9400	-1	true	terrain-site:surface	terrain-site:surface@15.5155	17.8000	56.9400	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.9534
+crossover-south	19.500	57.080	false	9.3000	57.0800	-1	true	terrain-site:surface	NONE	17.9000	57.0800	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.8453
+crossover-south	19.500	57.080	true	9.3000	57.0800	-1	true	terrain-site:surface	terrain-site:surface@15.3446	17.7500	57.0800	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.9581
+crossover-out	19.500	57.250	false	9.5000	57.2500	-1	true	terrain-site:surface	NONE	18.0000	57.2500	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.7880
+crossover-out	19.500	57.250	true	9.5000	57.2500	-1	true	terrain-site:surface	terrain-site:surface@15.1311	17.8500	57.2500	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.9159
+crossover-diagonal-north	19.500	57.850	false	2.2214	51.9753	-1	true	terrain-site:surface	NONE	18.1272	57.3832	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.8947
+crossover-diagonal-north	19.500	57.850	true	2.2214	51.9753	-1	true	terrain-site:surface	NONE	17.8905	57.3028	13	false	Eight Pines west arrival return	Eight Pines west arrival return@2.0593
+crossover-diagonal-south	19.500	56.250	false	11.3104	59.0345	-1	true	terrain-site:surface	NONE	17.8905	56.7972	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.9484
+crossover-diagonal-south	19.500	56.250	true	11.3104	59.0345	-1	true	terrain-site:surface	terrain-site:surface@13.0156	17.7485	56.8455	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.0654
+west-entry	19.500	59.000	false	11.2500	59.0000	-1	true	terrain-site:surface	NONE	18.4000	59.0000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.3241
+west-entry	19.500	59.000	true	11.2500	59.0000	-1	true	terrain-site:surface	terrain-site:surface@13.4615	18.3000	59.0000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.4211
+west-stage-entry	19.500	62.000	false	12.2500	62.0000	-1	true	terrain-site:surface	NONE	18.4500	62.0000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.2655
+west-stage-entry	19.500	62.000	true	12.2500	62.0000	-1	true	terrain-site:surface	terrain-site:surface@11.8995	18.3500	62.0000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.3663
+west-stage	19.500	65.000	false	12.2500	65.0000	-1	true	terrain-site:surface	NONE	18.5000	65.0000	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.2556
+west-stage	19.500	65.000	true	12.2500	65.0000	-1	true	terrain-site:surface	terrain-site:surface@12.6573	18.3500	65.0000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.3648
+west-van-flank	19.500	68.000	false	12.0000	68.0000	-1	true	terrain-site:surface	NONE	18.4500	68.0000	13	false	Eight Pines west arrival return	Eight Pines west arrival return@1.2998
+west-van-flank	19.500	68.000	true	12.0000	68.0000	-1	true	terrain-site:surface	terrain-site:surface@14.0890	18.3500	68.0000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.3992
+west-rear-flank	19.500	70.500	false	0.2500	70.5000	-1	true		NONE	18.4500	70.5000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.2624
+west-rear-flank	19.500	70.500	true	0.2500	70.5000	-1	true		terrain-site:surface@16.2563	18.3500	70.5000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.3591
+south-toe-approach	19.500	71.800	false	0.2500	71.8000	-1	true		NONE	18.4500	71.8000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.2714
+south-toe-approach	19.500	71.800	true	0.2500	71.8000	-1	true		NONE	18.3500	71.8000	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@1.3705
+south-toe	20.500	72.150	false	0.2500	72.1500	-1	true		NONE	18.4500	72.1500	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.2641
+south-toe	20.500	72.150	true	0.2500	72.1500	-1	true		NONE	18.3500	72.1500	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.3668
+south-toe-diagonal	20.500	71.400	false	15.9003	72.3659	-1	true	terrain-site:surface	terrain-site:surface@6.3900	18.4448	71.8316	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.3185
+south-toe-diagonal	20.500	71.400	true	15.5089	72.4481	-1	true	terrain-site:surface	terrain-site:surface@6.7621	18.3470	71.8521	13	false	Eight Pines west arrival return|inside-solid	Eight Pines west arrival return@2.4198

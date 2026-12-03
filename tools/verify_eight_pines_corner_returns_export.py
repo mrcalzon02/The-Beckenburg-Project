@@ -29,35 +29,42 @@ RETURNS = ('Eight Pines northwest terrain return', 'Eight Pines northeast terrai
 MATERIAL = 'Beckenburg site finish / Eight Pines / root-bound corner scree'
 
 
-def verify_signatures(packet, construction):
-    names = (f'{STEM}.glb', f'{STEM}.hcs2', 'runtime-input.tsv', 'door-schedule.tsv')
+def verify_signatures(packet, construction, *, stem=STEM, parent_packet=PARENT, added_layout_rows=()):
+    names = (f'{stem}.glb', f'{stem}.hcs2', 'runtime-input.tsv', 'door-schedule.tsv')
     expected = dict(line.split('\t') for line in (packet / 'source-hashes.tsv').read_text(encoding='utf-8').splitlines())
     actual = {name: sha256((packet / name).read_bytes()).hexdigest() for name in names}
-    assert actual == expected == construction['signed'], 'Corner return packet signature mismatch'
-    parent_receipt = json.loads((PARENT / 'archive-receipt.json').read_text(encoding='utf-8'))
+    assert actual == expected == construction['signed'], f'{stem} packet signature mismatch'
+    parent_receipt = json.loads((parent_packet / 'archive-receipt.json').read_text(encoding='utf-8'))
     assert construction['parent_archive_sha256'] == parent_receipt['windows_archive_sha256']
     for name, expected_hash in parent_receipt['signed_members'].items():
-        assert sha256((PARENT / name).read_bytes()).hexdigest() == expected_hash, (name, 'North Ridge packet changed')
+        assert sha256((parent_packet / name).read_bytes()).hexdigest() == expected_hash, (name, 'Parent packet changed')
     layout = (packet / 'runtime-input.tsv').read_bytes()
     source, _, payload = layout.partition(b'\n')
     assert source.rstrip(b'\r').decode('utf-8').split('\t') == ['SOURCE', actual[names[0]], actual[names[1]]]
-    assert payload == (PARENT / 'runtime-input.tsv').read_bytes().partition(b'\n')[2], 'Room or route payload changed'
-    assert (packet / 'door-schedule.tsv').read_bytes() == (PARENT / 'door-schedule.tsv').read_bytes(), 'Door record changed'
+    if added_layout_rows:
+        rows = payload.splitlines(keepends=True)
+        for addition in added_layout_rows:
+            matches = [row for row in rows if row.rstrip(b'\r\n') == addition]
+            assert len(matches) == 1, (addition, 'Expected exactly one declared layout addition')
+            rows.remove(matches[0])
+        payload = b''.join(rows)
+    assert payload == (parent_packet / 'runtime-input.tsv').read_bytes().partition(b'\n')[2], 'Room or route payload changed'
+    assert (packet / 'door-schedule.tsv').read_bytes() == (parent_packet / 'door-schedule.tsv').read_bytes(), 'Door record changed'
     return actual
 
 
-def verify_render_inheritance(model):
-    parent, parent_bytes = read(PARENT / f'{PARENT_STEM}.glb')
+def verify_render_inheritance(model, *, parent_packet=PARENT, parent_stem=PARENT_STEM, added_nodes=RETURNS):
+    parent, parent_bytes = read(parent_packet / f'{parent_stem}.glb')
     candidate, candidate_bytes = read(model)
     assert candidate_bytes.startswith(parent_bytes), 'Inherited model binary changed'
-    for group in ('nodes', 'meshes', 'accessors', 'bufferViews', 'materials', 'textures', 'images'):
+    for group in ('nodes', 'meshes', 'accessors', 'bufferViews', 'materials', 'textures', 'images', 'samplers'):
         assert candidate[group][:len(parent[group])] == parent[group], (group, 'Inherited model records changed')
     scene = parent.get('scene', 0)
     assert candidate.get('scene', 0) == scene
     parent_nodes = parent['scenes'][scene]['nodes']
     candidate_nodes = candidate['scenes'][scene]['nodes']
     assert candidate_nodes[:len(parent_nodes)] == parent_nodes
-    assert tuple(candidate['nodes'][index]['name'] for index in candidate_nodes[len(parent_nodes):]) == RETURNS
+    assert tuple(candidate['nodes'][index]['name'] for index in candidate_nodes[len(parent_nodes):]) == added_nodes
 
     material, = [row for row in parent['materials'] if row.get('name', '').endswith('north ridge turf and pale scree')]
     texture = parent['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]
@@ -164,15 +171,15 @@ def verify_west_wall_joint(native):
                 wall_contact_height_range_m=[round(f(vertex[1] for vertex in wall_contacts), 6) for f in (min, max)])
 
 
-def verify_return(obj, record, native, soil, atlas_hash, texture_size):
+def verify_return(obj, record, native, soil, atlas_hash, texture_size, *, material_name=MATERIAL):
     faces, closed = match_component(obj, obj.name, native)
     assert closed == 1 and len(faces) == record['triangles'], (obj.name, closed, len(faces))
     _, raw = native[obj.name]
     first_flag = 2 + len(obj.name.encode('utf-8')) + 5 + 36
-    assert all(flag == 6 for flag in raw[first_flag::37]), 'Corner bank unexpectedly becomes a walking surface'
+    assert all(flag == 6 for flag in raw[first_flag::37]), 'Return unexpectedly becomes a walking surface'
     edges, volume = check_closed_edges(faces)
     assert abs(volume - record['volume_m3']) < .0002, (obj.name, volume, record['volume_m3'])
-    assert [item.name for item in obj.data.materials] == [MATERIAL], obj.name
+    assert [item.name for item in obj.data.materials] == [material_name], obj.name
     material = obj.data.materials[0]
     (base_color,) = material.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].links
     image = base_color.from_node.image

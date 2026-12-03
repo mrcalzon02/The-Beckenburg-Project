@@ -22,12 +22,13 @@ final class EightPinesLaundryLanReview {
         String signedSelector = switch (mode) {
             case "--north-ridge" -> PinesNativeLevel.NORTH_RIDGE_PROPERTY;
             case "--corner-returns" -> PinesNativeLevel.CORNER_RETURNS_PROPERTY;
+            case "--west-arrival" -> PinesNativeLevel.WEST_ARRIVAL_PROPERTY;
             default -> null;
         };
         if (args.length < 1 || (signedSelector == null ? args.length > 2 : args.length != 4))
             throw new IllegalArgumentException("EightPinesLaundryLanReview <receipt.tsv> "
                     + "[--ordinary | <roadhead-revision> | --north-ridge <revision> <collision-sha256> "
-                    + "| --corner-returns <revision> <collision-sha256>]");
+                    + "| --corner-returns <revision> <collision-sha256> | --west-arrival <revision> <collision-sha256>]");
         boolean ordinary = mode.equals("--ordinary");
         String expected;
         String expectedCollision=null;
@@ -80,8 +81,9 @@ final class EightPinesLaundryLanReview {
             var at=NativeSchoolInteriorReview.body(hunter.await("BODY|0|"));
             require(live.roomAt(at.x(),at.y(),at.z())==14,"Case did not start on the ordinary van cargo floor");
             for(int i=0;i<15;i++)at=NativeSchoolInteriorReview.step(hunter,0,0,-100);
-            at=walk(hunter,at,new Vec(26,0,64.372),new Vec(26,0,57),new Vec(26,0,43),new Vec(26,0,31),
-                    new Vec(37.5,0,34),new Vec(37.5,0,43));
+            at=walk(hunter,at,new Vec(26,0,64.372),new Vec(26,0,57));
+            if (mode.equals("--west-arrival")) at = reviewWestArrival(live, hunter, at, report);
+            at=walk(hunter,at,new Vec(26,0,43),new Vec(26,0,31),new Vec(37.5,0,34),new Vec(37.5,0,43));
             at=NorthwatchDoorRuntime.open(live,replica,live.nativeInvestigation(),hunter,witness,at,1404);
             at=walk(hunter,at,new Vec(42.5,0,43),new Vec(43.7,0,42.38));
             require(live.roomAt(at.x(),at.y(),at.z())==10,"Authentic laundry route missed room 10");
@@ -89,6 +91,7 @@ final class EightPinesLaundryLanReview {
                     +" map replicated to all three peers. Van, court, east walk and fitted laundry door passed.");
             var device=live.fixtures().nativeDevice(WASHER);
             require(device!=null&&device.equals(replica.fixtures().nativeDevice(WASHER)),"Washer fixture identity changed");
+            if (mode.equals("--west-arrival")) at = reviewWestArrivalPower(host, live, replica, hunter, witness, at, report);
             for(boolean crouched:new boolean[]{false,true}){
                 if(crouched){
                     hunter.client.crouch(true);
@@ -112,6 +115,65 @@ final class EightPinesLaundryLanReview {
             if (ordinary || signedSelector != null) completeCase(host,live,replica,hunter,witness,ghost,at,report);
         }
         Files.write(Path.of(args[0]),report);
+    }
+
+    private static Vec reviewWestArrival(HouseMap map, Peer hunter, Vec at, List<String> report) throws Exception {
+        var drive = new Vec(26, 0, 57);
+        var westTurn = new Vec(18, 0, 57);
+        for (boolean crouched : new boolean[]{false, true}) {
+            if (crouched) {
+                hunter.client.crouch(true);
+                hunter.await("POSTURE|0|1|");
+            }
+            at = walk(hunter, at, westTurn);
+            require(map.roomAt(at.x(), at.y(), at.z()) == 13, "West arrival walk missed the owned turn " + at);
+            at = walk(hunter, at, drive);
+            require(map.roomAt(at.x(), at.y(), at.z()) == 13, "West arrival return missed the owned drive " + at);
+        }
+        hunter.client.crouch(false);
+        hunter.await("POSTURE|0|0|");
+        add(report, "west_arrival_approach", "Host-owned movement walked the X26/Z57 to X18/Z57 approach and returned in both postures before continuing to laundry.");
+        return at;
+    }
+
+    private static Vec reviewWestArrivalPower(LanHost host, HouseMap map, HouseMap replica, Peer hunter, Peer witness,
+                                             Vec at, List<String> report) throws Exception {
+        var lights = (RoomLighting) NativeSchoolInteriorReview.field(host, "lights");
+        String initial = (lights.sourceRunning() ? "source running" : "source stopped")
+                + (lights.breaker() ? ", breaker closed" : ", breaker tripped");
+        var generator = map.level().socket("generator", 11);
+        var breaker = RoomLighting.breaker(map);
+        require(generator != null && breaker.room() == 11, "Missing signed Eight Pines plant controls");
+        at = walk(hunter, at, new Vec(43.7, 0, 43.6), new Vec(42.5, 0, 44.9));
+        at = NorthwatchDoorRuntime.open(map, replica, map.nativeInvestigation(), hunter, witness, at, 1403);
+        at = walk(hunter, at, new Vec(42.5, 0, 48.95), new Vec(generator.x(), 0, generator.z() + 1.12));
+        require(map.roomAt(at.x(), at.y(), at.z()) == 11, "Generator approach missed the plant floor");
+        if (lights.sourceRunning()) {
+            WharfPowerChecks.use(map, hunter, at, generator);
+            witness.awaitExact("SOURCE|0");
+            require(!lights.sourceRunning(), "Generator stop did not change the source state");
+            Thread.sleep(420);
+        }
+        WharfPowerChecks.use(map, hunter, at, generator);
+        witness.awaitExact("SOURCE|1");
+        require(lights.sourceRunning(), "Generator start did not restore the source state");
+
+        at = walk(hunter, at, new Vec(42.3, 0, 49.5), new Vec(breaker.x(), 0, breaker.z() - 1.12));
+        if (lights.breaker()) {
+            WharfPowerChecks.use(map, hunter, at, breaker);
+            witness.awaitMatching(frame -> frame.startsWith("LIGHTS|") && frame.endsWith("|0"), "open breaker snapshot", 5000);
+            require(!lights.breaker() && lights.sourceRunning(), "Breaker opening changed the generator state");
+            Thread.sleep(420);
+        }
+        WharfPowerChecks.use(map, hunter, at, breaker);
+        witness.awaitMatching(frame -> frame.startsWith("LIGHTS|") && frame.endsWith("|1"), "closed breaker snapshot", 5000);
+        require(lights.supplied(), "Physical source and breaker did not restore mains power");
+        at = walk(hunter, at, new Vec(42.5, 0, 48.4), new Vec(42.5, 0, 45.3),
+                new Vec(42.5, 0, 43.6), new Vec(43.7, 0, 42.38));
+        require(map.roomAt(at.x(), at.y(), at.z()) == 10, "Powered return missed the laundry");
+        add(report, "west_arrival_plant_power", "Entered the plant through its live door (initially " + initial
+                + "), operated the authored generator and breaker, and saw the replicated supply states before returning to the washer.");
+        return at;
     }
 
     private static void completeCase(LanHost host,HouseMap map,HouseMap replica,Peer hunter,Peer witness,Peer ghost,
