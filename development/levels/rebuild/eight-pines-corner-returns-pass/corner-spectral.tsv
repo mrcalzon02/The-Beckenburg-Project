@@ -1,0 +1,5 @@
+probe	parent_end_x	parent_end_z	parent_room	parent_blocker	fitted_end_x	fitted_end_z	fitted_room	fitted_blocker
+northwest-west	13.29029	18.85110	12	NONE	13.60029	18.85110	12	Eight Pines northwest terrain return
+northwest-diagonal	13.66062	17.62426	12	terrain-site:surface	13.66062	17.62426	12	terrain-site:surface
+northeast-east	51.72631	18.50087	12	NONE	51.41631	18.50087	12	Eight Pines northeast terrain return
+northeast-diagonal	51.85481	18.06246	12	NONE	51.63561	18.28166	12	Eight Pines northeast terrain return

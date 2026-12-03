@@ -1,0 +1,43 @@
+{
+  "parent_native_components_exact": 285,
+  "inherited_terrain_triangles": 8780,
+  "inherited_render_nodes_exact": 535,
+  "corner_returns": [
+    {
+      "name": "Eight Pines northwest terrain return",
+      "signed_triangles": 240,
+      "paired_edges": 360,
+      "enclosed_volume_m3": 8.789801,
+      "anchors": 20,
+      "max_ground_clearance_m": -0.036213,
+      "deepest_existing_ground_overlap_m": -2.049926
+    },
+    {
+      "name": "Eight Pines northeast terrain return",
+      "signed_triangles": 420,
+      "paired_edges": 630,
+      "enclosed_volume_m3": 15.267508,
+      "anchors": 42,
+      "max_ground_clearance_m": -0.033765,
+      "deepest_existing_ground_overlap_m": -2.621818
+    }
+  ],
+  "west_wall_joint": {
+    "clearance_inside_east_plane_m": 0.074706,
+    "wall_contact_height_range_m": [
+      0.0,
+      1.963135
+    ]
+  },
+  "shared_packed_albedo_size": [
+    2048,
+    640
+  ],
+  "shared_packed_albedo_sha256": "dbee9b0bba0db9b8a6038c4897d8403a27930be163cd99b6e1dabfdd2a92e65e",
+  "signed": {
+    "motor-lodge-corner-returns.glb": "2f1623846f835156bb1ed16671b471aa12e4ea135281bd540c492449bddfc642",
+    "motor-lodge-corner-returns.hcs2": "1b9d3334e75be2f697547db83f59b2de1c09265df744a1f050b172b5166bc372",
+    "runtime-input.tsv": "2520c7494efb2a938933b3e9049a71c6b8c0f3b4c413df36a228fe1a1dd4f789",
+    "door-schedule.tsv": "7b62ec788299e9906d6bc272a669c9aeeed5794daacbc36c3d44281ff64db2e6"
+  }
+}

@@ -1,8 +1,8 @@
 {
   "status": "LOCAL_SOURCE_INDEX_COMPLETE_NAMED_CHAT_HISTORY_PARTIALLY_RECOVERED",
   "rule": "Use map-specific staged props and their refinements first, retaining source history. Rough assets are authorized for spatial blocking, model budgets and placement now; refinement follows. Source rough status is not a reason to replace them with generic furniture or invent duplicates. A furniture pilot is not the master inventory.",
-  "local_files": 2199,
-  "unique_local_file_hashes": 2018,
+  "local_files": 2200,
+  "unique_local_file_hashes": 2019,
   "collections": {
     "existing_map_specific_roughs": 298,
     "existing_map_specific_refinements": 15,
@@ -12,7 +12,7 @@
     "additional_custom_model_sources": 231,
     "review_assemblies": 173,
     "reference_and_rejected_studies": 102,
-    "native_map_exports": 294
+    "native_map_exports": 295
   },
   "archive_index": {
     "path": "development/assets/local-library-manifest.json",
@@ -27432,6 +27432,20 @@
       "notes": "Retained source, alias or assembly. Consult its neighbouring manifest and refinement history; a review assembly is not an individual prop.",
       "sha256": "463733b53a9931317ed6da27e7ca96178e2f5ef54461ae68cafe6ef6fe27c783",
       "bytes": 4660908
+    },
+    {
+      "id": "motor-lodge-corner-returns",
+      "label": "motor-lodge-corner-returns",
+      "maps": [
+        "WLD-16"
+      ],
+      "category": "native_map_exports",
+      "path": "development/levels/rebuild/eight-pines-corner-returns-pass/motor-lodge-corner-returns.glb",
+      "collection": "native_map_exports",
+      "status": "SIGNED_MAP_EXPORT",
+      "notes": "Full Eight Pines scene. Use its matching collision and layout packet.",
+      "sha256": "2f1623846f835156bb1ed16671b471aa12e4ea135281bd540c492449bddfc642",
+      "bytes": 12722280
     },
     {
       "id": "motor-lodge-east-verge",

@@ -361,6 +361,10 @@ mkdir -p "$pines_resource/north-ridge"
 for member in motor-lodge-north-ridge.glb motor-lodge-north-ridge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
     cp "development/levels/rebuild/eight-pines-north-ridge-pass/$member" "$pines_resource/north-ridge/$member"
 done
+mkdir -p "$pines_resource/corner-returns"
+for member in motor-lodge-corner-returns.glb motor-lodge-corner-returns.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv; do
+    cp "development/levels/rebuild/eight-pines-corner-returns-pass/$member" "$pines_resource/corner-returns/$member"
+done
 
 elara_packet=development/levels/rebuild/saint-elara
 elara_resource=build/classes/org/beckenburg/sites/wld-15

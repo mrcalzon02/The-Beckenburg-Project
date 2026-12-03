@@ -16,6 +16,34 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-886 — The first northwest return protrudes through the guest-wing corner
+
+**Status:** NAMED_WALL_JOIN_CLIPPED_AND_VERIFIED · **Affected:** Eight Pines northwest terrain return where it meets the guest wing
+
+The first terminal brow was visible beyond the wing wall plane. The second fit still projected 81 mm east of X13 at the wall's north face.
+
+Cause / uncertainty: The bank kept its full playable-side projection too far into the end-wall connection.
+
+Fix / next action: Taper the crest before it enters the existing wall. Verify a closed connection, clear guest interior, and the same walking and jump containment.
+
+Evidence and verification: [Corner return Blender readback](../levels/rebuild/eight-pines-corner-returns-pass/reimport.json)
+
+Older-map obligation: Probe both sides of terrain-to-building joins so concealed soil contact does not protrude through a finished wall or enter the room.
+
+### DEV-885 — An intermediate northeast return pinches the inherited standing approach
+
+**Status:** NAMED_END_STANCE_AND_PRIOR_JUMPS_RESTORED · **Affected:** Eight Pines north service return near X51.6 and Z19
+
+The early fit blocked a previously supported standing launch. Twelve inherited jump trials lost their initial pose and the standing corridor span at X51.6 fell to 1.125 m.
+
+Cause / uncertainty: The new brow projected too far toward the final usable station of the north service walk.
+
+Fix / next action: Ease the local curve outward and repeat the original launch and width samples, the authored X50 path, and new diagonal escape checks.
+
+Evidence and verification: [Rejected launch readback](../levels/rebuild/eight-pines-corner-returns-pass/rejected-standing-launch.txt) and [restored North Ridge controls](../levels/rebuild/eight-pines-corner-returns-pass/north-ridge-continuity.txt)
+
+Older-map obligation: Keep the previously verified edge stances and sample width beyond the route centreline when connecting terrain barriers.
+
 ### DEV-884 — A recessed layer in the Eight Pines ridge can strand a jump above the walk
 
 **Status:** REJECTED_PROFILE_AND_REGRESSION_VERIFIED · **Affected:** Eight Pines north ridge development variant with a recessed middle layer
@@ -46,15 +74,15 @@ Older-map obligation: Check oblique van arrivals and service drives independentl
 
 ### DEV-882 — Eight Pines north walk and service return allow hunters past their assigned ground
 
-**Status:** NAMED_NORTH_BEARINGS_VERIFIED_CORNER_RETURNS_OPEN · **Affected:** Eight Pines Motor Lodge north walk and north service return
+**Status:** NAMED_NORTH_BEARINGS_AND_CORNER_RETURNS_VERIFIED · **Affected:** Eight Pines Motor Lodge north walk and north service return
 
 The centre walk stops at Z17 without a visible physical blocker. A sprint jump from X26 and Z18.5 lands outside the assigned room at Z15.4775. Farther east, hunters can walk out through the service return.
 
 Cause / uncertainty: The old northern apron lacks physical closure, and the north service space meets the open ground at the northeast corner.
 
-Fix / next action: Fit a grounded north cut and verify direct and oblique jumps, spectral containment and retained corridor width. Close the remaining northwest and northeast diagonal returns in follow-up passes.
+Fix / next action: Fit a grounded north cut and join it to the guest wing and the existing east bank. Verify direct and oblique jumps, spectral containment and retained corridor width.
 
-Evidence and verification: [North ridge and adjacent edge evidence](../levels/rebuild/eight-pines-north-ridge-pass/README.md)
+Evidence and verification: [North ridge and adjacent edge evidence](../levels/rebuild/eight-pines-north-ridge-pass/README.md) and [named corner returns](../levels/rebuild/eight-pines-corner-returns-pass/README.md)
 
 Older-map obligation: Survey the join between shaped terrain and another boundary sector using both player postures and airborne paths.
 

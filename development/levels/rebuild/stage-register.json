@@ -6228,6 +6228,7 @@
             "development/levels/rebuild/eight-pines-roadhead-pass/README.md",
             "development/levels/rebuild/eight-pines-east-verge-pass/README.md",
             "development/levels/rebuild/eight-pines-north-ridge-pass/README.md",
+            "development/levels/rebuild/eight-pines-corner-returns-pass/README.md",
             "development/levels/rebuild/verification/eight-pines-default-2026-12-03/README.md",
             "development/levels/rebuild/terrain-overall-pass/terrain-envelopes.json",
             "development/levels/rebuild/terrain-overall-pass/README.md",
@@ -6247,6 +6248,8 @@
             "DEV-882",
             "DEV-883",
             "DEV-884",
+            "DEV-885",
+            "DEV-886",
             "DEV-876",
             "DEV-395",
             "DEV-396",
@@ -6256,7 +6259,7 @@
             "DEV-405",
             "DEV-406"
           ],
-          "next_action": "The named north ridge stops the surveyed north approaches. Fit the northwest and northeast corner returns, then the remaining west arrival and visible townward road."
+          "next_action": "The named corner returns retain the north and east approaches. Fit the remaining west arrival by the office drive and van, then carry the roadside view toward town."
         },
         "S05": {
           "status": "NOT_AUDITED",

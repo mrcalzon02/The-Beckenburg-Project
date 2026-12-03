@@ -224,6 +224,8 @@ if not exist build\classes\org\beckenburg\sites\wld-16\east-verge mkdir build\cl
 for %%S in (motor-lodge-east-verge.glb motor-lodge-east-verge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-east-verge-pass\%%S build\classes\org\beckenburg\sites\wld-16\east-verge\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-16\north-ridge mkdir build\classes\org\beckenburg\sites\wld-16\north-ridge || exit /b 1
 for %%S in (motor-lodge-north-ridge.glb motor-lodge-north-ridge.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-north-ridge-pass\%%S build\classes\org\beckenburg\sites\wld-16\north-ridge\%%S >nul || exit /b 1
+if not exist build\classes\org\beckenburg\sites\wld-16\corner-returns mkdir build\classes\org\beckenburg\sites\wld-16\corner-returns || exit /b 1
+for %%S in (motor-lodge-corner-returns.glb motor-lodge-corner-returns.hcs2 runtime-input.tsv door-schedule.tsv source-hashes.tsv) do copy /Y development\levels\rebuild\eight-pines-corner-returns-pass\%%S build\classes\org\beckenburg\sites\wld-16\corner-returns\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-15 mkdir build\classes\org\beckenburg\sites\wld-15 || exit /b 1
 for %%S in (vessel.glb vessel.hcs2 runtime-input.tsv door-schedule.tsv) do copy /Y development\levels\rebuild\saint-elara\%%S build\classes\org\beckenburg\sites\wld-15\%%S >nul || exit /b 1
 if not exist build\classes\org\beckenburg\sites\wld-14 mkdir build\classes\org\beckenburg\sites\wld-14 || exit /b 1

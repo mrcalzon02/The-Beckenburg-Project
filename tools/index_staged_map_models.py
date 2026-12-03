@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'development/assets'
 PINES_NATIVE_DIRECTORIES = {
     'eight-pines', 'eight-pines-laundry-pass', 'eight-pines-roadhead-pass',
-    'eight-pines-east-verge-pass', 'eight-pines-north-ridge-pass',
+    'eight-pines-east-verge-pass', 'eight-pines-north-ridge-pass', 'eight-pines-corner-returns-pass',
 }
 
 def write_atomic(path,raw):

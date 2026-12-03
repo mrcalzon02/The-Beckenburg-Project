@@ -1,5 +1,13 @@
 # Beckenburg recovery program — authoritative active development contract
 
+## 2026-12-03 — Eight Pines north corner returns
+
+Windows archive `86cc9a24a09a3d452132215e0c94e4b883fe93cab0a74f89184717939326275c` contains the signed northwest and northeast returns. Both banks passed physical walking, eye-ray, airborne and spectral checks. The final northeast turn retains the original North Ridge approach width and all 884 inherited jumps. The package preserves all 305 earlier site resources and reproduces eight comparison captures. Ordinary Castle Solo and the independent packaged multiplayer round passed. The three-peer named investigation reached absolution with 534 credits and 154 XP per hunter. [Corner evidence](levels/rebuild/eight-pines-corner-returns-pass/README.md)
+
+The exact prior North Ridge review `9c5633eef68d188e5146602cfcd1b581169bebb5` passed the required hosted Windows multiplayer and portable EXE job, the gallery, and Pages staging. [Windows job](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47132052697/job/144344188881) · [Gallery](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47132052798) · [Pages staging](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/47132052686)
+
+Continue the west arrival at the office wall and parking apron. The supported ground follows X16.8 through the office drive, shifts to X18 at the staging side, and meets the existing south bank at about Z72.5. Preserve the office door and the X26 van cargo line. The townward view still needs a visible road beyond physical closure.
+
 ## 2026-12-03 — Eight Pines north ridge review
 
 The Windows archive `f6278417f62f64138781d0508bb361c9d9603c67c575152f2947889437545c6c` serves the signed North Ridge review and retains the ordinary east verge plus the earlier review revisions. The package retains all 300 prior site resources and reproduces 14 comparison images. The named ridge passed 26 walk and sightline pairs, 884 jump trials, 4,518 retained posture samples and the spectral approach. Three TCP peers completed the named investigation, with both hunter settlements verified. The independent packaged multiplayer round passed. [North Ridge evidence](levels/rebuild/eight-pines-north-ridge-pass/README.md)

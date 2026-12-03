@@ -2,7 +2,7 @@
   "version": 2,
   "git_object_format": "sha1",
   "title": "Beckenburg development gallery",
-  "count": 16596,
+  "count": 16604,
   "images": [
     {
       "path": "development/assets/castle-museum/previews/fireplace-rebuild/fireplace-0-source-material.png",
@@ -148265,6 +148265,94 @@
       "bytes": 319657,
       "sha256": "c1cd9bb200f25f4070c6f8996a50778da9d0dd33b805bdb45d87becdab549769",
       "git_blob_sha": "b1d28e1e06ee0c39317210ad746867e0b9faf3c0"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-before.png",
+      "title": "Northeast join before",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 194077,
+      "sha256": "ef7650b34c78e6b00e19d16f2c6dcb9acc2ea160c3d057ebfcf3df6b14fe84d8",
+      "git_blob_sha": "9fa489ccd7a73ebccee252fcd4da3dd13f9bdcca"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-fitted.png",
+      "title": "Northeast join fitted",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 228786,
+      "sha256": "43b3b4beab39495bef3205f3e3783edb00c15beb6cac3515a5edd67fdfe680ba",
+      "git_blob_sha": "44c10a7023370933a209f2b98d95970a51e9e200"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-lamp-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-lamp-before.png",
+      "title": "Northeast join lamp before",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 229270,
+      "sha256": "bc8e4f73d321a8c23c97c4155e67e004e366f9c0af932ad8acf17ebc3e19f3ba",
+      "git_blob_sha": "29ddb3a63d0cae33e4ecd6cc368699b179b04088"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-lamp-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northeast-join-lamp-fitted.png",
+      "title": "Northeast join lamp fitted",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 278600,
+      "sha256": "71615901a70343b6c8ce8c314d5c0251dd54c8557b81a0bdc430059e8285e037",
+      "git_blob_sha": "018acf8b9f1a7a8a992a11c3830a324b6ba03b2c"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-before.png",
+      "title": "Northwest join before",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 229367,
+      "sha256": "a6999231a767444f8dacbd6c3c957a0e7dd921ee50e5b3a1317d097765575c7f",
+      "git_blob_sha": "cb755d56e4f596ff5f48ae808a681f57fcea2907"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-fitted.png",
+      "title": "Northwest join fitted",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 240930,
+      "sha256": "aad1d0efea2dffcf5ff8bed3c4f29e08ba11fd45cd0b5ac507510e812f87fb8b",
+      "git_blob_sha": "29b6bff6f865db05ef62498b3d0026e3a56f30c6"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-lamp-before.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-lamp-before.png",
+      "title": "Northwest join lamp before",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 217676,
+      "sha256": "19b603d773be516400bbeb08c503228e222691ff923f65ad64b061904a5767d7",
+      "git_blob_sha": "b30199ee2a2d45ae910786ec87ded277cf5e4a1f"
+    },
+    {
+      "path": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-lamp-fitted.png",
+      "url": "development/levels/rebuild/captures/eight-pines-corner-returns-pass/northwest-join-lamp-fitted.png",
+      "title": "Northwest join lamp fitted",
+      "kind": "Runtime Eight Pines northwest and northeast terrain joins",
+      "width": 880,
+      "height": 580,
+      "bytes": 281726,
+      "sha256": "2144ade33f5d0ef4ea297cabf09e9952f839c3dc031f46e2454f8e3c172824bb",
+      "git_blob_sha": "9213aea3a2107d04d5766a45805f8d436b0d6cca"
     },
     {
       "path": "development/levels/rebuild/captures/eight-pines-east-verge-pass/center-lamp-before.png",
