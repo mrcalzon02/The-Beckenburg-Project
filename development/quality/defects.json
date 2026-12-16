@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-15",
   "id_reconciliation": {
     "date": "2026-11-26",
     "record": "DEFECT_ID_RECONCILIATION_2026-11-26.md",
@@ -706,6 +706,39 @@
     "historical_references": "Do not rewrite old checkpoint DEV references without their source branch/revision and title. An old numeric ID alone can name more than one issue. Consult this mapping and the 2026-11-01 reconciliation record."
   },
   "issues": [
+    {
+      "id": "DEV-808",
+      "title": "Hunter help panel overflowed after new map controls were added",
+      "status": "CORRECTION_IMPLEMENTED_PENDING_WINDOWS_REVIEW",
+      "affected": "All hunter cases using the shared LAN/solo panel",
+      "symptom": "The panel background was fixed at 210 px while nine hints were drawn from y+55 in 25 px increments; the last baseline was at y+255. Long hints could also extend outside a narrow panel.",
+      "cause": "Fixed panel height and unwrapped hints did not scale with its contents.",
+      "action": "Resolve a wrapped font and content-sized centered panel from actual viewport/font metrics. Preserve every instruction.",
+      "evidence": "Source comparison at f3d9cb7a; regression in SitePlanLayoutTest checks all instructions, row widths, last baseline and complete panel containment at 320x240, 640x400 and 1280x720. Exact Windows rerun required.",
+      "older_maps": "Shared presentation fix only; verify real help panel at supported game resolutions across installed solo and LAN."
+    },
+    {
+      "id": "DEV-809",
+      "title": "Map inspection state could survive host-driven reopen and focus loss",
+      "status": "CORRECTION_IMPLEMENTED_PENDING_INPUT_REPLAY",
+      "affected": "Expanded van and handheld investigation maps",
+      "symptom": "Opening the monitor through INTERACTED|INTERFACE|MAP did not reset old zoom/drag state. Focus loss did not clear mapDrag. A contextual return on the current floor left a panned-away map.",
+      "cause": "Only keyboard M and changed floors explicitly reset the viewport; several other transition paths lacked cleanup.",
+      "action": "Reset framing/drag on host open, close and focus loss; make explicit YOU/NEAR/VAN or Home return fit that floor even when already selected.",
+      "evidence": "Source transition audit at f3d9cb7a. Current implementation does not change the host protocol. Installed input replay still required.",
+      "older_maps": "Test key and interact opens, held drag with lost focus, same-floor Home and returning across floors on each UI type; does not certify physical stairs."
+    },
+    {
+      "id": "DEV-810",
+      "title": "Headed map diagnostic could capture an off-screen window",
+      "status": "CORRECTION_IMPLEMENTED_PENDING_WINDOWS_CAPTURE",
+      "affected": "Site-plan diagnostic on small Windows desktops",
+      "symptom": "Prior exact-source map artifact 15564957339 includes PRISON-handheld-zoom.png where the right-side panel is cut off at the available screen edge.",
+      "cause": "The JFrame was set to 1120x740 regardless of desktop work area, then Robot captured its full requested bounds.",
+      "action": "Constrain the requested frame to the desktop work area and assert full bounds containment before Robot capture.",
+      "evidence": "Prior artifact SHA256 de62b8e46c9c23e862553aa585cd8ac7bad0d6f7af6183452c3b34e960b616b6; manually inspected PRISON-handheld-zoom.png. New exact-source desktop review must confirm the full panel is visible.",
+      "older_maps": "Re-capture all five headed sites with the fitted window; retain the earlier artifact as evidence, never use clipped screenshot as full visual acceptance."
+    },
     {
       "id": "DEV-807",
       "title": "Duplicate build inputs made the GPU installer invisible to existing updaters",

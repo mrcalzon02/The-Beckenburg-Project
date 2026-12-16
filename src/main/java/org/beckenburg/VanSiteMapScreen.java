@@ -145,7 +145,7 @@ public final class VanSiteMapScreen {
                 }finally{marks.dispose();}
             }
             SitePlanLayout.legend(g,left,y+h-7-landmarkRows,Math.max(0,right-left-12),plan.surveyed());
-            plan.landmarkLegend(g,left,y+h-6,Math.max(0,right-left-12),page,false);
+            plan.landmarkLegend(g,left,y+h-6,Math.max(0,right-left-12),page,null);
             // A sensor whose elevation is absent/ambiguous is not removed from
             // the operator's readings; show it without a fabricated map marker.
             var rows=new ArrayList<VanSensorStations.Station>(placed);

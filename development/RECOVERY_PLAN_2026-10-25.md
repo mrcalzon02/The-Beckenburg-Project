@@ -1,5 +1,12 @@
 # Beckenburg recovery program â€” authoritative active development contract
 
+## 2026-12-15 — map orientation, indexed layouts and wider diagnostics
+
+Reconciled exact main `f3d9cb7a1c1a161583f89e94ad6ed1a2db5f7844`. Its map overlay run [46797935301](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935301), full multiplayer [46797935203](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935203), installer [46797935439](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935439) and gallery [46797935360](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/46797935360) all completed SUCCESS. Verified downloaded map artifact digest and all seven named PASS receipts. Its actual Prison desktop zoom capture was clipped by the display edge; DEV-810 records the diagnostic defect. DEV-808/809 record the help overflow and viewport transition defects.
+
+[Current map checkpoint](quality/evidence/map-orientation-index-2026-12-15/README.md) includes actual native Prison, School, College projection parity, clipped-drawing and controls tests; source compile using Java 17 language/class targets on Linux JDK 21, and counterbalanced projection-only measurements. The implementation is a shared UI refinement, not a new certified map or full renderer optimization; no physics or host authority changes. Broaden the advisory Windows overlay audit to all 21 surveyed native maps plus House. **Next:** inspect enclosing-commit runs, real desktop captures, roster failures and installer/multiplayer results, publish actual new headed captures when obtained, then resume independent Prison stair and physical GTX first-moving-pose work. No physical FPS or all-map operability claim.
+
+
 ## 2026-11-26 — demonstration beta 0.1.410 published and updater verified
 
 [Beta 0.1.410](https://github.com/mrcalzon02/The-Beckenburg-Project/releases/tag/beckenburg-v0.1.410) is published, non-draft and prerelease, from immutable tested source `23af4977e780f442e666c858277ceae1e30f837e`. [Installer run 45899303884](https://github.com/mrcalzon02/The-Beckenburg-Project/actions/runs/45899303884) **SUCCESS**: Java 17 game build, complete packaged TCP investigation, real desktop Castle/solo/multiplayer interface, Windows setup, installed Castle and external updater helper. The full log verifies Maven BUILD SUCCESS, GPU-first packaging, and identical staged/installed `BeckenburgGPU.jar` SHA-256 `4dd87bb637871378a2414bd276fd8f592362736ae5e20df6692aa382d7dcb630`.

@@ -1,0 +1,18 @@
+projection_batch,COLLEGE,0,2037758,220628,2048
+projection_batch,COLLEGE,1,2048412,303947,2048
+projection_batch,COLLEGE,2,2582461,149534,2048
+projection_batch,COLLEGE,3,2129175,152998,2048
+projection_batch,COLLEGE,4,1976563,149014,2048
+projection_batch,COLLEGE,5,1768262,146561,2048
+projection_batch,COLLEGE,6,1770828,169438,2048
+projection_batch,COLLEGE,7,1796265,155131,2048
+projection_batch,COLLEGE,8,1601383,59505,2048
+projection_batch,COLLEGE,9,1448092,52304,2048
+projection_batch,COLLEGE,10,5347801,54656,2048
+projection_batch,COLLEGE,11,1445713,54666,2048
+projection_batch,COLLEGE,12,1683785,59700,2048
+projection_batch,COLLEGE,13,1785024,124650,2048
+projection_batch,COLLEGE,14,1837747,55300,2048
+projection ns/call batch median old=877.1 indexed=71.6; p95 batch old=2611.2 indexed=148.4
+Fixed obstruction pixels=3675
+PASS COLLEGE pages=[-3.0, 0.0, 3.6] measured=true areas=81 publicLandmarks=17 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720

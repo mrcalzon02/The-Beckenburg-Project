@@ -20,6 +20,8 @@ public final class SitePlanLayoutTest {
         HouseMap map=map(site);
         var plan=map.sitePlan();
         check(plan==map.sitePlan(),"Immutable plan not retained");
+        verifyFloorIndex(map,plan);
+        verifyHeadingAndHelp();
         check(!plan.floors().isEmpty()&&plan.floors().equals(VanSiteMapScreen.floors(map))&&
                 plan.floors().size()==SiteMapView.floors(map).length,"Floor page authority differs");
         if(map.nativeInvestigation()!=null){
@@ -176,6 +178,84 @@ public final class SitePlanLayoutTest {
             }
         }
     }
+    private static SitePlanLayout.Projection previousFit(List<VanStaging.Position> van,SitePlanLayout plan,int page,Rectangle plot){
+        if(plot.width<2||plot.height<2)return null;
+        double minX=Double.POSITIVE_INFINITY,minZ=Double.POSITIVE_INFINITY;
+        double maxX=Double.NEGATIVE_INFINITY,maxZ=Double.NEGATIVE_INFINITY;
+        for(var a:plan.all().stream().filter(a->plan.nearest(a.datum())==page).toList()){
+            minX=Math.min(minX,a.x0());minZ=Math.min(minZ,a.z0());
+            maxX=Math.max(maxX,a.x1());maxZ=Math.max(maxZ,a.z1());
+        }
+        if(page==plan.vanPage())for(var p:van){
+            minX=Math.min(minX,p.x());minZ=Math.min(minZ,p.z());
+            maxX=Math.max(maxX,p.x());maxZ=Math.max(maxZ,p.z());
+        }
+        if(!Double.isFinite(minX+minZ+maxX+maxZ))return null;
+        double spanX=Math.max(1,maxX-minX),spanZ=Math.max(1,maxZ-minZ);
+        double padding=Math.min(8,Math.min(plot.width,plot.height)*.08);
+        double scale=Math.min((plot.width-2*padding)/spanX,(plot.height-2*padding)/spanZ);
+        if(!(scale>0)||!Double.isFinite(scale))return null;
+        return new SitePlanLayout.Projection(new Rectangle(plot),minX,minZ,scale,
+            plot.x+(plot.width-spanX*scale)/2,plot.y+(plot.height-spanZ*scale)/2);
+    }
+    private static volatile double projectionSink;
+    private static long projectionBatch(HouseMap map,SitePlanLayout plan,Rectangle[] plots,boolean indexed){
+        var van=map.van().cargoCorners();
+        long start=System.nanoTime();double score=0;
+        for(int i=0;i<2048;i++){
+            int page=i%plan.floors().size();
+            var plot=plots[i%plots.length];
+            var projected=indexed?plan.fit(page,plot):previousFit(van,plan,page,plot);
+            if(projected!=null)score+=projected.scale()+projected.offsetX()+projected.offsetZ();
+        }
+        projectionSink=score;
+        return System.nanoTime()-start;
+    }
+    private static void verifyFloorIndex(HouseMap map,SitePlanLayout plan){
+        var van=map.van().cargoCorners();
+        Rectangle[] plots={new Rectangle(0,0,2,2),new Rectangle(16,80,270,150),
+            new Rectangle(23,110,600,400),new Rectangle(7,3,1260,680)};
+        for(int page=0;page<plan.floors().size();page++){
+            final int floor=page;
+            var expected=plan.all().stream().filter(a->plan.nearest(a.datum())==floor).toList();
+            check(plan.areas(page)==plan.areas(page)&&plan.areas(page).equals(expected),"Floor index changed source/order");
+            for(var plot:plots)check(java.util.Objects.equals(plan.fit(page,plot),previousFit(van,plan,page,plot)),
+                "Indexed projection differs from previous projection");
+        }
+        // Same map, same floor/plot sequence, same process, counterbalanced order.
+        // This measures layout projection only, not frame time or GPU throughput.
+        for(int i=0;i<8;i++){projectionBatch(map,plan,plots,false);projectionBatch(map,plan,plots,true);}
+        long[] old=new long[15],indexed=new long[15];
+        for(int i=0;i<old.length;i++){
+            if(i%2==0){old[i]=projectionBatch(map,plan,plots,false);indexed[i]=projectionBatch(map,plan,plots,true);}
+            else{indexed[i]=projectionBatch(map,plan,plots,true);old[i]=projectionBatch(map,plan,plots,false);}
+            System.out.println("projection_batch,"+map.site()+","+i+","+old[i]+","+indexed[i]+",2048");
+        }
+        java.util.Arrays.sort(old);java.util.Arrays.sort(indexed);
+        System.out.printf(java.util.Locale.ROOT,"projection ns/call batch median old=%.1f indexed=%.1f; p95 batch old=%.1f indexed=%.1f%n",
+            old[7]/2048d,indexed[7]/2048d,old[14]/2048d,indexed[14]/2048d);
+    }
+    private static void verifyHeadingAndHelp(){
+        int[][] tips={{0,10},{10,0},{0,-10},{-10,0}};
+        for(int i=0;i<tips.length;i++){
+            var arrow=SiteMapView.headingArrow(100,100,i*Math.PI/2);
+            check(arrow.xpoints[0]==100+tips[i][0]&&arrow.ypoints[0]==100+tips[i][1],"Map heading disagrees with movement axes");
+        }
+        for(int[] size:new int[][]{{320,240},{640,400},{1280,720}}){
+            var image=new BufferedImage(size[0],size[1],BufferedImage.TYPE_INT_ARGB);
+            var g=image.createGraphics();
+            try{
+                var layout=GameControls.helpLayout(g,size[0],size[1]);
+                check(layout!=null&&new Rectangle(0,0,size[0],size[1]).contains(layout.panel()),"Help does not fit");
+                check(String.join(" ",GameControls.HINTS).equals(String.join(" ",layout.rows())),"Help lost controls");
+                var fm=g.getFontMetrics(layout.font());
+                for(var row:layout.rows())check(fm.stringWidth(row)<=layout.panel().width-24,"Help row clipped");
+                check(32+fm.getAscent()+(layout.rows().size()-1)*layout.lineHeight()+fm.getDescent()<=layout.panel().height,
+                    "Help last instruction clipped");
+                GameControls.drawHelp(g,size[0],size[1]);
+            }finally{g.dispose();}
+        }
+    }
     private static void draw(Graphics2D g,int w,int h,HouseMap map,int page,boolean van,
             VanSensorStations.Station probe,LanVideoCameras.Camera camera,boolean zoomed){
         var view=new SiteMapViewport();
@@ -192,7 +272,7 @@ public final class SitePlanLayoutTest {
             Map.of(1,new VanSiteMapScreen.Reading(100,"Motion: awaiting activity")),
             Map.of(),List.of(camera),Map.of(0,true),page,0,100,view);
         else{
-            var p=map.spawn(0);SiteMapView.draw(g,w,h,map,page,p.x(),p.y(),p.z(),view);
+            var p=map.spawn(0);SiteMapView.draw(g,w,h,map,page,p.x(),p.y(),p.z(),Math.PI/4,view);
         }
     }
     private static void capture(Path file,HouseMap map,int page,boolean van,VanSensorStations.Station probe,
@@ -207,11 +287,15 @@ public final class SitePlanLayoutTest {
                     }
                 });
                 frame.getContentPane().setBackground(new Color(22,29,33));
-                frame.setSize(1120,740);frame.setLocation(20,20);
+                var available=GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+                frame.setBounds(available.x+8,available.y+8,
+                    Math.min(1120,available.width-16),Math.min(740,available.height-16));
                 frame.setAlwaysOnTop(true);frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 frame.setVisible(true);frame.toFront();
             });
             var robot=new Robot();robot.waitForIdle();Thread.sleep(400);
+            var screen=GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+            check(screen.contains(frame.getBounds()),"Desktop proof window extends beyond visible work area");
             check(ImageIO.write(robot.createScreenCapture(frame.getBounds()),"png",file.toFile()),"PNG unavailable");
             System.out.println("Captured actual desktop production overlay "+file);
         }finally{SwingUtilities.invokeAndWait(frame::dispose);}

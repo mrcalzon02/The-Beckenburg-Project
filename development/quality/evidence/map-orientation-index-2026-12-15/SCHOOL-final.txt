@@ -1,0 +1,18 @@
+projection_batch,SCHOOL,0,6017031,526649,2048
+projection_batch,SCHOOL,1,3184447,446371,2048
+projection_batch,SCHOOL,2,1884891,351726,2048
+projection_batch,SCHOOL,3,1981726,343611,2048
+projection_batch,SCHOOL,4,2027296,207234,2048
+projection_batch,SCHOOL,5,1624144,243236,2048
+projection_batch,SCHOOL,6,1764585,260049,2048
+projection_batch,SCHOOL,7,1969279,292714,2048
+projection_batch,SCHOOL,8,1774537,98755,2048
+projection_batch,SCHOOL,9,1573805,85691,2048
+projection_batch,SCHOOL,10,1731001,86414,2048
+projection_batch,SCHOOL,11,2100319,87381,2048
+projection_batch,SCHOOL,12,1979758,80344,2048
+projection_batch,SCHOOL,13,1629739,84008,2048
+projection_batch,SCHOOL,14,1629798,82463,2048
+projection ns/call batch median old=920.4 indexed=101.2; p95 batch old=2938.0 indexed=257.2
+Fixed obstruction pixels=6328
+PASS SCHOOL pages=[-3.0, 0.0, 3.6] measured=true areas=40 publicLandmarks=16 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720

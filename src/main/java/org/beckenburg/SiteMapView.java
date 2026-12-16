@@ -26,12 +26,32 @@ public final class SiteMapView {
         return new Rectangle(panel.x+12,panel.y+52+toolbar,Math.max(1,panel.width-24),
             Math.max(1,panel.height-91-toolbar));
     }
+    /** The game moves forward in +sin(yaw) X and +cos(yaw) Z.
+     * The plan uses the same axes; yaw zero therefore points down the page. */
+    static Polygon headingArrow(int x,int z,double yaw){
+        double dx=Math.sin(yaw),dz=Math.cos(yaw),rx=dz,rz=-dx;
+        return new Polygon(new int[]{
+            x+(int)Math.round(10*dx),
+            x+(int)Math.round(-6*dx+6*rx),
+            x+(int)Math.round(-3*dx),
+            x+(int)Math.round(-6*dx-6*rx)
+        },new int[]{
+            z+(int)Math.round(10*dz),
+            z+(int)Math.round(-6*dz+6*rz),
+            z+(int)Math.round(-3*dz),
+            z+(int)Math.round(-6*dz-6*rz)
+        },4);
+    }
     public static void draw(Graphics2D graphics,int width,int height,HouseMap map,int requestedPage,
                             double px,double py,double pz){
-        draw(graphics,width,height,map,requestedPage,px,py,pz,null);
+        draw(graphics,width,height,map,requestedPage,px,py,pz,Double.NaN,null);
     }
     static void draw(Graphics2D graphics,int width,int height,HouseMap map,int requestedPage,
                             double px,double py,double pz,SiteMapViewport viewport){
+        draw(graphics,width,height,map,requestedPage,px,py,pz,Double.NaN,viewport);
+    }
+    static void draw(Graphics2D graphics,int width,int height,HouseMap map,int requestedPage,
+                            double px,double py,double pz,double yaw,SiteMapViewport viewport){
         Rectangle panel=panelBounds(width,height);
         if(panel.width<100||panel.height<85)return;
         var g=(Graphics2D)graphics.create();
@@ -63,12 +83,17 @@ public final class SiteMapView {
                     try{
                         mark.clip(plot);mark.setColor(new Color(241,210,117));
                         int x=projection.x(px),z=projection.z(pz);
-                        mark.fillOval(x-4,z-4,9,9);mark.setColor(Color.BLACK);mark.drawOval(x-4,z-4,9,9);
+                        if(Double.isFinite(yaw)){
+                            var arrow=headingArrow(x,z,yaw);
+                            mark.fillPolygon(arrow);mark.setColor(Color.BLACK);mark.drawPolygon(arrow);
+                        }else{
+                            mark.fillOval(x-4,z-4,9,9);mark.setColor(Color.BLACK);mark.drawOval(x-4,z-4,9,9);
+                        }
                     }finally{mark.dispose();}
                 }
             }
             SitePlanLayout.legend(g,left,panel.y+panel.height-9-landmarkRows,panel.width-24,plan.surveyed());
-            plan.landmarkLegend(g,left,panel.y+panel.height-7,panel.width-24,page,true);
+            plan.landmarkLegend(g,left,panel.y+panel.height-7,panel.width-24,page,Double.isFinite(yaw)?"▲ You":"● You");
         }finally{g.dispose();}
     }
 }

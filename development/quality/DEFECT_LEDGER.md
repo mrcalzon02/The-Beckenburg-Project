@@ -16,6 +16,48 @@ The identity reconciliation preserves both pinned source histories and their ori
 
 ## Recorded defects
 
+### DEV-808 — Hunter help panel overflowed after new map controls were added
+
+**Status:** CORRECTION_IMPLEMENTED_PENDING_WINDOWS_REVIEW · **Affected:** All hunter cases using the shared LAN/solo panel
+
+The panel background was fixed at 210 px while nine hints were drawn from y+55 in 25 px increments; the last baseline was at y+255. Long hints could also extend outside a narrow panel.
+
+Cause / uncertainty: Fixed panel height and unwrapped hints did not scale with its contents.
+
+Fix / next action: Resolve a wrapped font and content-sized centered panel from actual viewport/font metrics. Preserve every instruction.
+
+Evidence and verification: Source comparison at f3d9cb7a; regression in SitePlanLayoutTest checks all instructions, row widths, last baseline and complete panel containment at 320x240, 640x400 and 1280x720. Exact Windows rerun required.
+
+Older-map obligation: Shared presentation fix only; verify real help panel at supported game resolutions across installed solo and LAN.
+
+### DEV-809 — Map inspection state could survive host-driven reopen and focus loss
+
+**Status:** CORRECTION_IMPLEMENTED_PENDING_INPUT_REPLAY · **Affected:** Expanded van and handheld investigation maps
+
+Opening the monitor through INTERACTED|INTERFACE|MAP did not reset old zoom/drag state. Focus loss did not clear mapDrag. A contextual return on the current floor left a panned-away map.
+
+Cause / uncertainty: Only keyboard M and changed floors explicitly reset the viewport; several other transition paths lacked cleanup.
+
+Fix / next action: Reset framing/drag on host open, close and focus loss; make explicit YOU/NEAR/VAN or Home return fit that floor even when already selected.
+
+Evidence and verification: Source transition audit at f3d9cb7a. Current implementation does not change the host protocol. Installed input replay still required.
+
+Older-map obligation: Test key and interact opens, held drag with lost focus, same-floor Home and returning across floors on each UI type; does not certify physical stairs.
+
+### DEV-810 — Headed map diagnostic could capture an off-screen window
+
+**Status:** CORRECTION_IMPLEMENTED_PENDING_WINDOWS_CAPTURE · **Affected:** Site-plan diagnostic on small Windows desktops
+
+Prior exact-source map artifact 15564957339 includes PRISON-handheld-zoom.png where the right-side panel is cut off at the available screen edge.
+
+Cause / uncertainty: The JFrame was set to 1120x740 regardless of desktop work area, then Robot captured its full requested bounds.
+
+Fix / next action: Constrain the requested frame to the desktop work area and assert full bounds containment before Robot capture.
+
+Evidence and verification: Prior artifact SHA256 de62b8e46c9c23e862553aa585cd8ac7bad0d6f7af6183452c3b34e960b616b6; manually inspected PRISON-handheld-zoom.png. New exact-source desktop review must confirm the full panel is visible.
+
+Older-map obligation: Re-capture all five headed sites with the fitted window; retain the earlier artifact as evidence, never use clipped screenshot as full visual acceptance.
+
 ### DEV-807 — Duplicate build inputs made the GPU installer invisible to existing updaters
 
 **Status:** FIXED_INSTALLED_PAYLOAD_AND_EXISTING_CLIENT_SELECTION_VERIFIED · **Affected:** Windows jpackage input and Beckenburg updater release eligibility

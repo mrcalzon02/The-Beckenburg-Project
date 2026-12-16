@@ -48,6 +48,12 @@ final class SitePlanLayout {
     private final List<Double> floors;
     private final List<VanStaging.Position> van;
     private final int vanPage;
+    /** All of this comes from immutable source geometry, not live case data. */
+    private record Extent(double minX,double minZ,double maxX,double maxZ){}
+    private record FloorGeometry(List<Area> areas,List<Area> labelOrder,Extent extent,String label){}
+    private final List<FloorGeometry> geometry;
+    private final List<List<Landmark>> floorLandmarks;
+    private final List<java.util.Set<String>> floorCodes;
 
     private SitePlanLayout(boolean surveyed,List<Area> areas,List<Double> floors,
                            List<VanStaging.Position> van,double dockY,HouseMap map){
@@ -57,6 +63,25 @@ final class SitePlanLayout {
             .thenComparing(Area::id)).toList();
         this.floors=List.copyOf(floors);this.van=List.copyOf(van);
         this.vanPage=nearest(dockY);
+        var indexed=new ArrayList<FloorGeometry>();
+        for(int page=0;page<this.floors.size();page++){
+            final int floor=page;
+            var owned=all.stream().filter(a->nearest(a.datum())==floor).toList();
+            var ordered=owned.stream().sorted(Comparator.comparingDouble(Area::area)).toList();
+            double minX=Double.POSITIVE_INFINITY,minZ=Double.POSITIVE_INFINITY;
+            double maxX=Double.NEGATIVE_INFINITY,maxZ=Double.NEGATIVE_INFINITY;
+            for(var a:owned){
+                minX=Math.min(minX,a.x0());minZ=Math.min(minZ,a.z0());
+                maxX=Math.max(maxX,a.x1());maxZ=Math.max(maxZ,a.z1());
+            }
+            if(page==vanPage)for(var v:this.van){
+                minX=Math.min(minX,v.x());minZ=Math.min(minZ,v.z());
+                maxX=Math.max(maxX,v.x());maxZ=Math.max(maxZ,v.z());
+            }
+            indexed.add(new FloorGeometry(owned,ordered,new Extent(minX,minZ,maxX,maxZ),
+                formatFloorLabel(this.floors.get(page))));
+        }
+        this.geometry=List.copyOf(indexed);
         var publicMounts=new ArrayList<Landmark>();
         for(var s:map.level().sockets()){
             String code=switch(s.type()){
@@ -80,6 +105,16 @@ final class SitePlanLayout {
         // Important public installations remain on top of numerous room switches.
         publicMounts.sort(Comparator.comparingInt(m->m.code().equals("S")?0:m.code().equals("R")?1:2));
         this.landmarks=List.copyOf(publicMounts);
+        var marks=new ArrayList<List<Landmark>>();
+        var codes=new ArrayList<java.util.Set<String>>();
+        for(int page=0;page<this.floors.size();page++){
+            final int floor=page;
+            var onFloor=landmarks.stream().filter(m->m.page()==floor).toList();
+            marks.add(onFloor);
+            codes.add(onFloor.stream().map(Landmark::code).collect(java.util.stream.Collectors.toUnmodifiableSet()));
+        }
+        this.floorLandmarks=List.copyOf(marks);
+        this.floorCodes=List.copyOf(codes);
         this.obstructions=new SitePlanObstructions(map);
     }
     static SitePlanLayout from(HouseMap map){
@@ -201,9 +236,9 @@ final class SitePlanLayout {
         }
         return distance<=DATUM_EPS?best:-1;
     }
-    List<Area> areas(int page){return all.stream().filter(a->nearest(a.datum())==page).toList();}
-    String floorLabel(int page){
-        double y=floors.get(page);
+    List<Area> areas(int page){return page>=0&&page<geometry.size()?geometry.get(page).areas():List.of();}
+    String floorLabel(int page){return geometry.get(page).label();}
+    private static String formatFloorLabel(double y){
         String number=String.format(Locale.ROOT,"%+.2f",y).replaceFirst("0+$","").replaceFirst("\\.$","");
         return Math.abs(y)<.08?"GROUND":(y<0?"LOWER ":"UPPER ")+number+" m";
     }
@@ -236,16 +271,9 @@ final class SitePlanLayout {
     }
     Projection fit(int page,Rectangle plot){
         if(plot.width<2||plot.height<2)return null;
-        double minX=Double.POSITIVE_INFINITY,minZ=Double.POSITIVE_INFINITY;
-        double maxX=Double.NEGATIVE_INFINITY,maxZ=Double.NEGATIVE_INFINITY;
-        for(var a:areas(page)){
-            minX=Math.min(minX,a.x0());minZ=Math.min(minZ,a.z0());
-            maxX=Math.max(maxX,a.x1());maxZ=Math.max(maxZ,a.z1());
-        }
-        if(page==vanPage)for(var p:van){
-            minX=Math.min(minX,p.x());minZ=Math.min(minZ,p.z());
-            maxX=Math.max(maxX,p.x());maxZ=Math.max(maxZ,p.z());
-        }
+        if(page<0||page>=geometry.size())return null;
+        var extent=geometry.get(page).extent();
+        double minX=extent.minX(),minZ=extent.minZ(),maxX=extent.maxX(),maxZ=extent.maxZ();
         if(!Double.isFinite(minX+minZ+maxX+maxZ))return null;
         double spanX=Math.max(1,maxX-minX),spanZ=Math.max(1,maxZ-minZ);
         double padding=Math.min(8,Math.min(plot.width,plot.height)*.08);
@@ -281,7 +309,7 @@ final class SitePlanLayout {
             // courtyard/background names only where they do not obscure them.
             var labels=new ArrayList<Rectangle>();
             g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));
-            for(var a:spaces.stream().sorted(Comparator.comparingDouble(Area::area)).toList()){
+            for(var a:geometry.get(page).labelOrder()){
                 Rectangle r=projection.bounds(a).intersection(projection.clip());
                 if(r.width<25||r.height<15)continue;
                 String title=fitLabel(g.getFontMetrics(),a.accessible()?a.label():"× "+a.label(),r.width-6);
@@ -335,13 +363,13 @@ final class SitePlanLayout {
     }
     List<Landmark> landmarks(){return landmarks;}
     void drawLandmarks(Graphics2D graphics,int page,Projection projection){
-        if(projection==null||landmarks.isEmpty())return;
+        if(projection==null||floorLandmarks.get(page).isEmpty())return;
         var g=(Graphics2D)graphics.create();
         try{
             g.clip(projection.clip());
             g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,10));
-            for(var m:landmarks){
-                if(m.page()!=page||!projection.visible(m.x(),m.z()))continue;
+            for(var m:floorLandmarks.get(page)){
+                if(!projection.visible(m.x(),m.z()))continue;
                 int x=projection.x(m.x()),z=projection.z(m.z());
                 g.setColor(new Color(15,24,30));g.fillRoundRect(x-6,z-6,13,13,4,4);
                 g.setColor(switch(m.code()){
@@ -356,13 +384,12 @@ final class SitePlanLayout {
         }finally{g.dispose();}
     }
     /** Always explain the entry symbol, including sites without authored sockets. */
-    void landmarkLegend(Graphics2D g,int x,int baseline,int width,int page,boolean handheld){
+    void landmarkLegend(Graphics2D g,int x,int baseline,int width,int page,String youLabel){
         if(width<35)return;
         g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,10));g.setColor(TEXT);
-        var codes=new java.util.HashSet<String>();
-        for(var m:landmarks)if(m.page()==page)codes.add(m.code());
+        var codes=floorCodes.get(page);
         var labels=new ArrayList<String>();
-        if(handheld)labels.add("● You");
+        if(youLabel!=null)labels.add(youLabel);
         labels.add("E entry");
         if(codes.contains("B"))labels.add("B breaker");
         if(codes.contains("G"))labels.add("G generator");
@@ -374,7 +401,7 @@ final class SitePlanLayout {
         String full=String.join("  ",labels);
         if(g.getFontMetrics().stringWidth(full)>width){
             labels.clear();
-            if(handheld)labels.add("● You");
+            if(youLabel!=null)labels.add(youLabel);
             labels.add("E entry");
             if(codes.contains("B")||codes.contains("G"))
                 labels.add((codes.contains("B")&&codes.contains("G")?"B/G":codes.contains("B")?"B":"G")+" power");

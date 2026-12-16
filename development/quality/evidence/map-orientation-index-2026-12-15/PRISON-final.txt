@@ -1,0 +1,18 @@
+projection_batch,PRISON,0,13393566,1046796,2048
+projection_batch,PRISON,1,6432841,1311335,2048
+projection_batch,PRISON,2,14329356,1295646,2048
+projection_batch,PRISON,3,9030100,1090467,2048
+projection_batch,PRISON,4,8146785,786318,2048
+projection_batch,PRISON,5,8048208,786307,2048
+projection_batch,PRISON,6,8586295,869141,2048
+projection_batch,PRISON,7,7603399,809458,2048
+projection_batch,PRISON,8,8179769,655424,2048
+projection_batch,PRISON,9,7618744,731462,2048
+projection_batch,PRISON,10,7872218,693496,2048
+projection_batch,PRISON,11,8335620,671306,2048
+projection_batch,PRISON,12,9683812,1024294,2048
+projection_batch,PRISON,13,7488629,646901,2048
+projection_batch,PRISON,14,9601849,689861,2048
+projection ns/call batch median old=3994.0 indexed=383.9; p95 batch old=6996.8 indexed=640.3
+Fixed obstruction pixels=4257
+PASS PRISON pages=[-3.0, 0.0, 3.4] measured=true areas=94 publicLandmarks=20 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720

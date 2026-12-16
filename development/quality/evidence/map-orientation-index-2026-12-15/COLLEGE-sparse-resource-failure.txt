@@ -1,0 +1,25 @@
+Exception in thread "main" java.lang.ExceptionInInitializerError
+	at org.beckenburg.CollegeNativeLevel.definition(CollegeNativeLevel.java:35)
+	at org.beckenburg.NativeMapReview.source(NativeMapReview.java:34)
+	at org.beckenburg.NativeMapReview.open(NativeMapReview.java:40)
+	at org.beckenburg.SitePlanLayoutTest.map(SitePlanLayoutTest.java:16)
+	at org.beckenburg.SitePlanLayoutTest.main(SitePlanLayoutTest.java:20)
+Caused by: java.io.UncheckedIOException: java.io.IOException: Missing surface finish floor_ceiling_2_1.png
+	at org.beckenburg.LevelSurfaceFinish$Finish.luminance(LevelSurfaceFinish.java:88)
+	at org.beckenburg.LevelSurfaceFinish.register(LevelSurfaceFinish.java:177)
+	at java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1228)
+	at org.beckenburg.LevelSurfaceFinish.material(LevelSurfaceFinish.java:172)
+	at org.beckenburg.LevelSurfaceFinish.applyFinish(LevelSurfaceFinish.java:235)
+	at org.beckenburg.LevelSurfaceFinish.apply(LevelSurfaceFinish.java:195)
+	at org.beckenburg.GlbProps.decode(GlbProps.java:604)
+	at org.beckenburg.GlbProps.decodeLevel(GlbProps.java:570)
+	at org.beckenburg.NativeInvestigationScene.read(NativeInvestigationScene.java:91)
+	at org.beckenburg.NativeInvestigationScene.read(NativeInvestigationScene.java:53)
+	at org.beckenburg.CollegeNativeLevel.decode(CollegeNativeLevel.java:118)
+	at org.beckenburg.CollegeNativeLevel.read(CollegeNativeLevel.java:76)
+	at org.beckenburg.CollegeNativeLevel$Packaged.load(CollegeNativeLevel.java:55)
+	at org.beckenburg.CollegeNativeLevel$Packaged.<clinit>(CollegeNativeLevel.java:49)
+	... 5 more
+Caused by: java.io.IOException: Missing surface finish floor_ceiling_2_1.png
+	at org.beckenburg.LevelSurfaceFinish$Finish.luminance(LevelSurfaceFinish.java:68)
+	... 18 more
