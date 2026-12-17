@@ -28,9 +28,16 @@ public final class AuthoredSitePhysics {
     private final String sha256;
     private final boolean[] steps,grates;
     private final boolean hasSteps;
+    // Explicit, source-bound coplanar slab joins. Only an actual float32-sized
+    // gap between two independently exported supporting solids is eligible.
+    private static final double MAX_FLAT_JOIN=.00001, JOIN_INSET=.000001;
+    record FlatXJoin(String west,String east){}
+    private record FloorJoin(int west,int east,double lo,double hi,double z0,double z1,double y){}
+    private final List<FloorJoin> floorJoins;
 
     private AuthoredSitePhysics(float[] xyz,byte[] flags,int[] owner,Part[] parts,List<Collider> blockers,String sha,Set<String> stairComponents,Set<String> grateComponents)throws IOException{
         this.xyz=xyz;this.flags=flags;this.owner=owner;this.parts=parts;this.blockers=List.copyOf(blockers);sha256=sha;
+        floorJoins=List.of();
         steps=new boolean[parts.length];var unresolved=new HashSet<>(stairComponents);
         for(int p=0;p<parts.length;p++)if(stairComponents.contains(parts[p].name())){
             if(!unresolved.remove(parts[p].name()))throw new IOException("Ambiguous authored stair component");
@@ -70,6 +77,52 @@ public final class AuthoredSitePhysics {
             for(int x=ax;x<=bx;x++)for(int z=az;z<=bz;z++)lists.computeIfAbsent(key(x,z),k->new ArrayList<>()).add(i);
         }
         var result=new HashMap<Long,int[]>();for(var e:lists.entrySet())result.put(e.getKey(),e.getValue().stream().mapToInt(Integer::intValue).toArray());bins=Map.copyOf(result);
+    }
+    private AuthoredSitePhysics(AuthoredSitePhysics base,List<FloorJoin> joins){
+        xyz=base.xyz;flags=base.flags;owner=base.owner;parts=base.parts;bins=base.bins;
+        blockers=base.blockers;sha256=base.sha256;steps=base.steps;grates=base.grates;hasSteps=base.hasSteps;
+        floorJoins=List.copyOf(joins);
+    }
+    private int uniquePart(String name)throws IOException{
+        int found=-1;
+        for(int i=0;i<parts.length;i++)if(parts[i].name().equals(name)){
+            if(found>=0)throw new IOException("Ambiguous floor join component "+name);found=i;
+        }
+        if(found<0)throw new IOException("Missing floor join component "+name);
+        return found;
+    }
+    /** Reconcile only explicitly identified, closed flat slabs at their common
+     * edge. No new support triangle, optical surface or body exception. */
+    AuthoredSitePhysics withFlatXJoins(List<FlatXJoin> declared)throws IOException{
+        var joins=new ArrayList<>(floorJoins);
+        if(declared.size()+floorJoins.size()>32||new HashSet<>(declared).size()!=declared.size())
+            throw new IOException("Invalid floor join declaration");
+        for(var spec:declared){
+            int west=uniquePart(spec.west()),east=uniquePart(spec.east());
+            var a=parts[west];var b=parts[east];var ab=a.bounds();var bb=b.bounds();
+            double lo=ab[3],hi=bb[0],z0=Math.max(ab[2],bb[2]),z1=Math.min(ab[5],bb[5]),y=ab[4];
+            if(west==east||!a.closed()||!b.closed()||steps[west]||steps[east]||grates[west]||grates[east]
+                ||hi<=lo||hi-lo>MAX_FLAT_JOIN||Math.abs(bb[4]-y)>MAX_FLAT_JOIN||z1-z0<.44
+                ||lo-ab[0]<JOIN_INSET||bb[3]-hi<JOIN_INSET)
+                throw new IOException("Not a coplanar quantization join "+spec);
+            var join=new FloorJoin(west,east,lo,hi,z0,z1,y);
+            if(joins.contains(join)||joinedSupport(join,(z0+z1)/2,y,MAX_FLAT_JOIN)==null)
+                throw new IOException("Cannot corroborate actual facing supports "+spec);
+            joins.add(join);
+        }
+        return new AuthoredSitePhysics(this,joins);
+    }
+    private Support joinedSupport(FloorJoin join,double z,double previousY,double maxDelta){
+        // Independent exact queries just *inside* each real slab. Requiring
+        // both named supports at this Z prevents extending a free floor edge,
+        // filling genuine openings, or applying a global contact tolerance.
+        var a=supportExact(join.lo()-JOIN_INSET,z,previousY,maxDelta);
+        var b=supportExact(join.hi()+JOIN_INSET,z,previousY,maxDelta);
+        if(a==null||b==null||owner[a.triangle()]!=join.west()||owner[b.triangle()]!=join.east()
+            ||a.grade()>MAX_FLAT_JOIN||b.grade()>MAX_FLAT_JOIN
+            ||Math.abs(a.y()-join.y())>MAX_FLAT_JOIN||Math.abs(b.y()-join.y())>MAX_FLAT_JOIN)
+            return null;
+        return a.y()>=b.y()?a:b;
     }
     /** Use the exact fitted leaf triangles as non-supporting physical and optical surfaces. */
     static AuthoredSitePhysics meshObstacles(String partName,GlbProps.Model model)throws IOException{
@@ -182,6 +235,17 @@ public final class AuthoredSitePhysics {
 
     /** Highest intended walking triangle close to previous feet Y; never a fake flat pad. */
     public Support support(double x,double z,double previousY,double maxDelta){
+        Support best=supportExact(x,z,previousY,maxDelta);
+        if(floorJoins.isEmpty()||!Double.isFinite(x)||!Double.isFinite(z)
+            ||!Double.isFinite(previousY)||!Double.isFinite(maxDelta)||maxDelta<0||maxDelta>4)return best;
+        for(var join:floorJoins)if(x>=join.lo()&&x<=join.hi()&&z>=join.z0()&&z<=join.z1()
+            &&Math.abs(previousY-join.y())<=maxDelta+MAX_FLAT_JOIN){
+            var joined=joinedSupport(join,z,previousY,maxDelta);
+            if(joined!=null&&(best==null||joined.y()>best.y()))best=joined;
+        }
+        return best;
+    }
+    private Support supportExact(double x,double z,double previousY,double maxDelta){
         if(!finite(x,z,previousY,maxDelta)||maxDelta<0||maxDelta>4||Math.abs(x)>=256||Math.abs(z)>=256)return null;
         int[] list=bins.get(key(cell(x),cell(z)));if(list==null)return null;Support best=null;
         for(int i:list){

@@ -91,6 +91,14 @@ record NativeInvestigationScene(AuthoredSitePhysics physics, GlbProps.Model mode
         return new NativeInvestigationScene(physics,GlbProps.decodeLevel(bytes),spaces,doors,revision);
     }
 
+    NativeInvestigationScene withFlatXJoins(List<AuthoredSitePhysics.FlatXJoin> joins)throws IOException{
+        var joined=physics.withFlatXJoins(joins);
+        // Include the numerical support contract in the named network revision;
+        // collision_sha256 continues to identify the untouched HCS2 source bytes.
+        String manifest=revision+"|native-flat-join-v1|"+joins;
+        return new NativeInvestigationScene(joined,model,spaces,doors,digest(manifest.getBytes(StandardCharsets.UTF_8)));
+    }
+
     NativeInvestigationScene withSlidingDoor(NativeInvestigationDoor.Spec frame,InputStream source,double travel)
             throws IOException {
         var gate=frame.portal();

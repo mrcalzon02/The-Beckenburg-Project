@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "id_reconciliation": {
     "date": "2026-11-26",
     "record": "DEFECT_ID_RECONCILIATION_2026-11-26.md",
@@ -709,12 +709,12 @@
     {
       "id": "DEV-808",
       "title": "Hunter help panel overflowed after new map controls were added",
-      "status": "CORRECTION_IMPLEMENTED_PENDING_WINDOWS_REVIEW",
+      "status": "CORRECTION_WINDOWS_HEADLESS_VERIFIED_HEADED_HELP_PENDING",
       "affected": "All hunter cases using the shared LAN/solo panel",
       "symptom": "The panel background was fixed at 210 px while nine hints were drawn from y+55 in 25 px increments; the last baseline was at y+255. Long hints could also extend outside a narrow panel.",
       "cause": "Fixed panel height and unwrapped hints did not scale with its contents.",
       "action": "Resolve a wrapped font and content-sized centered panel from actual viewport/font metrics. Preserve every instruction.",
-      "evidence": "Source comparison at f3d9cb7a; regression in SitePlanLayoutTest checks all instructions, row widths, last baseline and complete panel containment at 320x240, 640x400 and 1280x720. Exact Windows rerun required.",
+      "evidence": "Source comparison at f3d9cb7a; regression in SitePlanLayoutTest checks all instructions, row widths, last baseline and complete panel containment at 320x240, 640x400 and 1280x720. Exact Windows rerun required. Exact-source Windows map-layout CI 49711436582 passed; actual installed help-panel replay remains outstanding.",
       "older_maps": "Shared presentation fix only; verify real help panel at supported game resolutions across installed solo and LAN."
     },
     {
@@ -731,13 +731,24 @@
     {
       "id": "DEV-810",
       "title": "Headed map diagnostic could capture an off-screen window",
-      "status": "CORRECTION_IMPLEMENTED_PENDING_WINDOWS_CAPTURE",
+      "status": "CORRECTED_HEADED_WINDOWS_CAPTURE_VERIFIED",
       "affected": "Site-plan diagnostic on small Windows desktops",
       "symptom": "Prior exact-source map artifact 15564957339 includes PRISON-handheld-zoom.png where the right-side panel is cut off at the available screen edge.",
       "cause": "The JFrame was set to 1120x740 regardless of desktop work area, then Robot captured its full requested bounds.",
       "action": "Constrain the requested frame to the desktop work area and assert full bounds containment before Robot capture.",
-      "evidence": "Prior artifact SHA256 de62b8e46c9c23e862553aa585cd8ac7bad0d6f7af6183452c3b34e960b616b6; manually inspected PRISON-handheld-zoom.png. New exact-source desktop review must confirm the full panel is visible.",
+      "evidence": "Prior artifact SHA256 de62b8e46c9c23e862553aa585cd8ac7bad0d6f7af6183452c3b34e960b616b6; manually inspected PRISON-handheld-zoom.png. New exact-source desktop review must confirm the full panel is visible. Exact-source Windows run 49711436582, artifact 16960895738, SHA256 099faae33b841f38affbfb8d5273d42c1393de700c4a78b063b2e3bf19b65d29: all five headed site sets passed; actual Prison zoom and van PNGs inspected. See development/quality/evidence/prison-gallery-precision-2026-12-16/.",
       "older_maps": "Re-capture all five headed sites with the fitted window; retain the earlier artifact as evidence, never use clipped screenshot as full visual acceptance."
+    },
+    {
+      "id": "DEV-811",
+      "title": "Prison west upper gallery rejected movement at coplanar exported slab seams",
+      "status": "CORRECTED_LOCAL_NATIVE_BIDIRECTIONAL_REVIEW_WINDOWS_PENDING",
+      "affected": "Native Prison west upper landing and gallery, standing and crouching",
+      "symptom": "Actual swept-body movement from the west stair reaches the upper landing but rejects the diagonal route at x=17.1, z=55.2 with no support. East route traverses normally.",
+      "cause": "Four adjacent flat-slab edges differ by approximately 1.91 micrometres after independent float32 export. The western seam falls between real support triangles.",
+      "action": "Attach four source-digest-bound, explicitly named flat-slab joins, corroborated by support triangles from both adjoining slabs. No global tolerance, new collision triangles, geometry change or actual stair opening infill. Include the contract in the native revision.",
+      "evidence": "development/quality/evidence/prison-gallery-precision-2026-12-16/ — original and corrected route receipts, eight exact negative/positive support controls, both body heights, both directions, real aperture and body/optical equality. Local sparse native compile/review only; normal packaged solo and TCP Windows CI pending.",
+      "older_maps": "Do not apply a generic floor expansion. Audit existing sites using authored routes and exact export identities; require two real adjoining flat supports and positive/negative controls before explicitly fixing a rounding seam."
     },
     {
       "id": "DEV-807",

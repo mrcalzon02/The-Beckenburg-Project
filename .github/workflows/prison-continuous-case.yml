@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'src/main/java/org/beckenburg/PrisonNativeLevel.java'
+      - 'src/main/java/org/beckenburg/AuthoredSitePhysics.java'
+      - 'src/main/java/org/beckenburg/NativeInvestigationScene.java'
       - 'src/main/java/org/beckenburg/SiteStories.java'
       - 'src/main/java/org/beckenburg/SiteCaseFiles.java'
       - 'src/test/map-cases/PrisonContinuousReview.java'

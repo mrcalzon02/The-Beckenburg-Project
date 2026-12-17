@@ -113,6 +113,16 @@ final class PrisonNativeLevel {
         var stairParts=records.stream().filter(r->r[0].equals("TREAD")).map(r->r[1])
             .collect(java.util.stream.Collectors.toSet());
         var scene=NativeInvestigationScene.read(model,source[2],collision,source[4],stairParts,spaces,specs);
+        // The exact current west upper stair export contains a 1.91 µm float32
+        // separation on either side of the center slabs at the two landings.
+        // Preserve the authored slab/void geometry and historical source loads.
+        if(scene.physics().sha256().equals("c0b786825f6d999ec7aaacd57777daf3883e9d63e209d61b1d5d61d6cab5840b")){
+            scene=scene.withFlatXJoins(List.of(
+                new AuthoredSitePhysics.FlatXJoin("164:Floor a-upper-stair","167:Floor a-upper-stair.003"),
+                new AuthoredSitePhysics.FlatXJoin("167:Floor a-upper-stair.003","169:Floor a-upper-stair.005"),
+                new AuthoredSitePhysics.FlatXJoin("166:Floor a-upper-stair.002","168:Floor a-upper-stair.004"),
+                new AuthoredSitePhysics.FlatXJoin("168:Floor a-upper-stair.004","171:Floor a-upper-stair.007")));
+        }
         for(var gate:gates){
             var gateRows=gate.rows();
             if(gateRows.size()!=3||gate.panel()==null)

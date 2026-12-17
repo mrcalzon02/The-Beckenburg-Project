@@ -1,0 +1,6 @@
+named_revision	a013a49b8cecc06cbf7b0d5596f7695835b3be88ef84a6125ad5f62e319698f5-500b0c0ea235ba61
+collision_sha256	c0b786825f6d999ec7aaacd57777daf3883e9d63e209d61b1d5d61d6cab5840b
+normal_solo	SKIPPED explicit sparse geometry-only run
+flat_join_precision	PASS 8 exact formerly unsupported points; adjacent surfaces unchanged; genuine stair aperture and body/optical collision preserved
+west_upper_gallery	PASS Measured stair and upper gallery route, both directions and both body heights
+east_upper_gallery	PASS Measured stair and upper gallery route, both directions and both body heights

@@ -1,0 +1,568 @@
+===== ASYLUM.txt =====
+projection_batch,ASYLUM,0,7029000,249301,2048
+projection_batch,ASYLUM,1,7578099,334900,2048
+projection_batch,ASYLUM,2,7541201,543899,2048
+projection_batch,ASYLUM,3,7879800,373099,2048
+projection_batch,ASYLUM,4,7895100,378100,2048
+projection_batch,ASYLUM,5,8043901,398000,2048
+projection_batch,ASYLUM,6,7887201,907900,2048
+projection_batch,ASYLUM,7,10838100,332900,2048
+projection_batch,ASYLUM,8,10828100,203200,2048
+projection_batch,ASYLUM,9,13429800,242699,2048
+projection_batch,ASYLUM,10,12017600,121800,2048
+projection_batch,ASYLUM,11,12049500,199101,2048
+projection_batch,ASYLUM,12,10395601,128600,2048
+projection_batch,ASYLUM,13,19270800,207501,2048
+projection_batch,ASYLUM,14,10582600,69800,2048
+projection ns/call batch median old=5076.0 indexed=121.7; p95 batch old=9409.6 indexed=443.3
+Fixed obstruction pixels=3965
+PASS ASYLUM pages=[-3.0, 0.0, 3.4] measured=true areas=67 publicLandmarks=16 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== BLACKWATER.txt =====
+projection_batch,BLACKWATER,0,6973600,536100,2048
+projection_batch,BLACKWATER,1,7470700,577100,2048
+projection_batch,BLACKWATER,2,7339200,517700,2048
+projection_batch,BLACKWATER,3,6926500,497400,2048
+projection_batch,BLACKWATER,4,6752800,1084801,2048
+projection_batch,BLACKWATER,5,5447200,425100,2048
+projection_batch,BLACKWATER,6,13151000,404200,2048
+projection_batch,BLACKWATER,7,4613601,725899,2048
+projection_batch,BLACKWATER,8,4360300,219700,2048
+projection_batch,BLACKWATER,9,3944800,245600,2048
+projection_batch,BLACKWATER,10,4013800,175101,2048
+projection_batch,BLACKWATER,11,4513200,325900,2048
+projection_batch,BLACKWATER,12,3814501,127400,2048
+projection_batch,BLACKWATER,13,2859701,177800,2048
+projection_batch,BLACKWATER,14,2561499,130300,2048
+projection ns/call batch median old=2252.7 indexed=197.4; p95 batch old=6421.4 indexed=529.7
+Fixed obstruction pixels=7326
+PASS BLACKWATER pages=[-10.0, -6.0, 0.0] measured=true areas=20 publicLandmarks=7 cameraPage=2 sensorPage=2 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== CEMETERY.txt =====
+projection_batch,CEMETERY,0,4404700,504100,2048
+projection_batch,CEMETERY,1,4576700,581800,2048
+projection_batch,CEMETERY,2,4602100,486900,2048
+projection_batch,CEMETERY,3,4312100,546800,2048
+projection_batch,CEMETERY,4,4553200,468100,2048
+projection_batch,CEMETERY,5,4399900,524100,2048
+projection_batch,CEMETERY,6,4362400,538800,2048
+projection_batch,CEMETERY,7,2974700,550100,2048
+projection_batch,CEMETERY,8,2379500,258700,2048
+projection_batch,CEMETERY,9,1484900,446100,2048
+projection_batch,CEMETERY,10,1641600,179200,2048
+projection_batch,CEMETERY,11,1455900,292400,2048
+projection_batch,CEMETERY,12,1475100,166700,2048
+projection_batch,CEMETERY,13,1410800,286600,2048
+projection_batch,CEMETERY,14,1530300,167100,2048
+projection ns/call batch median old=1452.5 indexed=228.6; p95 batch old=2247.1 indexed=284.1
+Fixed obstruction pixels=15918
+PASS CEMETERY pages=[-3.0, 0.0, 0.2] measured=true areas=18 publicLandmarks=12 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== CINDER.txt =====
+projection_batch,CINDER,0,5703700,301500,2048
+projection_batch,CINDER,1,8758900,545600,2048
+projection_batch,CINDER,2,6133400,285500,2048
+projection_batch,CINDER,3,5945600,383000,2048
+projection_batch,CINDER,4,6022000,284600,2048
+projection_batch,CINDER,5,10698200,505000,2048
+projection_batch,CINDER,6,8970500,405000,2048
+projection_batch,CINDER,7,8813600,424700,2048
+projection_batch,CINDER,8,8743600,228400,2048
+projection_batch,CINDER,9,8260400,254100,2048
+projection_batch,CINDER,10,5454900,143000,2048
+projection_batch,CINDER,11,3216500,217700,2048
+projection_batch,CINDER,12,3229100,132200,2048
+projection_batch,CINDER,13,2360200,204300,2048
+projection_batch,CINDER,14,2507600,135600,2048
+projection ns/call batch median old=2940.4 indexed=139.0; p95 batch old=5223.7 indexed=266.4
+Fixed obstruction pixels=7766
+PASS CINDER pages=[-8.0, -4.0, 0.0] measured=true areas=25 publicLandmarks=17 cameraPage=2 sensorPage=2 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== COLLEGE-desktop.txt =====
+projection_batch,COLLEGE,0,15198000,469700,2048
+projection_batch,COLLEGE,1,12008200,376600,2048
+projection_batch,COLLEGE,2,9868900,407900,2048
+projection_batch,COLLEGE,3,9759300,536700,2048
+projection_batch,COLLEGE,4,6032100,302400,2048
+projection_batch,COLLEGE,5,10380500,423900,2048
+projection_batch,COLLEGE,6,6532800,378400,2048
+projection_batch,COLLEGE,7,8990000,547600,2048
+projection_batch,COLLEGE,8,7382300,205300,2048
+projection_batch,COLLEGE,9,6856700,448000,2048
+projection_batch,COLLEGE,10,8718600,225300,2048
+projection_batch,COLLEGE,11,8560800,272800,2048
+projection_batch,COLLEGE,12,8605000,224400,2048
+projection_batch,COLLEGE,13,10367200,243200,2048
+projection_batch,COLLEGE,14,9071600,205800,2048
+projection ns/call batch median old=4389.6 indexed=183.9; p95 batch old=7420.9 indexed=267.4
+Fixed obstruction pixels=3675
+PASS COLLEGE pages=[-3.0, 0.0, 3.6] measured=true areas=81 publicLandmarks=17 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+Captured actual desktop production overlay build\site-plan\COLLEGE-handheld.png
+Captured actual desktop production overlay build\site-plan\COLLEGE-van.png
+Captured actual desktop production overlay build\site-plan\COLLEGE-handheld-zoom.png
+Captured actual desktop production overlay build\site-plan\COLLEGE-van-zoom.png
+Captured actual desktop production overlay build\site-plan\COLLEGE-alternate-floor.png
+Captured actual desktop production overlay build\site-plan\COLLEGE-lower-floor.png
+
+===== COLLEGE.txt =====
+projection_batch,COLLEGE,0,4627700,238600,2048
+projection_batch,COLLEGE,1,7713600,283600,2048
+projection_batch,COLLEGE,2,8596100,349800,2048
+projection_batch,COLLEGE,3,8262900,389500,2048
+projection_batch,COLLEGE,4,5814300,272401,2048
+projection_batch,COLLEGE,5,4977800,321900,2048
+projection_batch,COLLEGE,6,4868500,346999,2048
+projection_batch,COLLEGE,7,9580100,376501,2048
+projection_batch,COLLEGE,8,8422400,198399,2048
+projection_batch,COLLEGE,9,6539401,169199,2048
+projection_batch,COLLEGE,10,6587400,181600,2048
+projection_batch,COLLEGE,11,7464600,174200,2048
+projection_batch,COLLEGE,12,6165800,182400,2048
+projection_batch,COLLEGE,13,5270101,185800,2048
+projection_batch,COLLEGE,14,7882000,103000,2048
+projection ns/call batch median old=3216.5 indexed=116.5; p95 batch old=4677.8 indexed=190.2
+Fixed obstruction pixels=3675
+PASS COLLEGE pages=[-3.0, 0.0, 3.6] measured=true areas=81 publicLandmarks=17 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== ELARA.txt =====
+projection_batch,ELARA,0,5414800,273700,2048
+projection_batch,ELARA,1,3824300,338500,2048
+projection_batch,ELARA,2,3627200,264600,2048
+projection_batch,ELARA,3,3649600,324900,2048
+projection_batch,ELARA,4,3645500,278200,2048
+projection_batch,ELARA,5,3516500,476600,2048
+projection_batch,ELARA,6,3691100,361600,2048
+projection_batch,ELARA,7,3063200,699700,2048
+projection_batch,ELARA,8,3010200,258500,2048
+projection_batch,ELARA,9,3050800,300600,2048
+projection_batch,ELARA,10,2953100,238300,2048
+projection_batch,ELARA,11,2811600,320900,2048
+projection_batch,ELARA,12,2821600,230800,2048
+projection_batch,ELARA,13,2638900,299200,2048
+projection_batch,ELARA,14,2782000,249300,2048
+projection ns/call batch median old=1495.7 indexed=146.1; p95 batch old=2643.9 indexed=341.7
+Fixed obstruction pixels=5239
+PASS ELARA pages=[-3.0, 0.0, 3.0, 6.0] measured=true areas=31 publicLandmarks=14 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== GALLOWS.txt =====
+projection_batch,GALLOWS,0,4613000,305900,2048
+projection_batch,GALLOWS,1,6601600,538000,2048
+projection_batch,GALLOWS,2,5557200,283400,2048
+projection_batch,GALLOWS,3,6444200,694400,2048
+projection_batch,GALLOWS,4,5709900,438600,2048
+projection_batch,GALLOWS,5,6183500,436700,2048
+projection_batch,GALLOWS,6,5796200,419500,2048
+projection_batch,GALLOWS,7,4858700,485300,2048
+projection_batch,GALLOWS,8,5991200,295700,2048
+projection_batch,GALLOWS,9,5972400,346900,2048
+projection_batch,GALLOWS,10,6243400,253800,2048
+projection_batch,GALLOWS,11,5836100,336300,2048
+projection_batch,GALLOWS,12,24429800,132000,2048
+projection_batch,GALLOWS,13,8897200,245200,2048
+projection_batch,GALLOWS,14,8294800,130000,2048
+projection ns/call batch median old=2925.4 indexed=164.2; p95 batch old=11928.6 indexed=339.1
+Fixed obstruction pixels=851
+PASS GALLOWS pages=[-3.0, 0.0] measured=true areas=24 publicLandmarks=11 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== GREYWATER-desktop.txt =====
+projection_batch,GREYWATER,0,3343700,283400,2048
+projection_batch,GREYWATER,1,5163500,476500,2048
+projection_batch,GREYWATER,2,5103200,549000,2048
+projection_batch,GREYWATER,3,3405400,453600,2048
+projection_batch,GREYWATER,4,5067600,441000,2048
+projection_batch,GREYWATER,5,4511500,594100,2048
+projection_batch,GREYWATER,6,4966200,524600,2048
+projection_batch,GREYWATER,7,4529700,430700,2048
+projection_batch,GREYWATER,8,4887000,273700,2048
+projection_batch,GREYWATER,9,4804200,351700,2048
+projection_batch,GREYWATER,10,4835200,276900,2048
+projection_batch,GREYWATER,11,20394700,328100,2048
+projection_batch,GREYWATER,12,2856100,194100,2048
+projection_batch,GREYWATER,13,1243700,165000,2048
+projection_batch,GREYWATER,14,1932000,230500,2048
+projection ns/call batch median old=2345.8 indexed=171.7; p95 batch old=9958.3 indexed=290.1
+Fixed obstruction pixels=2765
+PASS GREYWATER pages=[0.0, 3.0] measured=true areas=16 publicLandmarks=14 cameraPage=0 sensorPage=0 both production overlays clipped at 320x240, 640x400, 1280x720
+Captured actual desktop production overlay build\site-plan\GREYWATER-handheld.png
+Captured actual desktop production overlay build\site-plan\GREYWATER-van.png
+Captured actual desktop production overlay build\site-plan\GREYWATER-handheld-zoom.png
+Captured actual desktop production overlay build\site-plan\GREYWATER-van-zoom.png
+Captured actual desktop production overlay build\site-plan\GREYWATER-alternate-floor.png
+
+===== GREYWATER.txt =====
+projection_batch,GREYWATER,0,7883099,642200,2048
+projection_batch,GREYWATER,1,9426799,438399,2048
+projection_batch,GREYWATER,2,7649300,434899,2048
+projection_batch,GREYWATER,3,7873200,553699,2048
+projection_batch,GREYWATER,4,8149000,432500,2048
+projection_batch,GREYWATER,5,6345500,412600,2048
+projection_batch,GREYWATER,6,4776100,424699,2048
+projection_batch,GREYWATER,7,4367901,365000,2048
+projection_batch,GREYWATER,8,4329800,249800,2048
+projection_batch,GREYWATER,9,4674501,252899,2048
+projection_batch,GREYWATER,10,4209300,221099,2048
+projection_batch,GREYWATER,11,20209801,266801,2048
+projection_batch,GREYWATER,12,3024201,174300,2048
+projection_batch,GREYWATER,13,3548800,176300,2048
+projection_batch,GREYWATER,14,3981700,187300,2048
+projection ns/call batch median old=2332.1 indexed=178.2; p95 batch old=9868.1 indexed=313.6
+Fixed obstruction pixels=2765
+PASS GREYWATER pages=[0.0, 3.0] measured=true areas=16 publicLandmarks=14 cameraPage=0 sensorPage=0 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== HOUSE-desktop.txt =====
+projection_batch,HOUSE,0,2823000,239600,2048
+projection_batch,HOUSE,1,3616000,1029800,2048
+projection_batch,HOUSE,2,3511800,393800,2048
+projection_batch,HOUSE,3,2676000,230400,2048
+projection_batch,HOUSE,4,2997700,260000,2048
+projection_batch,HOUSE,5,3080300,299000,2048
+projection_batch,HOUSE,6,2676500,208900,2048
+projection_batch,HOUSE,7,2016000,315700,2048
+projection_batch,HOUSE,8,1442200,69400,2048
+projection_batch,HOUSE,9,980500,62400,2048
+projection_batch,HOUSE,10,967600,56600,2048
+projection_batch,HOUSE,11,912400,70300,2048
+projection_batch,HOUSE,12,1179400,65100,2048
+projection_batch,HOUSE,13,888100,63000,2048
+projection_batch,HOUSE,14,1054200,57600,2048
+projection ns/call batch median old=984.4 indexed=102.0; p95 batch old=1765.6 indexed=502.8
+Fixed obstruction pixels=10256
+PASS HOUSE pages=[-2.4, 0.0, 2.8] measured=false areas=12 publicLandmarks=15 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+Captured actual desktop production overlay build\site-plan\HOUSE-handheld.png
+Captured actual desktop production overlay build\site-plan\HOUSE-van.png
+Captured actual desktop production overlay build\site-plan\HOUSE-handheld-zoom.png
+Captured actual desktop production overlay build\site-plan\HOUSE-van-zoom.png
+Captured actual desktop production overlay build\site-plan\HOUSE-alternate-floor.png
+Captured actual desktop production overlay build\site-plan\HOUSE-lower-floor.png
+
+===== HOUSE.txt =====
+projection_batch,HOUSE,0,2272499,225500,2048
+projection_batch,HOUSE,1,3825400,361699,2048
+projection_batch,HOUSE,2,4055599,436200,2048
+projection_batch,HOUSE,3,3606600,363000,2048
+projection_batch,HOUSE,4,3445500,324200,2048
+projection_batch,HOUSE,5,3408300,392800,2048
+projection_batch,HOUSE,6,3336200,279200,2048
+projection_batch,HOUSE,7,3653501,472999,2048
+projection_batch,HOUSE,8,3810600,217799,2048
+projection_batch,HOUSE,9,3598600,251899,2048
+projection_batch,HOUSE,10,3100400,176399,2048
+projection_batch,HOUSE,11,3340700,158101,2048
+projection_batch,HOUSE,12,3299700,180500,2048
+projection_batch,HOUSE,13,1889200,216799,2048
+projection_batch,HOUSE,14,1828099,179799,2048
+projection ns/call batch median old=1664.2 indexed=123.0; p95 batch old=1980.3 indexed=231.0
+Fixed obstruction pixels=10256
+PASS HOUSE pages=[-2.4, 0.0, 2.8] measured=false areas=12 publicLandmarks=15 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== LOOKOUT.txt =====
+projection_batch,LOOKOUT,0,10660100,307900,2048
+projection_batch,LOOKOUT,1,13897700,459900,2048
+projection_batch,LOOKOUT,2,14166300,429700,2048
+projection_batch,LOOKOUT,3,14248900,676200,2048
+projection_batch,LOOKOUT,4,14178700,441500,2048
+projection_batch,LOOKOUT,5,14275400,632800,2048
+projection_batch,LOOKOUT,6,14345100,431500,2048
+projection_batch,LOOKOUT,7,13984300,315600,2048
+projection_batch,LOOKOUT,8,13731200,281300,2048
+projection_batch,LOOKOUT,9,14029100,261600,2048
+projection_batch,LOOKOUT,10,13667900,230400,2048
+projection_batch,LOOKOUT,11,13951800,325500,2048
+projection_batch,LOOKOUT,12,13658000,247000,2048
+projection_batch,LOOKOUT,13,8332900,293300,2048
+projection_batch,LOOKOUT,14,5643200,223200,2048
+projection ns/call batch median old=6812.4 indexed=154.1; p95 batch old=7004.4 indexed=330.2
+Fixed obstruction pixels=2557
+PASS LOOKOUT pages=[0.0, 3.0, 5.65, 6.0, 10.5, 12.75, 14.0, 15.0] measured=true areas=25 publicLandmarks=8 cameraPage=0 sensorPage=0 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== MINE.txt =====
+projection_batch,MINE,0,3306300,249800,2048
+projection_batch,MINE,1,4121600,310300,2048
+projection_batch,MINE,2,4187200,381200,2048
+projection_batch,MINE,3,4294700,385800,2048
+projection_batch,MINE,4,3967600,409200,2048
+projection_batch,MINE,5,2559500,457700,2048
+projection_batch,MINE,6,2718200,478900,2048
+projection_batch,MINE,7,3649700,496400,2048
+projection_batch,MINE,8,3726800,239000,2048
+projection_batch,MINE,9,3689700,225100,2048
+projection_batch,MINE,10,3349100,197700,2048
+projection_batch,MINE,11,10362200,397100,2048
+projection_batch,MINE,12,3536400,203600,2048
+projection_batch,MINE,13,3590200,212600,2048
+projection_batch,MINE,14,3703600,184700,2048
+projection ns/call batch median old=1801.6 indexed=151.5; p95 batch old=5059.7 indexed=242.4
+Fixed obstruction pixels=22043
+PASS MINE pages=[-11.12, -10.0, -6.0, 0.0] measured=true areas=19 publicLandmarks=17 cameraPage=3 sensorPage=3 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== MONASTERY.txt =====
+projection_batch,MONASTERY,0,4768900,450600,2048
+projection_batch,MONASTERY,1,4646000,414200,2048
+projection_batch,MONASTERY,2,4786000,298600,2048
+projection_batch,MONASTERY,3,3595500,510100,2048
+projection_batch,MONASTERY,4,3477100,328000,2048
+projection_batch,MONASTERY,5,2729800,418300,2048
+projection_batch,MONASTERY,6,2652200,429800,2048
+projection_batch,MONASTERY,7,2886300,668600,2048
+projection_batch,MONASTERY,8,2441000,213100,2048
+projection_batch,MONASTERY,9,2028200,201400,2048
+projection_batch,MONASTERY,10,1567800,153800,2048
+projection_batch,MONASTERY,11,1394800,205000,2048
+projection_batch,MONASTERY,12,2026800,152900,2048
+projection_batch,MONASTERY,13,2173100,291500,2048
+projection_batch,MONASTERY,14,1954000,164500,2048
+projection ns/call batch median old=1295.0 indexed=145.8; p95 batch old=2336.9 indexed=326.5
+Fixed obstruction pixels=5273
+PASS MONASTERY pages=[-3.0, 0.0, 6.0] measured=true areas=17 publicLandmarks=17 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== MORROW.txt =====
+projection_batch,MORROW,0,4293000,364000,2048
+projection_batch,MORROW,1,6325500,446800,2048
+projection_batch,MORROW,2,5133800,393900,2048
+projection_batch,MORROW,3,4813600,435000,2048
+projection_batch,MORROW,4,3599900,282500,2048
+projection_batch,MORROW,5,5220000,435800,2048
+projection_batch,MORROW,6,5478600,431100,2048
+projection_batch,MORROW,7,3783900,570600,2048
+projection_batch,MORROW,8,3017700,163700,2048
+projection_batch,MORROW,9,3997100,258500,2048
+projection_batch,MORROW,10,4939900,245900,2048
+projection_batch,MORROW,11,4842600,313900,2048
+projection_batch,MORROW,12,4913900,468600,2048
+projection_batch,MORROW,13,4845500,406200,2048
+projection_batch,MORROW,14,4803200,235000,2048
+projection ns/call batch median old=2364.6 indexed=192.3; p95 batch old=3088.6 indexed=278.6
+Fixed obstruction pixels=32799
+PASS MORROW pages=[0.0, 3.2, 3.6, 7.2, 10.8, 14.4, 18.0] measured=true areas=26 publicLandmarks=17 cameraPage=0 sensorPage=0 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== MORTUARY.txt =====
+projection_batch,MORTUARY,0,3416200,322400,2048
+projection_batch,MORTUARY,1,4456200,365800,2048
+projection_batch,MORTUARY,2,4641200,395000,2048
+projection_batch,MORTUARY,3,4845500,436600,2048
+projection_batch,MORTUARY,4,3032700,255300,2048
+projection_batch,MORTUARY,5,4292100,442900,2048
+projection_batch,MORTUARY,6,3124900,385500,2048
+projection_batch,MORTUARY,7,2990200,429400,2048
+projection_batch,MORTUARY,8,2754900,138700,2048
+projection_batch,MORTUARY,9,3581100,191900,2048
+projection_batch,MORTUARY,10,4719800,171600,2048
+projection_batch,MORTUARY,11,3423900,163600,2048
+projection_batch,MORTUARY,12,4629000,194200,2048
+projection_batch,MORTUARY,13,4366100,281500,2048
+projection_batch,MORTUARY,14,4497400,207000,2048
+projection ns/call batch median old=2095.8 indexed=137.5; p95 batch old=2366.0 indexed=216.3
+Fixed obstruction pixels=16486
+PASS MORTUARY pages=[-3.0, 0.0, 0.2] measured=true areas=26 publicLandmarks=16 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== MOURNING_MARSH.txt =====
+projection_batch,MOURNING_MARSH,0,6126200,328700,2048
+projection_batch,MOURNING_MARSH,1,8131300,505100,2048
+projection_batch,MOURNING_MARSH,2,7714800,515500,2048
+projection_batch,MOURNING_MARSH,3,5754200,485300,2048
+projection_batch,MOURNING_MARSH,4,5273100,477800,2048
+projection_batch,MOURNING_MARSH,5,5225500,458500,2048
+projection_batch,MOURNING_MARSH,6,4609400,2464800,2048
+projection_batch,MOURNING_MARSH,7,5156300,227900,2048
+projection_batch,MOURNING_MARSH,8,5051500,258300,2048
+projection_batch,MOURNING_MARSH,9,4278000,263000,2048
+projection_batch,MOURNING_MARSH,10,2795300,181800,2048
+projection_batch,MOURNING_MARSH,11,4192700,370500,2048
+projection_batch,MOURNING_MARSH,12,3601600,187800,2048
+projection_batch,MOURNING_MARSH,13,2728700,331800,2048
+projection_batch,MOURNING_MARSH,14,3093800,260900,2048
+projection ns/call batch median old=2466.6 indexed=162.0; p95 batch old=3970.4 indexed=1203.5
+Fixed obstruction pixels=1065
+PASS MOURNING_MARSH pages=[0.0, 1.2] measured=true areas=15 publicLandmarks=11 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== NORTHWATCH.txt =====
+projection_batch,NORTHWATCH,0,5758600,238900,2048
+projection_batch,NORTHWATCH,1,18041600,341800,2048
+projection_batch,NORTHWATCH,2,8031800,394600,2048
+projection_batch,NORTHWATCH,3,5358000,397200,2048
+projection_batch,NORTHWATCH,4,4849100,380800,2048
+projection_batch,NORTHWATCH,5,3146000,391600,2048
+projection_batch,NORTHWATCH,6,2870200,456700,2048
+projection_batch,NORTHWATCH,7,4249800,517100,2048
+projection_batch,NORTHWATCH,8,4020600,217500,2048
+projection_batch,NORTHWATCH,9,3982200,341000,2048
+projection_batch,NORTHWATCH,10,4046600,210600,2048
+projection_batch,NORTHWATCH,11,4287900,262300,2048
+projection_batch,NORTHWATCH,12,4163000,210000,2048
+projection_batch,NORTHWATCH,13,4237900,244800,2048
+projection_batch,NORTHWATCH,14,4069000,202700,2048
+projection ns/call batch median old=2069.3 indexed=166.5; p95 batch old=8809.4 indexed=252.5
+Fixed obstruction pixels=3623
+PASS NORTHWATCH pages=[-2.5, -2.28, -1.0, 0.0] measured=true areas=20 publicLandmarks=17 cameraPage=3 sensorPage=3 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== PINES.txt =====
+projection_batch,PINES,0,6575500,288600,2048
+projection_batch,PINES,1,11419200,456400,2048
+projection_batch,PINES,2,6652000,279400,2048
+projection_batch,PINES,3,6082400,348900,2048
+projection_batch,PINES,4,10244600,425200,2048
+projection_batch,PINES,5,10127400,617100,2048
+projection_batch,PINES,6,8199800,1696800,2048
+projection_batch,PINES,7,10306400,337300,2048
+projection_batch,PINES,8,9380700,252700,2048
+projection_batch,PINES,9,9047300,319300,2048
+projection_batch,PINES,10,23076700,210600,2048
+projection_batch,PINES,11,8136900,228100,2048
+projection_batch,PINES,12,5116700,140800,2048
+projection_batch,PINES,13,4998700,183400,2048
+projection_batch,PINES,14,5295800,134400,2048
+projection ns/call batch median old=4003.8 indexed=140.9; p95 batch old=11267.9 indexed=828.5
+Fixed obstruction pixels=1939
+PASS PINES pages=[0.0] measured=true areas=23 publicLandmarks=17 cameraPage=0 sensorPage=0 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== PRISON-desktop.txt =====
+projection_batch,PRISON,0,10876300,462900,2048
+projection_batch,PRISON,1,7363900,378900,2048
+projection_batch,PRISON,2,4982500,272100,2048
+projection_batch,PRISON,3,4401200,359900,2048
+projection_batch,PRISON,4,19729300,416300,2048
+projection_batch,PRISON,5,6355400,537200,2048
+projection_batch,PRISON,6,6082000,395900,2048
+projection_batch,PRISON,7,5890300,564500,2048
+projection_batch,PRISON,8,5870300,194700,2048
+projection_batch,PRISON,9,5851800,235400,2048
+projection_batch,PRISON,10,5874000,181400,2048
+projection_batch,PRISON,11,5731600,229700,2048
+projection_batch,PRISON,12,5841000,101700,2048
+projection_batch,PRISON,13,5938700,137200,2048
+projection_batch,PRISON,14,5880300,86000,2048
+projection ns/call batch median old=2871.2 indexed=132.9; p95 batch old=9633.4 indexed=275.6
+Fixed obstruction pixels=4257
+PASS PRISON pages=[-3.0, 0.0, 3.4] measured=true areas=94 publicLandmarks=20 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+Captured actual desktop production overlay build\site-plan\PRISON-handheld.png
+Captured actual desktop production overlay build\site-plan\PRISON-van.png
+Captured actual desktop production overlay build\site-plan\PRISON-handheld-zoom.png
+Captured actual desktop production overlay build\site-plan\PRISON-van-zoom.png
+Captured actual desktop production overlay build\site-plan\PRISON-alternate-floor.png
+Captured actual desktop production overlay build\site-plan\PRISON-lower-floor.png
+
+===== PRISON.txt =====
+projection_batch,PRISON,0,6013100,287300,2048
+projection_batch,PRISON,1,8369801,432201,2048
+projection_batch,PRISON,2,8899700,449000,2048
+projection_batch,PRISON,3,10317700,573701,2048
+projection_batch,PRISON,4,22175900,373801,2048
+projection_batch,PRISON,5,8671700,363001,2048
+projection_batch,PRISON,6,8783699,418401,2048
+projection_batch,PRISON,7,7656699,474600,2048
+projection_batch,PRISON,8,7747101,226600,2048
+projection_batch,PRISON,9,7593201,292600,2048
+projection_batch,PRISON,10,4987100,138901,2048
+projection_batch,PRISON,11,4688900,200000,2048
+projection_batch,PRISON,12,4777500,138499,2048
+projection_batch,PRISON,13,4640299,210900,2048
+projection_batch,PRISON,14,4498900,131799,2048
+projection ns/call batch median old=3738.6 indexed=142.9; p95 batch old=10828.1 indexed=280.1
+Fixed obstruction pixels=4257
+PASS PRISON pages=[-3.0, 0.0, 3.4] measured=true areas=94 publicLandmarks=20 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== RED_MESA.txt =====
+projection_batch,RED_MESA,0,4525500,226900,2048
+projection_batch,RED_MESA,1,8464000,473600,2048
+projection_batch,RED_MESA,2,8940500,579600,2048
+projection_batch,RED_MESA,3,8202900,446800,2048
+projection_batch,RED_MESA,4,8692000,440000,2048
+projection_batch,RED_MESA,5,8890000,427000,2048
+projection_batch,RED_MESA,6,8657300,1160400,2048
+projection_batch,RED_MESA,7,5486100,363200,2048
+projection_batch,RED_MESA,8,5186600,190600,2048
+projection_batch,RED_MESA,9,4981000,322300,2048
+projection_batch,RED_MESA,10,5124900,166400,2048
+projection_batch,RED_MESA,11,4999000,287300,2048
+projection_batch,RED_MESA,12,5175800,176300,2048
+projection_batch,RED_MESA,13,4894000,300500,2048
+projection_batch,RED_MESA,14,5208500,174700,2048
+projection ns/call batch median old=2543.2 indexed=157.4; p95 batch old=4365.5 indexed=566.6
+Fixed obstruction pixels=1704
+PASS RED_MESA pages=[0.0, 4.0, 8.0] measured=true areas=19 publicLandmarks=12 cameraPage=0 sensorPage=0 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== SCHOOL-desktop.txt =====
+projection_batch,SCHOOL,0,5791100,447100,2048
+projection_batch,SCHOOL,1,3215500,348800,2048
+projection_batch,SCHOOL,2,8443200,398500,2048
+projection_batch,SCHOOL,3,3204400,335000,2048
+projection_batch,SCHOOL,4,4645000,268100,2048
+projection_batch,SCHOOL,5,5140200,321400,2048
+projection_batch,SCHOOL,6,3482100,16366000,2048
+projection_batch,SCHOOL,7,7783100,154100,2048
+projection_batch,SCHOOL,8,3565600,1872000,2048
+projection_batch,SCHOOL,9,3421200,163000,2048
+projection_batch,SCHOOL,10,3454400,171800,2048
+projection_batch,SCHOOL,11,3466100,181900,2048
+projection_batch,SCHOOL,12,5567400,134700,2048
+projection_batch,SCHOOL,13,3051200,140200,2048
+projection_batch,SCHOOL,14,3415300,204400,2048
+projection ns/call batch median old=1700.2 indexed=130.9; p95 batch old=4122.7 indexed=7991.2
+Fixed obstruction pixels=6327
+PASS SCHOOL pages=[-3.0, 0.0, 3.6] measured=true areas=40 publicLandmarks=16 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+Captured actual desktop production overlay build\site-plan\SCHOOL-handheld.png
+Captured actual desktop production overlay build\site-plan\SCHOOL-van.png
+Captured actual desktop production overlay build\site-plan\SCHOOL-handheld-zoom.png
+Captured actual desktop production overlay build\site-plan\SCHOOL-van-zoom.png
+Captured actual desktop production overlay build\site-plan\SCHOOL-alternate-floor.png
+Captured actual desktop production overlay build\site-plan\SCHOOL-lower-floor.png
+
+===== SCHOOL.txt =====
+projection_batch,SCHOOL,0,4106600,279800,2048
+projection_batch,SCHOOL,1,6641900,403100,2048
+projection_batch,SCHOOL,2,6813500,307900,2048
+projection_batch,SCHOOL,3,4826600,464500,2048
+projection_batch,SCHOOL,4,6862801,445700,2048
+projection_batch,SCHOOL,5,6378400,543300,2048
+projection_batch,SCHOOL,6,6004900,478501,2048
+projection_batch,SCHOOL,7,4020300,561800,2048
+projection_batch,SCHOOL,8,3822500,257201,2048
+projection_batch,SCHOOL,9,3876199,328900,2048
+projection_batch,SCHOOL,10,3462400,266200,2048
+projection_batch,SCHOOL,11,3448399,263700,2048
+projection_batch,SCHOOL,12,2983599,196000,2048
+projection_batch,SCHOOL,13,3246400,224501,2048
+projection_batch,SCHOOL,14,3387200,227000,2048
+projection ns/call batch median old=1963.0 indexed=150.3; p95 batch old=3351.0 indexed=274.3
+Fixed obstruction pixels=6327
+PASS SCHOOL pages=[-3.0, 0.0, 3.6] measured=true areas=40 publicLandmarks=16 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== SEACLIFF.txt =====
+projection_batch,SEACLIFF,0,4793200,420700,2048
+projection_batch,SEACLIFF,1,4872800,1291000,2048
+projection_batch,SEACLIFF,2,5032700,377700,2048
+projection_batch,SEACLIFF,3,3538200,489000,2048
+projection_batch,SEACLIFF,4,4274200,286700,2048
+projection_batch,SEACLIFF,5,3370000,527800,2048
+projection_batch,SEACLIFF,6,4341100,441400,2048
+projection_batch,SEACLIFF,7,3359000,389000,2048
+projection_batch,SEACLIFF,8,3360500,187300,2048
+projection_batch,SEACLIFF,9,3052100,332300,2048
+projection_batch,SEACLIFF,10,3338600,188900,2048
+projection_batch,SEACLIFF,11,3284500,267700,2048
+projection_batch,SEACLIFF,12,3373400,162300,2048
+projection_batch,SEACLIFF,13,1839900,238300,2048
+projection_batch,SEACLIFF,14,1952000,163100,2048
+projection ns/call batch median old=1645.5 indexed=162.3; p95 batch old=2457.4 indexed=630.4
+Fixed obstruction pixels=3824
+PASS SEACLIFF pages=[0.0, 2.0, 2.8, 4.0, 7.0] measured=true areas=22 publicLandmarks=17 cameraPage=3 sensorPage=3 both production overlays clipped at 320x240, 640x400, 1280x720
+
+===== WHARF.txt =====
+projection_batch,WHARF,0,8661200,447800,2048
+projection_batch,WHARF,1,8802900,415200,2048
+projection_batch,WHARF,2,8895400,394300,2048
+projection_batch,WHARF,3,8793800,556700,2048
+projection_batch,WHARF,4,8979300,459300,2048
+projection_batch,WHARF,5,8745400,595700,2048
+projection_batch,WHARF,6,8812500,453400,2048
+projection_batch,WHARF,7,8445400,518900,2048
+projection_batch,WHARF,8,6008000,228600,2048
+projection_batch,WHARF,9,5492700,321000,2048
+projection_batch,WHARF,10,5620100,218400,2048
+projection_batch,WHARF,11,5547200,273200,2048
+projection_batch,WHARF,12,5570800,229100,2048
+projection_batch,WHARF,13,5011000,292300,2048
+projection_batch,WHARF,14,7454900,199300,2048
+projection ns/call batch median old=4123.7 indexed=192.5; p95 batch old=4384.4 indexed=290.9
+Fixed obstruction pixels=3159
+PASS WHARF pages=[-2.5, 0.0] measured=true areas=20 publicLandmarks=11 cameraPage=1 sensorPage=1 both production overlays clipped at 320x240, 640x400, 1280x720

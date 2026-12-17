@@ -16,7 +16,7 @@ import subprocess
 from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-CAPTURE_FOLDERS = ('/previews/', '/captures/', '/screenshots/', '/blockouts/', '/rebuild/structures/')
+CAPTURE_FOLDERS = ('/previews/', '/captures/', '/screenshots/', '/blockouts/', '/rebuild/structures/', '/site-plan-overlay-desktop/')
 
 
 def is_capture(path):
@@ -185,7 +185,9 @@ class GallerySources:
 def classify_capture(path):
     p = Path(path)
     kind='Development review'
-    if '/map-integration-2026-11-26/' in path:
+    if '/site-plan-overlay-desktop/' in path:
+        kind='Windows headed production site-plan overlay diagnostic (not physical map traversal)'
+    elif '/map-integration-2026-11-26/' in path:
         if p.name == 'diagnostic-first-frame-after-open-command.png':
             subject='House porch first frame after open command (450 ms door animation; not an open-leaf image)'
         elif '/house-porch/' in path:
